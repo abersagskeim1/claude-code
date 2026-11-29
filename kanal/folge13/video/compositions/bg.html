@@ -1,0 +1,27 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0E1530; }
+    #bg-sky { position: absolute; inset: 0; background: linear-gradient(180deg, #0E1530 0%, #15204A 30%, #233A72 52%, #3A62A0 64%, #6FA0D0 70%, #2C4A7A 70.5%, #1E3A5E 100%); }
+    #bg-ld { position: absolute; left: 0; top: 0; }
+    .bg-st { position: absolute; left: 0; top: 0; }
+  </style>
+  <div id="root" data-composition-id="bg" data-width="1080" data-height="1920" data-layout-allow-overflow>
+    <div id="bg-sky"></div>
+    <svg id="bg-st0" class="bg-st" width="1080" height="1920"><circle cx="254" cy="218" r="4.3" fill="#fff" opacity=".7"/><circle cx="398" cy="124" r="3.1" fill="#fff" opacity=".7"/><circle cx="864" cy="42" r="3.6" fill="#fff" opacity=".7"/><circle cx="472" cy="247" r="2.5" fill="#fff" opacity=".7"/><circle cx="105" cy="206" r="2.5" fill="#fff" opacity=".7"/><circle cx="836" cy="174" r="2.7" fill="#fff" opacity=".7"/><circle cx="427" cy="42" r="2.4" fill="#fff" opacity=".7"/><circle cx="569" cy="93" r="2.4" fill="#fff" opacity=".7"/></svg>
+    <svg id="bg-st1" class="bg-st" width="1080" height="1920"><circle cx="991" cy="123" r="2.6" fill="#fff" opacity=".7"/><circle cx="124" cy="80" r="2.1" fill="#fff" opacity=".7"/><circle cx="193" cy="146" r="3.3" fill="#fff" opacity=".7"/><circle cx="798" cy="223" r="3.2" fill="#fff" opacity=".7"/><circle cx="735" cy="114" r="2.9" fill="#fff" opacity=".7"/><circle cx="87" cy="204" r="3.7" fill="#fff" opacity=".7"/><circle cx="570" cy="47" r="2" fill="#fff" opacity=".7"/><circle cx="348" cy="105" r="4.5" fill="#fff" opacity=".7"/></svg>
+    <svg id="bg-st2" class="bg-st" width="1080" height="1920"><circle cx="81" cy="191" r="4.3" fill="#fff" opacity=".7"/><circle cx="631" cy="192" r="3.2" fill="#fff" opacity=".7"/><circle cx="545" cy="125" r="2.4" fill="#fff" opacity=".7"/><circle cx="982" cy="156" r="4.2" fill="#fff" opacity=".7"/><circle cx="455" cy="250" r="3" fill="#fff" opacity=".7"/><circle cx="878" cy="259" r="4.4" fill="#fff" opacity=".7"/><circle cx="116" cy="198" r="3.7" fill="#fff" opacity=".7"/><circle cx="885" cy="62" r="4.2" fill="#fff" opacity=".7"/></svg>
+    <svg id="bg-ld" width="1080" height="1920" viewBox="0 0 1080 1920"><path d="M0 1380 C160 1330 300 1320 440 1350 C600 1384 760 1320 900 1312 C980 1308 1040 1320 1080 1330 L1080 1920 L0 1920 Z" fill="#2A4E7E"/><g transform="translate(80 1352) scale(0.9)"><path d="M-30 0 V-40 L0 -64 L30 -40 V0 Z" fill="#1A2E4E"/><rect x="-10" y="-30" width="14" height="14" fill="#FFD66B" opacity=".8"/></g><g transform="translate(150 1342) scale(0.7)"><path d="M-30 0 V-40 L0 -64 L30 -40 V0 Z" fill="#1A2E4E"/><rect x="-10" y="-30" width="14" height="14" fill="#FFD66B" opacity=".8"/></g><g transform="translate(980 1320) scale(0.8)"><path d="M-30 0 V-40 L0 -64 L30 -40 V0 Z" fill="#1A2E4E"/><rect x="-10" y="-30" width="14" height="14" fill="#FFD66B" opacity=".8"/></g><path d="M0 1480 C180 1440 360 1430 520 1456 C700 1486 880 1440 1080 1450 L1080 1920 L0 1920 Z" fill="#1F5A4E"/>
+      <path d="M0 1590 C220 1576 420 1584 600 1594 C800 1606 960 1588 1080 1592 V1680 H0 Z" fill="#2A6FB0"/><path d="M60 1622 C120 1614 180 1614 240 1622 M420 1636 C480 1628 540 1628 600 1636 M780 1624 C840 1616 900 1616 960 1624" fill="none" stroke="#8FD0FF" stroke-width="6" stroke-linecap="round" opacity=".6"/>
+      <path d="M0 1672 C220 1660 420 1668 600 1676 C800 1686 960 1668 1080 1672 L1080 1920 L0 1920 Z" fill="#17463A"/></svg>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // twinkle: whole periods over the film, so the last frame leads straight back into frame 0
+      tl.fromTo("#bg-st0", { opacity: 1 }, { keyframes: { opacity: [1, 0.35, 1] }, duration: 6.12783, ease: "sine.inOut", repeat: 5 }, 0);
+      tl.fromTo("#bg-st1", { opacity: 1 }, { keyframes: { opacity: [1, 0.5, 1] }, duration: 4.59588, ease: "sine.inOut", repeat: 7 }, 0);
+      tl.fromTo("#bg-st2", { opacity: 1 }, { keyframes: { opacity: [1, 0.4, 1] }, duration: 3.67670, ease: "sine.inOut", repeat: 9 }, 0);
+      window.__timelines["bg"] = tl;
+    })();
+  </script>
+</template>
