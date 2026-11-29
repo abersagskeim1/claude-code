@@ -7,12 +7,12 @@ Reihenfolge wie in YouTube Studio:
 
 ## Titel
 ```
-Dieser Ort wählt HUNDE zum Bürgermeister?! 🤯🐶 #Shorts
+Dieser Ort wählte HUNDE zum Bürgermeister?! 🤯🐶 #Shorts
 ```
 
 ## Beschreibung
 ```
-In Rabbit Hash, Kentucky, regiert seit 1998 ein Hund – gewählt per Spendenwahl, ein Dollar pro Stimme. 🐶🗳️
+In Rabbit Hash, Kentucky, wurden ab 1998 Hunde zum Bürgermeister gewählt – per Spendenwahl, ein Dollar pro Stimme. 🐶🗳️
 Wen würdest du zum Bürgermeister machen? Schreib's in die Kommentare!
 
 WIRKLICH PASSIERT?! #13 – Staffel 2. Absurde Geschichten, die wirklich passiert sind.

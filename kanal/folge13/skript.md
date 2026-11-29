@@ -5,8 +5,8 @@ Klotz-Gag (neu): Klotz kandidiert selbst (Plakat „KLOTZ FÜR BÜRGERMEISTER“
 
 | Zeit | Text im Bild (≤ 6 Wörter) | Bild |
 |---|---|---|
-| 0,0 | Dieser **BÜRGERMEISTER** ist ein Hund. | Frame 1 = Thumbnail-Motiv: Hund mit Schärpe und Mini-Hut auf Holzveranda, Konfetti; Klotz unten rechts geschockt |
-| 2,6 | Seit 1998. Wirklich. | Kalenderblatt „1998“ |
+| 0,0 | 1998: Ein **HUND** wird Bürgermeister. | Frame 1 = Thumbnail-Motiv: Hund mit Schärpe und Mini-Hut auf Holzveranda, Konfetti; Klotz unten rechts geschockt |
+| 2,6 | Und es blieb nicht bei einem. | mehrere Hunde-Silhouetten mit Schärpe |
 | 4,4 | Der Ort: Rabbit Hash, Kentucky. | Ortsschild (Schrift), Fluss, kleiner Laden |
 | 6,6 | Offiziell nicht mal eine Stadt. | Stempel „KEINE STADT“ |
 | 8,8 | Also wählen sie einfach selbst. | Wahlurne, Pfoten-Plakate |
@@ -32,6 +32,7 @@ Klotz-Gag (neu): Klotz kandidiert selbst (Plakat „KLOTZ FÜR BÜRGERMEISTER“
 | Brynn (Pitbull) Bürgermeisterin 2016–2020 (Plakat-Porträt) | belegt | Inquirer, Spectrum News |
 | 2020 Wilbur, Französische Bulldogge | belegt | NBC News, Snopes |
 | Wilbur > 13.000 Stimmen (13.143 bzw. 13.343 von ≈ 22.985) → „über 13.000“ | belegt (Zahlen weichen leicht ab) | NBC News, The Week |
+| ~~Wilbur ist heute (2026) noch im Amt~~ | nicht belegt (neueste Quellen 2020) → Hook in der Vergangenheit, kein Namensschild in Frame 1 | – |
 | Klotz' eine Stimme | Gag (Maskottchen), keine Tatsachenbehauptung | – |
 
 Quellen für die Beschreibung:
