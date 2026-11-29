@@ -1,6 +1,6 @@
 // Upload thumbnail (Folge 13): the frame-0 motif (French bulldog with sash and mini top hat on a general store veranda, confetti, Klotz shocked
 // bottom right), rendered from the real composition at t = 0, captions hidden,
-// "GEWÄHLT?!" in yellow with a thick outline. No negative letter spacing.
+// "WAU?!" in yellow with a thick outline. No negative letter spacing.
 // Usage: PUPPETEER_CORE=<path> node tools/thumb.mjs <preview_url> <out_png>
 import { createRequire } from "module";
 const require = createRequire(import.meta.url);
@@ -15,11 +15,11 @@ const seek = (t) => p.evaluate(async (t) => { window.__player.renderSeek(t); if 
 await p.evaluate(() => {
   const st = document.createElement("style");
   st.textContent = `[data-composition-id="captions"] { opacity: 0 !important; }
-    #thumb-txt { position: absolute; left: 80px; top: 360px; width: 920px; text-align: center; z-index: 99; font-family: 'Lilita One'; color: #FFD23F;
-      line-height: 1.0; letter-spacing: 0.02em; -webkit-text-stroke: 30px #0A0F22; paint-order: stroke fill; text-shadow: 0 18px 0 #050814; }
-    #thumb-txt span { display: inline-block; font-size: 170px; }`;
+    #thumb-txt { position: absolute; left: 80px; top: 330px; width: 920px; text-align: center; z-index: 99; font-family: 'Lilita One'; color: #FFD23F;
+      line-height: 1.0; letter-spacing: 0.02em; -webkit-text-stroke: 40px #0A0F22; paint-order: stroke fill; text-shadow: 0 22px 0 #050814; }
+    #thumb-txt span { display: inline-block; font-size: 260px; }`;
   document.head.appendChild(st);
-  const d = document.createElement("div"); d.id = "thumb-txt"; d.innerHTML = '<span id="thumb-a">GEWÄHLT?!</span>';
+  const d = document.createElement("div"); d.id = "thumb-txt"; d.innerHTML = '<span id="thumb-a">WAU?!</span>';
   document.querySelector("#root").appendChild(d);
 });
 await p.evaluate(() => document.fonts.ready);

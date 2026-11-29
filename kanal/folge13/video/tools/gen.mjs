@@ -6,7 +6,7 @@
 // a dot inside numbers is its own element with 0.08 em space, digit keywords with a 16 px outline.
 // New in Folge 13: small river town. Own vector drawings: wooden veranda of a general store, four own cute flat dogs
 // (mixed breed "Goofy", border collie "Lucy Lou", French bulldog "Wilbur", a pit bull on a poster) with sashes,
-// tear-off calendar 1998, river with a store and a town sign RABBIT HASH, town hall with a banner KEINE STADT,
+// three portrait frames with paws, river with a store and a town sign RABBIT HASH, town hall with a banner KEINE STADT,
 // ballot box with paw posters, coin falling into the slot, coins flying to the house of the HISTORISCHER VEREIN,
 // winner podium, flip counter UEBER 13.000 with ballots raining under it, Klotz poster with a counter "1" and a
 // tumbleweed, big ballot with one tick, empty podium with a sash and a "?".
@@ -38,15 +38,15 @@ const SASH = "#E0344A";
 
 // ================= timing: one row per caption; cuts on whole tenths =================
 // a caption with n words needs n x 0.35 s (min 1.1 s) fully readable + the word pop-in + the exit
-const CD = [["c01", 2.6], ["c02", 2.0], ["c03", 2.8], ["c04", 2.4], ["c05", 2.4], ["c06", 2.4], ["c07", 2.8], ["c08", 2.2], ["c09", 2.4],
-  ["c10", 2.8], ["c11", 2.2], ["c12", 2.4], ["c13", 1.6], ["c14", 2.4], ["c15", 2.8], ["c16", 0.6]];
+const CD = [["c01", 2.2], ["c02", 2.8], ["c03", 2.8], ["c04", 2.4], ["c05", 2.4], ["c06", 2.4], ["c07", 2.8], ["c08", 2.0], ["c09", 2.4],
+  ["c10", 2.8], ["c11", 2.0], ["c12", 2.4], ["c13", 1.6], ["c14", 2.4], ["c15", 2.8], ["c16", 0.6]];
 const C = {};
 { let t = 0; for (const [id, d] of CD) { C[id] = [f2(t), f2(t + d)]; t += d; } }
 export const DUR = C.c16[1];
 const LAST = f2(DUR - 1 / 30);
 // one scene per caption, except Lucy Lou: c09 + c10 are one picture (same scene, the sash starts to glitter)
 const T = {
-  hook: C.c01, kal: C.c02, ort: C.c03, stadt: C.c04, wahl: C.c05, muenze: C.c06, verein: C.c07, goofy: C.c08, lucy: [C.c09[0], C.c10[1]],
+  hook: C.c01, gal: C.c02, ort: C.c03, stadt: C.c04, wahl: C.c05, muenze: C.c06, verein: C.c07, goofy: C.c08, lucy: [C.c09[0], C.c10[1]],
   wilbur: C.c11, zaehler: C.c12, plakat: C.c13, eine: C.c14, frage: [C.c15[0], DUR],
 };
 const S = (k) => [T[k][0], f2(T[k][1] - T[k][0])];
@@ -307,7 +307,7 @@ const fall = (sel, y0, H, size, v, d, rot = 0, t0 = 0) => {
   return s;
 };
 
-// ================= HOOK picture (frame 0 = thumbnail motif): Wilbur with sash and mini top hat on the store veranda, confetti =================
+// ================= HOOK picture (frame 0 = thumbnail motif): the mixed-breed dog (as in 1998, Goofy; no name plate) with sash and mini top hat on the store veranda, confetti =================
 const CONF = (() => { const RS = mulberry32(1998); return Array.from({ length: 22 }, (_, i) => ({ x: Math.round(10 + ((i * 41) % 840) + RS() * 20), y0: Math.round(-30 + RS() * 560), w: Math.round(14 + RS() * 10), h: Math.round(22 + RS() * 12), v: Math.round(160 + RS() * 120), r: Math.round(RS() * 360), c: [YEL, RED, SKY, "#fff", "#7AD36B", PINK][i % 6] })); })();
 const hookCss = (p) => `
    #${p}-ve{${abs(100, 840, 880, 580)}}
@@ -319,10 +319,10 @@ const hookCss = (p) => `
 const hookBody = (p) => stk(`      <div id="${p}-ve" class="STKC">${VERANDA()}</div>
       <div id="${p}-bt">${BUNTING()}</div>
       <div id="${p}-ba" class="STKC">${BARREL()}</div>
-      <div id="${p}-dg" class="STKC">${DOG("frenchie", p + "-w", { sash: true, hat: true })}</div>
+      <div id="${p}-dg" class="STKC">${DOG("mutt", p + "-w", { sash: true, hat: true })}</div>
       <div id="${p}-cf">${CONF.map((c, i) => `<div id="${p}-c${i}" class="${p}-c" style="left:${c.x}px;width:${c.w}px;height:${c.h}px;background:${c.c};"></div>`).join("")}</div>`, p);
 // idle motion of the hook picture from t0 for d seconds (frame 0 and the loop frame use the same start values)
-const hookIdle = (p, t0, d) => `${dogIdle(p + "-w", t0, d, TAILO.frenchie, 0.45)}
+const hookIdle = (p, t0, d) => `${dogIdle(p + "-w", t0, d, TAILO.mutt, 0.45)}
 ${CONF.map((c, i) => `      gsap.set("#${p}-c${i}", { rotation: ${c.r} });`).join("\n")}
       gsap.set("#${p}-w-hat", { svgOrigin: "150 56" });
       tl.fromTo("#${p}-w-hat", { rotation: 0, y: 0 }, { keyframes: { rotation: [0, -6, 0], y: [0, -6, 0] }, duration: ${f2(d / Math.max(1, Math.round(d / 0.9)))}, ease: "sine.inOut", repeat: ${Math.max(1, Math.round(d / 0.9)) - 1}, immediateRender: false }, ${t0});
@@ -336,27 +336,23 @@ ${CONF.map((c, i) => fall(`#${p}-c${i}`, c.y0, 570, c.h + 10, c.v, d, 0, t0)).jo
 ${hookIdle(p, 0, d)}`, { kb: false }));
 }
 
-// ================= KAL: tear-off calendar, two blank sheets fly off, "1998" stays (c02) =================
+// ================= GALERIE: "Und es blieb nicht bei einem": three gold portrait frames (paw prints, no names) pop in one after another (c02) =================
+const PFRAME = (bg, paw) => SV(260, 330, `<path d="M130 6 L60 70 M130 6 L200 70" stroke="${K}" stroke-width="5"/><circle cx="130" cy="8" r="8" fill="${METAL}" stroke="${K}" stroke-width="4"/>
+  <rect x="10" y="64" width="240" height="256" rx="22" fill="${GOLD}" stroke="${K}" stroke-width="8"/><rect x="34" y="88" width="192" height="208" rx="12" fill="${bg}" stroke="${K}" stroke-width="6"/>${PAW(130, 196, 1.45, paw)}`);
 {
-  const p = "kal";
+  const p = "gal";
   const [s, d] = S(p);
-  const b = burst("kal-sp", 8, 540, 1080, 50, 340, 1998, [YEL, "#fff"], 0.7);
-  scenes.push(scene(p, "Kalenderblatt 1998", s, d,
-    `#kal-bk{${abs(280, 800, 520, 560)}transform-origin:50% 0%;}
-     .kal-sh{position:absolute;left:300px;top:960px;width:480px;height:380px;transform-origin:50% 0%;}
-     #kal-pw{${abs(640, 1210, 110, 110)}transform-origin:50% 50%;}`,
-    stk(`      <div id="kal-bk" class="STKC">${CAL_BACK()}</div>
-      <div id="kal-s0" class="kal-sh">${CAL_SHEET("1998")}</div>
-      <div id="kal-pw">${SV(110, 110, `<circle cx="55" cy="55" r="50" fill="none" stroke="${SASH}" stroke-width="7" stroke-dasharray="12 8"/>${PAW(55, 58, 0.85, SASH)}`)}</div>
-      <div id="kal-s1" class="kal-sh">${CAL_SHEET("", true)}</div>
-      <div id="kal-s2" class="kal-sh">${CAL_SHEET("", true)}</div>
+  const fr = [[130, 900, "#BFE6FF", "#C8874A", -5], [410, 860, "#FFE3EC", "#2A2C36", 0], [690, 900, "#E3F5D8", "#B48A5E", 5]];
+  const b = burst("gal-sp", 8, 540, 1080, 46, 360, 3, [YEL, "#fff"], 0.6);
+  scenes.push(scene(p, "Drei Bilderrahmen mit Pfoten", s, d,
+    `.gal-f{position:absolute;width:260px;height:330px;transform-origin:50% 2%;}
+     #gal-sh{${abs(120, 1250, 840, 40)}border-radius:12px;background:${WOOD};border:7px solid ${K};}`,
+    stk(`      <div id="gal-sh" class="STKC"></div>
+${fr.map(([x, y, bg, pw], i) => `      <div id="gal-f${i}" class="gal-f STKC" style="left:${x}px;top:${y}px;">${PFRAME(bg, pw)}</div>`).join("\n")}
 ${b.html}`, p),
-    `${pop("#kal-bk", 0, 0.85, 0.3, 0, 20)}
-      tl.to("#kal-s2", { keyframes: { y: [0, -90, -160], x: [0, -60, -100], rotation: [0, -14, -24], opacity: [1, 0.8, 0] }, duration: 0.45, ease: "power2.in" }, 0.15);
-      tl.to("#kal-s1", { keyframes: { y: [0, -90, -160], x: [0, 60, 100], rotation: [0, 14, 24], opacity: [1, 0.8, 0] }, duration: 0.45, ease: "power2.in" }, 0.4);
-      tl.fromTo("#kal-pw", { scale: 0, rotation: -30, opacity: 0 }, { scale: 1, rotation: -12, opacity: 1, duration: 0.2, ease: "power3.out", immediateRender: true }, 0.9);
-${b.js(0.75)}
-      tl.to("#kal-s0", { keyframes: { rotation: [0, 2, -1.5, 0] }, duration: 1.0, ease: "sine.inOut" }, 0.85);`));
+    `${fr.map(([, , , , r], i) => `      tl.fromTo("#gal-f${i}", { scale: 0.5, rotation: ${r * 3}, opacity: 1 }, { scale: 1, rotation: ${r}, opacity: 1, duration: 0.3, ease: "power3.out", immediateRender: true }, ${f2(i * 0.4)});
+      tl.to("#gal-f${i}", { keyframes: { rotation: [${r}, ${-r || 3}, ${r}] }, duration: 1.0, ease: "sine.inOut", repeat: 1 }, ${f2(0.4 + i * 0.4)});`).join("\n")}
+${b.js(1.0)}`));
 }
 
 // ================= ORT: river, small general store on the bank, tree, town sign RABBIT HASH (c03) =================
@@ -513,7 +509,7 @@ ${dogIdle("goofy-d", 0, d, TAILO.mutt, 0.44)}
     stk(`      <div id="lucy-rg" class="STKC">${RUG()}</div>
       <div id="lucy-ro" class="STKC">${ROSETTE()}</div>
       <div id="lucy-dg" class="STKC">${DOG("collie", "lucy-d", { sash: true })}</div>
-${plate("lucy-pl", 718, 960, 262, 190, "LUCY|LOU", 84, `background:${CREAM};`)}
+${plate("lucy-pl", 718, 955, 262, 204, "LUCY|LOU", 84, `background:${CREAM};`)}
 ${gl.map(([x, y], i) => `      <div id="lucy-g${i}" class="lucy-g" style="left:${x}px;top:${y}px;">${SPARK(i % 2 ? "#fff" : YEL)}</div>`).join("\n")}`, p),
     `${pop("#lucy-dg", 0, 0.85, 0.3, 0, 24)}
 ${pop("#lucy-pl", 0.12, 0.7, 0.28, 5)}
@@ -532,14 +528,14 @@ ${gl.map((_, i) => `      tl.fromTo("#lucy-g${i}", { scale: 0, rotation: 0 }, { 
   const [s, d] = S(p);
   const b = burst("wilbur-sp", 10, 540, 1040, 50, 360, 2020, [YEL, "#fff", PINK], 0.6);
   scenes.push(scene(p, "Bulldogge Wilbur auf dem Podest", s, d,
-    `#wilbur-ry{${abs(160, 800, 760, 560)}transform-origin:50% 53.6%;}
-     #wilbur-po{${abs(375, 1160, 420, 200)}}
-     #wilbur-dg{${abs(420, 800, 330, 396)}transform-origin:50% 100%;}
+    `#wilbur-ry{${abs(205, 800, 760, 560)}transform-origin:50% 53.6%;}
+     #wilbur-po{${abs(425, 1160, 420, 200)}}
+     #wilbur-dg{${abs(470, 800, 330, 396)}transform-origin:50% 100%;}
      #wilbur-pl{transform-origin:50% 50%;}`,
     stk(`      <div id="wilbur-ry">${RAYS("wilbur")}</div>
       <div id="wilbur-po" class="STKC">${PODIUM()}</div>
       <div id="wilbur-dg" class="STKC">${DOG("frenchie", "wilbur-d", { sash: true })}</div>
-${plate("wilbur-pl", 105, 930, 290, 124, "WILBUR", 80, `background:${YEL};`)}
+${plate("wilbur-pl", 100, 930, 350, 124, "WILBUR", 80, `background:${YEL};`)}
 ${b.html}`, p),
     `${pop("#wilbur-dg", 0, 0.85, 0.3, 0, 24)}
 ${pop("#wilbur-po", 0, 0.9, 0.3)}
@@ -585,7 +581,7 @@ ${items.map((it, i) => fall(`#zaehler-r${i}`, it.y0, H, it.sz, it.v, d, it.r)).j
 {
   const p = "plakat";
   const [s, d] = S(p);
-  scenes.push(scene(p, "Klotz-Plakat, Zaehler 1, Steppenlaeufer", s, d,
+  scenes.push(scene(p, "Klotz-Plakat, Zaehler 0, Steppenlaeufer", s, d,
     `#plakat-ps{${abs(130, 800, 500, 520)}transform-origin:50% 100%;}
      #plakat-nm{${abs(150, 1040, 460, 100)}${LBL(96, "#fff")}-webkit-text-stroke:12px ${K};paint-order:stroke fill;}
      #plakat-ct{${abs(700, 880, 220, 250)}transform-origin:50% 50%;}
@@ -595,12 +591,13 @@ ${items.map((it, i) => fall(`#zaehler-r${i}`, it.y0, H, it.sz, it.v, d, it.r)).j
     stk(`      <div id="plakat-ps" class="STKC">${KPOSTER()}</div>
       <div id="plakat-nm">KLOTZ</div>
       <div id="plakat-ct" class="STKC">${COUNTER1()}</div>
-      <div id="plakat-n">1</div>
+      <div id="plakat-n">0</div>
       <div id="plakat-ck">${CRICKET()}</div>
       <div id="plakat-tw">${TUMBLE()}</div>`, p),
     `${pop("#plakat-ps", 0, 0.88, 0.3, 0, 18)}
 ${pop("#plakat-ct", 0.1, 0.8, 0.25)}
-      tl.fromTo("#plakat-n", { scaleY: 0 }, { scaleY: 1, duration: 0.16, ease: "power2.out", immediateRender: true }, 0.3);
+      // the counter shows 0 from the cut on; it jumps to 1 only at the cut to EINE (next scene)
+      tl.to("#plakat-n", { keyframes: { y: [0, -8, 0] }, duration: 0.5, ease: "sine.inOut" }, 0.6);
       tl.fromTo("#plakat-tw", { x: 0, rotation: 0, y: 0 }, { x: 690, rotation: 540, duration: ${f2(d - 0.1)}, ease: "none", immediateRender: true }, 0);
       tl.to("#plakat-tw", { keyframes: { y: [0, -30, 0, -16, 0] }, duration: 0.75, ease: "sine.inOut", repeat: 1 }, 0);
       tl.to("#plakat-ck", { keyframes: { y: [0, -8, 0] }, duration: 0.25, ease: "sine.inOut", repeat: 5 }, 0);
@@ -611,18 +608,25 @@ ${pop("#plakat-ct", 0.1, 0.8, 0.25)}
 {
   const p = "eine";
   const [s, d] = S(p);
-  const b = burst("eine-sp", 10, 540, 1080, 52, 380, 1, [YEL, "#fff", ORANGE], 0.6);
-  scenes.push(scene(p, "Stimmzettel mit einem Kreuz", s, d,
-    `#eine-co{${abs(280, 790, 520, 580)}transform-origin:50% 0%;}
-     #eine-bb{${abs(250, 800, 580, 508)}transform-origin:50% 50%;}`,
+  const b = burst("eine-sp", 10, 830, 1030, 46, 150, 1, [YEL, "#fff", ORANGE], 1);
+  scenes.push(scene(p, "Stimmzettel mit einem Kreuz, Zaehler 1", s, d,
+    `#eine-co{${abs(130, 790, 520, 580)}transform-origin:50% 0%;}
+     #eine-bb{${abs(130, 830, 520, 455)}transform-origin:50% 50%;}
+     #eine-ct{${abs(720, 900, 220, 250)}transform-origin:50% 50%;}
+     #eine-n{${abs(720, 948, 220, 150)}${LBL(140, YEL)}-webkit-text-stroke:16px ${K};paint-order:stroke fill;transform-origin:50% 50%;}`,
     stk(`      <div id="eine-co">${SPOT("eine")}</div>
       <div id="eine-bb" class="STKC">${BIGBALLOT()}</div>
+      <div id="eine-ct" class="STKC">${COUNTER1()}</div>
+      <div id="eine-n">1</div>
 ${b.html}`, p),
     `      tl.fromTo("#eine-co", { opacity: 0.3, scaleX: 0.8 }, { keyframes: { opacity: [0.3, 1, 0.6, 1], scaleX: [0.8, 1, 1, 1] }, duration: 0.4, ease: "none", immediateRender: true }, 0);
       tl.fromTo("#eine-bb", { scale: 0.85, rotation: -6 }, { scale: 1, rotation: -3, duration: 0.3, ease: "power3.out" }, 0);
       tl.fromTo("#eine-bb", { y: 30 }, { y: 0, duration: 0.3, ease: "back.out(2.2)" }, 0);
       tl.fromTo(["#eine-tk0", "#eine-tk1"], { attr: { "stroke-dasharray": "0 300" } }, { attr: { "stroke-dasharray": "200 300" }, duration: 0.25, ease: "power2.out", immediateRender: true }, 0.35);
 ${shake("#eine-bb", 0.6, 12, 0.4)}
+      // the counter jumps from 0 (Klotz poster scene) to 1 exactly at the cut
+      tl.fromTo("#eine-n", { scale: 0.6 }, { scale: 1, duration: 0.2, ease: "power3.out" }, 0);
+${shake("#eine-ct", 0.6, 8, 0.4)}
 ${b.js(0.6)}
       tl.to("#eine-bb", { keyframes: { rotation: [-3, -1, -3] }, duration: 0.6, ease: "sine.inOut", repeat: 1 }, 1.1);`));
 }
@@ -698,14 +702,14 @@ ${[0, 1, 2].map((g) => `      tl.fromTo("#bg-st${g}", { opacity: 1 }, { keyframe
 // "*" keyword (yellow Lilita, 140 px), "!" punchline (largest, 200 px). "/" line break.
 // "+" glues a word to the one before (no gap): counted as one word.
 // Fixed word gap: every word has 11 px margins. No negative letter spacing anywhere.
-// Against orphans / over-wide lines (each change keeps the meaning): hook "Dieser / BÜRGER- / MEISTER ist / ein Hund." (one word,
-// hyphenated: at 140 px it is wider than 920 px), "Seit 1998. / Wirklich wahr.", "Der Ort: / Rabbit Hash / in Kentucky.",
+// Against orphans / over-wide lines (each change keeps the meaning): hook "1998: Ein HUND / wird Bürgermeister." (86 px so the second line
+// stays under 920 px), "Und es blieb nicht / bei einem.", "Der Ort: / Rabbit Hash / in Kentucky.",
 // "Jede Stimme / kostet / einen DOLLAR.", "Erster / Bürgermeister: / Mischling Goofy.", "Die ERSTE / Bürgermeisterin / kam später.",
 // "2020 dann: / Bulldogge Wilbur.", "Genau EINE / Stimme. / Seine eigene.", "Wen würdest du / Bürgermeister / werden lassen?".
-const HOOKW = ["Dieser", "/", "*BÜRGER-", "/", "+*MEISTER", "ist", "/", "ein", "Hund."];
+const HOOKW = ["1998:", "Ein", "*HUND", "/", "wird", "Bürgermeister."];
 const caps = [
-  { id: "c01", words: HOOKW, still: true },
-  { id: "c02", words: ["Seit", "*1998.", "/", "Wirklich", "wahr."] },
+  { id: "c01", words: HOOKW, still: true, cls: "s86" },
+  { id: "c02", words: ["Und", "es", "blieb", "nicht", "/", "bei", "einem."] },
   { id: "c03", words: ["Der", "Ort:", "/", "Rabbit", "Hash", "/", "in", "Kentucky."] },
   { id: "c04", words: ["Offiziell", "nicht", "/", "mal", "eine", "Stadt."] },
   { id: "c05", words: ["Also", "wählen", "sie", "/", "einfach", "selbst."] },
@@ -719,7 +723,7 @@ const caps = [
   { id: "c13", words: ["Und", "Klotz?"] },
   { id: "c14", words: ["Genau", "!EINE", "/", "Stimme.", "/", "Seine", "eigene."], shake: true },
   { id: "c15", words: ["Wen", "würdest", "du", "/", "Bürgermeister", "/", "werden", "lassen?"], hard: true },
-  { id: "c16", words: HOOKW, loop: true },
+  { id: "c16", words: HOOKW, loop: true, cls: "s86" },
 ].map((c) => ({ ...c, s: C[c.id][0], e: C[c.id][1] }));
 const STG = 0.055, PD = 0.2, KD = 0.22, EXIT = 0.12;
 let capHtml = "", capJs = "";
@@ -783,6 +787,7 @@ fs.writeFileSync(path.join(OUT, "compositions", "captions.html"), `<template>
     .cap { position: absolute; left: 60px; top: 300px; width: 960px; text-align: center; font-family: 'Inter', sans-serif; font-weight: 900;
       font-size: 92px; line-height: 1.12; color: #fff; letter-spacing: 0; word-spacing: 0; }
     .w { display: inline-block; margin: 0 11px; -webkit-text-stroke: 16px ${K}; paint-order: stroke fill; text-shadow: 0 9px 0 #050814; }
+    .cap.s86 { font-size: 86px; } /* hook: the ink of "wird Bürgermeister." stays inside x 80-1000 and under 920 px without a smaller word gap */
     .w.gl { margin-left: 0; } .w.gr { margin-right: 0; }
     .g { display: inline-block; }
     .kw { font-family: 'Lilita One'; font-weight: 400; color: ${YEL}; font-size: 140px; line-height: 1.0; text-transform: uppercase; letter-spacing: 0.02em; }
@@ -975,7 +980,7 @@ ${kJs}      window.__timelines["klotz"] = tl;
 const c = (id) => C[id][0];
 const sfx = [
   [0.0, "impact", 0.35], [0.0, "cheer", 0.3], [0.05, "bark", 0.4], [0.3, "boing", 0.3], [0.9, "party", 0.3], [1.6, "bark", 0.3],
-  [c("c02"), "whoosh1", 0.35], [c("c02") + 0.15, "paper", 0.4], [c("c02") + 0.4, "paper", 0.35], [c("c02") + 0.75, "sparkle", 0.3], [c("c02") + 0.9, "stamp", 0.35],
+  [c("c02"), "pop1", 0.4], [c("c02") + 0.4, "pop2", 0.4], [c("c02") + 0.8, "pop1", 0.4], [c("c02") + 1.0, "sparkle", 0.3], [c("c02") + 1.2, "bark2", 0.3],
   [c("c03"), "pop1", 0.4], [c("c03"), "river", 0.35], [c("c03") + 0.1, "bird", 0.3], [c("c03") + 1.3, "bird", 0.25],
   [c("c04"), "pop2", 0.35], [c("c04") + 0.4, "whoosh2", 0.35], [c("c04") + 0.65, "stamp", 0.5], [c("c04") + 0.8, "error", 0.3],
   [c("c05"), "pop1", 0.4], [c("c05") + 0.12, "pop2", 0.3], [c("c05") + 0.4, "paper", 0.35], [c("c05") + 1.1, "clunk", 0.45], [c("c05") + 1.45, "thud", 0.25],

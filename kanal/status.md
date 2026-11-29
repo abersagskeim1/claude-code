@@ -14,8 +14,9 @@
 | 10 | Leeroy Jenkins (Staffelfinale) | fertig (38,8 s), Prüfung bestanden, Upload manuell durch Nutzer | 2026-11-26 |
 | 11 | Die Schweiz „erobert“ Liechtenstein (Staffel 2) | fertig (38,0 s), Prüfung bestanden, Upload manuell durch Nutzer | 2026-11-27 |
 | 12 | Atari vergräbt Spiele in der Wüste | fertig (39,4 s), Prüfung bestanden, Upload manuell durch Nutzer | 2026-11-28 |
+| 13 | Ein Hund als Bürgermeister (Rabbit Hash) | fertig (36,8 s), Prüfung bestanden, Upload manuell durch Nutzer | 2026-11-29 |
 
-Nächste Folge: **13** (Staffel 2, siehe serienplan.md)
+Nächste Folge: **14** (Staffel 2, siehe serienplan.md)
 
 Offene KANN-Punkte Folge 2 (nicht behoben): 3 Frames nur Hintergrund+Klotz bei 38,07–38,13 s; Zeilenumbrüche „echt.“ / „Land.“ allein in der Zeile.
 
@@ -30,3 +31,5 @@ Folge 6: Klotz-Position (unten, im Shorts-UI-Bereich) aus Serien-Konsistenz frei
 Folge 8: Hook ohne Zahl und Länderschilder im Thumbnail (zusätzlich zu 2 gelben Wörtern) bewusst freigegeben.
 
 Folge 10: Hook ohne Zahl freigegeben (wie Folge 5 und 8); Frame-1-Text ≠ Thumbnail-Text bewusst (Motiv gleich).
+
+Folge 13: Lotito-Folge gestrichen (unbelegt, Essstörung, Nachahmungsgefahr), stattdessen Hund-Bürgermeister vorgezogen; aktueller Amtsinhaber 2026 nicht belegt → Hook/Titel in Vergangenheit.
