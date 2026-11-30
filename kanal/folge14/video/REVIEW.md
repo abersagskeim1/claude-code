@@ -1,0 +1,12 @@
+# REVIEW – Folge 14 „Ein Bug aus dem Weltall?“ (Staffel 2, Mythos-Check)
+
+- 39,6 s, 1080×1920, 30 fps, 1188 Frames, H.264 + AAC. 16 Szenen + Hintergrund + Klotz + Untertitel als Sub-Kompositionen.
+- Quellen: `tools/gen.mjs` (`node tools/gen.mjs .`; prüft Lesezeit, ≤ 6 Wörter, Hook bis 1,0 s, doppelte IDs, schreibt `tools/cuts.txt`), `tools/sfx.py` (`python3 tools/sfx.py assets/sfx 39.6 31.3`, Space-Synth + Effekte, selbst synthetisiert), `tools/master.sh`, `tools/thumb.mjs` („1.000 $?!“), Prüfskripte overlap, layout, cutcheck, lidcheck, bounds, platefit (aus Folge 12/13). Lilita One als data-URI.
+- Neu: eigene runde Spielfigur (mint, violette Mütze, gelber Bommel; kein Mario-Design), Röhrenfernseher mit Level, Ringplanet, Teilchen-Lichtstrich (weicher Glow, kein Stroboskop), Monitor mit Uhrwerk-Level + Stoppuhr + Schild „Super Mario 64“ (nur Text), Stream-Fenster mit LIVE-Schild und Chat, drei kämmende Zahnräder (Bogen-Zähne) + Pendel, Start/Landung auf Messing-Plattformen, Lupe „???“, Geldstapel, Preisschild 1.000 $ (Zeichen fallen einzeln, keine Zwischenzahlen), leere Checkliste, Stempel THEORIE, Teilchen trifft Planet, Speicherchip mit Bit-Reihe (ein Bit kippt 0→1), Pfeil Bit→Figur, Stempel NICHT BEWIESEN, schwebendes „?“, Kommentar-Blasen Planet vs. Wackelkontakt-Stecker.
+- Klotz-Gag: Alufolien-Hut ab Frame 0; bei „Teilchen“ rutscht er schief, Klotz drückt ihn wieder fest; bei „ungeklärt“ nimmt er ihn ab (hält ihn hoch) und zuckt mit den Schultern. Position 700/1480 auf Mondstein, Lider immer offen; ab 39,0 s Hut, Gesicht, Arme und Wippen im selben Frame wie Frame 0.
+- Abweichungen vom Skript (gegen Waisen/Breite): „2013: Ein Bug aus / dem WELTALL?!“, „Plötzlich fliegt / die Figur HOCH.“, „Auf eine / höhere Plattform.“, „Niemand / weiß, warum.“, „Ein Profi / setzt eine / Belohnung aus:“, „Nachgemacht hat / es niemand so.“, „Dann eine / wilde THEORIE:“, „kippt ein / einziges BIT / im Speicher.“, „Bewiesen? / Bisher NEIN.“, „Bis heute / ist es ungeklärt.“, „Weltall oder / Wackelkontakt? / Was glaubst du?“.
+
+## Gemessen (nach dem letzten Render)
+- check ok (Warnungen: Safe-Zones der Plattformen, Drehpunkt k-armL, Dichte). overlap 40 px: keine Treffer. layout: 18 Einblendungen ok. platefit: 14 Beschriftungen ≥ 72 px, ≥ 12 px Innenabstand. lidcheck ok.
+- bounds (jedes Frame): DOM x 87–1000, Grafik-Tinte x 80–999, Untertitel-Tinte x 84–985 / y 302–655. cutcheck: 0 Löcher an 16 Schnitten + Loop. Loop-Frame 1170 = Frame 0 (mittlere Differenz 0,3/255).
+- Ton: −14,0 LUFS, True Peak −2,6 dBTP, Audio 39,600 s wie das Bild.
