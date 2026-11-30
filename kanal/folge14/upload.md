@@ -7,7 +7,7 @@ Reihenfolge wie in YouTube Studio:
 
 ## Titel
 ```
-Hat ein WELTALL-Teilchen dieses Spiel gehackt?! 🤯🌌 #Shorts
+Hat ein WELTALL-Teilchen diesen Speedrun gestört?! 🤯🌌 #Shorts
 ```
 
 ## Beschreibung

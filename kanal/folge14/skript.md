@@ -18,7 +18,7 @@ Klotz-Gag (neu): Klotz trägt einen Alufolien-Hut gegen Weltall-Strahlen, nimmt 
 | 21,2 | Dann eine wilde **THEORIE**: | Stempel „THEORIE“ |
 | 23,2 | Ein Teilchen aus dem All … | Lichtstrich durch Sterne; Klotz rückt Alufolien-Hut zurecht |
 | 25,2 | kippt ein einziges **BIT** im Speicher. | Reihe 0/1, eine Ziffer klappt um |
-| 27,6 | Das würde den Sprung erklären. | Pfeil vom Bit zur Figur |
+| 27,6 | Das könnte den Sprung erklären. | Pfeil vom Bit zur Figur |
 | 29,6 | Bewiesen? **NEIN**. | großer Stempel „NICHT BEWIESEN“, größte Schrift auf „NEIN“ |
 | 31,8 | Bis heute ist es ungeklärt. | Fragezeichen schwebt; Klotz nimmt Alufolien-Hut ab, zuckt mit Schultern |
 | 34,0 | Weltall oder Wackelkontakt – was glaubst du? | Kommentar-Frage; Loop auf Frame 1 |
