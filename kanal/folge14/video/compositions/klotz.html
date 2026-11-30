@@ -69,9 +69,8 @@
       gsap.set("#k-mouth", { scaleX: 1, scaleY: 1.1, y: 0, opacity: 1 }); gsap.set("#k-grin", { scale: 0.2, opacity: 0 });
       gsap.set("#k-armL", { rotation: 70 }); gsap.set("#k-armR", { rotation: -45 });
       gsap.set("#k-wrap", { x: 0, y: 0, rotation: 0, scale: 1 }); gsap.set("#k-sq", { scaleX: 1, scaleY: 1 });
-      // idle bob: an even number of half-cycles up to the loop frame (back at 0 there, as in frame 0), then the same bob again from the loop on
-      tl.fromTo("#k-bob", { y: 0 }, { y: -12, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 77 }, 0);
-      tl.fromTo("#k-bob", { y: 0 }, { y: -12, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 1, immediateRender: false }, 39);
+      // idle bob: an even number of half-cycles over the whole film, so the last frame runs straight into frame 0 (y 0)
+      tl.fromTo("#k-bob", { y: 0 }, { y: -12, duration: 0.495, ease: "sine.inOut", yoyo: true, repeat: 79 }, 0);
       // hook: shocked jump (the hat jumps along), a sweat drop
       tl.to("#k-wrap", { keyframes: { y: [0, -18, 0, -8, 0] }, duration: 0.6, ease: "none" }, 0.3);
       tl.to("#k-sweat", { opacity: 1, scale: 1, duration: 0.2, ease: "power3.out" }, 0.2);
@@ -275,14 +274,13 @@
       tl.to("#k-sq", { keyframes: { scaleY: [1, 0.93, 1.02, 1, 0.93, 1.02, 1] }, duration: 0.9, ease: "sine.inOut" }, 34.45);
       tl.to("#k-wrap", { keyframes: { y: [0, -10, 0, -10, 0] }, duration: 0.9, ease: "sine.inOut" }, 34.45);
       tl.to("#k-hat", { keyframes: { rotation: [-20, -12, -20] }, duration: 0.8, ease: "sine.inOut", repeat: 4 }, 34.5);
-      // loop (39): hat back on the head, front arm off, both arms back, frame-0 shock pose with the jump
+      // loop (39): hat back on the head, front arm off, both arms back, frame-0 shock pose; no jump after it, so Klotz runs into the frame-0 pose at the end
       tl.set("#k-hat", { x: 0, y: 0, rotation: 0, opacity: 1 }, 39);
       tl.set("#k-fix", { opacity: 0, scale: 0.6 }, 39);
       tl.set(["#k-armL", "#k-armR"], { opacity: 1 }, 39);
       tl.set(["#k-chkL", "#k-chkR"], { opacity: 0.4, scale: 1 }, 39);
       tl.set("#k-sweat", { opacity: 0, scale: 0, y: 0 }, 39);
       tl.set("#k-wrap", { rotation: 0, y: 0 }, 39); tl.set("#k-sq", { scaleX: 1, scaleY: 1 }, 39);
-      tl.to("#k-wrap", { keyframes: { y: [0, -18, 0, -8, 0] }, duration: 0.6, ease: "none" }, 39.3);
       window.__timelines["klotz"] = tl;
     })();
   </script>

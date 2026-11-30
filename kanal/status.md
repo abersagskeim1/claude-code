@@ -15,8 +15,9 @@
 | 11 | Die Schweiz „erobert“ Liechtenstein (Staffel 2) | fertig (38,0 s), Prüfung bestanden, Upload manuell durch Nutzer | 2026-11-27 |
 | 12 | Atari vergräbt Spiele in der Wüste | fertig (39,4 s), Prüfung bestanden, Upload manuell durch Nutzer | 2026-11-28 |
 | 13 | Ein Hund als Bürgermeister (Rabbit Hash) | fertig (36,8 s), Prüfung bestanden, Upload manuell durch Nutzer | 2026-11-29 |
+| 14 | Ein Bug aus dem Weltall? (Mythos-Check Mario 64) | fertig (39,6 s), Prüfung bestanden, Upload manuell durch Nutzer | 2026-11-30 |
 
-Nächste Folge: **14** (Staffel 2, siehe serienplan.md)
+Nächste Folge: **15** (Staffel 2, siehe serienplan.md)
 
 Offene KANN-Punkte Folge 2 (nicht behoben): 3 Frames nur Hintergrund+Klotz bei 38,07–38,13 s; Zeilenumbrüche „echt.“ / „Land.“ allein in der Zeile.
 

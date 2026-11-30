@@ -218,7 +218,7 @@ ${loopKF(`.${p}-ml`, "{ opacity: [0.9, 0.5, 0.9], scaleY: [1, 0.8, 1] }", t0, d,
 ${loopKF(`#${p}-s-hg`, "{ scale: [1, 1.3, 1], opacity: [0.45, 0.7, 0.45] }", t0, d, 0.8, ", immediateRender: false")}
 ${loopKF(`#${p}-rp`, "{ y: [0, -8, 0], rotation: [0, 3, 0] }", t0, d, 1.2, ", immediateRender: false")}
       gsap.set("#${p}-sgr", { svgOrigin: "0 0" });
-      tl.fromTo("#${p}-sgr", { rotation: 0 }, { rotation: ${f2(d * 40)}, duration: ${d}, ease: "none", immediateRender: false }, ${t0});`;
+      tl.fromTo("#${p}-sgr", { rotation: 0 }, { rotation: ${Math.max(1, Math.round(d)) * 40}, duration: ${d}, ease: "none", immediateRender: false }, ${t0});`;
 {
   const p = "hook";
   const [s, d] = S(p);
@@ -441,7 +441,6 @@ ${loopKF("#geld-s1", "{ scaleY: [1, 1.03, 1] }", 1.0, f2(d - 1.1), 0.6)}`));
 {
   const p = "preis";
   const [s, d] = S(p);
-  const chars = ["1", ".", "0", "0", "0", "$"];
   const COIN = SV(90, 90, `<circle cx="45" cy="45" r="40" fill="#F2B705" stroke="${K}" stroke-width="7"/><circle cx="45" cy="45" r="26" fill="none" stroke="#C98F00" stroke-width="6"/><path d="M26 34 Q32 22 44 20" fill="none" stroke="#FFF3B0" stroke-width="6" stroke-linecap="round"/>`);
   scenes.push(scene(p, "Preisschild 1.000 $", s, d,
     `#preis-st{${abs(190, 790, 700, 100)}}
@@ -452,11 +451,12 @@ ${loopKF("#geld-s1", "{ scaleY: [1, 1.03, 1] }", 1.0, f2(d - 1.1), 0.6)}`));
      .preis-k{position:absolute;top:1180px;width:90px;height:90px;transform-origin:50% 50%;}`,
     stk(`      <div id="preis-st">${SV(700, 100, `<path d="M350 16 L70 98 M350 16 L630 98" stroke="${K}" stroke-width="7" stroke-linecap="round"/><circle cx="350" cy="16" r="12" fill="${METAL}" stroke="${K}" stroke-width="6"/>`)}</div>
       <div id="preis-tw">
-      <div id="preis-tg" class="plate"><div id="preis-in"></div><div id="preis-tg-t" style="position:absolute;left:0;top:47px;width:100%;${LBL(150, "#fff")}line-height:153px;-webkit-text-stroke:16px ${K};paint-order:stroke fill;">${chars.map((c, i) => `<span id="preis-c${i}" class="preis-c${c === "." ? " nd" : ""}" style="${c === "." ? "margin:0 0.08em;" : c === "$" ? "margin-left:0.25em;" : ""}">${c}</span>`).join("")}</div></div>
+      <div id="preis-tg" class="plate"><div id="preis-in"></div><div id="preis-tg-t" style="position:absolute;left:0;top:47px;width:100%;${LBL(150, "#fff")}line-height:153px;-webkit-text-stroke:16px ${K};paint-order:stroke fill;">${NUMDOT("1.000")}<span id="preis-cd" class="preis-c" style="margin-left:0.25em;">$</span></div></div>
       </div>
 ${[0, 1, 2, 3, 4].map((i) => `      <div id="preis-k${i}" class="preis-k STKC" style="left:${250 + i * 120}px;">${COIN}</div>`).join("\n")}`, p),
     `${pop("#preis-tw", 0, 0.85, 0.3, 0, -40)}
-${chars.map((c, i) => `      tl.fromTo("#preis-c${i}", { y: -60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.15, ease: "power3.out", immediateRender: true }, ${f2(0.15 + i * 0.1)});`).join("\n")}
+      // the label "1.000 $" fades in as a whole (never a partial number)
+      tl.fromTo("#preis-tg-t", { y: -40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, ease: "power3.out", immediateRender: true }, 0.15);
       tl.to("#preis-tw", { keyframes: { rotation: [0, 2.5, -2, 1, 0] }, duration: 1.2, ease: "sine.inOut" }, 0.75);
 ${[0, 1, 2, 3, 4].map((i) => `      tl.fromTo("#preis-k${i}", { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, ease: "power3.out", immediateRender: true }, ${f2(0.85 + i * 0.08)});
 ${loopKF(`#preis-k${i}`, "{ y: [0, -10, 0] }", f2(1.1 + i * 0.08), f2(d - 1.2 - i * 0.08), 0.5)}`).join("\n")}`));
@@ -746,7 +746,7 @@ const caps = [
   { id: "c11", words: ["Dann", "eine", "/", "wilde", "*THEORIE:"] },
   { id: "c12", words: ["Ein", "Teilchen", "/", "aus", "dem", "All", "+…"] },
   { id: "c13", words: ["kippt", "ein", "/", "einziges", "*BIT", "/", "im", "Speicher."], shake: true },
-  { id: "c14", words: ["Das", "würde", "den", "/", "Sprung", "erklären."] },
+  { id: "c14", words: ["Das", "könnte", "den", "/", "Sprung", "erklären."] },
   { id: "c15", words: ["Bewiesen?", "/", "Bisher", "!NEIN."], shake: true },
   { id: "c16", words: ["Bis", "heute", "/", "ist", "es", "ungeklärt."] },
   { id: "c17", words: ["Weltall", "oder", "/", "Wackelkontakt?", "/", "Was", "glaubst", "du?"], hard: true },
@@ -939,9 +939,8 @@ kJs += `      gsap.set("#k-armL", { svgOrigin: "48 190" }); gsap.set("#k-armR", 
       gsap.set("#k-mouth", { scaleX: ${p0.mx}, scaleY: ${p0.my}, y: 0, opacity: 1 }); gsap.set("#k-grin", { scale: 0.2, opacity: 0 });
       gsap.set("#k-armL", { rotation: ${p0.aL} }); gsap.set("#k-armR", { rotation: ${p0.aR} });
       gsap.set("#k-wrap", { x: 0, y: 0, rotation: 0, scale: 1 }); gsap.set("#k-sq", { scaleX: 1, scaleY: 1 });
-      // idle bob: an even number of half-cycles up to the loop frame (back at 0 there, as in frame 0), then the same bob again from the loop on
-      tl.fromTo("#k-bob", { y: 0 }, { y: -12, duration: ${f2(LOOPK / 78)}, ease: "sine.inOut", yoyo: true, repeat: 77 }, 0);
-      tl.fromTo("#k-bob", { y: 0 }, { y: -12, duration: ${f2(LOOPK / 78)}, ease: "sine.inOut", yoyo: true, repeat: 1, immediateRender: false }, ${LOOPK});
+      // idle bob: an even number of half-cycles over the whole film, so the last frame runs straight into frame 0 (y 0)
+      tl.fromTo("#k-bob", { y: 0 }, { y: -12, duration: ${f2(DUR / 80)}, ease: "sine.inOut", yoyo: true, repeat: 79 }, 0);
       // hook: shocked jump (the hat jumps along), a sweat drop
       tl.to("#k-wrap", { keyframes: { y: [0, -18, 0, -8, 0] }, duration: 0.6, ease: "none" }, 0.3);
       tl.to("#k-sweat", { opacity: 1, scale: 1, duration: 0.2, ease: "power3.out" }, 0.2);
@@ -965,14 +964,13 @@ kJs += `      // GAG 1 (${TILT}): the particle flies by - the tin-foil hat slips
       tl.to("#k-sq", { keyframes: { scaleY: [1, 0.93, 1.02, 1, 0.93, 1.02, 1] }, duration: 0.9, ease: "sine.inOut" }, ${f2(HAT_OFF + 0.35)});
       tl.to("#k-wrap", { keyframes: { y: [0, -10, 0, -10, 0] }, duration: 0.9, ease: "sine.inOut" }, ${f2(HAT_OFF + 0.35)});
       tl.to("#k-hat", { keyframes: { rotation: [-20, -12, -20] }, duration: 0.8, ease: "sine.inOut", repeat: ${Math.max(0, Math.floor((LOOPK - HAT_OFF - 0.5) / 0.8) - 1)} }, ${f2(HAT_OFF + 0.4)});
-      // loop (${LOOPK}): hat back on the head, front arm off, both arms back, frame-0 shock pose with the jump
+      // loop (${LOOPK}): hat back on the head, front arm off, both arms back, frame-0 shock pose; no jump after it, so Klotz runs into the frame-0 pose at the end
       tl.set("#k-hat", { x: 0, y: 0, rotation: 0, opacity: 1 }, ${LOOPK});
       tl.set("#k-fix", { opacity: 0, scale: 0.6 }, ${LOOPK});
       tl.set(["#k-armL", "#k-armR"], { opacity: 1 }, ${LOOPK});
       tl.set(["#k-chkL", "#k-chkR"], { opacity: 0.4, scale: 1 }, ${LOOPK});
       tl.set("#k-sweat", { opacity: 0, scale: 0, y: 0 }, ${LOOPK});
       tl.set("#k-wrap", { rotation: 0, y: 0 }, ${LOOPK}); tl.set("#k-sq", { scaleX: 1, scaleY: 1 }, ${LOOPK});
-      tl.to("#k-wrap", { keyframes: { y: [0, -18, 0, -8, 0] }, duration: 0.6, ease: "none" }, ${f2(LOOPK + 0.3)});
 `;
 // moon rock under Klotz (viewBox 360 x 140): a smooth blob with craters
 const MOONROCK = SV(360, 140, `<path d="M24 122 C8 78 56 44 118 48 C160 22 232 24 272 48 C330 52 360 92 340 124 C300 138 64 138 24 122 Z" fill="#8C93AE" stroke="${K}" stroke-width="8" stroke-linejoin="round"/>
@@ -1015,7 +1013,7 @@ const sfx = [
   [c("c06"), "whoosh2", 0.35], [c("c06") + 0.3, "land", 0.45], ...[0.45, 0.6, 0.75].map((x, i) => [c("c06") + x, i % 2 ? "pop2" : "pop1", 0.3]),
   [c("c07"), "hmm", 0.35], [c("c07") + 0.15, "swish", 0.3], [c("c07") + 0.85, "swish", 0.3],
   ...[0, 0.3, 0.6].map((x) => [c("c08") + x, "drop", 0.4]), [c("c08") + 0.1, "paper", 0.25], [c("c08") + 1.0, "sparkle", 0.3], [c("c08") + 1.05, "coin", 0.3],
-  ...[0, 1, 2, 3, 4, 5].map((i) => [c("c09") + 0.15 + i * 0.1, "drop", 0.3]), [c("c09") + 0.8, "cash", 0.45], ...[0, 2, 4].map((i) => [c("c09") + 0.85 + i * 0.08, "coin", 0.25]),
+  [c("c09") + 0.15, "drop", 0.4], [c("c09") + 0.2, "whoosh2", 0.3], [c("c09") + 0.8, "cash", 0.45], ...[0, 2, 4].map((i) => [c("c09") + 0.85 + i * 0.08, "coin", 0.25]),
   ...[0, 1, 2, 3].map((i) => [c("c10") + 0.33 + i * 0.45, "scribble", 0.3]), [c("c10") + 2.0, "error", 0.25],
   [c("c11") + 0.15, "whoosh2", 0.3], [c("c11") + 0.4, "stamp", 0.5], [c("c11") + 0.42, "paper", 0.3],
   [c("c12") + 0.15, "zap", 0.5], [c("c12") + 0.3, "shimmer", 0.3], [TILT, "crinkle", 0.4], [f2(FIX_ON + 0.15), "crinkle", 0.35], [c("c12") + 1.3, "thud", 0.25], [c("c12") + 1.3, "shine", 0.3],
