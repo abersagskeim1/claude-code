@@ -1,6 +1,7 @@
 // Per-frame check: does any visible graphic come closer than GAP px to visible caption text or to Klotz?
 // Folge 5: Klotz (#k-wrap, with bob/squash/lean transforms) is an obstacle for every scene graphic too.
 // Folge 7: Klotz's props (.k-prop: bucket helmet, scroll on the easel, stamp) are obstacles for scene graphics as well.
+// Folge 15: wave/spray vs. Klotz is checked as well, allowed only at 32.8-33.8 s.
 // Usage: node tools/overlap.mjs <preview_url> <gap_px> [t0 t1]
 import { createRequire } from "module";
 const require = createRequire(import.meta.url);
@@ -18,7 +19,7 @@ const hits = {};
 for (let f = Math.round(T0 * 30); f < Math.round(T1 * 30); f++) {
   const t = f / 30;
   await p.evaluate(async (t) => { window.__player.renderSeek(t); if (window.__hfWaitForSeekCompletion) await window.__hfWaitForSeekCompletion(); }, t);
-  const res = await p.evaluate((GAP) => {
+  const res = await p.evaluate(([GAP, T]) => {
     const op = (el) => { let o = 1; for (let e = el; e && e.nodeType === 1; e = e.parentElement) { const cs = getComputedStyle(e); if (cs.display === "none" || cs.visibility === "hidden") return 0; o *= +cs.opacity; } return o; };
     const clip = (el, r) => { let { left, top, right, bottom } = r; for (let e = el.parentElement; e && e.nodeType === 1; e = e.parentElement) { const cs = getComputedStyle(e); if (cs.overflow === "hidden" || cs.overflowX === "hidden") { const q = e.getBoundingClientRect(); left = Math.max(left, q.left); top = Math.max(top, q.top); right = Math.min(right, q.right); bottom = Math.min(bottom, q.bottom); } } return { left, top, right, bottom }; };
     const capRoot = document.querySelector('[data-composition-id="captions"]');
@@ -45,7 +46,10 @@ for (let f = Math.round(T0 * 30); f < Math.round(T1 * 30); f++) {
         const c = clip(el, el.getBoundingClientRect());
         if (c.right - c.left < 2 || c.bottom - c.top < 2) return;
         const isKlotz = h.getAttribute("data-composition-id") === "klotz";
-        for (const tx of isKlotz ? texts : texts.concat(klotzBoxes)) {
+        // Folge 15: the wave and its spray (Klotz layer) must keep the gap to Klotz too, except while it sloshes over the boat (32.8-33.8 s)
+        const isWave = isKlotz && !!el.closest("#k-wave, #k-spray");
+        const obst = isKlotz ? (isWave && !(T >= 32.8 && T < 33.8) ? texts.concat(klotzBoxes.filter((b) => b.id === "KLOTZ")) : texts) : texts.concat(klotzBoxes);
+        for (const tx of obst) {
           const dx = Math.max(tx.l - c.right, c.left - tx.r, 0), dy = Math.max(tx.t - c.bottom, c.top - tx.b, 0);
           const d = Math.max(dx, dy) > 0 ? Math.hypot(dx, dy) : 0;
           if (d <= GAP) out.push([h.getAttribute("data-composition-id") + ":" + (el.id || ((el.parentElement && el.parentElement.id) || "?") + ">" + tag), tx.id.replace(/-w\d+$/, ""), Math.round(d)]);
@@ -53,7 +57,7 @@ for (let f = Math.round(T0 * 30); f < Math.round(T1 * 30); f++) {
       });
     }
     return out;
-  }, GAP);
+  }, [GAP, t]);
   for (const [g, c, d] of res) { const k = g + " ~ " + c; if (!hits[k]) hits[k] = { from: t, to: t, min: d }; hits[k].to = t; hits[k].min = Math.min(hits[k].min, d); }
 }
 const rows = Object.entries(hits).sort((a, b) => a[1].from - b[1].from);

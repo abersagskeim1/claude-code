@@ -1,6 +1,6 @@
-// Upload thumbnail (Folge 15): the frame-0 motif (platform on two pillars in the North Sea, fantasy flag, floating crown, gull;
+// Upload thumbnail (Folge 15): the frame-0 motif (platform on two pillars in the North Sea, fantasy flag (diagonal white/orange), floating crown, gull;
 // Klotz shocked in his inflatable boat bottom right), rendered from the real composition at t = 0, captions hidden,
-// "EIN EIGENES / LAND?!" in yellow with a thick outline. No negative letter spacing, fixed word gap.
+// "MEIN / STAAT?!" in yellow (does not repeat the title) with a thick outline. No negative letter spacing, fixed word gap.
 // Usage: PUPPETEER_CORE=<path> node tools/thumb.mjs <preview_url> <out_png>
 import { createRequire } from "module";
 const require = createRequire(import.meta.url);
@@ -18,15 +18,15 @@ await p.evaluate(() => {
     #thumb-txt { position: absolute; left: 80px; top: 215px; width: 920px; text-align: center; z-index: 99; font-family: 'Lilita One'; color: #FFD23F;
       line-height: 1.0; letter-spacing: 0.02em; word-spacing: 0; -webkit-text-stroke: 36px #0A0F22; paint-order: stroke fill; text-shadow: 0 20px 0 #050814; }
     #thumb-txt span { display: inline-block; margin: 0 14px; }
-    #thumb-a, #thumb-b { font-size: 150px; } #thumb-c { font-size: 200px; }`;
+    #thumb-a { font-size: 190px; } #thumb-c { font-size: 200px; }`;
   document.head.appendChild(st);
   const d = document.createElement("div"); d.id = "thumb-txt";
-  d.innerHTML = '<span id="thumb-a">EIN</span><span id="thumb-b">EIGENES</span><br/><span id="thumb-c">LAND?!</span>';
+  d.innerHTML = '<span id="thumb-a">MEIN</span><br/><span id="thumb-c">STAAT?!</span>';
   document.querySelector("#root").appendChild(d);
 });
 await p.evaluate(() => document.fonts.ready);
 await seek(0.05); await seek(0);
-const box = await p.evaluate(() => ["#thumb-a", "#thumb-b", "#thumb-c"].map((s) => { const r = document.querySelector(s).getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom].map(Math.round).join(","); }).join(" | "));
+const box = await p.evaluate(() => ["#thumb-a", "#thumb-c"].map((s) => { const r = document.querySelector(s).getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom].map(Math.round).join(","); }).join(" | "));
 await p.screenshot({ path: png, type: "png" });
 await b.close();
 console.log("ok text", box);

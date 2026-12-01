@@ -6,7 +6,7 @@
 // a dot inside numbers is its own element with 0.08 em space, digits with a 16 px outline, plates for platefit,
 // number plates appear as a whole, Klotz's bob ends at the loop exactly in the frame-0 pose.
 // New in Folge 15: North Sea. Own vector drawings: a platform on two thick concrete pillars with a hut and a mast,
-// an own fantasy flag (teal over yellow with a wave edge and a white dot; NOT the real Sealand flag), a floating crown,
+// an own fantasy flag (split diagonally white/orange with a small black circle; NOT the real Sealand flag, like no real flag), a floating crown,
 // smooth scrolling wave strips (SVG paths), a seagull, compass with an N plate, coastline with a lighthouse, dashed
 // distance line "12 km", a blueprint with a line drawing that draws itself + "1943", a hat-and-suitcase symbol figure
 // (no face) climbing a ladder + calendar "1967", crown with rotating rays + flag hoist, wooden sign SEALAND, a perforated
@@ -15,7 +15,7 @@
 // a brass porthole with a zoom out onto the tiny platform, a round knob stamp "NICHT ANERKANNT" on a globe card,
 // a browser window with a certificate "ADELSTITEL" and a cart button clicked by a cursor, a crown on a velvet cushion + "?".
 // Klotz gag: he sits in a small inflatable boat (frame 0 and end), paddles at "Besuch", puts on a paper crown at
-// "Adelstitel" - and a wave next to the boat splashes up and leaves him wet (the wave never overlaps him).
+// "Adelstitel" - and a broad foam wave sloshes over the boat (touching him only 32.8-33.8 s) and leaves him wet.
 // All scene graphics stay in x 100-980 (Ken Burns 1.03 keeps them inside 80-1000) and in y 770-1360 (under the captions, above Klotz).
 import fs from "node:fs";
 import path from "node:path";
@@ -62,12 +62,13 @@ const SPARK = (col = YEL) => SV(100, 100, `<path d="M50 2 Q56 44 98 50 Q56 56 50
 // rounded rectangle as one smooth path (arcs at the corners)
 const rr = (x, y, w, h, r) => `M${x + r} ${y} H${x + w - r} A${r} ${r} 0 0 1 ${x + w} ${y + r} V${y + h - r} A${r} ${r} 0 0 1 ${x + w - r} ${y + h} H${x + r} A${r} ${r} 0 0 1 ${x} ${y + h - r} V${y + r} A${r} ${r} 0 0 1 ${x + r} ${y} Z`;
 
-// ---------- fantasy flag: teal over yellow, divided by a smooth wave, white dot. Two cloth shapes with the same commands (GSAP morphs them) ----------
-const FLAG_A = ["M78 30 C122 14 174 46 222 30 L222 120 C174 136 122 104 78 120 Z", "M78 76 C122 60 174 92 222 76 L222 120 C174 136 122 104 78 120 Z"];
-const FLAG_B = ["M78 30 C122 46 174 14 222 30 L222 120 C174 104 122 136 78 120 Z", "M78 76 C122 92 174 60 222 76 L222 120 C174 104 122 136 78 120 Z"];
-const FLAGG = (p) => `<g id="${p}-fl"><path id="${p}-fa" d="${FLAG_A[0]}" fill="${TEAL}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>
-  <path id="${p}-fb" d="${FLAG_A[1]}" fill="${YEL}"/><path id="${p}-fo" d="${FLAG_A[0]}" fill="none" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>
-  <circle cx="116" cy="54" r="12" fill="#fff" stroke="${K}" stroke-width="4"/></g>`;
+// ---------- fantasy flag: split diagonally (white upper hoist / orange lower fly), small black circle in the middle; checked against real flags
+// (Bhutan = yellow/orange with a dragon, Sealand = red/white/black band, Japan/Niger/India = no diagonal) - it resembles none. Two cloth shapes with the same commands (GSAP morphs them) ----------
+const FLAG_A = ["M78 30 C122 14 174 46 222 30 L222 120 C174 136 122 104 78 120 Z", "M222 30 L222 120 C174 136 122 104 78 120 Z"];
+const FLAG_B = ["M78 30 C122 46 174 14 222 30 L222 120 C174 104 122 136 78 120 Z", "M222 30 L222 120 C174 104 122 136 78 120 Z"];
+const FLAGG = (p) => `<g id="${p}-fl"><path id="${p}-fa" d="${FLAG_A[0]}" fill="#fff" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>
+  <path id="${p}-fb" d="${FLAG_A[1]}" fill="${ORANGE}"/><path id="${p}-fo" d="${FLAG_A[0]}" fill="none" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>
+  <circle cx="150" cy="75" r="11" fill="${K}"/></g>`;
 const flutter = (p, t0, d, per0 = 0.5) => { const n = Math.max(1, Math.round(d / per0)), h = f2(d / n / 2);
   return [["fa", 0], ["fo", 0], ["fb", 1]].map(([k, i]) => `      tl.fromTo("#${p}-${k}", { attr: { d: "${FLAG_A[i]}" } }, { attr: { d: "${FLAG_B[i]}" }, duration: ${h}, ease: "sine.inOut", yoyo: true, repeat: ${2 * n - 1}, immediateRender: false }, ${t0});`).join("\n"); };
 // ---------- platform on two thick concrete pillars (viewBox 560 x 660): hut, railing, mast; flag optional ----------
@@ -183,10 +184,10 @@ const DL = ` pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1"`;
 
 // ================= HOOK picture (frame 0 = thumbnail motif): platform on two pillars in the sea, fantasy flag flutters, a crown floats above, a gull =================
 const hookCss = (p) => `
-   #${p}-pf{${abs(170, 640, 560, 660)}}
-   #${p}-cr{${abs(720, 630, 240, 170)}transform-origin:50% 50%;}
-   #${p}-gl{${abs(790, 960, 140, 70)}}
-   #${p}-wv{${abs(110, 1220, 860, 140)}}`;
+   #${p}-pf{${abs(170, 702, 560, 660)}}
+   #${p}-cr{${abs(720, 715, 240, 170)}transform-origin:50% 50%;}
+   #${p}-gl{${abs(790, 1030, 140, 70)}}
+   #${p}-wv{${abs(110, 1270, 860, 140)}}`;
 const hookBody = (p) => stk(`      <div id="${p}-pf" class="STKC">${PLAT(p)}</div>
       <div id="${p}-cr" class="STKC">${CROWN()}</div>
       <div id="${p}-gl">${GULL(p)}</div>
@@ -534,7 +535,7 @@ ${loopKF("#meer-in", "{ y: [0, -5, 0] }", 0, d, 0.8)}`));
      #stempel-im{background:rgba(255,59,59,.10);border-color:${RED};border-width:10px;filter:none;}
      #stempel-tl{${abs(470, 770, 300, 300)}}`,
     stk(`      <div id="stempel-cd" class="STKC">${CARD}</div>
-${plate("stempel-im", 330, 950, 520, 250, "NICHT|ANERKANNT", 80, "", RED)}
+${plate("stempel-im", 390, 950, 520, 250, "NICHT|ANERKANNT", 80, "", RED)}
       <div id="stempel-tl" class="STKC">${TOOL}</div>`, p),
     `${pop("#stempel-cd", 0, 0.88, 0.3, 0, 18)}
       gsap.set("#stempel-im", { rotation: -6, opacity: 0 });
@@ -655,10 +656,11 @@ ${[0, 1, 2].map((g) => `      tl.fromTo("#bg-st${g}", { opacity: 1 }, { keyframe
 // ================= captions =================
 // "*" keyword (yellow Lilita, 140 px), "!" punchline (largest, 180 px: DIPLOMAT stays under 920 px). "/" line break. "+" glues a word to the one before (no gap): counted as one word.
 // Fixed word gap: every word has 11 px margins. No negative letter spacing anywhere.
+// Hook with the year (review 01.12.): "1967: / Ein LAND auf / einer Plattform." (two lines would be wider than 920 px).
 // Against orphans / over-wide lines (each change keeps the meaning): "Gebaut 1943, / im Weltkrieg." (the year from the fact check
 // instead of "Zweiten"), "Sein eigenes / FÜRSTENTUM / ruft er aus." (same statement, verb at the end), "1978: Fremde / BESETZEN / die Plattform.", "Ein / DIPLOMAT /
 // aus Deutschland.", "Für eine / Plattform / im Meer.", "Aber Adelstitel / kann man / online kaufen.", "Würdest du / Lord von / Sealand werden?".
-const HOOKW = ["Dieses", "*LAND", "ist", "/", "eine", "Plattform."];
+const HOOKW = ["1967:", "/", "Ein", "*LAND", "auf", "/", "einer", "Plattform."];
 const caps = [
   { id: "c01", words: HOOKW, still: true },
   { id: "c02", words: ["Mitten", "in", "/", "der", "Nordsee."] },
@@ -777,7 +779,7 @@ const M = {
 };
 const LOOPK = C.c17[0];
 const PAD_ON = f2(C.c11[0] + 0.1), PAD_OFF = f2(C.c12[0] + 0.3);
-const CROWN_ON = f2(C.c15[0] + 0.45), WAVE_T = f2(C.c15[0] + 1.35), WET = f2(WAVE_T + 0.4);
+const CROWN_ON = f2(C.c15[0] + 0.45), WAVE_T = f2(C.c15[0] + 1.4), WET = f2(WAVE_T + 0.5);
 const moods = [
   [C.c02[0], "curious"], [C.c03[0], "look"], [C.c04[0], "impressed"], [C.c05[0], "surprised"], [C.c06[0], "jawdrop"], [C.c07[0], "happy"],
   [C.c08[0], "eager"], [C.c09[0], "shock"], [C.c10[0], "happy"], [C.c11[0], "eager"], [C.c12[0], "surprised"], [C.c13[0], "jawdrop"],
@@ -828,9 +830,14 @@ const KPROP_PAD = () => SV(140, 260, `<path d="M110 26 L42 196" stroke="${K}" st
 const KPROP_CROWN = () => SV(120, 86, `<path d="M10 80 C8 60 8 40 10 22 L32 44 L60 10 L88 44 L110 22 C112 40 112 60 110 80 C78 86 42 86 10 80 Z" fill="#F0C060" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>
   <path d="M14 66 C44 72 76 72 106 66" fill="none" stroke="#C98F2A" stroke-width="6" stroke-linecap="round"/><circle cx="60" cy="52" r="8" fill="${RED}" stroke="${K}" stroke-width="4"/>`);
 // the wave next to the boat (left of it, never over Klotz): a smooth curl with foam, plus spray drops above it
-const KPROP_WAVE = () => SV(150, 200, `<path d="M6 196 C10 140 30 80 78 54 C110 38 140 52 138 74 C120 64 98 72 96 96 C94 130 118 160 144 196 Z" fill="${SEA}" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>
-  <path d="M84 60 C104 48 128 54 134 70" fill="none" stroke="${FOAM}" stroke-width="10" stroke-linecap="round"/><path d="M30 170 C40 130 56 100 76 84" fill="none" stroke="${SEA_L}" stroke-width="8" stroke-linecap="round"/>`);
-const KPROP_SPRAY = () => SV(150, 120, [[30, 70, 1], [70, 40, 1.2], [110, 66, 0.9], [52, 100, 0.8], [96, 98, 0.8]].map(([x, y, sc], i) => `<g id="k-sp${i}"><path d="M${x} ${f2(y - 16 * sc)} Q${f2(x + 10 * sc)} ${y} ${x} ${f2(y + 10 * sc)} Q${f2(x - 10 * sc)} ${y} ${x} ${f2(y - 16 * sc)} Z" fill="${FOAM}" stroke="${K}" stroke-width="4"/></g>`).join(""));
+// a broad foam wave (review 01.12.): rolls in from the left, its crest with a foam cap sloshes over the boat (it may touch Klotz
+// only between 32.8 and 33.8 s, never the text), spray drops fly up; afterwards he is wet. Box x 470-1000, y 1560-1920.
+const KPROP_WAVE = () => SV(530, 360, `<path d="M0 360 C20 250 80 190 170 160 C250 134 320 110 380 88 C440 68 500 74 518 108 C528 130 508 150 486 142 C468 136 470 116 488 112 C462 100 430 108 414 134 C396 166 430 240 516 296 V364 Z" fill="${SEA}" stroke="${K}" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M40 300 C80 230 150 200 230 180" fill="none" stroke="${SEA_L}" stroke-width="12" stroke-linecap="round"/>
+  <g id="k-wc"><path d="M150 168 C230 140 310 116 380 92 C436 74 480 78 496 102" fill="none" stroke="${K}" stroke-width="34" stroke-linecap="round"/><path d="M150 168 C230 140 310 116 380 92 C436 74 480 78 496 102" fill="none" stroke="${FOAM}" stroke-width="20" stroke-linecap="round"/>
+  ${[[250, 136, 20], [330, 108, 24], [400, 82, 26], [456, 76, 22], [494, 98, 16]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${K}" stroke-width="6"/>`).join("")}</g>`);
+const SPRAY = [[300, 190, 1.2, -60], [340, 170, 1, -20], [380, 190, 1.1, -40], [250, 200, 0.9, -80], [400, 200, 0.8, 0], [200, 210, 0.8, -100], [320, 210, 0.9, -10], [360, 205, 0.7, -70], [280, 215, 0.7, -30]];
+const KPROP_SPRAY = () => SV(430, 230, SPRAY.map(([x, y, sc], i) => `<g id="k-sp${i}"><path d="M${x} ${f2(y - 18 * sc)} Q${f2(x + 12 * sc)} ${y} ${x} ${f2(y + 12 * sc)} Q${f2(x - 12 * sc)} ${y} ${x} ${f2(y - 18 * sc)} Z" fill="${FOAM}" stroke="${K}" stroke-width="4"/></g>`).join(""));
 let kJs = "";
 const setMood = (m, t, dur) => {
   const p = { ...M[m] };
@@ -874,7 +881,7 @@ kJs += `      gsap.set("#k-armL", { svgOrigin: "48 190" }); gsap.set("#k-armR", 
       gsap.set("#k-wet", { opacity: 0, y: 0 });
       gsap.set("#k-pad", { opacity: 0, rotation: 0, transformOrigin: "78.6% 10%" });
       gsap.set("#k-crown", { opacity: 0, scale: 1, x: 0, y: 0, rotation: 0, transformOrigin: "50% 100%" });
-      gsap.set("#k-wave", { opacity: 0, scaleY: 0, rotation: 0, transformOrigin: "50% 100%" });
+      gsap.set("#k-wave", { opacity: 0, x: 0, scaleY: 1, transformOrigin: "0% 100%" });
       gsap.set("#k-spray", { opacity: 0 });
       gsap.set(["#k-armL", "#k-armR"], { opacity: 1 });
       gsap.set(["#k-eyeL", "#k-eyeR"], { scale: ${p0.eye} });
@@ -906,15 +913,16 @@ kJs += `      // GAG 1 (${PAD_ON}): "Und dann kommt Besuch" - Klotz picks up a p
       tl.set("#k-crown", { opacity: 1 }, ${CROWN_ON});
       tl.fromTo("#k-crown", { scale: 0.2 }, { scale: 1, duration: 0.3, ease: "power3.out", immediateRender: false }, ${CROWN_ON});
       tl.to("#k-sq", { keyframes: { scaleY: [1, 0.92, 1.04, 1] }, duration: 0.35, ease: "none" }, ${f2(CROWN_ON + 0.2)});
-      // (${WAVE_T}) a wave rises LEFT of the boat, curls, the spray flies up and to the left; then he is wet (drops on his body), the crown droops
+      // (${WAVE_T}) the foam wave rolls in from the left, rises, its crest sloshes over the boat, spray flies, it rolls back (gone by ${f2(WAVE_T + 0.9)})
+      gsap.set("#k-wc", { svgOrigin: "300 160" });
       tl.set("#k-wave", { opacity: 1 }, ${WAVE_T});
-      tl.to("#k-wave", { scaleY: 1, duration: 0.3, ease: "power2.out" }, ${WAVE_T});
-      tl.to("#k-wave", { rotation: 8, duration: 0.2, ease: "power2.in" }, ${f2(WAVE_T + 0.3)});
-      tl.set("#k-spray", { opacity: 1 }, ${f2(WAVE_T + 0.35)});
-${[0, 1, 2, 3, 4].map((i) => `      tl.fromTo("#k-sp${i}", { x: 0, y: 30, opacity: 1 }, { keyframes: { x: [0, ${-10 - i * 6}], y: [30, ${-30 - (i % 3) * 14}, ${10 + i * 6}], opacity: [1, 1, 0] }, duration: 0.6, ease: "power1.out", immediateRender: false }, ${f2(WAVE_T + 0.35)});`).join("\n")}
-      tl.to("#k-wave", { scaleY: 0, rotation: 0, duration: 0.35, ease: "power2.in" }, ${f2(WAVE_T + 0.6)});
-      tl.set("#k-wave", { opacity: 0 }, ${f2(WAVE_T + 0.95)});
-      tl.set("#k-spray", { opacity: 0 }, ${f2(WAVE_T + 0.95)});
+      tl.fromTo("#k-wave", { x: -150, scaleY: 0.2 }, { x: 0, scaleY: 1, duration: 0.35, ease: "power2.out", immediateRender: false }, ${WAVE_T});
+      tl.fromTo("#k-wc", { rotation: 0 }, { keyframes: { rotation: [0, 10, 6] }, duration: 0.3, ease: "sine.inOut", immediateRender: false }, ${f2(WAVE_T + 0.3)});
+      tl.set("#k-spray", { opacity: 1 }, ${f2(WAVE_T + 0.3)});
+${SPRAY.map(([, , , dx], i) => `      tl.fromTo("#k-sp${i}", { x: 0, y: 0, opacity: 1 }, { keyframes: { x: [0, ${dx}], y: [0, ${-90 - (i % 4) * 25}, ${-20 - (i % 3) * 10}], opacity: [1, 1, 0] }, duration: 0.5, ease: "power1.out", immediateRender: false }, ${f2(WAVE_T + 0.3 + (i % 3) * 0.03)});`).join("\n")}
+      tl.to("#k-wave", { x: -160, scaleY: 0.15, duration: 0.3, ease: "power2.in" }, ${f2(WAVE_T + 0.6)});
+      tl.set(["#k-wave", "#k-spray"], { opacity: 0 }, ${f2(WAVE_T + 0.9)});
+      tl.to("#k-wrap", { keyframes: { rotation: [0, -4, -1, 0] }, duration: 0.5, ease: "sine.inOut" }, ${f2(WAVE_T + 0.3)});
       tl.to("#k-wet", { opacity: 1, duration: 0.15, ease: "none" }, ${WET});
       tl.to("#k-wrap", { keyframes: { rotation: [0, -4, -1, 0] }, duration: 0.5, ease: "sine.inOut" }, ${f2(WAVE_T + 0.35)});
       tl.to("#k-crown", { rotation: 12, x: 6, y: 6, duration: 0.3, ease: "power2.out" }, ${WET});
@@ -937,12 +945,10 @@ fs.writeFileSync(path.join(OUT, "compositions", "klotz.html"), `<template>
     #k-boatb, #k-boatf { position: absolute; left: -50px; top: 160px; width: 345px; height: 170px; }
     #k-pad { position: absolute; left: -133px; top: 160px; width: 140px; height: 260px; }
     #k-crown { position: absolute; left: 70px; top: -42px; width: 120px; height: 86px; }
-    #k-wave { position: absolute; left: 500px; top: 1590px; width: 150px; height: 200px; }
-    #k-spray { position: absolute; left: 500px; top: 1480px; width: 150px; height: 120px; }
+    #k-wave { position: absolute; left: 470px; top: 1560px; width: 530px; height: 360px; }
+    #k-spray { position: absolute; left: 560px; top: 1440px; width: 430px; height: 230px; }
   </style>
   <div id="root" data-composition-id="klotz" data-width="1080" data-height="1920" data-layout-allow-overflow>
-    <div id="k-wave" class="k-prop">${KPROP_WAVE()}</div>
-    <div id="k-spray" class="k-prop">${KPROP_SPRAY()}</div>
     <div id="k-wrap"><div id="k-bob">
       <div id="k-boatb" class="k-prop">${BOAT_BACK}</div>
       <div id="k-sq">
@@ -952,6 +958,8 @@ ${klotzSvg}
       <div id="k-boatf" class="k-prop">${BOAT_FRONT}</div>
       <div id="k-pad" class="k-prop">${KPROP_PAD()}</div>
     </div></div>
+    <div id="k-wave" class="k-prop">${KPROP_WAVE()}</div>
+    <div id="k-spray" class="k-prop">${KPROP_SPRAY()}</div>
   </div>
   <script>
     (function () {

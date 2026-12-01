@@ -9,3 +9,7 @@
 ## Gemessen (nach dem letzten Render)
 - check ok (Warnungen: Safe-Zones von Hook-Zeile und Schildern wie in den Vorfolgen, Drehpunkt k-armL, Dichte). overlap 40 px: keine Treffer. layout: 17 Einblendungen ok (breiteste DIPLOMAT-Zeile 890 px). platefit: 9 Beschriftungen ≥ 72 px, ≥ 12 px Innenabstand. lidcheck ok.
 - bounds (jedes Frame): DOM x 98–997, Grafik-Tinte x 94–999, Untertitel-Tinte x 84–999 / y 302–677. cutcheck: 0 Löcher an 15 Schnitten + Loop (Blaupause ploppt jetzt ab Skala 0,9 statt aus einem Strich). −14,0 LUFS, −4,0 dBTP, 37,600 s (Bild und Ton).
+
+## Nachbesserung nach Prüfung (01.12.)
+- Thumbnail „MEIN / STAAT?!“. Neue Fantasie-Flagge diagonal Weiß/Orange mit kleinem schwarzem Kreis (in allen Szenen, Frame 0, Thumbnail; ähnelt keiner Staatsflagge: Bhutan gelb/orange mit Drache, Sealand rot/weiß/schwarz). Hook „1967: / Ein LAND auf / einer Plattform.“ (ab Frame 0 lesbar, Hook-Grafik 50–60 px tiefer). Breite Schaumwelle mit Schaumkrone und Gischt schwappt 32,8–33,7 s über das Boot, danach ist Klotz nass; overlap.mjs prüft Welle/Gischt gegen Klotz außer 32,8–33,8 s. Stempel 60 px nach rechts.
+- Nach dem letzten Render: check ok; overlap, layout, platefit, lidcheck ohne Befund; bounds DOM x 98–1000, Tinte x 94–999, Untertitel-Tinte x 84–999 / y 302–677; cutcheck 0 Löcher; Frame 0 vs. letztes Frame 0,8/255; −14,0 LUFS, −4,0 dBTP, 37,600 s.
