@@ -6,7 +6,7 @@ Ton: friedlich-absurd; 1978 nur als „Besetzung“ ohne Kampfszene, keine Waffe
 
 | Zeit | Text im Bild (≤ 6 Wörter) | Bild |
 |---|---|---|
-| 0,0 | Dieses **LAND** ist eine Plattform. | Frame 1 = Thumbnail-Motiv: Plattform auf zwei Säulen im Meer, Fantasie-Flagge flattert, Krone darüber; Klotz unten rechts geschockt im Schlauchboot |
+| 0,0 | 1967: Ein **LAND** auf einer Plattform. | Frame 1 = Thumbnail-Motiv: Plattform auf zwei Säulen im Meer, Fantasie-Flagge flattert, Krone darüber; Klotz unten rechts geschockt im Schlauchboot |
 | 2,4 | Mitten in der Nordsee. | Wellen, Kompass-Pfeil „N“ |
 | 4,4 | Rund 12 km vor England. | Küstenlinie, gestrichelte Linie „≈ 12 km“ |
 | 6,6 | Gebaut im Zweiten Weltkrieg. | Bauplan/Blaupause mit „1943“ |
@@ -40,7 +40,7 @@ Hinweis Pointe: größte Schrift auf „DIPLOMAT“.
 | ~~Hubschrauber-Rückeroberung~~ | nicht belegt → nicht verwendet | – |
 | ~~Titelpreise~~ | uneinheitlich ($/£) → nicht verwendet | – |
 
-Hinweis Gestaltung: Die echte Sealand-Flagge wird nicht nachgebaut; Personen nur als Symbole.
+Hinweis Gestaltung: Die echte Sealand-Flagge wird nicht nachgebaut; Fantasie-Flagge diagonal Weiß/Orange mit schwarzem Kreis (darf keiner echten Staatsflagge ähneln); Personen nur als Symbole.
 
 Quellen für die Beschreibung:
 - https://en.wikipedia.org/wiki/Principality_of_Sealand
