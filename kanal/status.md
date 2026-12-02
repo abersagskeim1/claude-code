@@ -17,8 +17,9 @@
 | 13 | Ein Hund als Bürgermeister (Rabbit Hash) | fertig (36,8 s), Prüfung bestanden, Upload manuell durch Nutzer | 2026-11-29 |
 | 14 | Ein Bug aus dem Weltall? (Mythos-Check Mario 64) | fertig (39,6 s), Prüfung bestanden, Upload manuell durch Nutzer | 2026-11-30 |
 | 15 | Sealand – ein Land auf einer Plattform | fertig (37,6 s), Prüfung bestanden, Upload manuell durch Nutzer | 2026-12-01 |
+| 16 | Der gesprengte Wal (Oregon 1970) | fertig (37,8 s), Prüfung im 1. Durchgang bestanden, Upload manuell durch Nutzer | 2026-12-02 |
 
-Nächste Folge: **16** (Staffel 2, siehe serienplan.md)
+Nächste Folge: **17** (Staffel 2, siehe serienplan.md)
 
 Offene KANN-Punkte Folge 2 (nicht behoben): 3 Frames nur Hintergrund+Klotz bei 38,07–38,13 s; Zeilenumbrüche „echt.“ / „Land.“ allein in der Zeile.
 
