@@ -7,7 +7,7 @@ Reihenfolge wie in YouTube Studio:
 
 ## Titel
 ```
-Ein 13-JÄHRIGER hat dieses Spiel kaputt gespielt?! 🤯🎮 #Shorts
+13-JÄHRIGER spielt dieses Spiel kaputt?! 🤯🎮 #Shorts
 ```
 
 ## Beschreibung
