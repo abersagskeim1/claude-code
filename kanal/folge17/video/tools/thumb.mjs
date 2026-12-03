@@ -1,6 +1,6 @@
 // Upload thumbnail (Folge 17): the frame-0 motif (the screen with blocks frozen mid-fall, the comic crack, LEVEL 157; Klotz shocked
 // bottom right), rendered from the real composition at t = 0, captions hidden,
-// "LEVEL / 157?!" in yellow (does not repeat the title) with a thick outline. No negative letter spacing, fixed word gap.
+// the field's LEVEL 157 plate and the deco squares behind the headline hidden, "LEVEL / 157?!" in yellow (does not repeat the title) with a thick outline. No negative letter spacing, fixed word gap.
 // Usage: PUPPETEER_CORE=<path> node tools/thumb.mjs <preview_url> <out_png>
 import { createRequire } from "module";
 const require = createRequire(import.meta.url);
@@ -25,6 +25,15 @@ await p.evaluate(() => {
   document.querySelector("#root").appendChild(d);
 });
 await p.evaluate(() => document.fonts.ready);
+// thumbnail only: no "LEVEL 157" plate in the field (the headline says it once), and no deco squares behind the headline
+await p.evaluate(() => {
+  const st = document.createElement("style");
+  st.textContent = "#hook-lv { opacity: 0 !important; }";
+  document.head.appendChild(st);
+  const h = document.querySelector("#thumb-txt").getBoundingClientRect();
+  document.querySelectorAll(".bg-sq").forEach((q) => { const r = q.getBoundingClientRect();
+    if (r.right > h.left - 40 && r.left < h.right + 40 && r.bottom > h.top - 40 && r.top < h.bottom + 60) q.style.setProperty("visibility", "hidden", "important"); });
+});
 await seek(0.05); await seek(0);
 const box = await p.evaluate(() => ["#thumb-a", "#thumb-c"].map((s) => { const r = document.querySelector(s).getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom].map(Math.round).join(","); }).join(" | "));
 await p.screenshot({ path: png, type: "png" });
