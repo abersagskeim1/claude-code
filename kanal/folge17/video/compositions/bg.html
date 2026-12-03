@@ -1,0 +1,41 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0E1530; }
+    #bg-sky { position: absolute; inset: 0; background: linear-gradient(180deg, #0E1530 0%, #16204A 50%, #222E62 100%); }
+    .bg-sq { position: absolute; border-radius: 22%; }
+    #bg-fl { position: absolute; left: 0; top: 0; }
+  </style>
+  <div id="root" data-composition-id="bg" data-width="1080" data-height="1920" data-layout-allow-overflow>
+    <div id="bg-sky"></div>
+    <div id="bg-q0" class="bg-sq" style="left:326px;top:529px;width:44px;height:44px;background:#4FE0B0;opacity:0.076;"></div>
+    <div id="bg-q1" class="bg-sq" style="left:726px;top:507px;width:87px;height:87px;background:#FF6FB5;opacity:0.078;"></div>
+    <div id="bg-q2" class="bg-sq" style="left:842px;top:786px;width:76px;height:76px;background:#A98BFF;opacity:0.112;"></div>
+    <div id="bg-q3" class="bg-sq" style="left:780px;top:1044px;width:65px;height:65px;background:#B8EB4A;opacity:0.085;"></div>
+    <div id="bg-q4" class="bg-sq" style="left:848px;top:1352px;width:78px;height:78px;background:#FFAE7A;opacity:0.109;"></div>
+    <div id="bg-q5" class="bg-sq" style="left:334px;top:387px;width:74px;height:74px;background:#4FE0B0;opacity:0.076;"></div>
+    <div id="bg-q6" class="bg-sq" style="left:435px;top:688px;width:47px;height:47px;background:#FF6FB5;opacity:0.11;"></div>
+    <div id="bg-q7" class="bg-sq" style="left:190px;top:1383px;width:65px;height:65px;background:#A98BFF;opacity:0.073;"></div>
+    <div id="bg-q8" class="bg-sq" style="left:395px;top:449px;width:85px;height:85px;background:#B8EB4A;opacity:0.117;"></div>
+    <svg id="bg-fl" width="1080" height="1920" viewBox="0 0 1080 1920">
+      <path d="M0 1740 C300 1728 780 1728 1080 1740 L1080 1920 L0 1920 Z" fill="#1B2550"/>
+      <path d="M0 1740 C300 1728 780 1728 1080 1740" fill="none" stroke="#3A4677" stroke-width="6"/>
+      <path d="M120 1820 H300 M420 1860 H600" stroke="#2A3670" stroke-width="10" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // squares float up and down and turn: whole periods over the film, so the last frame leads straight back into frame 0
+      tl.fromTo("#bg-q0", { y: 0, rotation: 0 }, { y: 40, rotation: -20, duration: 19.90017, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0);
+      tl.fromTo("#bg-q1", { y: 0, rotation: 0 }, { y: -40, rotation: 20, duration: 9.95008, ease: "sine.inOut", yoyo: true, repeat: 3 }, 0);
+      tl.fromTo("#bg-q2", { y: 0, rotation: 0 }, { y: 40, rotation: -20, duration: 6.63339, ease: "sine.inOut", yoyo: true, repeat: 5 }, 0);
+      tl.fromTo("#bg-q3", { y: 0, rotation: 0 }, { y: -40, rotation: 20, duration: 19.90017, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0);
+      tl.fromTo("#bg-q4", { y: 0, rotation: 0 }, { y: 40, rotation: -20, duration: 9.95008, ease: "sine.inOut", yoyo: true, repeat: 3 }, 0);
+      tl.fromTo("#bg-q5", { y: 0, rotation: 0 }, { y: -40, rotation: 20, duration: 6.63339, ease: "sine.inOut", yoyo: true, repeat: 5 }, 0);
+      tl.fromTo("#bg-q6", { y: 0, rotation: 0 }, { y: 40, rotation: -20, duration: 19.90017, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0);
+      tl.fromTo("#bg-q7", { y: 0, rotation: 0 }, { y: -40, rotation: 20, duration: 9.95008, ease: "sine.inOut", yoyo: true, repeat: 3 }, 0);
+      tl.fromTo("#bg-q8", { y: 0, rotation: 0 }, { y: 40, rotation: -20, duration: 6.63339, ease: "sine.inOut", yoyo: true, repeat: 5 }, 0);
+      window.__timelines["bg"] = tl;
+    })();
+  </script>
+</template>
