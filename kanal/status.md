@@ -19,8 +19,9 @@
 | 15 | Sealand – ein Land auf einer Plattform | fertig (37,6 s), Prüfung bestanden, Upload manuell durch Nutzer | 2026-12-01 |
 | 16 | Der gesprengte Wal (Oregon 1970) | fertig (37,8 s), Prüfung im 1. Durchgang bestanden, Upload manuell durch Nutzer | 2026-12-02 |
 | 17 | 13-Jähriger spielt Tetris kaputt | fertig (39,8 s), Prüfung bestanden (nur Thumbnail nachgebessert), Upload manuell durch Nutzer | 2026-12-03 |
+| 18 | Der Mann, der den Mond verkauft | fertig (38,4 s), Prüfung bestanden, Upload manuell durch Nutzer | 2026-12-04 |
 
-Nächste Folge: **18** (Staffel 2, siehe serienplan.md)
+Nächste Folge: **19** (Staffel 2, siehe serienplan.md)
 
 Offene KANN-Punkte Folge 2 (nicht behoben): 3 Frames nur Hintergrund+Klotz bei 38,07–38,13 s; Zeilenumbrüche „echt.“ / „Land.“ allein in der Zeile.
 

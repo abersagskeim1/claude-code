@@ -42,7 +42,7 @@ const MOON = "#E4E3F0", MOONSH = "#B9B8D4", CRATER = "#A9A7C8", GOLD = "#FFC93C"
 const BROWN = "#A0622D", LEATHER = "#7A4A2A", PAPER = "#FFF6E3", INK = "#C9CFE6";
 
 // ================= timing: one row per caption; cuts on whole tenths =================
-const CD = [["c01", 2.4], ["c02", 2.0], ["c03", 1.8], ["c04", 2.8], ["c05", 2.4], ["c06", 2.0], ["c07", 2.4], ["c08", 2.0], ["c09", 2.4],
+const CD = [["c01", 2.4], ["c02", 2.0], ["c03", 1.8], ["c04", 2.8], ["c05", 2.4], ["c06", 2.4], ["c07", 2.4], ["c08", 2.0], ["c09", 2.4],
   ["c10", 2.8], ["c11", 2.0], ["c12", 2.4], ["c13", 2.4], ["c14", 2.6], ["c15", 2.0], ["c16", 3.0], ["c17", 0.6]];
 const C = {};
 { let t = 0; for (const [id, d] of CD) { C[id] = [f2(t), f2(t + d)]; t += d; } }
@@ -689,7 +689,7 @@ ${TW.map((q, i) => `      tl.fromTo("#bg-t${i}", { opacity: ${f2(q.a)} }, { opac
 // "#" a date badge (the year in a red pill, 130 px Lilita, white digits with a 16 px outline; a dateline, not a caption word).
 // Fixed word gap: every word has 11 px margins. No negative letter spacing anywhere.
 // Against orphans, over-wide lines and > 6 words (each change keeps the meaning): "Er liest einen / VERTRAG / zum Weltraum.", "Ein Stück / Mond für / WENIGE Dollar.",
-// "Kein STAAT darf / ihn besitzen.", "Von Privatleuten / steht NICHTS.", "Laut ihm: / KEINE Antwort.", "Und er beginnt / den VERKAUF.",
+// "Kein STAAT darf / ihn besitzen.", "Von Privat- / leuten steht / da NICHTS.", "Laut ihm: / KEINE Antwort.", "Und er startet / den VERKAUF.", "Trotzdem kaufen / Leute WEITER." ("Gekauft wird / trotzdem WEITER." passt nicht in 920 px),
 // "Damit verdient / er MILLIONEN.", "Und was sagen / die JURISTEN?", "Das ist KEIN / echtes Eigentum.",
 // "Sondern ein / SCHERZ-/ARTIKEL / zum Verschenken." (novelty gift), "Würdest du / ein Stück / MOND kaufen?".
 const HOOKW = ["Er", "verkauft", "/", "den", "*MOND.", "/", "#Seit 1980"];
@@ -699,16 +699,16 @@ const caps = [
   { id: "c03", words: ["Aus", "den", "*USA."] },
   { id: "c04", words: ["Er", "liest", "einen", "/", "*VERTRAG", "/", "zum", "Weltraum."] },
   { id: "c05", words: ["Kein", "*STAAT", "darf", "/", "ihn", "besitzen."], shake: true },
-  { id: "c06", words: ["Von", "Privatleuten", "/", "steht", "*NICHTS."] },
+  { id: "c06", words: ["Von", "Privat-", "/", "+leuten", "steht", "/", "da", "*NICHTS."] },
   { id: "c07", words: ["Also", "schreibt", "er", "/", "der", "*UNO."] },
   { id: "c08", words: ["Laut", "ihm:", "/", "*KEINE", "Antwort."] },
-  { id: "c09", words: ["Und", "er", "beginnt", "/", "den", "*VERKAUF."] },
+  { id: "c09", words: ["Und", "er", "startet", "/", "den", "*VERKAUF."] },
   { id: "c10", words: ["Ein", "Stück", "/", "Mond", "für", "/", "*WENIGE", "Dollar."] },
   { id: "c11", words: ["Damit", "verdient", "/", "er", "*MILLIONEN."] },
   { id: "c12", words: ["Und", "was", "sagen", "/", "die", "*JURISTEN?"] },
   { id: "c13", words: ["Das", "ist", "*KEIN", "/", "echtes", "Eigentum."] },
   { id: "c14", words: ["Sondern", "ein", "/", "!SCHERZ-|ARTIKEL", "/", "zum", "Verschenken."], shake: true },
-  { id: "c15", words: ["Gekauft", "wird", "/", "trotzdem", "fleißig."] },
+  { id: "c15", words: ["Trotzdem", "kaufen", "/", "Leute", "*WEITER."] },
   { id: "c16", words: ["Würdest", "du", "/", "ein", "Stück", "/", "*MOND", "kaufen?"], hard: true },
   { id: "c17", words: HOOKW, loop: true },
 ].map((c) => ({ ...c, s: C[c.id][0], e: C[c.id][1] }));
