@@ -7,7 +7,7 @@ Reihenfolge wie in YouTube Studio:
 
 ## Titel
 ```
-Dieser Mann VERKAUFT den Mond?! 🤯🌕 #Shorts
+Millionen mit dem MOND verdient?! 🤯🌕 #Shorts
 ```
 
 ## Beschreibung

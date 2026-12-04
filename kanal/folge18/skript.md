@@ -20,7 +20,7 @@ Klotz-Gag (neu): Klotz kauft eine Mini-Parzelle, steckt ein Fähnchen „KLOTZ�
 | 24,0 | Und was sagen Juristen? | Richterhammer |
 | 25,8 | Das ist kein echtes Eigentum. | Urkunde mit Fragezeichen |
 | 27,8 | Sondern ein **SCHERZARTIKEL**. | Stempel „SCHERZARTIKEL“ knallt auf Urkunde, größte Schrift |
-| 30,2 | Gekauft wird trotzdem fleißig. | Warenkorb füllt sich |
+| 30,2 | Gekauft wird trotzdem weiter. | Warenkorb füllt sich |
 | 32,2 | Würdest du ein Stück Mond kaufen? | Kommentar-Frage; Stempel fällt auf Klotz' Urkunde; Loop auf Frame 1 |
 
 ## Faktencheck (Websuche, 04.12.2026)
