@@ -1,0 +1,63 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0E1530; }
+    #bg-sky { position: absolute; inset: 0; background: linear-gradient(180deg, #0B1128 0%, #1A2150 50%, #3A2E5E 78%, #6A4A5E 100%); }
+    #bg-st, #bg-du { position: absolute; left: 0; top: 0; }
+  </style>
+  <div id="root" data-composition-id="bg" data-width="1080" data-height="1920" data-layout-allow-overflow>
+    <div id="bg-sky"></div>
+    <svg id="bg-st" width="1080" height="1920" viewBox="0 0 1080 1920">
+      <path id="bg-t0" d="M701 922 A5 5 0 1 0 711 922 A5 5 0 1 0 701 922 Z" fill="#fff" opacity="0.635"/>
+      <path id="bg-t1" d="M963 616 A2 2 0 1 0 967 616 A2 2 0 1 0 963 616 Z" fill="#fff" opacity="0.44"/>
+      <path id="bg-t2" d="M168 808 A3 3 0 1 0 174 808 A3 3 0 1 0 168 808 Z" fill="#fff" opacity="0.635"/>
+      <path id="bg-t3" d="M341 552 A4 4 0 1 0 349 552 A4 4 0 1 0 341 552 Z" fill="#fff" opacity="0.486"/>
+      <path id="bg-t4" d="M963 514 A4 4 0 1 0 971 514 A4 4 0 1 0 963 514 Z" fill="#fff" opacity="0.257"/>
+      <path id="bg-t5" d="M261 371 A2 2 0 1 0 265 371 A2 2 0 1 0 261 371 Z" fill="#fff" opacity="0.542"/>
+      <path id="bg-t6" d="M588 100 A3 3 0 1 0 594 100 A3 3 0 1 0 588 100 Z" fill="#fff" opacity="0.37"/>
+      <path id="bg-t7" d="M922 515 A3 3 0 1 0 928 515 A3 3 0 1 0 922 515 Z" fill="#fff" opacity="0.554"/>
+      <path id="bg-t8" d="M383 964 A5 5 0 1 0 393 964 A5 5 0 1 0 383 964 Z" fill="#fff" opacity="0.636"/>
+      <path id="bg-t9" d="M144 810 A5 5 0 1 0 154 810 A5 5 0 1 0 144 810 Z" fill="#fff" opacity="0.353"/>
+      <path id="bg-t10" d="M339 711 A5 5 0 1 0 349 711 A5 5 0 1 0 339 711 Z" fill="#fff" opacity="0.411"/>
+      <path id="bg-t11" d="M749 1053 A2 2 0 1 0 753 1053 A2 2 0 1 0 749 1053 Z" fill="#fff" opacity="0.533"/>
+      <path id="bg-t12" d="M827 853 A2 2 0 1 0 831 853 A2 2 0 1 0 827 853 Z" fill="#fff" opacity="0.606"/>
+      <path id="bg-t13" d="M177 531 A3 3 0 1 0 183 531 A3 3 0 1 0 177 531 Z" fill="#fff" opacity="0.398"/>
+      <path id="bg-t14" d="M471 960 A4 4 0 1 0 479 960 A4 4 0 1 0 471 960 Z" fill="#fff" opacity="0.499"/>
+      <path id="bg-t15" d="M813 686 A5 5 0 1 0 823 686 A5 5 0 1 0 813 686 Z" fill="#fff" opacity="0.481"/>
+      <path id="bg-t16" d="M668 460 A2 2 0 1 0 672 460 A2 2 0 1 0 668 460 Z" fill="#fff" opacity="0.6"/>
+      <path id="bg-t17" d="M161 983 A3 3 0 1 0 167 983 A3 3 0 1 0 161 983 Z" fill="#fff" opacity="0.447"/>
+      <path id="bg-t18" d="M633 488 A4 4 0 1 0 641 488 A4 4 0 1 0 633 488 Z" fill="#fff" opacity="0.382"/>
+      <path id="bg-t19" d="M291 970 A5 5 0 1 0 301 970 A5 5 0 1 0 291 970 Z" fill="#fff" opacity="0.428"/>
+      <path id="bg-t20" d="M996 659 A2 2 0 1 0 1000 659 A2 2 0 1 0 996 659 Z" fill="#fff" opacity="0.485"/>
+      <path id="bg-t21" d="M956 750 A5 5 0 1 0 966 750 A5 5 0 1 0 956 750 Z" fill="#fff" opacity="0.349"/>
+      <path id="bg-t22" d="M1055 172 A2 2 0 1 0 1059 172 A2 2 0 1 0 1055 172 Z" fill="#fff" opacity="0.565"/>
+      <path id="bg-t23" d="M200 701 A2 2 0 1 0 204 701 A2 2 0 1 0 200 701 Z" fill="#fff" opacity="0.639"/>
+      <path id="bg-t24" d="M589 572 A5 5 0 1 0 599 572 A5 5 0 1 0 589 572 Z" fill="#fff" opacity="0.615"/>
+      <path id="bg-t25" d="M226 735 A4 4 0 1 0 234 735 A4 4 0 1 0 226 735 Z" fill="#fff" opacity="0.293"/>
+      <path id="bg-t26" d="M288 112 A2 2 0 1 0 292 112 A2 2 0 1 0 288 112 Z" fill="#fff" opacity="0.565"/>
+      <path id="bg-t27" d="M740 1029 A2 2 0 1 0 744 1029 A2 2 0 1 0 740 1029 Z" fill="#fff" opacity="0.55"/>
+    </svg>
+    <svg id="bg-du" width="1080" height="1920" viewBox="0 0 1080 1920">
+      <path d="M0 1560 C180 1500 360 1520 520 1580 C700 1520 880 1500 1080 1560 L1080 1920 L0 1920 Z" fill="#7A5236" opacity=".55"/>
+      <path d="M0 1736 C300 1716 780 1716 1080 1736 L1080 1920 L0 1920 Z" fill="#C98F3E"/>
+      <path d="M0 1736 C300 1716 780 1716 1080 1736" fill="none" stroke="#E8B865" stroke-width="6"/>
+      <path d="M120 1830 C200 1810 280 1812 340 1830 M600 1870 C680 1852 760 1854 830 1872" fill="none" stroke="#B07A30" stroke-width="7" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // ten stars twinkle: whole periods over the film, so the last frame leads straight back into frame 0
+      tl.fromTo("#bg-t0", { opacity: 0.635 }, { opacity: 0.05, duration: 6.23339, ease: "sine.inOut", yoyo: true, repeat: 5 }, 0);
+      tl.fromTo("#bg-t1", { opacity: 0.44 }, { opacity: 0.05, duration: 4.67504, ease: "sine.inOut", yoyo: true, repeat: 7 }, 0);
+      tl.fromTo("#bg-t2", { opacity: 0.635 }, { opacity: 0.05, duration: 3.74003, ease: "sine.inOut", yoyo: true, repeat: 9 }, 0);
+      tl.fromTo("#bg-t3", { opacity: 0.486 }, { opacity: 0.05, duration: 3.11669, ease: "sine.inOut", yoyo: true, repeat: 11 }, 0);
+      tl.fromTo("#bg-t4", { opacity: 0.257 }, { opacity: 0.05, duration: 6.23339, ease: "sine.inOut", yoyo: true, repeat: 5 }, 0);
+      tl.fromTo("#bg-t5", { opacity: 0.542 }, { opacity: 0.05, duration: 4.67504, ease: "sine.inOut", yoyo: true, repeat: 7 }, 0);
+      tl.fromTo("#bg-t6", { opacity: 0.37 }, { opacity: 0.05, duration: 3.74003, ease: "sine.inOut", yoyo: true, repeat: 9 }, 0);
+      tl.fromTo("#bg-t7", { opacity: 0.554 }, { opacity: 0.05, duration: 3.11669, ease: "sine.inOut", yoyo: true, repeat: 11 }, 0);
+      tl.fromTo("#bg-t8", { opacity: 0.636 }, { opacity: 0.05, duration: 6.23339, ease: "sine.inOut", yoyo: true, repeat: 5 }, 0);
+      tl.fromTo("#bg-t9", { opacity: 0.353 }, { opacity: 0.05, duration: 4.67504, ease: "sine.inOut", yoyo: true, repeat: 7 }, 0);
+      window.__timelines["bg"] = tl;
+    })();
+  </script>
+</template>
