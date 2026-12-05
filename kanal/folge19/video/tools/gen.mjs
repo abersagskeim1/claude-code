@@ -42,7 +42,7 @@ const GOLD = "#FFC93C", GOLDD = "#E0A800", BROWN = "#A0622D", LEATHER = "#7A4A2A
 const SAND = "#E8B865", SANDD = "#C98F3E", SANDL = "#F6D99C", ROCK = "#9C6B3F", SEA = "#5BB8E8";
 
 // ================= timing: one row per caption; cuts on whole tenths =================
-const CD = [["c01", 2.4], ["c02", 2.0], ["c03", 2.4], ["c04", 2.4], ["c05", 2.2], ["c06", 2.8], ["c07", 2.8], ["c08", 2.0], ["c09", 2.8],
+const CD = [["c01", 2.4], ["c02", 2.0], ["c03", 2.4], ["c04", 2.8], ["c05", 2.2], ["c06", 2.8], ["c07", 2.8], ["c08", 2.0], ["c09", 2.8],
   ["c10", 2.2], ["c11", 2.8], ["c12", 2.0], ["c13", 2.6], ["c14", 2.4], ["c15", 3.0], ["c16", 0.6]];
 const C = {};
 { let t = 0; for (const [id, d] of CD) { C[id] = [f2(t), f2(t + d)]; t += d; } }
@@ -72,12 +72,14 @@ const FIELD = (w = 200, h = 110) => SV(w, h, `<path d="${FIELDP}" transform="sca
   <path d="${ell(w * 0.32, h * 0.62, w * 0.06, h * 0.07)}" fill="${ROCK}"/><path d="${ell(w * 0.68, h * 0.42, w * 0.05, h * 0.06)}" fill="${ROCK}"/>`);
 const TRI = (fill = YEL, w = 200, h = 170, id = "") => SV(w, h, `<path${id ? ` id="${id}"` : ""} d="M${f1(w * 0.06)} ${f1(h * 0.94)} L${f1(w * 0.94)} ${f1(h * 0.94)} L${f1(w * 0.8)} ${f1(h * 0.06)} Z" fill="${fill}" stroke="${K}" stroke-width="8" stroke-linejoin="round"/><path d="M${f1(w * 0.26)} ${f1(h * 0.78)} L${f1(w * 0.7)} ${f1(h * 0.3)}" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".4"/>`);
 // a diadem (the daughter only as this symbol)
-const DIADEM = (p) => SV(580, 330, `<path d="M60 246 L112 122 L184 212 L290 42 L396 212 L468 122 L520 246 C400 268 180 268 60 246 Z" fill="${GOLD}" stroke="${K}" stroke-width="10" stroke-linejoin="round"/>
-  <path d="M40 300 C180 334 400 334 540 300 L520 244 C400 266 180 266 60 244 Z" fill="${GOLDD}" stroke="${K}" stroke-width="10" stroke-linejoin="round"/>
-  <path d="${circ(112, 118, 24)}" fill="${MINT}" stroke="${K}" stroke-width="7"/><path d="${circ(468, 118, 24)}" fill="${MINT}" stroke="${K}" stroke-width="7"/>
-  <path d="${circ(290, 42, 30)}" fill="${PINK}" stroke="${K}" stroke-width="7"/>
-  <path d="${ell(290, 280, 40, 26)}" fill="${LILAC}" stroke="${K}" stroke-width="7"/><path d="${ell(170, 284, 18, 14)}" fill="${PINK}" stroke="${K}" stroke-width="5"/><path d="${ell(410, 284, 18, 14)}" fill="${PINK}" stroke="${K}" stroke-width="5"/>
-  <path d="M250 110 L216 170" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".5"/><path d="${circ(282, 32, 8)}" fill="#fff" opacity=".7"/>`);
+// a flat tiara (curved scallops, one low centre peak; not a five-pointed crown)
+const DIADEM = (p) => SV(580, 330, `<path d="M58 258 C96 232 120 214 150 214 C176 214 186 186 212 178 C236 170 256 140 290 96 C324 140 344 170 368 178 C394 186 404 214 430 214 C460 214 484 232 522 258 C400 280 180 280 58 258 Z" fill="${GOLD}" stroke="${K}" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M40 302 C180 332 400 332 540 302 L522 256 C400 278 180 278 58 256 Z" fill="${GOLDD}" stroke="${K}" stroke-width="10" stroke-linejoin="round"/>
+  <path d="${circ(290, 176, 30)}" fill="none" stroke="${K}" stroke-width="16"/><path d="${circ(290, 176, 30)}" fill="none" stroke="${GOLDD}" stroke-width="7"/>
+  <path d="${circ(188, 226, 16)}" fill="none" stroke="${K}" stroke-width="12"/><path d="${circ(392, 226, 16)}" fill="none" stroke="${K}" stroke-width="12"/>
+  <path d="${circ(290, 92, 24)}" fill="${PINK}" stroke="${K}" stroke-width="7"/><path d="${circ(150, 206, 15)}" fill="${MINT}" stroke="${K}" stroke-width="6"/><path d="${circ(430, 206, 15)}" fill="${MINT}" stroke="${K}" stroke-width="6"/>
+  <path d="${ell(290, 288, 38, 22)}" fill="${LILAC}" stroke="${K}" stroke-width="7"/><path d="${ell(170, 288, 16, 12)}" fill="${PINK}" stroke="${K}" stroke-width="5"/><path d="${ell(410, 288, 16, 12)}" fill="${PINK}" stroke="${K}" stroke-width="5"/>
+  <path d="M120 238 C150 226 180 222 200 214" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".5"/><path d="${circ(282, 84, 7)}" fill="#fff" opacity=".7"/>`);
 // the OWN fantasy flag: a pink field with a yellow star (not the real flag of anyone)
 const FLAGP = "M16 18 C80 2 150 34 228 18 V160 C150 176 80 144 16 160 Z";
 const FANTASY = (p) => SV(240, 180, `<defs><clipPath id="${p}-fc"><path d="${FLAGP}"/></clipPath></defs><g clip-path="url(#${p}-fc)"><path d="M0 0 H240 V180 H0 Z" fill="${PINK}"/><path d="${star(122, 88, 52, 22)}" fill="${YEL}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/></g><path d="${FLAGP}" fill="none" stroke="${K}" stroke-width="8" stroke-linejoin="round"/>`);
@@ -104,12 +106,13 @@ const LILITA64 = fs.readFileSync(path.join(OUT, "assets", "fonts", "LilitaOne-la
 const FONTFACE = `@font-face{font-family:'Lilita One';src:url('data:font/woff2;base64,${LILITA64}') format('woff2'),url('assets/fonts/LilitaOne-latin.woff2') format('woff2');font-weight:400;font-style:normal;font-display:block;}`;
 const abs = (l, t, w, h) => `position:absolute;left:${l}px;top:${t}px;width:${w}px;${h != null ? `height:${h}px;` : ""}`;
 const LBL = (size, col = K) => `font-family:'Lilita One';font-size:${size}px;line-height:1;color:${col};white-space:nowrap;text-align:center;letter-spacing:0.02em;word-spacing:0;`;
-const NUMDOT = (t) => t.replace(/(\d)\.(\d)/g, '$1<span class="nd" style="display:inline-block;margin:0 0.08em;">.</span>$2');
+// the dot inside a number is its own element; gap in em (plates 0.08 em, captions tighter: 0.02 em, like on the sign)
+const NUMDOT = (t, g = 0.08) => t.replace(/(\d)\.(\d)/g, `$1<span class="nd" style="display:inline-block;margin:0 ${g}em;">.</span>$2`);
 // white text gets a dark outline: 16 px when the label holds digits, else 10 px
 const plate = (id, l, t, w, h, txt, size = 80, bg = `background:${CREAM};`, col = K, extra = "") => {
   const rows = txt.split("|"), lh = Math.round(size * 1.02), top = Math.round((h - 14 - lh * rows.length) / 2) + 4;
   const sw = /\d/.test(txt.replace(/<[^>]+>/g, "")) ? 16 : 10;
-  return `      <div id="${id}" class="plate" style="${abs(l, t, w, h)}${bg}">${extra}<div id="${id}-t" style="position:absolute;left:0;top:${top}px;width:100%;${LBL(size, col)}line-height:${lh}px;${col === "#fff" ? `-webkit-text-stroke:${sw}px ${K};paint-order:stroke fill;` : ""}">${rows.map(NUMDOT).join("<br/>")}</div></div>`;
+  return `      <div id="${id}" class="plate" style="${abs(l, t, w, h)}${bg}">${extra}<div id="${id}-t" style="position:absolute;left:0;top:${top}px;width:100%;${LBL(size, col)}line-height:${lh}px;${col === "#fff" ? `-webkit-text-stroke:${sw}px ${K};paint-order:stroke fill;` : ""}">${rows.map((r) => NUMDOT(r)).join("<br/>")}</div></div>`;
 };
 const stk = (s, p) => s.replace(/STKC/g, p + "-stk");
 // pop-in without overshoot: scale grows to exactly 1 (power3.out); an optional spring is only in y
@@ -171,8 +174,8 @@ const PATCH = SV(560, 460, `<path d="${PATCHP}" fill="${SAND}" stroke="${K}" str
   <path d="${PATCHP}" transform="translate(40 34) scale(0.86)" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="18 12" opacity=".85"/>
   <path d="M90 330 C150 300 220 300 280 330 M300 150 C360 124 420 126 470 150" fill="none" stroke="${SANDD}" stroke-width="8" stroke-linecap="round"/>
   <path d="${ell(150, 200, 30, 18)}" fill="${ROCK}" stroke="${K}" stroke-width="5"/><path d="${ell(430, 340, 24, 15)}" fill="${ROCK}" stroke="${K}" stroke-width="5"/>`);
-// the question mark stays smaller than the punchline (170 px < PRINZESSIN)
-const BIGQ = SV(220, 300, `<text x="110" y="236" text-anchor="middle" font-family="Lilita One" font-size="170" fill="${YEL}" stroke="${K}" stroke-width="16" paint-order="stroke fill" letter-spacing="4">?</text>`);
+// the question mark stays smaller than the punchline (150 px < PRINZESSIN 156 px)
+const BIGQ = SV(220, 300, `<text x="110" y="226" text-anchor="middle" font-family="Lilita One" font-size="150" fill="${YEL}" stroke="${K}" stroke-width="16" paint-order="stroke fill" letter-spacing="4">?</text>`);
 const hookCss = (p) => `
    #${p}-pt{${abs(260, 820, 560, 460)}}
    #${p}-q{${abs(430, 880, 220, 300)}transform-origin:50% 100%;}
@@ -270,7 +273,7 @@ const AP = `<span class="ap" style="font-family:'Inter',sans-serif;font-weight:9
     `#flaeche-fd{${abs(170, 800, 740, 440)}}
      #flaeche-pl{transform-origin:50% 50%;}`,
     `      <div id="flaeche-fd" class="flaeche-stk">${BIG}</div>
-${plate("flaeche-pl", 230, 945, 620, 150, `${AP} 2.060 km²`, 96, `background:${RED};`, "#fff")}
+${plate("flaeche-pl", 230, 945, 620, 150, `${AP} 2.060&nbsp;km²`, 96, `background:${RED};`, "#fff")}
 ${sparkDivs(p, [[200, 1300], [890, 1290]], 54)}`,
     `${pop("#flaeche-fd", 0, 0.9, 0.25)}
       // the tiles fill the field from the left (the area grows), all done after 1 s
@@ -395,31 +398,37 @@ ${loopKF("#tau-ar", "{ x: [0, 0, 0, 14, 0] }", 0.3, f2(d - 0.4), 1.0)}`));
   const [s, d] = S(p);
   const BEAM = SV(680, 40, `<path d="${rr(6, 8, 668, 24, 12)}" fill="${BROWN}" stroke="${K}" stroke-width="7"/><path d="${circ(340, 20, 16)}" fill="${GOLD}" stroke="${K}" stroke-width="6"/><path d="${circ(30, 20, 9)}" fill="${GOLD}" stroke="${K}" stroke-width="5"/><path d="${circ(650, 20, 9)}" fill="${GOLD}" stroke="${K}" stroke-width="5"/>`);
   const PAN = SV(220, 210, `<path d="M110 6 L18 172 M110 6 L202 172" stroke="${K}" stroke-width="5" stroke-linecap="round"/><path d="M10 170 C40 208 180 208 210 170 Z" fill="${METAL}" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>`);
-  const TH = 12, DY = f1(310 * Math.sin((TH * Math.PI) / 180)), DX = f1(310 * (1 - Math.cos((TH * Math.PI) / 180)));
-  scenes.push(scene(p, "Waage kippt: Feld gegen Dreieck", s, d,
+  const GHOST = SV(128, 106, `<path d="M8 100 L120 100 L102 6 Z" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="10 8" stroke-linejoin="round" opacity=".85"/>`);
+  const LAND = 0.55, SLIP = 0.75;
+  scenes.push(scene(p, "Waage: Bir Tawil kommt drauf, das Dreieck rutscht weg", s, d,
     `#waage-ps{${abs(522, 1000, 36, 320)}border:7px solid ${K};border-radius:10px;background:${BROWN};}
      #waage-bs{${abs(400, 1310, 280, 54)}border:7px solid ${K};border-radius:18px;background:${LEATHER};}
      #waage-bm{${abs(200, 970, 680, 40)}transform-origin:50% 50%;}
      #waage-pl{${abs(120, 990, 220, 210)}}
      #waage-pr{${abs(740, 990, 220, 210)}}
      #waage-fd{${abs(40, 102, 140, 78)}}
-     #waage-tr{${abs(46, 74, 128, 106)}}`,
+     #waage-tr{${abs(46, 74, 128, 106)}transform-origin:50% 100%;}
+     #waage-gh{${abs(46, 74, 128, 106)}opacity:0;}`,
     stk(`      <div id="waage-ps" class="STKC"></div><div id="waage-bs" class="STKC"></div>
       <div id="waage-pl"><div id="waage-pli" style="position:absolute;inset:0;" class="STKC">${PAN}</div><div id="waage-fd">${FIELD(140, 78)}</div></div>
-      <div id="waage-pr"><div id="waage-pri" style="position:absolute;inset:0;" class="STKC">${PAN}</div><div id="waage-tr">${TRI(YEL, 128, 106)}</div></div>
+      <div id="waage-pr"><div id="waage-pri" style="position:absolute;inset:0;" class="STKC">${PAN}</div><div id="waage-gh">${GHOST}</div><div id="waage-tr">${TRI(YEL, 128, 106)}</div></div>
       <div id="waage-bm" class="STKC">${BEAM}</div>`, p),
     `${pop("#waage-ps", 0, 0.9, 0.2)}
 ${pop("#waage-bs", 0, 0.9, 0.2)}
 ${pop("#waage-bm", 0, 0.9, 0.25)}
 ${pop("#waage-pl", 0, 0.9, 0.25)}
 ${pop("#waage-pr", 0, 0.9, 0.25)}
-      // the field side goes down, the triangle side goes up (bounce.out never passes its end angle)
-      tl.to("#waage-bm", { rotation: ${-TH}, duration: 0.7, ease: "bounce.out" }, 0.6);
-      tl.to("#waage-pl", { x: ${DX}, y: ${DY}, duration: 0.7, ease: "bounce.out" }, 0.6);
-      tl.to("#waage-pr", { x: ${-DX}, y: ${-DY}, duration: 0.7, ease: "bounce.out" }, 0.6);
-      // the triangle wobbles nervously up there
-${shake("#waage-tr", 1.35, 6, 0.4)}
-${loopKF("#waage-tr", "{ rotation: [0, -5, 0, 5, 0] }", 1.8, f2(d - 1.9), 0.8)}`));
+      // Bir Tawil is loaded onto the left pan (it drops in from above); the beam stays level - it is not heavier
+      gsap.set("#waage-fd", { opacity: 0 });
+      tl.set("#waage-fd", { opacity: 1 }, 0.3);
+      tl.fromTo("#waage-fd", { y: -130 }, { y: 0, duration: ${f2(LAND - 0.3)}, ease: "power2.in", immediateRender: false }, 0.3);
+      tl.to("#waage-pl", { keyframes: { y: [0, 8, -3, 0] }, duration: 0.3, ease: "none" }, ${LAND});
+      tl.to("#waage-pr", { keyframes: { y: [0, 8, -3, 0] }, duration: 0.3, ease: "none" }, ${LAND});
+      // the very moment it lands, the triangle on the other pan tips and slides off; only a dashed outline stays
+      tl.to("#waage-tr", { keyframes: { rotation: [0, 14, 24], x: [0, 16, 30], y: [0, 14, 130], opacity: [1, 1, 0] }, duration: 0.6, ease: "power2.in" }, ${SLIP});
+      tl.to("#waage-gh", { opacity: 1, duration: 0.2, ease: "none" }, ${f2(SLIP + 0.2)});
+${loopKF("#waage-gh", "{ opacity: [1, 0.45, 1] }", f2(SLIP + 0.45), f2(d - SLIP - 0.55), 0.7)}
+${loopKF("#waage-fd", "{ rotation: [0, -2, 0, 2, 0] }", f2(LAND + 0.35), f2(d - LAND - 0.45), 1.0)}`));
 }
 
 // ================= KEINER: the field alone, two red arrows point away from it, a dust devil passes (c10; Klotz pushes his own field away) =================
@@ -647,24 +656,25 @@ ${TW.map((q, i) => `      tl.fromTo("#bg-t${i}", { opacity: ${f2(q.a)} }, { opac
 // "#" a date badge (the year in a red pill, 130 px Lilita, white digits with a 16 px outline; a dateline, not a caption word).
 // Fixed word gap: every word has 11 px margins. No negative letter spacing anywhere.
 // Against orphans, over-wide lines and > 6 words (each change keeps the meaning):
-// "Rund 2.060 / km² WÜSTE.", "Je nach / Karte gehört / ein DREIECK ..." + "... entweder zu / Ägypten oder / zum Sudan.",
-// "Also will / es KEINER.", "Würdest du / dir ein / LAND nehmen?", "Bir Tawil nehmen / SCHWÄCHT / den Anspruch." (as in the fact check: claiming Bir Tawil weakens the claim on the triangle),
-// "[2014] kommt / ein VATER / aus den USA.", "Damit seine / Tochter / PRIN-/ZESSIN wird.", "Anerkannt hat / das KEIN Land."
-const HOOKW = ["Dieses", "*LAND", "will", "/", "niemand", "haben."];
+// Hook "Diese 2.060 km² / will NIEMAND." ("NIEMAND haben." is wider than 960 px; protected space), "Nur WÜSTE. / Kein Mensch / lebt dort." (unbewohnt), "Je nach / Karte gehört / ein DREIECK ..." + "... entweder zu / Ägypten oder / zum Sudan.",
+// "Also will / es KEINER.", "Würdest du / dir ein / LAND nehmen?", "Das schwächt / den Anspruch / aufs DREIECK." (as in the fact check: claiming Bir Tawil weakens the claim on the triangle),
+// "[2014] kommt / ein VATER / aus den USA.", "Damit seine / Tochter wird: / PRINZESSIN!" (the punchline is never split; one line, 156 px (165 px would be 980 px wide)), "Anerkannt hat / das KEIN Land."
+// "~" is a protected space (the number and its unit stay together)
+const HOOKW = ["Diese", "2.060~km²", "/", "will", "*NIEMAND."];
 const caps = [
   { id: "c01", words: HOOKW, still: true },
   { id: "c02", words: ["Es", "heißt", "/", "*BIR", "*TAWIL."] },
   { id: "c03", words: ["Zwischen", "Ägypten", "/", "und", "dem", "Sudan."] },
-  { id: "c04", words: ["Rund", "2.060", "/", "km²", "*WÜSTE."] },
+  { id: "c04", words: ["Nur", "*WÜSTE.", "/", "Kein", "Mensch", "/", "lebt", "dort."] },
   { id: "c05", words: ["Das", "Problem:", "/", "zwei", "*GRENZEN."] },
   { id: "c06", words: ["Je", "nach", "/", "Karte", "gehört", "/", "ein", "*DREIECK..."] },
   { id: "c07", words: ["...entweder", "zu", "/", "Ägypten", "oder", "/", "zum", "Sudan."] },
   { id: "c08", words: ["Beide", "wollen", "/", "das", "*DREIECK."] },
-  { id: "c09", words: ["Bir", "Tawil", "nehmen", "/", "*SCHWÄCHT", "/", "den", "Anspruch."] },
+  { id: "c09", words: ["Das", "schwächt", "/", "den", "Anspruch", "/", "aufs", "*DREIECK."] },
   { id: "c10", words: ["Also", "will", "/", "es", "*KEINER."], shake: true },
   { id: "c11", words: ["#2014", "kommt", "/", "ein", "*VATER", "/", "aus", "den", "USA."] },
   { id: "c12", words: ["Er", "pflanzt", "/", "eine", "*FAHNE."] },
-  { id: "c13", words: ["Damit", "seine", "/", "Tochter", "/", "!PRIN-|ZESSIN", "wird."], shake: true },
+  { id: "c13", words: ["Damit", "seine", "/", "Tochter", "wird:", "/", "!PRINZESSIN!"], shake: "y" },
   { id: "c14", words: ["Anerkannt", "hat", "/", "das", "*KEIN", "Land."] },
   { id: "c15", words: ["Würdest", "du", "/", "dir", "ein", "/", "*LAND", "nehmen?"], hard: true },
   { id: "c16", words: HOOKW, loop: true },
@@ -681,7 +691,7 @@ for (const c of caps) {
   const spans = c.words.map((w, i) => {
     const k = kind(w);
     if (k === "br") return `<br/>`;
-    const txt = NUMDOT((k ? core(w).slice(1) : core(w)).replace(/</g, "&lt;")).replace(/\|/g, "<br/>");
+    const txt = NUMDOT((k ? core(w).slice(1) : core(w)).replace(/</g, "&lt;"), 0.02).replace(/\|/g, "<br/>").replace(/~/g, "&nbsp;");
     if (k === "#") return `<span id="${c.id}-yr" class="yr">${txt}</span>`;
     const nx = c.words[i + 1] === "/" ? c.words[i + 2] : c.words[i + 1];
     const prev = c.words[i - 1];
@@ -704,7 +714,7 @@ for (const c of caps) {
       full = Math.max(full, c.s + 0.02 + KD);
       return;
     }
-    if (!glue(w)) wc++;
+    if (!glue(w)) wc += core(w).split("~").length;
     if (c.still) { // frame 0: the whole hook line is already readable
       if (k) capJs += `      tl.to("#${c.id}-w${i}", { keyframes: { scale: [1, 0.95, 1], y: [0, -8, 0] }, duration: 0.4, ease: "power1.inOut" }, 0.3);\n`;
       return;
@@ -717,7 +727,9 @@ for (const c of caps) {
     if (k) {
       capJs += `      tl.fromTo("#${c.id}-w${i}", { opacity: 0, scale: 0.7, rotation: -6 }, { opacity: 1, scale: 1, rotation: 0, duration: ${KD}, ease: "power3.out" }, ${at});\n`;
       capJs += `      tl.fromTo("#${c.id}-o${i}", { y: 22 }, { y: 0, duration: ${KD}, ease: "back.out(2.6)" }, ${at});\n`;
-      if (c.shake && !glue(w)) capJs += `      tl.to("#${c.id}-w${i}", { keyframes: { x: [0, -10, 10, -6, 4, 0], rotation: [0, -3, 3, -2, 0, 0] }, duration: 0.36, ease: "none" }, ${f2(at + 0.28)});\n`;
+      // the punchline fills the width: it only jumps (y), no sideways shake
+      if (c.shake === "y" && !glue(w)) capJs += `      tl.to("#${c.id}-w${i}", { keyframes: { y: [0, -14, 8, -4, 0] }, duration: 0.4, ease: "none" }, ${f2(at + 0.28)});\n`;
+      else if (c.shake && !glue(w)) capJs += `      tl.to("#${c.id}-w${i}", { keyframes: { x: [0, -10, 10, -6, 4, 0], rotation: [0, -3, 3, -2, 0, 0] }, duration: 0.36, ease: "none" }, ${f2(at + 0.28)});\n`;
       full = Math.max(full, at + KD);
     } else {
       capJs += `      tl.fromTo("#${c.id}-w${i}", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: ${PD}, ease: "power3.out" }, ${at});\n`;
@@ -734,7 +746,7 @@ for (const c of caps) {
   if (readable < need - 1e-6) throw new Error(c.id + " too short");
   if (c.still && full > 1.0) throw new Error("hook not readable by 1.0 s");
 }
-const PT = +(process.env.PT || 180); // punchline size: the largest type in the film
+const PT = +(process.env.PT || 156); // punchline size: the largest type in the film
 fs.writeFileSync(path.join(OUT, "compositions", "captions.html"), `<template>
   <style>
     ${FONTFACE}
@@ -746,7 +758,7 @@ fs.writeFileSync(path.join(OUT, "compositions", "captions.html"), `<template>
     .g { display: inline-block; }
     .pt .g { text-align: center; }
     .kw { font-family: 'Lilita One'; font-weight: 400; color: ${YEL}; font-size: 140px; line-height: 1.0; text-transform: uppercase; letter-spacing: 0.01em; }
-    .pt { font-family: 'Lilita One'; font-weight: 400; color: ${YEL}; font-size: ${PT}px; line-height: 1.0; letter-spacing: 0.02em; -webkit-text-stroke: 16px ${K}; text-shadow: 0 12px 0 #050814; }
+    .pt { font-family: 'Lilita One'; font-weight: 400; color: ${YEL}; font-size: ${PT}px; line-height: 1.0; letter-spacing: 0.01em; -webkit-text-stroke: 16px ${K}; text-shadow: 0 12px 0 #050814; }
     .yr { display: inline-block; margin: 0 11px; padding: 8px 30px 10px; border: 7px solid ${K}; border-radius: 24px; background: ${RED}; vertical-align: middle;
       font-family: 'Lilita One'; font-weight: 400; font-size: 120px; line-height: 1.0; letter-spacing: 0.02em; color: #fff;
       -webkit-text-stroke: 16px ${K}; paint-order: stroke fill; box-shadow: 0 12px 0 rgba(5,8,20,.55); }

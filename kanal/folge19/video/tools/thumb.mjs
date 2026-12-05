@@ -1,5 +1,5 @@
 // Upload thumbnail (Folge 19): the frame-0 motif (the desert patch with the question mark and the two arrows pointing away;
-// Klotz shocked bottom right), rendered from the real composition at t = 0, captions hidden, "GRATIS / LAND?!" in yellow with a
+// Klotz shocked bottom right), rendered from the real composition at t = 0, captions hidden, "KEINER / WILL’S?!" in yellow with a
 // thick outline (does not repeat the title). No negative letter spacing, fixed word gap.
 // Usage: PUPPETEER_CORE=<path> node tools/thumb.mjs <preview_url> <out_png>
 import { createRequire } from "module";
@@ -18,10 +18,10 @@ await p.evaluate(() => {
     #thumb-txt { position: absolute; left: 80px; top: 300px; width: 920px; text-align: center; z-index: 99; font-family: 'Lilita One'; color: #FFD23F;
       line-height: 1.0; letter-spacing: 0.02em; word-spacing: 0; -webkit-text-stroke: 36px #0A0F22; paint-order: stroke fill; text-shadow: 0 20px 0 #050814; }
     #thumb-txt span { display: inline-block; margin: 0 14px; }
-    #thumb-a { font-size: 200px; } #thumb-c { font-size: 230px; } #thumb-c, #thumb-a { -webkit-text-stroke: 36px #0A0F22; }`;
+    #thumb-a { font-size: 210px; } #thumb-c { font-size: 200px; } #thumb-c, #thumb-a { -webkit-text-stroke: 36px #0A0F22; }`;
   document.head.appendChild(st);
   const d = document.createElement("div"); d.id = "thumb-txt";
-  d.innerHTML = '<span id="thumb-a">GRATIS</span><br/><span id="thumb-c">LAND?!</span>';
+  d.innerHTML = '<span id="thumb-a">KEINER</span><br/><span id="thumb-c">WILL’S?!</span>';
   document.querySelector("#root").appendChild(d);
 });
 await p.evaluate(() => document.fonts.ready);
