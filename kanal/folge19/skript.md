@@ -6,19 +6,19 @@ Klotz-Gag (neu): Klotz will das Feld auch nicht – schiebt es mit beiden Hände
 
 | Zeit | Text im Bild (≤ 6 Wörter) | Bild |
 |---|---|---|
-| 0,0 | Dieses **LAND** will niemand haben. | Frame 1 = Thumbnail-Motiv: Wüstenfläche mit Umriss, darauf großes Fragezeichen, zwei Pfeile zeigen weg; Klotz unten rechts geschockt |
+| 0,0 | 2.060 km² will **NIEMAND** haben. | Frame 1 = Thumbnail-Motiv: Wüstenfläche mit Umriss, darauf großes Fragezeichen, zwei Pfeile zeigen weg; Klotz unten rechts geschockt |
 | 2,4 | Es heißt Bir Tawil. | Ortsschild „BIR TAWIL“ |
 | 4,2 | Zwischen Ägypten und dem Sudan. | Karte mit zwei Länder-Labels (Text) |
-| 6,4 | Rund 2.060 Quadratkilometer Wüste. | Fläche mit Zähler „≈ 2.060 km²“ |
+| 6,4 | Nur Wüste. Kein Mensch lebt dort. | Fläche mit Zähler „≈ 2.060 km²“ |
 | 8,8 | Das Problem: zwei Grenzen. | Linie „1899“ (gerade) und Linie „1902“ (gezackt) |
 | 11,0 | Je nach Karte gehört ein **DREIECK** … | großes Dreieck leuchtet, beide Pfeile zeigen hin |
 | 13,4 | entweder zu Ägypten oder zum Sudan. | Dreieck flackert sanft zwischen den Farben |
 | 15,6 | Beide wollen das **DREIECK**. | Tauziehen-Symbol am Dreieck |
-| 17,6 | Bir Tawil nehmen schwächt den Anspruch. | kleines Feld, Waage kippt |
+| 17,6 | Das schwächt den Anspruch aufs Dreieck. | kleines Feld, Waage kippt |
 | 19,8 | Also will es **KEINER**. | beide Pfeile zeigen vom Feld weg; Klotz schiebt das Feld weg |
 | 22,0 | 2014 kommt ein Vater aus den USA. | Symbol-Figur (Hut + Rucksack) läuft durch Wüste |
 | 24,4 | Er pflanzt eine Fahne. | Fantasie-Fahne wird gesteckt |
-| 26,4 | Damit seine Tochter **PRINZESSIN** wird. | Diadem funkelt, größte Schrift auf „PRINZESSIN“ |
+| 26,4 | Damit seine Tochter wird: **PRINZESSIN**! | Diadem funkelt, größte Schrift auf „PRINZESSIN“ |
 | 29,0 | Anerkannt hat das kein Land. | Stempel „NICHT ANERKANNT“ |
 | 31,2 | Würdest du dir ein Land nehmen? | Kommentar-Frage; Klotz setzt Diadem auf; Loop auf Frame 1 |
 
