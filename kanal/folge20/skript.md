@@ -6,8 +6,8 @@ Klotz-Gag (neu): Klotz trägt eine Mini-Toga und will auch in den Senat; am Ende
 
 | Zeit | Text im Bild (≤ 6 Wörter) | Bild |
 |---|---|---|
-| 0,0 | Ein **PFERD** in der Regierung?! | Frame 1 = Thumbnail-Motiv: Cartoon-Pferd mit Lorbeerkranz vor Säulen auf einem Senatsstuhl; Klotz unten rechts geschockt in Mini-Toga |
-| 2,4 | Antikes Rom, vor fast 2.000 Jahren. | Säulen, Kalender-Rolle |
+| 0,0 | [Badge: Vor fast 2.000 Jahren] Ein **PFERD** in der Regierung?! | Frame 1 = Thumbnail-Motiv: Cartoon-Pferd mit Lorbeerkranz vor Säulen auf einem Senatsstuhl; Klotz unten rechts geschockt in Mini-Toga |
+| 2,4 | Im antiken Rom. | Säulen, Kalender-Rolle |
 | 4,6 | Kaiser Caligula liebt sein Pferd. | Lorbeerkranz + Zepter-Symbol, Herz zum Pferd |
 | 6,6 | Name: Incitatus. | Namensschild „INCITATUS“ |
 | 8,4 | Angeblich: ein Stall aus **MARMOR**. | Marmor-Stall erscheint |

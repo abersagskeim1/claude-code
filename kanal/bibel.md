@@ -17,7 +17,7 @@ Grundlage: `analyse.md` (Vorbild @trymacs). Übernommen wird nur das Handwerk, k
 
 ## 2. Hook-Regeln (erste 2 Sekunden)
 1. **Frame 1 ist schon die Geschichte.** Kein Logo, kein „Hallo“, kein Intro (belegt: Sprache ab 0,0–0,6 s bei 3/4 Vorbild-Shorts).
-2. Der Hook enthält **eine konkrete Zahl oder Jahreszahl + einen Widerspruch**. Muster: „[Jahr]. [Wer] [tut etwas Absurdes]. Und [unerwartetes Ergebnis].“ Beispiel-Form: „1932 erklärte ein Land Vögeln den Krieg.“
+2. Der Hook enthält **eine konkrete Zahl oder Jahreszahl + einen Widerspruch**. Die Jahreszahl darf als rotes Datums-Badge über dem Hook-Text stehen (zählt nicht zu den 6 Wörtern). Muster: „[Jahr]. [Wer] [tut etwas Absurdes]. Und [unerwartetes Ergebnis].“ Beispiel-Form: „1932 erklärte ein Land Vögeln den Krieg.“
 3. Höchstens **6 Wörter pro Einblendung**, Schlüsselwort in Akzentfarbe und VERSALIEN.
 4. Das Maskottchen reagiert in den ersten 2 s mit übertriebener Mimik (ersetzt das Gesicht im Vorbild).
 5. Die Pointe wird im Hook **angedeutet, nicht verraten**.
@@ -46,7 +46,7 @@ Grundlage: `analyse.md` (Vorbild @trymacs). Übernommen wird nur das Handwerk, k
 - Emojis am Ende (Shorts-Muster beim Vorbild), eigene Signatur: zweites Emoji passt immer zum Thema.
 
 ## 6. Thumbnail-Stil (und erstes Frame)
-- Shorts zeigen im Feed vor allem Frame 1 → **Frame 1 = Thumbnail-Bild**.
+- Shorts zeigen im Feed vor allem Frame 1 → **Frame 1 = gleiches Motiv wie das Thumbnail** (Bild, Klotz, Komposition). Frame 1 trägt den Hook-Text (bis 6 Wörter, §2); die Grenze von 3 gelben Wörtern gilt für das Thumbnail-PNG.
 - 1 Motiv groß (Hauptobjekt der Geschichte, vergrößert), Klotz mit Schock-Gesicht unten rechts, max. 3 Wörter in Gelb mit dicker Kontur, die NICHT den Titel wiederholen (belegt beim Vorbild).
 - Zusätzlich ein 1080×1920-PNG als Upload-Thumbnail.
 
