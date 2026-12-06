@@ -29,20 +29,20 @@
     (function () {
       const tl = gsap.timeline({ paused: true });
       // visible from the cut frame on (no delayed fade-in), so no cut shows an empty picture
-      tl.fromTo("#rom-kb", { scale: 1 }, { scale: 1.03, duration: 2.8, ease: "none" }, 0);
+      tl.fromTo("#rom-kb", { scale: 1 }, { scale: 1.03, duration: 1.9, ease: "none" }, 0);
       tl.fromTo("#rom-tp", { scale: 0.9, rotation: 0 }, { scale: 1, rotation: 0, duration: 0.3, ease: "power3.out", immediateRender: true }, 0);
       tl.fromTo("#rom-tp", { y: 30 }, { y: 0, duration: 0.3, ease: "back.out(2.2)", immediateRender: true }, 0);
       // the calendar scroll is there from the cut (rolled up in the middle) and unrolls to both sides
       tl.fromTo("#rom-pa", { scaleX: 0.08 }, { scaleX: 1, duration: 0.6, ease: "power2.out", immediateRender: true }, 0.15);
       tl.fromTo("#rom-r0", { x: 290 }, { x: 0, duration: 0.6, ease: "power2.out", immediateRender: true }, 0.15);
       tl.fromTo("#rom-r1", { x: -290 }, { x: 0, duration: 0.6, ease: "power2.out", immediateRender: true }, 0.15);
-      tl.to("#rom-tp", { keyframes: { y: [0, -6, 0] }, duration: 1.15, ease: "sine.inOut", repeat: 1 }, 0.4);
+      tl.to("#rom-tp", { keyframes: { y: [0, -6, 0] }, duration: 1.4, ease: "sine.inOut", repeat: 0 }, 0.4);
       gsap.set("#rom-s0", { transformOrigin: "50% 50%" });
-      tl.to("#rom-s0", { keyframes: { scale: [1, 0.6, 1], rotation: [0, 45, 90] }, duration: 0.65, ease: "sine.inOut", repeat: 3 }, 0.1);
+      tl.to("#rom-s0", { keyframes: { scale: [1, 0.6, 1], rotation: [0, 45, 90] }, duration: 0.85, ease: "sine.inOut", repeat: 1 }, 0.1);
       gsap.set("#rom-s1", { transformOrigin: "50% 50%" });
-      tl.to("#rom-s1", { keyframes: { scale: [1, 0.6, 1], rotation: [0, 45, 90] }, duration: 0.867, ease: "sine.inOut", repeat: 2 }, 0.1);
+      tl.to("#rom-s1", { keyframes: { scale: [1, 0.6, 1], rotation: [0, 45, 90] }, duration: 0.85, ease: "sine.inOut", repeat: 1 }, 0.1);
       // exit: the old picture is gone exactly at the cut, the next one is there in the same frame
-      tl.to("#rom-out", { keyframes: { opacity: [1, 1, 0.5], scale: [1, 0.95, 0.88] }, duration: 0.1, ease: "none" }, 2.7);
+      tl.to("#rom-out", { keyframes: { opacity: [1, 1, 0.5], scale: [1, 0.95, 0.88] }, duration: 0.1, ease: "none" }, 1.8);
       window.__timelines["rom"] = tl;
     })();
   </script>

@@ -21,8 +21,9 @@
 | 17 | 13-Jähriger spielt Tetris kaputt | fertig (39,8 s), Prüfung bestanden (nur Thumbnail nachgebessert), Upload manuell durch Nutzer | 2026-12-03 |
 | 18 | Der Mann, der den Mond verkauft | fertig (38,4 s), Prüfung bestanden, Upload manuell durch Nutzer | 2026-12-04 |
 | 19 | Bir Tawil – das Land, das keiner will | fertig (37,8 s), Prüfung bestanden, Upload manuell durch Nutzer | 2026-12-05 |
+| 20 | Caligulas Pferd – Konsul? (Staffelfinale St. 2, Mythos-Check) | fertig (38,6 s), Prüfung bestanden, Upload manuell durch Nutzer | 2026-12-06 |
 
-Nächste Folge: **20** (Staffel 2, siehe serienplan.md) – Staffelfinale; danach Staffel 3 planen.
+Nächste Folge: **21** – Staffel 2 ist komplett. Nächster Lauf: Staffel 3 (10 neue Ideen nach Bibel, Mix Geschichte/Gaming/Mythos-Checks) in serienplan.md entwerfen, dann Folge 21 bauen.
 
 Offene KANN-Punkte Folge 2 (nicht behoben): 3 Frames nur Hintergrund+Klotz bei 38,07–38,13 s; Zeilenumbrüche „echt.“ / „Land.“ allein in der Zeile.
 

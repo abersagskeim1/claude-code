@@ -7,7 +7,7 @@
 // Klotz's bob ends at the loop exactly in the frame-0 pose, all props reset at the loop (the laurel wreath is gone again),
 // every new scene is visible in its first frame, number and unit stay together (protected space).
 // New in Folge 20: ancient Rome - smooth fluted columns, a temple front, a calendar scroll, a friendly cartoon horse (front view,
-// laurel wreath, one-eye wink), a senate chair (curule X-legs, purple cushion), the emperor only as a symbol (gold laurel + sceptre
+// laurel wreath as a flat ring around the forehead, one-eye wink), a senate chair (curule X-legs, purple cushion), the emperor only as a symbol (gold laurel + sceptre
 // on a cushion), a name plate INCITATUS, a marble stable with an arched door, an ivory manger with hay, a purple blanket and a gem
 // collar, a scroll that unrolls with a quill, senators only as togas without faces, a podium with three marble steps and the plate
 // KONSUL, a stamp FAKT-CHECK, two upright scrolls with name plates SUETON / CASSIUS DIO and a dashed plan, a certificate stamped NIE,
@@ -43,7 +43,7 @@ const GREEN = "#62C24E", LEAFD = "#3E8F2E", HORSEC = "#C27A3E", HORSEL = "#EDB98
 const TOGAW = "#F7F2E8", TOGAD = "#E3DACA", SKIN = "#F2C9A0";
 
 // ================= timing: one row per caption; cuts on whole tenths =================
-const CD = [["c01", 2.4], ["c02", 2.8], ["c03", 2.4], ["c04", 1.8], ["c05", 2.4], ["c06", 2.0], ["c07", 2.4], ["c08", 2.0], ["c09", 2.8],
+const CD = [["c01", 3.3], ["c02", 1.9], ["c03", 2.4], ["c04", 1.8], ["c05", 2.4], ["c06", 2.0], ["c07", 2.4], ["c08", 2.0], ["c09", 2.8],
   ["c10", 2.4], ["c11", 2.0], ["c12", 2.4], ["c13", 2.4], ["c14", 2.0], ["c15", 2.8], ["c16", 3.0], ["c17", 0.6]];
 const C = {};
 { let t = 0; for (const [id, d] of CD) { C[id] = [f2(t), f2(t + d)]; t += d; } }
@@ -80,34 +80,53 @@ const laurelG = (col = GREEN, dark = LEAFD) => {
   return `${branch}<g transform="translate(240 0) scale(-1 1)">${branch}</g><path d="${ell(120, 136, 16, 11)}" fill="${RED}" stroke="${K}" stroke-width="5"/>`;
 };
 const LAUREL = (col, dark) => SV(240, 150, laurelG(col, dark));
-// the wreath on a head (horse, Klotz): the same wreath, flattened (it wraps around the head instead of standing up)
-const LAUREL_FLAT = () => SV(240, 150, laurelG(), ' preserveAspectRatio="none"');
+// the wreath ON A HEAD (horse, Klotz), seen from the front (240 x 60): two flat branches meet at a berry in the middle of the forehead and run
+// out sideways almost level (sinking a little towards the temples), the leaves lie sideways along them - nothing points up.
+const LEAF2 = "M0 0 C7 -8 22 -8 30 0 C22 8 7 8 0 0 Z";
+const ringG = (col = GREEN, dark = LEAFD) => {
+  const P0 = [120, 28], P1 = [60, 28], P2 = [6, 44];
+  const B = (t) => [0, 1].map((k) => (1 - t) ** 2 * P0[k] + 2 * (1 - t) * t * P1[k] + t * t * P2[k]);
+  const D = (t) => [0, 1].map((k) => 2 * (1 - t) * (P1[k] - P0[k]) + 2 * t * (P2[k] - P1[k]));
+  let leaves = "";
+  [0.08, 0.22, 0.36, 0.5, 0.64, 0.78, 0.92].forEach((t, i) => {
+    const [x, y] = B(t), [dx, dy] = D(t), a = (Math.atan2(dy, dx) * 180) / Math.PI;
+    for (const s of [-1, 1]) leaves += `<path d="${LEAF2}" transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(a + s * 24)})" fill="${(i + (s > 0)) % 2 ? col : dark}" stroke="${K}" stroke-width="3.5" stroke-linejoin="round"/>`;
+  });
+  const [ex, ey] = B(1), [ddx, ddy] = D(1);
+  leaves += `<path d="${LEAF2}" transform="translate(${f1(ex)} ${f1(ey)}) rotate(${f1((Math.atan2(ddy, ddx) * 180) / Math.PI)})" fill="${col}" stroke="${K}" stroke-width="3.5" stroke-linejoin="round"/>`;
+  const br = `<path d="M${P0[0]} ${P0[1]} Q${P1[0]} ${P1[1]} ${P2[0]} ${P2[1]}" fill="none" stroke="${K}" stroke-width="8" stroke-linecap="round"/><path d="M${P0[0]} ${P0[1]} Q${P1[0]} ${P1[1]} ${P2[0]} ${P2[1]}" fill="none" stroke="${dark}" stroke-width="3.5" stroke-linecap="round"/>${leaves}`;
+  return `${br}<g transform="translate(240 0) scale(-1 1)">${br}</g><path d="${circ(120, 28, 9)}" fill="${RED}" stroke="${K}" stroke-width="4"/>`;
+};
+const RING = () => SV(240, 60, ringG());
+// the ring on the horse's head (horse coordinates): x 76-284, y 70-122 (scale 0.867): level across the forehead, its ends at the temples well below
+// the roots of the (tall) ears, above the eyes
+const RING_X = 76, RING_Y = 70, RING_S = 0.867;
 
 // ---------- the cartoon horse Incitatus (360 x 430, front view: neck, head, ears, forelock, blaze, muzzle; optional laurel, lids for a wink, grin) ----------
 const HORSE = (p, o = {}) => {
   const eye = (cx, cy, s) => `<path d="${ell(cx, cy, 24, 28)}" fill="#fff" stroke="${K}" stroke-width="6"/>
     <g clip-path="url(#${p}-hc${s})"><g id="${p}-hp${s}"><path d="${circ(cx + 3, cy + 6, 12)}" fill="#1A1A1A"/><path d="${circ(cx + 7, cy, 4.5)}" fill="#fff"/></g>
     ${o.wink ? `<path id="${p}-hl${s}" d="M${cx - 28} ${cy - 30} H${cx + 28} V${cy + 30} H${cx - 28} Z" fill="${HORSEC}"/>` : ""}</g>`;
-  return SV(360, 430, `<defs><clipPath id="${p}-hcL"><path d="${ell(138, 140, 24, 28)}"/></clipPath><clipPath id="${p}-hcR"><path d="${ell(222, 140, 24, 28)}"/></clipPath></defs>
+  return SV(360, 430, `<defs><clipPath id="${p}-hcL"><path d="${ell(138, 156, 24, 28)}"/></clipPath><clipPath id="${p}-hcR"><path d="${ell(222, 156, 24, 28)}"/></clipPath></defs>
   <path d="M122 232 C114 310 102 372 88 426 H272 C258 372 246 310 238 232 Z" fill="${HORSEC}" stroke="${K}" stroke-width="8" stroke-linejoin="round"/>
   <path d="M128 238 C108 300 100 360 94 420 C106 398 112 376 122 358 C118 384 116 404 116 422 L132 422 C134 360 142 300 154 246 Z" fill="${MANE}"/>
   <path d="M150 330 C170 340 190 340 210 330" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".3"/>
   <g id="${p}-hhd">
-    <path d="M114 96 C98 64 96 34 104 12 C126 26 144 50 152 78 Z" fill="${HORSEC}" stroke="${K}" stroke-width="7" stroke-linejoin="round"/><path d="M118 80 C110 62 108 46 111 32 C124 44 132 58 138 72 Z" fill="#F2A0A8"/>
-    <path d="M246 96 C262 64 264 34 256 12 C234 26 216 50 208 78 Z" fill="${HORSEC}" stroke="${K}" stroke-width="7" stroke-linejoin="round"/><path d="M242 80 C250 62 252 46 249 32 C236 44 228 58 222 72 Z" fill="#F2A0A8"/>
-    <path d="M106 98 C106 44 254 44 254 98 C258 150 246 198 240 236 L120 236 C114 198 102 150 106 98 Z" fill="${HORSEC}" stroke="${K}" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M116 64 C96 26 94 -8 102 -34 C126 -18 146 10 154 42 Z" fill="${HORSEC}" stroke="${K}" stroke-width="7" stroke-linejoin="round"/><path d="M122 46 C110 24 106 2 109 -18 C126 -6 136 12 142 30 Z" fill="#F2A0A8"/>
+    <path d="M244 64 C264 26 266 -8 258 -34 C234 -18 214 10 206 42 Z" fill="${HORSEC}" stroke="${K}" stroke-width="7" stroke-linejoin="round"/><path d="M238 46 C250 24 254 2 251 -18 C234 -6 224 12 218 30 Z" fill="#F2A0A8"/>
+    <path d="M106 98 C106 20 254 20 254 98 C258 150 246 198 240 236 L120 236 C114 198 102 150 106 98 Z" fill="${HORSEC}" stroke="${K}" stroke-width="8" stroke-linejoin="round"/>
     <path d="M170 74 C176 68 184 68 190 74 L196 206 C186 212 174 212 164 206 Z" fill="#fff" opacity=".92"/>
     <path d="${ell(180, 262, 76, 58)}" fill="${HORSEL}" stroke="${K}" stroke-width="8"/>
     <path d="${ell(152, 258, 9, 13)}" fill="#5A2E14"/><path d="${ell(208, 258, 9, 13)}" fill="#5A2E14"/>
     ${o.grin ? `<path d="M140 286 Q180 330 220 286 Q180 300 140 286 Z" fill="#3A0A0A" stroke="${K}" stroke-width="5" stroke-linejoin="round"/>` : `<path d="M146 292 Q180 314 214 292" fill="none" stroke="${K}" stroke-width="6" stroke-linecap="round"/>`}
-    <path d="${ell(118, 200, 14, 8)}" fill="#FF7E8E" opacity=".5"/><path d="${ell(242, 200, 14, 8)}" fill="#FF7E8E" opacity=".5"/>
-    ${eye(138, 140, "L")}${eye(222, 140, "R")}
-    <path d="M148 64 C152 32 208 32 212 64 C202 84 192 72 186 92 C178 72 160 86 148 64 Z" fill="${MANE}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>
-    ${o.laurel ? `<g id="${p}-hlr" transform="translate(66 30) scale(0.95 0.55)">${laurelG()}</g>` : ""}
+    <path d="${ell(116, 206, 14, 8)}" fill="#FF7E8E" opacity=".5"/><path d="${ell(244, 206, 14, 8)}" fill="#FF7E8E" opacity=".5"/>
+    ${eye(138, 156, "L")}${eye(222, 156, "R")}
+    <path d="M148 46 C152 14 208 14 212 46 C202 66 192 54 186 74 C178 54 160 68 148 46 Z" fill="${MANE}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>
+    ${o.laurel ? `<g id="${p}-hlr"><g transform="translate(${RING_X} ${RING_Y}) scale(${RING_S})">${ringG()}</g></g>` : ""}
   </g>`);
 };
 const horseSet = (p, o = {}) => `      gsap.set("#${p}-hhd", { svgOrigin: "180 236" });${o.wink ? `
-      gsap.set("#${p}-hlL", { svgOrigin: "138 110", scaleY: 0 }); gsap.set("#${p}-hlR", { svgOrigin: "222 110", scaleY: 0 });` : ""}`;
+      gsap.set("#${p}-hlL", { svgOrigin: "138 126", scaleY: 0 }); gsap.set("#${p}-hlR", { svgOrigin: "222 126", scaleY: 0 });` : ""}`;
 
 // ---------- Roman shapes ----------
 const flutes = (xs, y0, y1, col = "#D2CABD") => xs.map((x) => `<path d="M${x} ${y0} L${x + 1} ${y1}" stroke="${col}" stroke-width="6" stroke-linecap="round"/>`).join("");
@@ -574,7 +593,7 @@ ${plate("nie-ti", 200, 34, 324, 108, "KONSUL", 76, `background:${CREAM};`)}
         <div id="nie-lr">${LAUREL(GOLD, GOLDD)}</div><div id="nie-lr2">${LAUREL(GOLD, GOLDD)}</div>
         <div id="nie-ho">${HORSE("nie-h", { laurel: true })}</div>
         <div id="nie-se">${CHAIRSEAT}</div>
-${plate("nie-im", 120, 190, 480, 270, "NIE", 200, `background:rgba(255,59,59,.12);border-color:${RED};border-width:12px;`, RED)}
+${plate("nie-im", 120, 190, 480, 270, "NIE", 180, `background:rgba(255,59,59,.12);border-color:${RED};border-width:12px;`, RED)}
       </div>
       </div>`,
     `${horseSet("nie-h")}
@@ -739,15 +758,19 @@ ${TW.map((q, i) => `      tl.fromTo("#bg-t${i}", { opacity: ${f2(q.a)} }, { opac
 // "*" keyword (yellow Lilita, 140 px), "!" punchline (largest Lilita, PT px). "/" line break. "~" protected space (number and unit stay together).
 // Fixed word gap: every word has 11 px margins. No negative letter spacing anywhere.
 // Against orphans, over-wide lines (> 920 px) and > 6 words (each change keeps the meaning):
-// "Antikes Rom, vor / fast 2.000 Jahren." ("vor fast 2.000 Jahren." is 1040 px wide), "Name: Incitatus." (one line; "INCITATUS" as keyword is 1050 px),
+// Hook (review round 1): a date badge "Vor fast 2.000 Jahren" (red pill, 80 px Lilita, white digits with a 16 px outline; a dateline, not a caption
+// word, but its 4 words count for the reading time: hook 3.3 s) above "Ein PFERD in / der Regierung?!"; the second insert is "Im antiken ROM." (no
+// second date). Body text 89 px with +1.5 % letter spacing (about as wide as 92 px without, but the fills no longer touch).
+// "Konsul wurde / das Pferd NIE." (NIE 205 px, still the largest type: the stamp NIE is 180 px; 230 px would make the line 926 px). "Viele Historiker / glauben aber:" stays: without "aber" either
+// "glauben:" is alone in the last line or "Historiker glauben:" is wider than 920 px. "Name: Incitatus." (one line; "INCITATUS" as keyword is 1050 px),
 // "Angeblich: / ein Stall / aus MARMOR.", "Purpurdecken, / ein Halsband / mit JUWELEN." ("ein Edelstein-Halsband." is 1110 px; Juwelen = Edelsteine),
 // "KONSUL will er / das Pferd machen." (= "Er will es zum KONSUL machen."; "KONSUL machen." is 935 px), "FAKT-CHECK: / Aber stimmt das?" (FAKT-CHECK
 // is 840 px and cannot share the last line), "Viele Historiker / glauben aber:" ("Historiker glauben:" alone would leave "Viele" ... / one word),
 // "Wen machst du / zum CHEF?" (= "Wen würdest du zum Chef machen?"; "zum CHEF machen?" is 980 px).
-const HOOKW = ["Ein", "*PFERD", "in", "/", "der", "Regierung?!"];
+const HOOKW = ["#Vor fast 2.000 Jahren", "/", "Ein", "*PFERD", "in", "/", "der", "Regierung?!"];
 const caps = [
   { id: "c01", words: HOOKW, still: true },
-  { id: "c02", words: ["Antikes", "Rom,", "vor", "/", "fast", "2.000~Jahren."] },
+  { id: "c02", words: ["Im", "antiken", "*ROM."] },
   { id: "c03", words: ["Kaiser", "Caligula", "/", "liebt", "sein", "*PFERD."] },
   { id: "c04", words: ["Name:", "Incitatus."] },
   { id: "c05", words: ["Angeblich:", "/", "ein", "Stall", "/", "aus", "*MARMOR."] },
@@ -758,7 +781,7 @@ const caps = [
   { id: "c10", words: ["Zum", "höchsten", "/", "Amt", "im", "*STAAT."] },
   { id: "c11", words: ["*FAKT-CHECK:", "/", "Aber", "stimmt", "das?"] },
   { id: "c12", words: ["Die", "Quellen", "/", "schreiben:", "/", "nur", "*GEPLANT."] },
-  { id: "c13", words: ["Konsul", "wurde", "das", "/", "Pferd", "!NIE."], shake: "y" },
+  { id: "c13", words: ["Konsul", "wurde", "/", "das", "Pferd", "!NIE."], shake: "y" },
   { id: "c14", words: ["Viele", "Historiker", "/", "glauben", "aber:"] },
   { id: "c15", words: ["Das", "war", "*SPOTT", "/", "über", "den", "Senat."] },
   { id: "c16", words: ["Wen", "machst", "du", "/", "zum", "*CHEF?"], hard: true },
@@ -770,21 +793,27 @@ const report = [];
 for (const c of caps) {
   const d = f2(c.e - c.s);
   const track = caps.indexOf(c) % 2;
-  const kind = (w) => (w === "/" ? "br" : "*!".includes(w[0]) && w.length > 1 ? w[0] : "");
+  const kind = (w) => (w === "/" ? "br" : "*!#".includes(w[0]) && w.length > 1 ? w[0] : "");
   const spans = c.words.map((w, i) => {
     const k = kind(w);
     if (k === "br") return `<br/>`;
     const txt = NUMDOT((k ? w.slice(1) : w).replace(/</g, "&lt;"), 0.02).replace(/~/g, "&nbsp;");
+    if (k === "#") return `<span id="${c.id}-yr" class="yr">${txt}</span>`;
     const cls = { "*": "w kw", "!": "w pt", "": "w" }[k];
     return `<span id="${c.id}-o${i}" class="${cls}"><span id="${c.id}-w${i}" class="g">${txt}</span></span>`;
   });
   const inner = spans.join(" ").replace(/ <br\/> /g, "<br/>");
   capHtml += `      <div id="${c.id}" class="cap clip" data-start="${c.s}" data-duration="${d}" data-track-index="${track}" data-layout-allow-overlap>${inner}</div>\n`;
   capJs += `      // ${c.id}\n`;
-  let full = c.s, n = 0, wc = 0;
+  let full = c.s, n = 0, wc = 0, bw = 0;
   c.words.forEach((w, i) => {
     const k = kind(w);
     if (k === "br") return;
+    if (k === "#") { // the date badge: a dateline (not a caption word, so not in the 6-word limit), but its words count for the reading time
+      bw += w.slice(1).split(/[ ~]/).length;
+      if (!c.still && !c.loop) { capJs += `      tl.fromTo("#${c.id}-yr", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: ${KD}, ease: "power3.out" }, ${f2(c.s + 0.02)});\n`; full = Math.max(full, c.s + 0.02 + KD); }
+      return;
+    }
     wc += w.split("~").length;
     if (c.still) { // frame 0: the whole hook line is already readable
       if (k) capJs += `      tl.to("#${c.id}-w${i}", { keyframes: { scale: [1, 0.95, 1], y: [0, -8, 0] }, duration: 0.4, ease: "power1.inOut" }, 0.3);\n`;
@@ -809,22 +838,25 @@ for (const c of caps) {
   if (wc > 6) throw new Error(c.id + " has more than 6 words");
   if (c.loop) { report.push(`${c.id} loop copy of c01, complete @${full.toFixed(2)} (end ${c.e})`); if (full > DUR - 0.1) throw new Error("loop caption not complete before the end"); continue; }
   const ex = c.hard ? c.e : f2(c.e - EXIT - 0.01);
-  if (!c.hard) capJs += `      tl.to("#${c.id} .g", { opacity: 0, scale: 0.85, duration: ${EXIT}, ease: "power2.in" }, ${ex});\n`;
-  const readable = f2(ex - full), need = Math.max(1.1, 0.35 * wc);
-  report.push(`${c.id} ${wc}w ${c.s}-${c.e} full@${full.toFixed(2)} readable ${readable}s need ${need.toFixed(2)}s ${readable >= need - 1e-6 ? "ok" : "TOO SHORT"}`);
+  if (!c.hard) capJs += `      tl.to("#${c.id} .g, #${c.id} .yr", { opacity: 0, scale: 0.85, duration: ${EXIT}, ease: "power2.in" }, ${ex});\n`;
+  const readable = f2(ex - full), need = Math.max(1.1, 0.35 * (wc + bw));
+  report.push(`${c.id} ${wc}w${bw ? "+" + bw + " badge" : ""} ${c.s}-${c.e} full@${full.toFixed(2)} readable ${readable}s need ${need.toFixed(2)}s ${readable >= need - 1e-6 ? "ok" : "TOO SHORT"}`);
   if (readable < need - 1e-6) throw new Error(c.id + " too short");
   if (c.still && full > 1.0) throw new Error("hook not readable by 1.0 s");
 }
-const PT = +(process.env.PT || 250); // punchline size: the largest type in the film
+const PT = +(process.env.PT || 205); // punchline size: the largest type in the film
 fs.writeFileSync(path.join(OUT, "compositions", "captions.html"), `<template>
   <style>
     ${FONTFACE}
     #root { position: absolute; inset: 0; }
     .cap { position: absolute; left: 60px; top: 300px; width: 960px; text-align: center; font-family: 'Inter', sans-serif; font-weight: 900;
-      font-size: 92px; line-height: 1.12; color: #fff; letter-spacing: 0; word-spacing: 0; }
+      font-size: 89px; line-height: 1.12; color: #fff; letter-spacing: 0.015em; word-spacing: 0; }
     .w { display: inline-block; margin: 0 11px; -webkit-text-stroke: 16px ${K}; paint-order: stroke fill; text-shadow: 0 9px 0 #050814; }
     .g { display: inline-block; }
     .kw { font-family: 'Lilita One'; font-weight: 400; color: ${YEL}; font-size: 140px; line-height: 1.0; text-transform: uppercase; letter-spacing: 0.01em; }
+    .yr { display: inline-block; margin: 0 0 22px; padding: 12px 30px 14px; border: 7px solid ${K}; border-radius: 24px; background: ${RED}; vertical-align: middle;
+      font-family: 'Lilita One'; font-weight: 400; font-size: 80px; line-height: 1.0; letter-spacing: 0.02em; word-spacing: 0; color: #fff;
+      -webkit-text-stroke: 16px ${K}; paint-order: stroke fill; box-shadow: 0 10px 0 rgba(5,8,20,.55); }
     .pt { font-family: 'Lilita One'; font-weight: 400; color: ${YEL}; font-size: ${PT}px; line-height: 1.0; letter-spacing: 0.01em; -webkit-text-stroke: 16px ${K}; text-shadow: 0 12px 0 #050814; }
   </style>
   <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
@@ -929,9 +961,9 @@ const moods = [
   [C.c13[0], "jawdrop"], [C.c14[0], "curious"], [C.c15[0], "happy"], [C.c16[0], "eager"], [f2(LOR_ON + 0.05), "proud"], [LOOPK, "shock"],
 ];
 // the laurel's start offset (its place on the horse's head in the frage scene) relative to its place on Klotz's head
-const LOR_W = f1(228 * HOSPOS[2]), LOR_H = f1(82.5 * HOSPOS[2]), LOR_L = f1(830 - LOR_W / 2), LOR_TOP = 1469;
+const LOR_W = f1(240 * RING_S * HOSPOS[2]), LOR_H = f1(60 * RING_S * HOSPOS[2]), LOR_L = f1(830 - LOR_W / 2), LOR_TOP = 1498;
 const [hl, ht, hs] = HOSPOS;
-const LOR_DX = f1(hl + 66 * hs - LOR_L), LOR_DY = f1(ht + 30 * hs - LOR_TOP);
+const LOR_DX = f1(hl + RING_X * hs - LOR_L), LOR_DY = f1(ht + RING_Y * hs - LOR_TOP);
 export const KLOTZ_INFO = { RAISE_T, LOR_T, LOR_ON, LOOPK, EXEMPT: { "k-lor": [LOR_T, LOOPK] } };
 
 const p0 = M.shock;
@@ -992,7 +1024,7 @@ fs.writeFileSync(path.join(OUT, "compositions", "klotz.html"), `<template>
     #k-lor { left: 0; top: 0; width: ${LOR_W}px; height: ${LOR_H}px; transform-origin: 50% 50%; ${STK} }
     #k-lor-s { position: absolute; inset: 0; }
     #k-lsp0 { position: absolute; left: -30px; top: -20px; width: 44px; height: 44px; }
-    #k-lsp1 { position: absolute; left: ${f1(LOR_W - 20)}px; top: 10px; width: 36px; height: 36px; }
+    #k-lsp1 { position: absolute; left: ${f1(LOR_W - 20)}px; top: -10px; width: 36px; height: 36px; }
   </style>
   <div id="root" data-composition-id="klotz" data-width="1080" data-height="1920" data-layout-allow-overflow>
     <div id="k-shadow"></div>
@@ -1001,7 +1033,7 @@ fs.writeFileSync(path.join(OUT, "compositions", "klotz.html"), `<template>
 ${klotzSvg}
       </div>
       <div id="k-lpos" style="position:absolute;left:${f1(LOR_L - 700)}px;top:${f1(LOR_TOP - 1480)}px;width:${LOR_W}px;height:${LOR_H}px;">
-        <div id="k-lor" class="k-prop"><div id="k-lor-s">${LAUREL_FLAT()}</div><div id="k-lsp0">${TSPARK}</div><div id="k-lsp1">${TSPARK}</div></div>
+        <div id="k-lor" class="k-prop"><div id="k-lor-s">${RING()}</div><div id="k-lsp0">${TSPARK}</div><div id="k-lsp1">${TSPARK}</div></div>
       </div>
     </div></div></div>
   </div>
