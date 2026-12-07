@@ -40,3 +40,22 @@ Entworfen am 27.11.2026 nach Bibel und Erfahrungen aus Staffel 1 (Mix Geschichte
 | 20 | **Caligulas Pferd als Konsul?** (Mythos-Check) | „Ein PFERD in der Regierung?!“ | Plan oder Witz? Quellen unklar → Legende kennzeichnen | Antike + Mythos |
 
 Änderung 29.11.2026: Lotito („Mann, der ein Flugzeug aß“) gestrichen – Kern nicht belegt (Snopes: „or so he claimed“), Hintergrund Essstörung (Pica) → nicht humorvoll erzählbar, Nachahmungsgefahr. Hund-Bürgermeister auf #13 vorgezogen, #16 neu: gesprengter Wal.
+
+---
+
+# Serienplan: „WIRKLICH PASSIERT?!“ (Staffel 3)
+
+Entworfen am 07.12.2026 nach Bibel und Lehren aus Staffel 1–2 (Mythos-Checks und harmlose, gut belegte Geschichten liefen in der Prüfung am saubersten; keine Themen mit Opfern, Krankheit oder Nachahmungsgefahr). Alle Zahlen werden erst im Skript geprüft.
+
+| # | Geschichte | Hook-Idee (≤ 2 s) | Pointe / Wendung | Warum stark |
+|---|---|---|---|---|
+| 21 | **Dagen H** – Schweden wechselt die Straßenseite (1967) | „1967: Ein ganzes LAND fährt rüber.“ | Über 80 % waren dagegen – und die Unfälle sanken (erst mal). | Absurd, visuell, harmlos |
+| 22 | **Die Spaghetti-Ernte** (BBC-Aprilscherz 1957) | „Spaghetti wachsen auf BÄUMEN?!“ | Viele Zuschauer fragten, wie man sie selbst anbaut. | Lustig, Fake-im-Fakt |
+| 23 | **Der Creeper war ein Fehler** (Minecraft) | „Dieses MONSTER war ein Versehen.“ | Eigentlich sollte es ein Schwein werden. (Quelle prüfen!) | Gaming, Wiedererkennung |
+| 24 | **Der große Mond-Schwindel** (1835) | „1835: Leben auf dem MOND entdeckt?!“ | Eine Zeitung hat alles erfunden. | Mythos-Check, Medien |
+| 25 | **Die erste Webcam filmte Kaffee** (Cambridge) | „Die erste WEBCAM filmte … Kaffee.“ | Damit niemand umsonst zur leeren Kanne läuft. | Internet-Geschichte |
+| 26 | **Nintendo verkaufte erst Spielkarten** (1889) | „Nintendo ist älter als das AUTO?!“ (prüfen) | Anfangs Spielkarten. | Gaming-Herkunft |
+| 27 | **War Napoleon wirklich klein?** (Mythos-Check) | „Napoleon war KLEIN?!“ | Durchschnittsgröße – Mythos durch Maßeinheiten/Propaganda. | Mythos-Check |
+| 28 | **Tulpenmanie** (Mythos-Check) | „Eine TULPE für ein Haus?!“ | Vieles davon übertrieben. | Geld-Anker + Mythos |
+| 29 | **Pac-Man und die Pizza** (Mythos-Check) | „Pac-Man ist eine PIZZA?!“ | Teilweise – sagt der Erfinder. | Gaming-Ikone |
+| 30 | **Krake Paul tippt die WM** (2010) | „Ein KRAKE tippt die WM.“ | 8 von 8 Spielen richtig. (prüfen) | Deutscher Bezug, Finale |
