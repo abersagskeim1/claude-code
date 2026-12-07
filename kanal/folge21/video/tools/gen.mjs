@@ -12,10 +12,10 @@
 // falling ballots, a bar chart (> 80 % NEIN), a pile of ballots and a swinging stamp TROTZDEM, an alarm clock at ten to five with a
 // moon, traffic lights that turn red and cars that brake, the lane change, a glowing H sign, a plate HÖGERTRAFIK, a crossing with
 // question marks, an accident bar that sinks and slowly rises again (hourglass), a fork in the road with two direction signs.
-// Klotz gag: Klotz sits in a toy car (front view, he drives towards the viewer). Until the switch he is in the lane on the screen right
-// (left-hand traffic for a car coming towards us); after the switch he stays there by mistake, honks confused, and at "Und das Chaos?"
-// he hops over to the screen-left lane (right-hand traffic). At the loop he is back in the frame-0 lane and pose.
-// Scene graphics stay in x 110-970 and above y 1425 (Klotz box with car and horn: x 560-990 resp. 410-840 after the hop, y 1470-1840).
+// Klotz gag: Klotz sits in a toy car seen from behind (it drives away from us like the cars seen from above, so left = left in the picture)
+// and has turned round to us. Until the switch he drives in the left lane; after the switch he stays there by mistake, honks confused, and
+// at "Und das Chaos?" he hops over to the right lane (>= 40 px from the centre line). At the loop he is back in the frame-0 lane and pose.
+// Scene graphics stay in x 110-970 and above y 1425 (Klotz box with car and horn: x 268-628 resp. 604-964 after the hop, y 1470-1840).
 import fs from "node:fs";
 import path from "node:path";
 
@@ -455,31 +455,28 @@ ${loopKF("#stopp-l0-r", "{ opacity: [1, 0.7, 1] }", 0.5, f2(d - 0.6), 0.5)}
 ${loopKF("#stopp-l1-r", "{ opacity: [1, 0.7, 1] }", 0.5, f2(d - 0.6), 0.5)}`));
 }
 
-// ================= WECHSEL: the cars change sides - up-cars move from the left to the right lane, the oncoming car from right to left (c10) =================
+// ================= WECHSEL: the cars change sides - they move from the left to the right lane, one big yellow arrow left -> right (c10) =================
 {
   const p = "wechsel";
   const [s, d] = S(p);
-  const CS = [["wechsel-c0", 112, 470, YEL, 0, 1], ["wechsel-c1", 112, 170, SEA, 0, 1], ["wechsel-c2", 352, 330, PINK, 180, -1]];
+  const CS = [["wechsel-c0", 112, 470, YEL, 0, 1], ["wechsel-c1", 112, 170, SEA, 0, 1]];
+  const ARH = SV(440, 160, `<path d="M36 80 H300" fill="none" stroke="${K}" stroke-width="64" stroke-linecap="round"/><path d="M36 80 H300" fill="none" stroke="${YEL}" stroke-width="42" stroke-linecap="round"/><path d="M286 14 L420 80 L286 146 Q306 80 286 14 Z" fill="${YEL}" stroke="${K}" stroke-width="10" stroke-linejoin="round"/>`);
   scenes.push(scene(p, "Autos wechseln die Spur", s, d,
     `#wechsel-rd{${abs(...RD)}}
      #wechsel-cp{${abs(RD[0] + 8, RD[1] + 8, RD[2] - 16, RD[3] - 16)}overflow:hidden;border-radius:28px;}
-     #wechsel-a0{${abs(120, 1060, 180, 180)}transform-origin:50% 50%;}
-     #wechsel-a1{${abs(780, 860, 180, 180)}transform-origin:50% 50%;}`,
+     #wechsel-a0{${abs(320, 1020, 440, 160)}transform-origin:0% 50%;}`,
     `      <div id="wechsel-rd" class="wechsel-stk">${ROAD(RD[2], RD[3])}</div>
       <div id="wechsel-cp">
 ${CS.map(([id, x, y, c]) => carDiv(id, x, y, c)).join("\n")}
       </div>
-      <div id="wechsel-a0">${ARROWC()}</div>
-      <div id="wechsel-a1"><div style="position:absolute;inset:0;transform:rotate(180deg);">${ARROWC(MINT)}</div></div>
+      <div id="wechsel-a0">${ARH}</div>
 ${SPARKS(p, [[200, 900], [880, 1300]], 50)}`,
     `${pop("#wechsel-rd", 0, 0.92, 0.25)}
 ${popWhole("#wechsel-a0", 0.1)}
-${popWhole("#wechsel-a1", 0.2)}
 ${CS.map(([id, , , , r, dir], i) => `      gsap.set("#${id}", { rotation: ${r} });
       tl.to("#${id}", { keyframes: { x: [0, ${dir * 120}, ${dir * 240}], rotation: [${r}, ${r + dir * 24}, ${r}] }, duration: 0.9, ease: "sine.inOut" }, ${f2(0.2 + i * 0.12)});
       tl.fromTo("#${id}", { y: 0 }, { y: ${r ? 160 : -160}, duration: ${d}, ease: "none", immediateRender: true }, 0);`).join("\n")}
-${loopKF("#wechsel-a0", "{ scale: [1, 1.08, 1] }", 0.4, f2(d - 0.5), 0.6)}
-${loopKF("#wechsel-a1", "{ scale: [1, 1.08, 1] }", 0.4, f2(d - 0.5), 0.6)}
+${loopKF("#wechsel-a0", "{ x: [0, 16, 0] }", 0.4, f2(d - 0.5), 0.5)}
 ${twinkle(p, 2, 0.1, f2(d - 0.2))}`));
 }
 
@@ -516,7 +513,7 @@ ${twinkle(p, 4, 0.1, f2(d - 0.2))}`));
      #hoeger-cp{${abs(428, 1018, 284, 380)}overflow:hidden;border-radius:28px;}
      #hoeger-la{${abs(178, 220, 80, 150)}}
      #hoeger-sg{${abs(160, 1040, 190, 190)}transform-origin:50% 100%;}
-     #hoeger-sp{${abs(240, 1220, 30, 200)}${POLECSS}}
+     #hoeger-sp{${abs(240, 1220, 30, 186)}${POLECSS}}
      #hoeger-pl{transform-origin:50% 50%;}`,
     `${plate("hoeger-pl", 170, 806, 740, 156, "HÖGERTRAFIK", 100, `background:${BLUE};`, "#fff", `<div id="hoeger-in" style="position:absolute;left:10px;top:10px;right:10px;bottom:10px;border:6px solid #fff;border-radius:10px;"></div>`)}
       <div id="hoeger-rd" class="hoeger-stk">${ROAD(300, 396, { tintR: true })}</div>
@@ -697,9 +694,9 @@ ${ST.map((q, i) => `      <path id="bg-t${i}" d="${circ(q.x, q.y, q.r)}" fill="#
     <svg id="bg-gr" width="1080" height="1920" viewBox="0 0 1080 1920">
       <path d="M0 1590 H1080 V1920 H0 Z" fill="#2B3152"/>
       <path d="M0 1590 H1080" stroke="#7F88B8" stroke-width="6"/>
-      <path d="M470 1600 C440 1720 410 1820 390 1920 M1070 1600 C1072 1720 1074 1820 1076 1920" fill="none" stroke="#C9CEE8" stroke-width="8" stroke-linecap="round" opacity=".7"/>
-      <path d="M770 1606 C768 1720 764 1820 760 1920" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-dasharray="40 36" opacity=".8"/>
-      <path d="M40 1700 C160 1690 260 1720 360 1706" fill="none" stroke="#3C4472" stroke-width="7" stroke-linecap="round"/>
+      <path d="M352 1600 C340 1720 328 1820 318 1920 M984 1600 C988 1720 992 1820 996 1920" fill="none" stroke="#C9CEE8" stroke-width="8" stroke-linecap="round" opacity=".7"/>
+      <path d="M660 1606 C660 1720 660 1820 660 1920" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-dasharray="40 36" opacity=".85"/>
+      <path d="M30 1700 C120 1690 200 1716 280 1706" fill="none" stroke="#3C4472" stroke-width="7" stroke-linecap="round"/>
     </svg>
   </div>
   <script>
@@ -872,23 +869,31 @@ const klotzSvg = `<svg viewBox="0 0 300 330" width="100%" height="100%" overflow
   <g id="k-grin"><path d="M98 212 Q150 278 202 212 Q150 226 98 212 Z" fill="#3A0A0A" stroke="#2A0505" stroke-width="4" stroke-linejoin="round"/><path d="M128 246 Q150 256 172 246 Q150 238 128 246 Z" fill="#FF5A6E"/></g>
   <g id="k-sweat"><path d="M262 92 Q276 112 270 124 Q262 132 254 124 Q248 112 262 92 Z" fill="#9FD3FF" stroke="#2A4A7A" stroke-width="4"/></g>
 </svg>`;
-// the toy car, front view (290 x 130): an open little car with a round bonnet, two headlights, a smiling grille, bumper, wheels, and a bulb horn
-const KCAR = `<svg viewBox="0 0 290 130" width="100%" height="100%" overflow="visible">
-  <path d="${rr(8, 74, 52, 56, 18)}" fill="${TYRE}" stroke="${K}" stroke-width="7"/><path d="${rr(230, 74, 52, 56, 18)}" fill="${TYRE}" stroke="${K}" stroke-width="7"/>
-  <path d="M10 44 C10 16 40 8 70 8 H220 C250 8 280 16 280 44 V92 C280 106 270 112 256 112 H34 C20 112 10 106 10 92 Z" fill="${SEA}" stroke="${K}" stroke-width="8" stroke-linejoin="round"/>
-  <path d="M44 22 H180" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".45"/>
-  <path d="${circ(58, 56, 24)}" fill="#FFF3B0" stroke="${K}" stroke-width="7"/><path d="${circ(232, 56, 24)}" fill="#FFF3B0" stroke="${K}" stroke-width="7"/>
-  <path d="M48 48 Q54 40 62 42 M222 48 Q228 40 236 42" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
-  <path d="M106 70 Q145 98 184 70" fill="none" stroke="${K}" stroke-width="9" stroke-linecap="round"/>
-  <path d="${rr(26, 100, 238, 24, 12)}" fill="${POLE}" stroke="${K}" stroke-width="7"/>
+// the toy car seen from BEHIND (250 x 130; it drives away from us like the cars seen from above, so left of the driver = left in the
+// picture): open little car, rear body with two red tail lights, a bumper, a little exhaust pipe, wheels. Klotz sits in it and has
+// turned round to us over his shoulder (his face stays visible).
+const KCAR = `<svg viewBox="0 0 250 130" width="100%" height="100%" overflow="visible">
+  <path d="${rr(4, 70, 46, 60, 16)}" fill="${TYRE}" stroke="${K}" stroke-width="7"/><path d="${rr(200, 70, 46, 60, 16)}" fill="${TYRE}" stroke="${K}" stroke-width="7"/>
+  <path d="M8 30 C8 14 24 8 44 8 H206 C226 8 242 14 242 30 V92 C242 106 232 112 218 112 H32 C18 112 8 106 8 92 Z" fill="${SEA}" stroke="${K}" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M30 22 H160" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".45"/>
+  <path d="${rr(22, 40, 48, 26, 12)}" fill="${RED}" stroke="${K}" stroke-width="6"/><path d="${rr(180, 40, 48, 26, 12)}" fill="${RED}" stroke="${K}" stroke-width="6"/>
+  <path d="M32 48 H50 M190 48 H208" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+  <path d="${rr(96, 44, 58, 26, 10)}" fill="#3F7FB8" stroke="${K}" stroke-width="5"/>
+  <path d="${rr(20, 96, 210, 22, 11)}" fill="${POLE}" stroke="${K}" stroke-width="7"/>
+  <path d="${rr(52, 112, 30, 16, 8)}" fill="#7A8098" stroke="${K}" stroke-width="5"/>
 </svg>`;
-const KHORN = `<svg viewBox="0 0 90 60" width="100%" height="100%" overflow="visible">
-  <path d="M40 30 L8 10 V50 Z" fill="${GOLD}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>
-  <g id="k-bulb"><path d="${circ(62, 30, 22)}" fill="${RED}" stroke="${K}" stroke-width="6"/><path d="M54 20 Q60 14 68 16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/></g>
+// the bulb horn: a red rubber ball, a short tube and a brass funnel that opens to the left (an oval mouth)
+const KHORN = `<svg viewBox="0 0 80 50" width="100%" height="100%" overflow="visible">
+  <path d="M34 22 H46 V30 H34 Z" fill="${GOLD}" stroke="${K}" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M36 21 C28 18 20 10 12 6 V46 C20 42 28 34 36 31 Z" fill="${GOLD}" stroke="${K}" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M12 6 C2 10 2 42 12 46 C17 42 17 10 12 6 Z" fill="#B07A10" stroke="${K}" stroke-width="5" stroke-linejoin="round"/>
+  <g id="k-bulb"><path d="M46 26 C46 10 76 8 76 26 C76 44 46 42 46 26 Z" fill="${RED}" stroke="${K}" stroke-width="5"/><path d="M54 16 Q60 12 67 14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".6"/></g>
 </svg>`;
-const KWAVES = `<svg viewBox="0 0 120 120" width="100%" height="100%" overflow="visible">
-  ${[0, 1, 2].map((i) => `<path id="k-hw${i}" d="M${96 - i * 30} ${30 - i * 14} Q${76 - i * 34} 60 ${96 - i * 30} ${90 + i * 14}" fill="none" stroke="${YEL}" stroke-width="11" stroke-linecap="round" opacity="0"/>`).join("")}
+const KWAVES = `<svg viewBox="0 0 100 100" width="100%" height="100%" overflow="visible">
+  ${[0, 1, 2].map((i) => `<path id="k-hw${i}" d="M${82 - i * 26} ${28 - i * 12} Q${64 - i * 30} 50 ${82 - i * 26} ${72 + i * 12}" fill="none" stroke="${YEL}" stroke-width="10" stroke-linecap="round" opacity="0"/>`).join("")}
 </svg>`;
+// exhaust puffs behind the car (towards us): they loop in whole periods over the whole film
+const KPUFF = `<svg viewBox="0 0 60 60" width="100%" height="100%" overflow="visible"><path d="${circ(30, 30, 22)}" fill="#C9CEE8" opacity=".7"/></svg>`;
 let kJs = "";
 const setMood = (m, t, dur) => {
   const p = { ...M[m] };
@@ -923,7 +928,7 @@ const setMoodNow = (m, t) => {
 const LOOPK = C.c17[0];
 const HONK1 = f2(C.c10[0] + 0.95), HONK2 = f2(C.c10[0] + 1.5), HONK3 = f2(C.c12[0] + 0.6); // he stays in the old lane by mistake and honks
 const HOP_T = f2(C.c13[0] + 0.3);             // "Und das Chaos?" - the hop over to the right-hand-traffic lane
-const LANE = -150;                            // the other lane of his own little road (screen left)
+const LANE = 336;                             // his right-hand lane (screen right; the car keeps >= 40 px from the centre line at x 660)
 const moods = [
   [C.c02[0], "curious"], [C.c03[0], "look"], [C.c04[0], "surprised"], [C.c05[0], "curious"], [C.c06[0], "surprised"], [C.c07[0], "nervous"],
   [C.c08[0], "look"], [C.c09[0], "surprised"], [C.c10[0], "happy"], [f2(HONK1 - 0.1), "confused"], [C.c11[0], "impressed"], [C.c12[0], "curious"],
@@ -951,6 +956,8 @@ kJs += `      gsap.set("#k-armL", { svgOrigin: "48 190" }); gsap.set("#k-armR", 
       gsap.set("#k-wrap", { x: 0, y: 0, rotation: 0, scale: 1 }); gsap.set("#k-sq", { scaleX: 1, scaleY: 1 });
       // idle bob (Klotz and car bump along): an even number of half-cycles over the whole film, so the last frame runs straight into frame 0 (y 0)
       tl.fromTo("#k-bob", { y: 0 }, { y: -8, duration: ${f2(DUR / 70)}, ease: "sine.inOut", yoyo: true, repeat: 69 }, 0);
+      // exhaust puffs drift towards us and fade (whole periods over the whole film: the last frame leads into frame 0)
+${[0, 1].map((i) => loopKF(`#k-puff${i}`, `{ opacity: [0, 0.9, 0], scale: [0.6, 1.1, 1.5], x: [0, ${i ? -14 : -6}, ${i ? -24 : -12}], y: [0, 4, 8] }`, 0, DUR, 0.7 + i * 0.15)).join("\n")}
       // hook: shocked jump in his seat, a sweat drop
       tl.to("#k-sq", { keyframes: { y: [0, -18, 0, -8, 0] }, duration: 0.6, ease: "none" }, 0.3);
       tl.to("#k-sweat", { opacity: 1, scale: 1, duration: 0.2, ease: "power3.out" }, 0.2);
@@ -970,9 +977,9 @@ ${honk(HONK2)}
 ${honk(HONK3)}
       tl.fromTo("#k-sweat", { opacity: 0, scale: 0, y: 0 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power3.out", immediateRender: false }, ${f2(HONK1 + 0.2)});
       tl.to("#k-sweat", { keyframes: { y: [0, 30], opacity: [1, 0] }, duration: 0.6, ease: "power1.in" }, ${f2(HONK1 + 1.0)});
-      // GAG 2 (${HOP_T}): "Und das Chaos?" - one hop over to the other lane (right-hand traffic for a car coming towards us), squash on landing
+      // GAG 2 (${HOP_T}): "Und das Chaos?" - one hop over to the right-hand lane (screen right: his car drives away from us), squash on landing
       tl.to("#k-wrap", { keyframes: { x: [0, ${LANE / 2}, ${LANE}], y: [0, -50, 0] }, duration: 0.5, ease: "none" }, ${HOP_T});
-      tl.to("#k-wrap", { keyframes: { rotation: [0, -8, 0] }, duration: 0.5, ease: "sine.inOut" }, ${HOP_T});
+      tl.to("#k-wrap", { keyframes: { rotation: [0, 8, 0] }, duration: 0.5, ease: "sine.inOut" }, ${HOP_T});
       tl.to("#k-sq", { keyframes: { scaleY: [1, 0.88, 1.05, 1], scaleX: [1, 1.06, 0.98, 1] }, duration: 0.3, ease: "none" }, ${f2(HOP_T + 0.5)});
       // loop (${LOOPK}): back in the frame-0 lane, frame-0 shock pose - all in this very frame
       tl.set("#k-wrap", { x: 0, y: 0, rotation: 0 }, ${LOOPK});
@@ -985,16 +992,18 @@ ${honk(HONK3)}
 fs.writeFileSync(path.join(OUT, "compositions", "klotz.html"), `<template>
   <style>
     #root { position: absolute; inset: 0; pointer-events: none; }
-    /* Klotz with his toy car, horn and honk waves: the wrap box holds all of them (x 560-990, y 1470-1840; Klotz himself at x 700-960 as always);
-       the lane change moves the whole wrap */
-    #k-wrap { position: absolute; left: 560px; top: 1470px; width: 430px; height: 370px; transform-origin: 280px 100%; }
-    #k-shadow { position: absolute; left: 150px; top: 345px; width: 260px; height: 30px; border-radius: 50%; background: rgba(0,0,0,.3); }
-    #k-bob { position: absolute; inset: 0; transform-origin: 280px 100%; }
-    #k-sq { position: absolute; left: 140px; top: 10px; width: 260px; height: 286px; transform-origin: 50% 100%; }
+    /* Klotz in his toy car (seen from behind), horn and honk waves: the wrap box holds all of them. Frame 0: left lane, wrap x 268-628
+       (Klotz 363-623, car 368-618); after the hop (+336) wrap 604-964 (Klotz 699-959, car 704-954). The centre line of his road is x 660. */
+    #k-wrap { position: absolute; left: 268px; top: 1470px; width: 360px; height: 370px; transform-origin: 225px 100%; }
+    #k-shadow { position: absolute; left: 100px; top: 345px; width: 250px; height: 30px; border-radius: 50%; background: rgba(0,0,0,.3); }
+    #k-bob { position: absolute; inset: 0; transform-origin: 225px 100%; }
+    #k-sq { position: absolute; left: 95px; top: 10px; width: 260px; height: 286px; transform-origin: 50% 100%; }
     #k-body { position: absolute; inset: 0; }
-    #k-car { position: absolute; left: 135px; top: 240px; width: 290px; height: 130px; }
-    #k-horn { position: absolute; left: 90px; top: 252px; width: 66px; height: 44px; }
-    #k-waves { position: absolute; left: 0px; top: 214px; width: 110px; height: 110px; }
+    #k-car { position: absolute; left: 100px; top: 240px; width: 250px; height: 130px; }
+    #k-horn { position: absolute; left: 66px; top: 214px; width: 64px; height: 40px; }
+    #k-waves { position: absolute; left: 0px; top: 184px; width: 80px; height: 80px; }
+    #k-puff0 { position: absolute; left: 112px; top: 326px; width: 30px; height: 30px; opacity: 0; }
+    #k-puff1 { position: absolute; left: 92px; top: 316px; width: 26px; height: 26px; opacity: 0; }
   </style>
   <div id="root" data-composition-id="klotz" data-width="1080" data-height="1920" data-layout-allow-overflow>
     <div id="k-wrap">
@@ -1006,6 +1015,7 @@ ${klotzSvg}
         <div id="k-car">${KCAR}</div>
         <div id="k-horn">${KHORN}</div>
         <div id="k-waves">${KWAVES}</div>
+        <div id="k-puff0">${KPUFF}</div><div id="k-puff1">${KPUFF}</div>
       </div>
     </div>
   </div>

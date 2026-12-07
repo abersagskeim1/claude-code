@@ -1,16 +1,18 @@
 <template>
   <style>
     #root { position: absolute; inset: 0; pointer-events: none; }
-    /* Klotz with his toy car, horn and honk waves: the wrap box holds all of them (x 560-990, y 1470-1840; Klotz himself at x 700-960 as always);
-       the lane change moves the whole wrap */
-    #k-wrap { position: absolute; left: 560px; top: 1470px; width: 430px; height: 370px; transform-origin: 280px 100%; }
-    #k-shadow { position: absolute; left: 150px; top: 345px; width: 260px; height: 30px; border-radius: 50%; background: rgba(0,0,0,.3); }
-    #k-bob { position: absolute; inset: 0; transform-origin: 280px 100%; }
-    #k-sq { position: absolute; left: 140px; top: 10px; width: 260px; height: 286px; transform-origin: 50% 100%; }
+    /* Klotz in his toy car (seen from behind), horn and honk waves: the wrap box holds all of them. Frame 0: left lane, wrap x 268-628
+       (Klotz 363-623, car 368-618); after the hop (+336) wrap 604-964 (Klotz 699-959, car 704-954). The centre line of his road is x 660. */
+    #k-wrap { position: absolute; left: 268px; top: 1470px; width: 360px; height: 370px; transform-origin: 225px 100%; }
+    #k-shadow { position: absolute; left: 100px; top: 345px; width: 250px; height: 30px; border-radius: 50%; background: rgba(0,0,0,.3); }
+    #k-bob { position: absolute; inset: 0; transform-origin: 225px 100%; }
+    #k-sq { position: absolute; left: 95px; top: 10px; width: 260px; height: 286px; transform-origin: 50% 100%; }
     #k-body { position: absolute; inset: 0; }
-    #k-car { position: absolute; left: 135px; top: 240px; width: 290px; height: 130px; }
-    #k-horn { position: absolute; left: 90px; top: 252px; width: 66px; height: 44px; }
-    #k-waves { position: absolute; left: 0px; top: 214px; width: 110px; height: 110px; }
+    #k-car { position: absolute; left: 100px; top: 240px; width: 250px; height: 130px; }
+    #k-horn { position: absolute; left: 66px; top: 214px; width: 64px; height: 40px; }
+    #k-waves { position: absolute; left: 0px; top: 184px; width: 80px; height: 80px; }
+    #k-puff0 { position: absolute; left: 112px; top: 326px; width: 30px; height: 30px; opacity: 0; }
+    #k-puff1 { position: absolute; left: 92px; top: 316px; width: 26px; height: 26px; opacity: 0; }
   </style>
   <div id="root" data-composition-id="klotz" data-width="1080" data-height="1920" data-layout-allow-overflow>
     <div id="k-wrap">
@@ -45,22 +47,26 @@
   <g id="k-sweat"><path d="M262 92 Q276 112 270 124 Q262 132 254 124 Q248 112 262 92 Z" fill="#9FD3FF" stroke="#2A4A7A" stroke-width="4"/></g>
 </svg>
         </div></div>
-        <div id="k-car"><svg viewBox="0 0 290 130" width="100%" height="100%" overflow="visible">
-  <path d="M26 74 H42 A18 18 0 0 1 60 92 V112 A18 18 0 0 1 42 130 H26 A18 18 0 0 1 8 112 V92 A18 18 0 0 1 26 74 Z" fill="#1E2233" stroke="#0A0F22" stroke-width="7"/><path d="M248 74 H264 A18 18 0 0 1 282 92 V112 A18 18 0 0 1 264 130 H248 A18 18 0 0 1 230 112 V92 A18 18 0 0 1 248 74 Z" fill="#1E2233" stroke="#0A0F22" stroke-width="7"/>
-  <path d="M10 44 C10 16 40 8 70 8 H220 C250 8 280 16 280 44 V92 C280 106 270 112 256 112 H34 C20 112 10 106 10 92 Z" fill="#5BB8E8" stroke="#0A0F22" stroke-width="8" stroke-linejoin="round"/>
-  <path d="M44 22 H180" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".45"/>
-  <path d="M34 56 A24 24 0 1 0 82 56 A24 24 0 1 0 34 56 Z" fill="#FFF3B0" stroke="#0A0F22" stroke-width="7"/><path d="M208 56 A24 24 0 1 0 256 56 A24 24 0 1 0 208 56 Z" fill="#FFF3B0" stroke="#0A0F22" stroke-width="7"/>
-  <path d="M48 48 Q54 40 62 42 M222 48 Q228 40 236 42" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
-  <path d="M106 70 Q145 98 184 70" fill="none" stroke="#0A0F22" stroke-width="9" stroke-linecap="round"/>
-  <path d="M38 100 H252 A12 12 0 0 1 264 112 V112 A12 12 0 0 1 252 124 H38 A12 12 0 0 1 26 112 V112 A12 12 0 0 1 38 100 Z" fill="#A7B0D3" stroke="#0A0F22" stroke-width="7"/>
+        <div id="k-car"><svg viewBox="0 0 250 130" width="100%" height="100%" overflow="visible">
+  <path d="M20 70 H34 A16 16 0 0 1 50 86 V114 A16 16 0 0 1 34 130 H20 A16 16 0 0 1 4 114 V86 A16 16 0 0 1 20 70 Z" fill="#1E2233" stroke="#0A0F22" stroke-width="7"/><path d="M216 70 H230 A16 16 0 0 1 246 86 V114 A16 16 0 0 1 230 130 H216 A16 16 0 0 1 200 114 V86 A16 16 0 0 1 216 70 Z" fill="#1E2233" stroke="#0A0F22" stroke-width="7"/>
+  <path d="M8 30 C8 14 24 8 44 8 H206 C226 8 242 14 242 30 V92 C242 106 232 112 218 112 H32 C18 112 8 106 8 92 Z" fill="#5BB8E8" stroke="#0A0F22" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M30 22 H160" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".45"/>
+  <path d="M34 40 H58 A12 12 0 0 1 70 52 V54 A12 12 0 0 1 58 66 H34 A12 12 0 0 1 22 54 V52 A12 12 0 0 1 34 40 Z" fill="#FF3B3B" stroke="#0A0F22" stroke-width="6"/><path d="M192 40 H216 A12 12 0 0 1 228 52 V54 A12 12 0 0 1 216 66 H192 A12 12 0 0 1 180 54 V52 A12 12 0 0 1 192 40 Z" fill="#FF3B3B" stroke="#0A0F22" stroke-width="6"/>
+  <path d="M32 48 H50 M190 48 H208" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+  <path d="M106 44 H144 A10 10 0 0 1 154 54 V60 A10 10 0 0 1 144 70 H106 A10 10 0 0 1 96 60 V54 A10 10 0 0 1 106 44 Z" fill="#3F7FB8" stroke="#0A0F22" stroke-width="5"/>
+  <path d="M31 96 H219 A11 11 0 0 1 230 107 V107 A11 11 0 0 1 219 118 H31 A11 11 0 0 1 20 107 V107 A11 11 0 0 1 31 96 Z" fill="#A7B0D3" stroke="#0A0F22" stroke-width="7"/>
+  <path d="M60 112 H74 A8 8 0 0 1 82 120 V120 A8 8 0 0 1 74 128 H60 A8 8 0 0 1 52 120 V120 A8 8 0 0 1 60 112 Z" fill="#7A8098" stroke="#0A0F22" stroke-width="5"/>
 </svg></div>
-        <div id="k-horn"><svg viewBox="0 0 90 60" width="100%" height="100%" overflow="visible">
-  <path d="M40 30 L8 10 V50 Z" fill="#FFC93C" stroke="#0A0F22" stroke-width="6" stroke-linejoin="round"/>
-  <g id="k-bulb"><path d="M40 30 A22 22 0 1 0 84 30 A22 22 0 1 0 40 30 Z" fill="#FF3B3B" stroke="#0A0F22" stroke-width="6"/><path d="M54 20 Q60 14 68 16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/></g>
+        <div id="k-horn"><svg viewBox="0 0 80 50" width="100%" height="100%" overflow="visible">
+  <path d="M34 22 H46 V30 H34 Z" fill="#FFC93C" stroke="#0A0F22" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M36 21 C28 18 20 10 12 6 V46 C20 42 28 34 36 31 Z" fill="#FFC93C" stroke="#0A0F22" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M12 6 C2 10 2 42 12 46 C17 42 17 10 12 6 Z" fill="#B07A10" stroke="#0A0F22" stroke-width="5" stroke-linejoin="round"/>
+  <g id="k-bulb"><path d="M46 26 C46 10 76 8 76 26 C76 44 46 42 46 26 Z" fill="#FF3B3B" stroke="#0A0F22" stroke-width="5"/><path d="M54 16 Q60 12 67 14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".6"/></g>
 </svg></div>
-        <div id="k-waves"><svg viewBox="0 0 120 120" width="100%" height="100%" overflow="visible">
-  <path id="k-hw0" d="M96 30 Q76 60 96 90" fill="none" stroke="#FFD23F" stroke-width="11" stroke-linecap="round" opacity="0"/><path id="k-hw1" d="M66 16 Q42 60 66 104" fill="none" stroke="#FFD23F" stroke-width="11" stroke-linecap="round" opacity="0"/><path id="k-hw2" d="M36 2 Q8 60 36 118" fill="none" stroke="#FFD23F" stroke-width="11" stroke-linecap="round" opacity="0"/>
+        <div id="k-waves"><svg viewBox="0 0 100 100" width="100%" height="100%" overflow="visible">
+  <path id="k-hw0" d="M82 28 Q64 50 82 72" fill="none" stroke="#FFD23F" stroke-width="10" stroke-linecap="round" opacity="0"/><path id="k-hw1" d="M56 16 Q34 50 56 84" fill="none" stroke="#FFD23F" stroke-width="10" stroke-linecap="round" opacity="0"/><path id="k-hw2" d="M30 4 Q4 50 30 96" fill="none" stroke="#FFD23F" stroke-width="10" stroke-linecap="round" opacity="0"/>
 </svg></div>
+        <div id="k-puff0"><svg viewBox="0 0 60 60" width="100%" height="100%" overflow="visible"><path d="M8 30 A22 22 0 1 0 52 30 A22 22 0 1 0 8 30 Z" fill="#C9CEE8" opacity=".7"/></svg></div><div id="k-puff1"><svg viewBox="0 0 60 60" width="100%" height="100%" overflow="visible"><path d="M8 30 A22 22 0 1 0 52 30 A22 22 0 1 0 8 30 Z" fill="#C9CEE8" opacity=".7"/></svg></div>
       </div>
     </div>
   </div>
@@ -86,6 +92,9 @@
       gsap.set("#k-wrap", { x: 0, y: 0, rotation: 0, scale: 1 }); gsap.set("#k-sq", { scaleX: 1, scaleY: 1 });
       // idle bob (Klotz and car bump along): an even number of half-cycles over the whole film, so the last frame runs straight into frame 0 (y 0)
       tl.fromTo("#k-bob", { y: 0 }, { y: -8, duration: 0.527, ease: "sine.inOut", yoyo: true, repeat: 69 }, 0);
+      // exhaust puffs drift towards us and fade (whole periods over the whole film: the last frame leads into frame 0)
+      tl.to("#k-puff0", { keyframes: { opacity: [0, 0.9, 0], scale: [0.6, 1.1, 1.5], x: [0, -6, -12], y: [0, 4, 8] }, duration: 0.696, ease: "sine.inOut", repeat: 52 }, 0);
+      tl.to("#k-puff1", { keyframes: { opacity: [0, 0.9, 0], scale: [0.6, 1.1, 1.5], x: [0, -14, -24], y: [0, 4, 8] }, duration: 0.858, ease: "sine.inOut", repeat: 42 }, 0);
       // hook: shocked jump in his seat, a sweat drop
       tl.to("#k-sq", { keyframes: { y: [0, -18, 0, -8, 0] }, duration: 0.6, ease: "none" }, 0.3);
       tl.to("#k-sweat", { opacity: 1, scale: 1, duration: 0.2, ease: "power3.out" }, 0.2);
@@ -316,9 +325,9 @@
       tl.to("#k-car", { keyframes: { y: [0, -6, 0] }, duration: 0.2, ease: "none" }, 25.5);
       tl.fromTo("#k-sweat", { opacity: 0, scale: 0, y: 0 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power3.out", immediateRender: false }, 21.45);
       tl.to("#k-sweat", { keyframes: { y: [0, 30], opacity: [1, 0] }, duration: 0.6, ease: "power1.in" }, 22.25);
-      // GAG 2 (27.6): "Und das Chaos?" - one hop over to the other lane (right-hand traffic for a car coming towards us), squash on landing
-      tl.to("#k-wrap", { keyframes: { x: [0, -75, -150], y: [0, -50, 0] }, duration: 0.5, ease: "none" }, 27.6);
-      tl.to("#k-wrap", { keyframes: { rotation: [0, -8, 0] }, duration: 0.5, ease: "sine.inOut" }, 27.6);
+      // GAG 2 (27.6): "Und das Chaos?" - one hop over to the right-hand lane (screen right: his car drives away from us), squash on landing
+      tl.to("#k-wrap", { keyframes: { x: [0, 168, 336], y: [0, -50, 0] }, duration: 0.5, ease: "none" }, 27.6);
+      tl.to("#k-wrap", { keyframes: { rotation: [0, 8, 0] }, duration: 0.5, ease: "sine.inOut" }, 27.6);
       tl.to("#k-sq", { keyframes: { scaleY: [1, 0.88, 1.05, 1], scaleX: [1, 1.06, 0.98, 1] }, duration: 0.3, ease: "none" }, 28.1);
       // loop (36.3): back in the frame-0 lane, frame-0 shock pose - all in this very frame
       tl.set("#k-wrap", { x: 0, y: 0, rotation: 0 }, 36.3);
