@@ -8,7 +8,7 @@ Klotz-Gag (neu): Klotz pflanzt eine einzelne Nudel in einen Blumentopf und gieß
 |---|---|---|
 | 0,0 | [Badge: 1957] Spaghetti wachsen auf **BÄUMEN**?! | Frame 1 = Thumbnail-Motiv: Retro-TV zeigt Baum mit hängenden Spaghetti, Erntekorb; Klotz unten rechts geschockt |
 | 2,6 | So zeigte es das Fernsehen. | TV schaltet sich ein, Rauschen weich |
-| 4,4 | Die BBC, in einer Nachrichtensendung. | Mikrofon + Label „BBC PANORAMA“ (nur Text) |
+| 4,4 | In einer BBC-Sendung. | Mikrofon + Label „BBC PANORAMA“ (nur Text) |
 | 6,6 | Eine Familie in der Schweiz … | Alpen-Hügel, Silhouetten mit Körben |
 | 8,6 | erntet Spaghetti von Bäumen. | Spaghetti werden von Ästen gezupft |
 | 10,6 | Dank mildem Winter: eine Rekordernte. | Sonne, Thermometer, Korb läuft über |

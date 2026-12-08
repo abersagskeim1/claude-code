@@ -7,12 +7,12 @@ Reihenfolge wie in YouTube Studio:
 
 ## Titel
 ```
-Das Fernsehen zeigte einen SPAGHETTI-Baum?! 🤯🍝 #Shorts
+SPAGHETTI-Bäume im Fernsehen?! 🤯🍝 #Shorts
 ```
 
 ## Beschreibung
 ```
-1957 zeigt die BBC, wie eine Familie in der Schweiz Spaghetti von Bäumen erntet – in einer ernsten Nachrichtensendung. Rund 8 Millionen schauen zu. Und dann klingeln die Telefone. 🍝📺
+1957 zeigt die BBC, wie eine Familie in der Schweiz Spaghetti von Bäumen erntet – in einer seriösen Sendung zum Zeitgeschehen. Rund 8 Millionen schauen zu. Und dann klingeln die Telefone. 🍝📺
 Wärst du drauf reingefallen? Schreib's in die Kommentare!
 
 WIRKLICH PASSIERT?! #22 – Staffel 3. Absurde Geschichten, die wirklich passiert sind.
