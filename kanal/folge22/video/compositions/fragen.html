@@ -51,7 +51,7 @@
       tl.to("#fragen-b1", { keyframes: { y: [0, -10, 0] }, duration: 0.55, ease: "sine.inOut", repeat: 2 }, 0.65);
       tl.to("#fragen-b2", { keyframes: { y: [0, -10, 0] }, duration: 0.675, ease: "sine.inOut", repeat: 1 }, 0.95);
       // exit: the old picture is gone exactly at the cut, the next one is there in the same frame
-      tl.to("#fragen-out", { keyframes: { opacity: [1, 1, 0.5], scale: [1, 0.95, 0.88] }, duration: 0.1, ease: "none" }, 2.3);
+      tl.to("#fragen-out", { keyframes: { scale: [1, 0.95, 0.88] }, duration: 0.1, ease: "none" }, 2.3);
       window.__timelines["fragen"] = tl;
     })();
   </script>

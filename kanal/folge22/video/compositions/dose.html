@@ -41,7 +41,7 @@
       gsap.set("#dose-s1", { transformOrigin: "50% 50%" });
       tl.to("#dose-s1", { keyframes: { scale: [1, 0.6, 1], rotation: [0, 45, 90] }, duration: 0.9, ease: "sine.inOut", repeat: 1 }, 0.1);
       // exit: the old picture is gone exactly at the cut, the next one is there in the same frame
-      tl.to("#dose-out", { keyframes: { opacity: [1, 1, 0.5], scale: [1, 0.95, 0.88] }, duration: 0.1, ease: "none" }, 1.9);
+      tl.to("#dose-out", { keyframes: { scale: [1, 0.95, 0.88] }, duration: 0.1, ease: "none" }, 1.9);
       window.__timelines["dose"] = tl;
     })();
   </script>

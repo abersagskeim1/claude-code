@@ -47,7 +47,7 @@
       tl.to("#ernte-bk", { keyframes: { scaleY: [1, 0.96, 1], scaleX: [1, 1.02, 1] }, duration: 0.25, ease: "none" }, 1.05);
       tl.to("#ernte-sn", { keyframes: { scale: [1, 1.05, 1] }, duration: 0.775, ease: "sine.inOut", repeat: 1 }, 0.35);
       // exit: the old picture is gone exactly at the cut, the next one is there in the same frame
-      tl.to("#ernte-out", { keyframes: { opacity: [1, 1, 0.5], scale: [1, 0.95, 0.88] }, duration: 0.1, ease: "none" }, 1.9);
+      tl.to("#ernte-out", { keyframes: { scale: [1, 0.95, 0.88] }, duration: 0.1, ease: "none" }, 1.9);
       window.__timelines["ernte"] = tl;
     })();
   </script>

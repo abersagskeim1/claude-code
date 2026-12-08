@@ -10,3 +10,9 @@
 - check ok (0 Fehler; Warnungen: Untertitel-Dichte, Dateilänge Klotz, Arm-Drehpunkt an der Schulter gewollt, Safe-Zone TikTok beim Hook). overlap 40 px: keine Treffer. layout: 17/17 ok. platefit: 4 Beschriftungen ≥ 86 px, ≥ 21 px Innenabstand. lidcheck ok.
 - bounds (jedes Frame): DOM x 98–982, Grafik-Tinte x 90–995, Untertitel-Tinte x 80–995 / y 300–671.
 - cutcheck: 0 Löcher an 15 Schnitten + Loop. Frame 0 vs. letztes Frame 0,18/255. −14,0 LUFS, −4,1 dBTP, 37,200 s (Bild und Ton).
+
+## Runde 2 (Nachbesserung)
+- Baum überall als Laubbaum: grüne Krone mit Blattbüscheln, brauner Stamm mit zwei Ästen, lange wellige cremegelbe Spaghetti (TV-Bild jetzt farbig mit warmem Rand und Scanlines; auch Mini-TVs).
+- c03 „Gezeigt hat es / eine BBC-Sendung.“ („In einer / BBC-Sendung.“ hätte „BBC-Sendung.“ allein in der letzten Zeile gelassen; Zeile 908 px). Kalender: Schild „APRILSCHERZ!“ 80 px darunter, als Ganzes. „8 Millionen“ mit normalem Wortabstand. Topf-Nudel dicker und gelb.
+- Erstes Wort jeder Einblendung 0,067 s vor dem Schnitt; Abdunklung beim Szenenausgang entfernt (nur kurzes Schrumpfen).
+- Nach dem letzten Render: check ok (Warnungen wie oben + craft line_unread für „APRILSCHERZ!“, Fehlalarm: nicht die letzte Zeile des Films), overlap 0, layout 17/17, platefit 5/5, lidcheck ok, bounds DOM x 98–982 / Tinte x 90–995 / Untertitel x 80–995, y 300–671, cutcheck 0 Löcher, −14,0 LUFS, −4,1 dBTP, 37,200 s.

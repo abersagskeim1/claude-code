@@ -47,7 +47,7 @@
       tl.to("#sprecher-ar1", { keyframes: { opacity: [0.15, 1, 0.15] }, duration: 0.495, ease: "sine.inOut", repeat: 3 }, 0.27);
       tl.to("#sprecher-pp", { keyframes: { rotation: [0, -4, 0], x: [0, 10, 0] }, duration: 0.5, ease: "sine.inOut" }, 1.1);
       // exit: the old picture is gone exactly at the cut, the next one is there in the same frame
-      tl.to("#sprecher-out", { keyframes: { opacity: [1, 1, 0.5], scale: [1, 0.95, 0.88] }, duration: 0.1, ease: "none" }, 2.3);
+      tl.to("#sprecher-out", { keyframes: { scale: [1, 0.95, 0.88] }, duration: 0.1, ease: "none" }, 2.3);
       window.__timelines["sprecher"] = tl;
     })();
   </script>

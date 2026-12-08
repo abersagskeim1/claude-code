@@ -67,25 +67,28 @@ const strandD = (x, y, len, amp = 7, seg = 22) => { let d = `M${f1(x)} ${f1(y)}`
 const STRAND = (d, col = NOODLE, w = 9, ow = 15) => `<path d="${d}" fill="none" stroke="${K}" stroke-width="${ow}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`;
 
 // ---------- the black-and-white TV picture: a spaghetti tree with hanging strands and a harvest basket (screen coords x 50-450, y 150-510) ----------
-// draped spaghetti loops over two branches: [x1, x2, y, depth]
-const TVSTR = [[150, 178, 284, 74], [186, 214, 293, 96], [222, 246, 300, 66], [262, 290, 297, 90], [300, 326, 289, 74], [334, 356, 278, 62]];
-const loopD = ([a, b, y, l]) => `M${a} ${y} C${a - 4} ${y + l * 0.9} ${f1(a + (b - a) * 0.25)} ${y + l} ${f1((a + b) / 2)} ${y + l} C${f1(b - (b - a) * 0.25)} ${y + l} ${b + 4} ${y + l * 0.9} ${b} ${y}`;
-const TVPIC = (p) => `<path d="M50 150 H450 V510 H50 Z" fill="#CFCFCF"/><path d="M50 150 H450 V300 H50 Z" fill="#E4E4E4" opacity=".7"/>
-  <path d="M50 404 Q140 340 232 386 Q330 330 450 380 V510 H50 Z" fill="#A3A3A3"/>
-  <path d="M50 458 Q240 426 450 462 V510 H50 Z" fill="#7E7E7E"/>
-  <path d="M232 476 L238 250 H266 L272 476 Z" fill="#5A5A5A" stroke="#1E1E1E" stroke-width="5" stroke-linejoin="round"/>
-  ${[[252, 214, 62], [200, 240, 44], [304, 240, 44], [226, 186, 40], [280, 186, 40]].map(([x, y, r]) => `<path d="${circ(x, y, r + 5)}" fill="#1E1E1E"/>`).join("")}
-  ${[[252, 214, 62], [200, 240, 44], [304, 240, 44], [226, 186, 40], [280, 186, 40]].map(([x, y, r]) => `<path d="${circ(x, y, r)}" fill="#A8A8A8"/>`).join("")}
-  ${[[220, 206, 14], [262, 190, 12], [290, 232, 13], [236, 246, 11], [196, 236, 10], [318, 220, 10]].map(([x, y, r]) => `<path d="${circ(x, y, r)}" fill="#8A8A8A"/>`).join("")}
-  <path d="M214 176 Q234 160 258 164" fill="none" stroke="#D2D2D2" stroke-width="8" stroke-linecap="round"/>
-  <path d="M250 312 Q200 302 146 280 M254 302 Q312 292 360 272" fill="none" stroke="#1E1E1E" stroke-width="16" stroke-linecap="round"/>
-  <path d="M250 312 Q200 302 146 280 M254 302 Q312 292 360 272" fill="none" stroke="#5A5A5A" stroke-width="8" stroke-linecap="round"/>
-  ${TVSTR.map((q, i) => `<g id="${p}-n${i}"><path d="${loopD(q)}" fill="none" stroke="#1E1E1E" stroke-width="12" stroke-linecap="round"/><path d="${loopD(q)}" fill="none" stroke="#F6F6F6" stroke-width="6" stroke-linecap="round"/></g>`).join("")}
-  <path d="M332 444 H432 L420 500 H344 Z" fill="#8E8E8E" stroke="#1E1E1E" stroke-width="5" stroke-linejoin="round"/>
-  <path d="M336 462 H428 M340 480 H424 M362 446 L360 498 M386 446 V498 M410 446 L408 498" stroke="#5A5A5A" stroke-width="4"/>
-  <path d="M340 446 Q352 424 368 440 Q382 420 398 440 Q414 422 426 446 Z" fill="#F0F0F0" stroke="#1E1E1E" stroke-width="4" stroke-linejoin="round"/>
-  <path d="M352 436 q6 -8 12 0 t12 0 M384 434 q6 -8 12 0 t12 0" fill="none" stroke="#9A9A9A" stroke-width="3" stroke-linecap="round"/>`;
-const TVSTRSET = (p) => TVSTR.map(([a, b, y], i) => `      gsap.set("#${p}-n${i}", { svgOrigin: "${f1((a + b) / 2)} ${y}" });`).join("\n");
+// spaghetti hang long, wavy and cream-yellow from the two branches of a leafy tree: [x, y, length]
+const TVSTR = [[160, 274, 112], [190, 280, 132], [220, 286, 104], [282, 284, 122], [312, 278, 136], [342, 270, 106]];
+const CROWN = [[250, 178, 56], [198, 200, 40], [302, 200, 40], [218, 148, 36], [282, 148, 36], [250, 128, 34], [166, 222, 26], [334, 222, 26]];
+// a leafy tree (colour): leaf clusters with lighter tufts and darker spots, brown trunk with two branches
+const TREEG = (p, strands = true) => `<path d="M236 476 L242 262 Q252 254 262 262 L268 476 Z" fill="${BROWN}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M248 300 Q200 292 150 268 M256 296 Q306 286 352 262 M196 284 Q186 266 176 252 M308 284 Q320 266 328 252" fill="none" stroke="${K}" stroke-width="18" stroke-linecap="round"/>
+  <path d="M248 300 Q200 292 150 268 M256 296 Q306 286 352 262 M196 284 Q186 266 176 252 M308 284 Q320 266 328 252" fill="none" stroke="${BROWN}" stroke-width="9" stroke-linecap="round"/>
+  ${CROWN.map(([x, y, r]) => `<path d="${circ(x, y, r + 5)}" fill="${K}"/>`).join("")}
+  ${CROWN.map(([x, y, r]) => `<path d="${circ(x, y, r)}" fill="${GREEN}"/>`).join("")}
+  ${[[230, 196, 12], [276, 210, 11], [204, 222, 9], [300, 176, 10], [250, 156, 9], [176, 230, 7], [326, 228, 7]].map(([x, y, r]) => `<path d="${circ(x, y, r)}" fill="${GREEND}"/>`).join("")}
+  ${[[214, 160, 14, 8, -30], [262, 140, 13, 7, -20], [286, 172, 12, 7, -40], [228, 176, 10, 6, -30], [192, 196, 10, 6, -35], [312, 198, 10, 6, -25], [244, 112, 11, 6, -15]].map(([x, y, rx, ry, r]) => `<path d="${ell(x, y, rx, ry)}" transform="rotate(${r} ${x} ${y})" fill="#8EE09E"/>`).join("")}
+  ${strands ? TVSTR.map(([x, y, l], i) => `<g id="${p}-n${i}">${STRAND(strandD(x, y, l, 6, 18), NOODLE, 6, 11)}</g>`).join("") : ""}`;
+const TVPIC = (p) => `<path d="M50 150 H450 V510 H50 Z" fill="#BFE3F2"/><path d="M50 150 H450 V300 H50 Z" fill="#E4F4FA" opacity=".6"/>
+  <path d="M50 404 Q140 340 232 386 Q330 330 450 380 V510 H50 Z" fill="#8CCB6E"/>
+  <path d="M50 458 Q240 426 450 462 V510 H50 Z" fill="#5FA04E"/>
+  <g transform="translate(36 78) scale(0.85)">${TREEG(p)}</g>
+  <path d="M332 444 H432 L420 500 H344 Z" fill="${WOODL}" stroke="${K}" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M336 462 H428 M340 480 H424 M362 446 L360 498 M386 446 V498 M410 446 L408 498" stroke="${WOOD}" stroke-width="4"/>
+  <path d="M340 446 Q352 424 368 440 Q382 420 398 440 Q414 422 426 446 Z" fill="${NOODLE}" stroke="${K}" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M352 436 q6 -8 12 0 t12 0 M384 434 q6 -8 12 0 t12 0" fill="none" stroke="#E0B24A" stroke-width="3" stroke-linecap="round"/>`;
+// the tree sits in the screen at translate(36 78) scale(0.85): the sway origins in the svg's own coordinates
+const TVSTRSET = (p) => TVSTR.map(([x, y], i) => `      gsap.set("#${p}-n${i}", { svgOrigin: "${f1(36 + 0.85 * x)} ${f1(78 + 0.85 * y)}" });`).join("\n");
 // the TV itself (640 x 700): antennas, wooden cabinet, rounded screen with warm rim and scan lines, knobs, speaker grille, splayed legs
 const TV = (p, screen, o = {}) => SV(640, 700, `<defs><clipPath id="${p}-clip"><path d="${rr(50, 150, 400, 360, 64)}"/></clipPath>
     <radialGradient id="${p}-rim" cx="50%" cy="50%" r="64%"><stop offset="58%" stop-color="#FFB547" stop-opacity="0"/><stop offset="100%" stop-color="#FFB547" stop-opacity=".7"/></radialGradient></defs>
@@ -148,7 +151,7 @@ const twinkle = (p, n, t0, d, extra = "") => Array.from({ length: n }, (_, i) =>
 ${loopKF(`#${p}-s${i}`, "{ scale: [1, 0.6, 1], rotation: [0, 45, 90] }", t0, d, 0.7 + i * 0.12, extra)}`).join("\n");
 const sway = (p, t0, d, extra = "") => TVSTR.map((_, i) => loopKF(`#${p}-n${i}`, `{ rotation: [0, ${i % 2 ? 7 : -7}, 0, ${i % 2 ? -7 : 7}, 0] }`, t0, d, 1.1 + (i % 3) * 0.15, extra)).join("\n");
 
-const EXD = 0.1; // exit: shrink + dim over the last 3 frames, gone exactly at the cut
+const EXD = 0.1; // exit: a short shrink over the last 3 frames (no dimming), gone exactly at the cut
 function scene(id, title, start, dur, css, body, js, opts = {}) {
   const exit = opts.exit !== false, kb = opts.kb !== false;
   const html = `<template>
@@ -173,7 +176,7 @@ ${body}
 ${kb ? `      tl.fromTo("#${id}-kb", { scale: 1 }, { scale: 1.03, duration: ${dur}, ease: "none" }, 0);` : ""}
 ${js}
 ${exit ? `      // exit: the old picture is gone exactly at the cut, the next one is there in the same frame
-      tl.to("#${id}-out", { keyframes: { opacity: [1, 1, 0.5], scale: [1, 0.95, 0.88] }, duration: ${EXD}, ease: "none" }, ${f2(dur - EXD)});` : ""}
+      tl.to("#${id}-out", { keyframes: { scale: [1, 0.95, 0.88] }, duration: ${EXD}, ease: "none" }, ${f2(dur - EXD)});` : ""}
       window.__timelines["${id}"] = tl;
     })();
   </script>
@@ -472,11 +475,9 @@ ${["al", "ar"].map((sd) => [0, 1].map((i) => loopKF(`#sprecher-${sd}${i}`, "{ op
   const MINITV = (id) => SV(230, 210, `<path d="M115 34 L80 6 M115 34 L156 2" stroke="${K}" stroke-width="8" stroke-linecap="round"/>
     <path d="${rr(6, 30, 218, 170, 30)}" fill="${WOOD}" stroke="${K}" stroke-width="7"/>
     <path d="${rr(22, 46, 140, 136, 28)}" fill="#CFCFCF" stroke="${K}" stroke-width="6"/>
-    <g id="${id}-sc"><path d="M22 150 Q92 136 162 152 V182 H22 Z" fill="#9A9A9A"/><path d="${rr(84, 96, 16, 66, 4)}" fill="#5A5A5A" stroke="#1E1E1E" stroke-width="3"/>
-    ${[[66, 92, 22], [118, 92, 22], [92, 78, 28]].map(([x, y, r]) => `<path d="${circ(x, y, r + 3)}" fill="#1E1E1E"/>`).join("")}${[[66, 92, 22], [118, 92, 22], [92, 78, 28]].map(([x, y, r]) => `<path d="${circ(x, y, r)}" fill="#A8A8A8"/>`).join("")}
-    <path d="${circ(80, 80, 6)} ${circ(104, 70, 5)} ${circ(116, 94, 5)}" fill="#8A8A8A"/>
-    <path d="M92 112 Q72 110 52 104 M93 110 Q112 106 132 100" fill="none" stroke="#3A3A3A" stroke-width="5" stroke-linecap="round"/>
-    ${[[54, 70, 104, 26], [78, 94, 110, 32], [110, 128, 102, 26]].map((q) => `<path d="${loopD(q)}" fill="none" stroke="#F4F4F4" stroke-width="4" stroke-linecap="round"/>`).join("")}</g>
+    <defs><clipPath id="${id}-cl"><path d="${rr(22, 46, 140, 136, 28)}"/></clipPath></defs>
+    <g id="${id}-sc" clip-path="url(#${id}-cl)"><path d="${rr(22, 46, 140, 136, 28)}" fill="#BFE3F2"/><path d="M22 150 Q92 136 162 152 V182 H22 Z" fill="#8CCB6E"/>
+    <g transform="translate(92 128) scale(0.36) translate(-252 -300)">${TREEG(id + "-tr", false)}${TVSTR.map(([x, y, l]) => STRAND(strandD(x, y, l, 7, 22), NOODLE, 9, 17)).join("")}</g></g>
     <path d="${rr(22, 46, 140, 136, 28)}" fill="none" stroke="#FFB547" stroke-width="5" opacity=".7"/>
     <path d="${circ(192, 86, 14)}" fill="#EADCC0" stroke="${K}" stroke-width="5"/><path d="${circ(192, 136, 14)}" fill="#EADCC0" stroke="${K}" stroke-width="5"/>`);
   const POS = [[150, 840], [425, 840], [700, 840], [150, 1110], [425, 1110], [700, 1110]];
@@ -570,14 +571,16 @@ ${sway(p, 0.1, f2(d - 0.2))}`));
   const RINGS = SV(420, 60, [70, 210, 350].map((x) => `<path d="${rr(x - 14, 4, 28, 56, 14)}" fill="${CHROME}" stroke="${K}" stroke-width="7"/>`).join(""));
   scenes.push(scene(p, "Kalenderblatt 1. APRIL", s, d,
     `#april-rs{${abs(150, 620, 780, 780)}}
-     #april-cal{${abs(290, 650, 500, 580)}transform-origin:50% 0%;}
+     #april-cal{${abs(290, 650, 500, 530)}transform-origin:50% 0%;}
+     #april-sz{transform-origin:50% 50%;}
      #april-rg{${abs(40, 0, 420, 60)}z-index:2;}`,
     `      <div id="april-rs">${RAYS}</div>
       <div id="april-cal">
-${plate("april-bd", 0, 172, 500, 400, "1.", 170, `background:${PAPER};`)}
+${plate("april-bd", 0, 172, 500, 350, "1.", 170, `background:${PAPER};`)}
 ${plate("april-hd", 0, 30, 500, 150, "APRIL", 104, `background:${RED};`, "#fff")}
         <div id="april-rg">${RINGS}</div>
       </div>
+${plate("april-sz", 220, 1210, 640, 120, "APRILSCHERZ!", 80, `background:${YEL};`)}
 ${SPARKS(p, [[200, 760], [880, 800], [190, 1300], [890, 1320]], 56)}`,
     `      gsap.set("#april-ry", { svgOrigin: "390 390" });
       tl.fromTo("#april-ry", { rotation: 0 }, { rotation: 40, duration: ${d}, ease: "none", immediateRender: true }, 0);
@@ -585,6 +588,9 @@ ${pop("#april-cal", 0, 0.85, 0.3, 0, -60)}
       // the wobble of the punchline
       tl.to("#april-cal", { keyframes: { rotation: [0, -4, 4, -3, 2, 0] }, duration: 0.5, ease: "none" }, 0.35);
 ${loopKF("#april-cal", "{ y: [0, -8, 0] }", 0.9, f2(d - 1.0), 0.6)}
+      // the sticker APRILSCHERZ! appears as a whole under the sheet
+${popWhole("#april-sz", 0.35, -6)}
+${loopKF("#april-sz", "{ scale: [1, 1.04, 1] }", 0.85, f2(d - 0.95), 0.6)}
 ${twinkle(p, 4, 0.1, f2(d - 0.2))}`));
 }
 
@@ -725,8 +731,8 @@ ${TW.map((_, i) => `      tl.fromTo("#bg-t${i}", { opacity: 0.5 }, { opacity: 0.
 // but its words count for the reading time.
 // Fixed word gap: every word has 11 px margins. No negative letter spacing anywhere. Body 88 px + 1.5 % letter spacing.
 // Against orphans, over-wide lines (> 920 px) and > 6 words (each change keeps the meaning):
-// "So zeigte es / das Fernsehen.", "Die BBC, in einer Nachrichtensendung." -> "Als Nachricht, / bei der BBC." ("Nachrichtensendung." alone is
-// > 920 px and an orphan), "Eine Familie / in der Schweiz …", "erntet Spaghetti / von Bäumen.", "Dank mildem Winter: eine Rekordernte." ->
+// "So zeigte es / das Fernsehen.", "Die BBC, in einer Nachrichtensendung." -> "Gezeigt hat es / eine BBC-Sendung." ("Nachrichtensendung." alone is
+// > 920 px and an orphan; "In einer / BBC-Sendung." would leave "BBC-Sendung." alone in the last line), "Eine Familie / in der Schweiz …", "erntet Spaghetti / von Bäumen.", "Dank mildem Winter: eine Rekordernte." ->
 // "Milder Winter, / also Rekordernte." ("Dank mildem Winter:" is > 920 px), "Und kein Spaghetti-KÄFER mehr." -> "Und der / Spaghetti-KÄFER /
 // ist weg." (the compound stays whole; "mehr." alone would be an orphan), "Gesprochen von einem seriösen Reporter." -> "Ein seriöser /
 // Reporter spricht." ("Gesprochen von einem" is > 920 px), "Rund 8 Millionen / sehen zu.", "Danach klingeln / die TELEFONE.",
@@ -738,13 +744,13 @@ const HOOKW = ["#1957", "/", "Spaghetti", "wachsen", "/", "auf", "*BÄUMEN?!"];
 const caps = [
   { id: "c01", words: HOOKW, still: true },
   { id: "c02", words: ["So", "zeigte", "es", "/", "das", "Fernsehen."] },
-  { id: "c03", words: ["Als", "Nachricht,", "/", "bei", "der", "BBC."] },
+  { id: "c03", words: ["Gezeigt", "hat", "es", "/", "eine", "BBC-Sendung."] },
   { id: "c04", words: ["Eine", "Familie", "/", "in", "der", "Schweiz …"] },
   { id: "c05", words: ["erntet", "Spaghetti", "/", "von", "Bäumen."] },
   { id: "c06", words: ["Milder", "Winter,", "/", "also", "Rekordernte."] },
   { id: "c07", words: ["Und", "der", "/", "^Spaghetti-|KÄFER", "/", "ist", "weg."], shake: true },
   { id: "c08", words: ["Ein", "seriöser", "/", "Reporter", "spricht."] },
-  { id: "c09", words: ["Rund", "8~Millionen", "/", "sehen", "zu."] },
+  { id: "c09", words: ["Rund", "8", "Millionen", "/", "sehen", "zu."] },
   { id: "c10", words: ["Danach", "klingeln", "/", "die", "*TELEFONE."], shake: true },
   { id: "c11", words: ["Wo", "gibt’s", "so", "/", "einen", "*BAUM?"] },
   { id: "c12", words: ["Das", "Datum", "/", "der", "Sendung?"] },
@@ -755,6 +761,8 @@ const caps = [
   { id: "c17", words: HOOKW, loop: true },
 ].map((c) => ({ ...c, s: C[c.id][0], e: C[c.id][1] }));
 const STG = 0.055, PD = 0.2, KD = 0.22, EXIT = 0.12;
+// the first word of every caption starts ~2 frames before its cut (0.067 s), so no cut shows a moment entirely without text
+const LEAD = 0.067;
 let capHtml = "", capJs = "";
 const report = [];
 for (const c of caps) {
@@ -771,7 +779,8 @@ for (const c of caps) {
     return `<span id="${c.id}-o${i}" class="${cls}"><span id="${c.id}-w${i}" class="g">${esc(k ? w.slice(1) : w)}</span></span>`;
   });
   const inner = spans.join(" ").replace(/ <br\/> /g, "<br/>");
-  capHtml += `      <div id="${c.id}" class="cap clip" data-start="${c.s}" data-duration="${d}" data-track-index="${track}" data-layout-allow-overlap>${inner}</div>\n`;
+  const cs = c.still || c.loop ? c.s : f2(c.s - LEAD), cd = f2(c.e - cs);
+  capHtml += `      <div id="${c.id}" class="cap clip" data-start="${cs}" data-duration="${cd}" data-track-index="${track}" data-layout-allow-overlap>${inner}</div>\n`;
   capJs += `      // ${c.id}\n`;
   let full = c.s, n = 0, wc = 0, bw = 0;
   c.words.forEach((w, i) => {
@@ -788,7 +797,7 @@ for (const c of caps) {
       return;
     }
     if (c.loop) { full = c.s; return; }
-    const at = f2(c.s + 0.02 + n * STG);
+    const at = f2(c.s - LEAD + 0.02 + n * STG);
     n++;
     if (k) {
       capJs += `      tl.fromTo("#${c.id}-w${i}", { opacity: 0, scale: 0.7, rotation: -6 }, { opacity: 1, scale: 1, rotation: 0, duration: ${KD}, ease: "power3.out" }, ${at});\n`;
@@ -895,7 +904,7 @@ const KPOT = `<svg viewBox="0 0 140 125" width="100%" height="100%" overflow="vi
   <path d="${ell(70, 12, 54, 8)}" fill="#5A3420"/>
   <g id="k-dirt" opacity="0">${[[34, -6, 6], [52, -16, 5], [88, -14, 6], [106, -4, 5]].map(([x, y, r]) => `<path d="${circ(x, y, r)}" fill="#7A4A2A" stroke="${K}" stroke-width="3"/>`).join("")}</g>
 </svg>`;
-const KNOODLE = SV(60, 130, STRAND(strandD(30, 6, 118, 7, 20), NOODLE, 8, 14));
+const KNOODLE = SV(60, 130, STRAND(strandD(30, 8, 116, 6, 22), "#FFD23F", 13, 21));
 const KCAN = SV(190, 115, `<path d="M98 44 Q122 0 152 44" fill="none" stroke="${K}" stroke-width="14" stroke-linecap="round"/><path d="M98 44 Q122 0 152 44" fill="none" stroke="${GREEND}" stroke-width="6" stroke-linecap="round"/>
   <path d="M86 92 L26 52" stroke="${K}" stroke-width="20" stroke-linecap="round"/><path d="M86 92 L26 52" stroke="${GREEN}" stroke-width="10" stroke-linecap="round"/>
   <path d="${ell(20, 48, 12, 17)}" transform="rotate(-34 20 48)" fill="${GREEND}" stroke="${K}" stroke-width="5"/>

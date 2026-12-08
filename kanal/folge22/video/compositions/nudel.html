@@ -63,7 +63,7 @@
       tl.to("#nudel-s2", { keyframes: { scale: [1, 0.6, 1], rotation: [0, 45, 90] }, duration: 0.81, ease: "sine.inOut", repeat: 0 }, 1.49);
       tl.to("#nudel-s3", { keyframes: { scale: [1, 0.6, 1], rotation: [0, 45, 90] }, duration: 0.69, ease: "sine.inOut", repeat: 0 }, 1.61);
       // exit: the old picture is gone exactly at the cut, the next one is there in the same frame
-      tl.to("#nudel-out", { keyframes: { opacity: [1, 1, 0.5], scale: [1, 0.95, 0.88] }, duration: 0.1, ease: "none" }, 2.3);
+      tl.to("#nudel-out", { keyframes: { scale: [1, 0.95, 0.88] }, duration: 0.1, ease: "none" }, 2.3);
       window.__timelines["nudel"] = tl;
     })();
   </script>

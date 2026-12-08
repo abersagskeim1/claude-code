@@ -53,7 +53,7 @@
       gsap.set("#kaefer-s1", { transformOrigin: "50% 50%" });
       tl.to("#kaefer-s1", { keyframes: { scale: [1, 0.6, 1], rotation: [0, 45, 90] }, duration: 0.733, ease: "sine.inOut", repeat: 2 }, 0.1);
       // exit: the old picture is gone exactly at the cut, the next one is there in the same frame
-      tl.to("#kaefer-out", { keyframes: { opacity: [1, 1, 0.5], scale: [1, 0.95, 0.88] }, duration: 0.1, ease: "none" }, 2.3);
+      tl.to("#kaefer-out", { keyframes: { scale: [1, 0.95, 0.88] }, duration: 0.1, ease: "none" }, 2.3);
       window.__timelines["kaefer"] = tl;
     })();
   </script>

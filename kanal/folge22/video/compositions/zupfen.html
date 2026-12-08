@@ -54,7 +54,7 @@
       tl.to("#zupfen-hd", { y: 283.5, duration: 0.4, ease: "power2.in" }, 1.48);
       tl.fromTo("#zupfen-n4", { y: 0 }, { y: 560, duration: 0.4, ease: "power2.in", immediateRender: false }, 1.48);
       // exit: the old picture is gone exactly at the cut, the next one is there in the same frame
-      tl.to("#zupfen-out", { keyframes: { opacity: [1, 1, 0.5], scale: [1, 0.95, 0.88] }, duration: 0.1, ease: "none" }, 1.9);
+      tl.to("#zupfen-out", { keyframes: { scale: [1, 0.95, 0.88] }, duration: 0.1, ease: "none" }, 1.9);
       window.__timelines["zupfen"] = tl;
     })();
   </script>
