@@ -85,12 +85,12 @@ const TOWERPARTS = (p, cf, cs, ct) => ({
   bd: CUB(52, 268, 236, 190, 36, 28, cf, cs, ct),
   hd: CUB(24, 44, 262, 226, 36, 28, cf, cs, ct),
 });
-const TOWER = (p, mode = "green") => {
+const TOWER = (p, mode = "green", qs = 1) => {
   const pk = TOWERPARTS(p, PINK, PINKD, PINKL), gr = TOWERPARTS(p, `url(#${p}-lf)`, `url(#${p}-lfs)`, `url(#${p}-lft)`);
   const use = mode === "pink" ? pk : gr;
   const shine = `<path d="M44 70 V130" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".35"/>`;
   if (mode !== "wipe") return SV(340, 680, `<defs>${LEAFDEFS(p)}</defs>
-  <g id="${p}-lg">${use.lg}</g><g id="${p}-bd">${use.bd}</g><g id="${p}-hd">${use.hd}${shine}</g>${QMARK(`${p}-q`)}`);
+  <g id="${p}-lg">${use.lg}</g><g id="${p}-bd">${use.bd}</g><g id="${p}-hd">${use.hd}${shine}</g>${QMARK(`${p}-q`, 155, 156, qs)}`);
   return SV(340, 680, `<defs>${LEAFDEFS(p)}<clipPath id="${p}-wc"><rect id="${p}-wr" x="-20" y="-20" width="380" height="720"/></clipPath></defs>
   <g id="${p}-lg">${pk.lg}</g><g id="${p}-bd">${pk.bd}</g><g id="${p}-hd">${pk.hd}</g>
   <g id="${p}-gl" clip-path="url(#${p}-wc)">${gr.lg}${gr.bd}${gr.hd}</g>${shine}${QMARK(`${p}-q`)}`);
@@ -166,11 +166,11 @@ ${exit ? `      // exit: the old picture is gone exactly at the cut, the next on
 }
 
 // ================= HOOK picture (frame 0 = thumbnail motif): the tall green block tower with "?" and the small pink pig model =================
-const HOOKSTARS = [[175, 900], [930, 960], [175, 1330]];
+const HOOKSTARS = [[125, 900], [930, 930], [900, 1190]];
 const hookCss = (p) => `
-   #${p}-tw{${abs(300, 840, TW, TH)}transform-origin:50% 100%;}
-   #${p}-pg{${abs(640, 1236, 285, 190)}transform-origin:50% 100%;}`;
-const hookBody = (p) => `      <div id="${p}-tw" class="${p}-stk">${TOWER(p)}</div>
+   #${p}-tw{${abs(180, 832, 390, 780)}transform-origin:50% 100%;}
+   #${p}-pg{${abs(610, 1296, 195, 130)}transform-origin:50% 100%;}`;
+const hookBody = (p) => `      <div id="${p}-tw" class="${p}-stk">${TOWER(p, "green", 0.74)}</div>
       <div id="${p}-pg" class="${p}-stk">${PIG(p + "-pig")}</div>
 ${SPARKS(p, HOOKSTARS, 50)}`;
 const hookSet = (p) => `      gsap.set("#${p}-q", { svgOrigin: "155 156" }); gsap.set("#${p}-pig-tl", { svgOrigin: "30 92" });`;
@@ -480,10 +480,14 @@ ${loopKF("#gruen-q", "{ rotation: [0, -8, 0, 8, 0] }", 0.3, f2(d - 0.4), 0.9)}`)
 {
   const p = "boom";
   const [s, d] = S(p);
-  const P = [[400, 380, 230], [250, 300, 150], [550, 290, 150], [230, 470, 150], [570, 480, 150], [400, 190, 150], [400, 560, 140], [140, 380, 110], [660, 380, 110]];
-  const CLOUD = SV(800, 720, `<g id="${p}-c0">${P.map(([x, y, r]) => `<path d="${circ(x, y, r + 8)}" fill="${K}"/>`).join("")}${P.map(([x, y, r]) => `<path d="${circ(x, y, r)}" fill="#FF8A3D"/>`).join("")}</g>
-    <g id="${p}-c1">${P.map(([x, y, r]) => `<path d="${circ(x, y, r * 0.72)}" fill="#FFB347"/>`).join("")}</g>
-    <g id="${p}-c2">${P.slice(0, 7).map(([x, y, r]) => `<path d="${circ(x + (400 - x) * 0.3, y + (380 - y) * 0.3, r * 0.45)}" fill="#FFD86B"/>`).join("")}</g>`);
+  const STAR = (n, r0, r1, rot = 0) => { let d = ""; for (let i = 0; i < 2 * n; i++) { const a = (rot + i * 180 / n) * Math.PI / 180, r = i % 2 ? r1 : r0; d += `${i ? "L" : "M"}${f1(400 + r * Math.cos(a))} ${f1(370 + r * Math.sin(a))} `; } return d + "Z"; };
+  const RAYS = Array.from({ length: 10 }, (_, i) => { const a = (i * 36 + 8) * Math.PI / 180, b = 0.07; return `M${f1(400 + 150 * Math.cos(a - b))} ${f1(370 + 150 * Math.sin(a - b))} L${f1(400 + 345 * Math.cos(a))} ${f1(370 + 345 * Math.sin(a))} L${f1(400 + 150 * Math.cos(a + b))} ${f1(370 + 150 * Math.sin(a + b))} Z`; }).join(" ");
+  const SPK = [[110, 120], [690, 110], [90, 560], [700, 600], [400, 20], [400, 715]];
+  const CLOUD = SV(800, 720, `<g id="${p}-c0"><path d="${RAYS}" fill="#FFC24A" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>
+      <path d="${STAR(14, 300, 205)}" fill="#FF8A3D" stroke="${K}" stroke-width="9" stroke-linejoin="round"/>
+      ${SPK.map(([x, y]) => `<path d="M${x} ${y - 22} L${x + 10} ${y} L${x} ${y + 22} L${x - 10} ${y} Z" fill="#FFD86B" stroke="${K}" stroke-width="5" stroke-linejoin="round"/>`).join("")}</g>
+    <g id="${p}-c1"><path d="${STAR(12, 200, 135, 15)}" fill="#FFB347" stroke="#E07A2E" stroke-width="6" stroke-linejoin="round"/></g>
+    <g id="${p}-c2"><path d="${STAR(9, 115, 70, 5)}" fill="#FFD86B"/></g>`);
   const SMOKE = SV(800, 400, [[140, 250, 70], [280, 200, 90], [430, 230, 80], [580, 200, 90], [690, 260, 60]].map(([x, y, r], i) => `<path id="${p}-m${i}" d="${circ(x, y, r)}" fill="#7C84A8" stroke="${K}" stroke-width="7"/>`).join(""));
   scenes.push(scene(p, "Comic-Explosion (weich, ohne Weiss)", s, d,
     `#boom-tw{${abs(380, 820, TW, TH)}transform-origin:50% 100%;}
@@ -515,18 +519,18 @@ ${loopKF("#gruen-q", "{ rotation: [0, -8, 0, 8, 0] }", 0.3, f2(d - 0.4), 0.9)}`)
   scenes.push(scene(p, "Gruener Turm im Spot, Namensschild CREEPER (nur Text)", s, d,
     `#name-bm{${abs(120, 680, 560, 720)}}
      #name-tw{${abs(240, 820, TW, TH)}transform-origin:50% 100%;}
-     #name-st{${abs(500, 850, 140, 140)}}
-     #name-tg{transform-origin:10% 50%;}`,
+     #name-st{${abs(520, 870, 240, 92)}}
+     #name-tg{transform-origin:50% 0%;}`,
     `      <div id="name-bm">${BEAM}</div>
       <div id="name-tw" class="name-stk">${TOWER(p)}</div>
-      <div id="name-st">${SV(140, 140, `<path d="M10 30 Q80 40 130 120" fill="none" stroke="${CREAM}" stroke-width="7" stroke-linecap="round"/>`)}</div>
-${plate("name-tg", 540, 960, 400, 130, "CREEPER", 86, `background:${YEL};`, K, `<div id="name-hole" style="position:absolute;left:14px;top:46px;width:24px;height:24px;border-radius:50%;background:${K};"></div>`)}
+      <div id="name-st">${SV(240, 92, `<path d="M16 30 Q120 4 220 52" fill="none" stroke="${CREAM}" stroke-width="7" stroke-linecap="round"/><path d="M220 76 V92" stroke="${CREAM}" stroke-width="7"/><path d="${circ(220, 64, 12)}" fill="none" stroke="${K}" stroke-width="12"/><path d="${circ(220, 64, 12)}" fill="none" stroke="${CREAM}" stroke-width="6"/>`)}</div>
+${plate("name-tg", 540, 960, 400, 130, "CREEPER", 86, `background:${YEL};`)}
 ${SPARKS(p, [[860, 860], [900, 1260], [580, 1320]], 50)}`,
     `${pop("#name-tw", 0, 0.9, 0.25)}
 ${loopKF("#name-bm", "{ opacity: [1, 0.75, 1] }", 0, f2(d - 0.1), 1.0)}
       gsap.set("#name-st", { opacity: 0 });
       tl.to("#name-st", { opacity: 1, duration: 0.15, ease: "none" }, 0.25);
-${popWhole("#name-tg", 0.3, -14, -4)}
+${popWhole("#name-tg", 0.3, -10, -4)}
 ${loopKF("#name-tg", "{ rotation: [-4, 3, -4] }", 0.6, f2(d - 0.7), 0.9)}
 ${loopKF("#name-q", "{ y: [0, -5, 0] }", 0.3, f2(d - 0.4), 0.6)}
 ${twinkle(p, 3, 0.1, f2(d - 0.2))}`));
@@ -636,7 +640,7 @@ ${twinkle(p, 5, 0.1, f2(d - 0.2))}`));
   const LOOP = f2(C.c17[0] - s);
   const BULB = SV(300, 420, `<g id="${p}-ry">${Array.from({ length: 7 }, (_, i) => { const a = (-180 + i * 30) * Math.PI / 180; return `<path d="M${f1(150 + 128 * Math.cos(a))} ${f1(150 + 128 * Math.sin(a))} L${f1(150 + 150 * Math.cos(a))} ${f1(150 + 150 * Math.sin(a))}" stroke="${YEL}" stroke-width="14" stroke-linecap="round"/>`; }).join("")}</g>
     <path d="M150 46 C82 46 50 98 52 146 C54 196 96 220 102 262 H198 C204 220 246 196 248 146 C250 98 218 46 150 46 Z" fill="#FFE98A" stroke="${K}" stroke-width="9" stroke-linejoin="round"/>
-    <path d="M118 250 L132 170 L150 196 L168 170 L182 250" fill="none" stroke="#E0A020" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M124 252 V206 M176 252 V206" stroke="#B0B8D0" stroke-width="6" stroke-linecap="round"/><path d="M124 210 C124 176 176 176 176 210" fill="none" stroke="#E0A020" stroke-width="7" stroke-linecap="round"/><path d="${circ(150, 172, 10)}" fill="none" stroke="#E0A020" stroke-width="6"/>
     <path d="M86 120 Q96 84 130 74" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".7"/>
     <path d="${rr(100, 262, 100, 76, 14)}" fill="#A9B8DA" stroke="${K}" stroke-width="8"/><path d="M102 286 H198 M102 312 H198" stroke="#6E7FAA" stroke-width="7"/>
     <path d="M124 338 H176 L164 362 H136 Z" fill="#6E7FAA" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>`);
@@ -867,9 +871,9 @@ const klotzSvg = `<svg viewBox="0 0 300 330" width="100%" height="100%" overflow
   <g id="k-sweat"><path d="M262 92 Q276 112 270 124 Q262 132 254 124 Q248 112 262 92 Z" fill="#9FD3FF" stroke="#2A4A7A" stroke-width="4"/></g>
 </svg>`;
 // the props: a wrench (held in his raised left hand) and a soft dust cloud (the "rebuild")
-const KWRENCH = SV(130, 70, `<path d="M30 35 H100" stroke="${K}" stroke-width="24" stroke-linecap="round"/><path d="M30 35 H100" stroke="#C9CFE6" stroke-width="12" stroke-linecap="round"/>
-  <path d="M100 35 m-24 0 a24 24 0 1 0 48 0 a24 24 0 1 0 -48 0 Z" fill="#C9CFE6" stroke="${K}" stroke-width="6"/><path d="M112 23 L128 35 L112 47 Z" fill="${K}"/>
-  <path d="M8 35 a22 22 0 1 0 44 0 a22 22 0 1 0 -44 0 Z" fill="#C9CFE6" stroke="${K}" stroke-width="6"/><path d="${circ(30, 35, 8)}" fill="${K}"/>`);
+const KWRENCH = SV(130, 70, `<path d="M12 35 H96" stroke="${K}" stroke-width="22" stroke-linecap="round"/><path d="M12 35 H96" stroke="#C9CFE6" stroke-width="10" stroke-linecap="round"/>
+  <path d="M125.3 20.1 A26 26 0 1 0 125.3 49.9 L112 45 L112 39 L105 35 L112 31 L112 25 Z" fill="#C9CFE6" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M30 35 H72" stroke="#8A93B8" stroke-width="4" stroke-linecap="round"/>`);
 const KPOOF = SV(300, 320, [[150, 170, 110], [70, 200, 70], [230, 200, 70], [90, 100, 64], [210, 100, 64], [150, 60, 60], [150, 270, 70], [60, 280, 46], [240, 280, 46]].map(([x, y, r]) => `<path d="${circ(x, y, r)}" fill="#DCD3C2" stroke="${K}" stroke-width="7"/>`).join("") +
   [[120, 150, 40], [190, 200, 34], [150, 90, 30]].map(([x, y, r]) => `<path d="${circ(x, y, r)}" fill="#F3EEE4"/>`).join(""));
 let kJs = "";
@@ -962,6 +966,7 @@ kJs += `      // explosion (c11): he shivers a little while covering his ears
       tl.set("#k-flip", { rotation: 180 }, ${FLIP_T});
       // the grin is turned too, so upside down it still reads as a big smile
       tl.set("#k-grin", { rotation: 180 }, ${FLIP_T});
+      tl.set(["#k-browL", "#k-browR"], { opacity: 0 }, ${FLIP_T});
       tl.to("#k-poof", { opacity: 0, scale: 1, duration: 0.45, ease: "sine.in" }, ${f2(POOF_END - 0.45)});
       // upside down he is happy: a little wiggle on his head (whole periods until the loop)
       tl.to("#k-flip", { keyframes: { rotation: [180, 184, 180, 176, 180] }, duration: ${f2((LOOPK - POOF_END) / 2)}, ease: "sine.inOut", repeat: 1 }, ${POOF_END});
@@ -969,6 +974,7 @@ kJs += `      // explosion (c11): he shivers a little while covering his ears
       tl.set(["#k-wrench", "#k-poof"], { opacity: 0 }, ${LOOPK});
       tl.set("#k-flip", { rotation: 0 }, ${LOOPK});
       tl.set("#k-grin", { rotation: 0 }, ${LOOPK});
+      tl.set(["#k-browL", "#k-browR"], { opacity: 1 }, ${LOOPK});
       tl.set("#k-wrb", { rotation: 0 }, ${LOOPK});
       tl.set(["#k-chkL", "#k-chkR"], { opacity: 0.4, scale: 1 }, ${LOOPK});
       tl.set("#k-sweat", { opacity: 0, scale: 0, y: 0 }, ${LOOPK});

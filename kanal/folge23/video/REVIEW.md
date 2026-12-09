@@ -12,3 +12,7 @@
 - overlap 40 px: keine Treffer. layout: 17/17 ok. platefit: 4/4, ≥ 80 px, ≥ 21 px Innenabstand. lidcheck ok.
 - bounds (jedes Frame): DOM x 98–987, Grafik-Tinte x 96–999, Untertitel-Tinte x 92–975 / y 282–771.
 - cutcheck: 0 Löcher an 15 Schnitten + Loop. Frame 0 vs. letztes Frame 0,59/255. −14,0 LUFS, −4,0 dBTP, 36,800 s (Bild und Ton).
+
+## Runde 2 (Nachbesserung)
+- Glühdraht als Bogen mit Schleife (kein „M“), Explosion als Zackenstern mit Strahlen und Funken (Orange/Gelb, kein Weiß, kein Blitz), Ring + Schnur über dem CREEPER-Schild (Schild hängt an der oberen Mitte, kein Loch mehr), Hook-Turm 1,3-fach (390×780, „?“ ≈ 115 px < Pointe), Schwein kleiner (195×130), Schraubenschlüssel mit offenem Maul + Kerbe, Brauen kopfüber ausgeblendet (am Loop wieder da).
+- Nach dem letzten Render: check ok (Warnungen wie oben), overlap 0, layout 17/17, platefit 4/4, lidcheck ok, bounds DOM x 98–987 / Tinte x 96–999 / Untertitel x 92–975, y 282–771, cutcheck 0 Löcher, −14,0 LUFS, −4,0 dBTP, 36,800 s.
