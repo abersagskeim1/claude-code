@@ -266,7 +266,7 @@ const HEART = (c = RED) => SV(80, 74, `<path d="M40 70 C14 50 4 36 4 22 C4 8 16 
 const HOOKSTARS = [[110, 790], [948, 775], [950, 1240]];
 const hookCss = (p) => `
    #${p}-mn{${abs(480, 740, 440, 440)}transform-origin:50% 50%;}
-   #${p}-bt{${abs(150, 745, 420, 400)}transform-origin:50% 100%;}
+   #${p}-bt{${abs(152, 752, 412, 393)}transform-origin:50% 100%;}
    #${p}-np{${abs(180, 1148, 680, 280)}transform-origin:50% 100%;}`;
 const hookBody = (p) => `      <div id="${p}-mn">${MOON(p + "-mo", 460)}</div>
       <div id="${p}-np" class="${p}-stk">${NEWS(p + "-nw", 680, 280, { mast: "THE SUN", mastSize: 90, sub: "NEW YORK · 1835", subSize: 72, seed: 11, cols: 3, margin: 24, gapTop: 14 })}</div>
@@ -402,7 +402,7 @@ ${pop("#blick-ri", 0, 0.88, 0.3)}`));
   const [s, d] = S(p);
   scenes.push(scene(p, "Comic-Fledermausmensch flattert ueber Mondboden", s, d,
     `#fleder-gr{${abs(125, 1185, 830, 150)}}
-     #fleder-bt{${abs(260, 760, 440, 420)}transform-origin:50% 50%;}`,
+     #fleder-bt{${abs(260, 776, 440, 420)}transform-origin:50% 50%;}`,
     `      <div id="fleder-gr" class="fleder-stk">${GROUND("fleder-g", 830, 150, 7)}</div>
       <div id="fleder-bt" class="fleder-stk">${BAT("fleder-ba")}</div>
 ${SPARKS(p, [[140, 780], [900, 800], [880, 1080]], 46)}`,
