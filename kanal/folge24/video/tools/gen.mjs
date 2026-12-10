@@ -688,7 +688,7 @@ const caps = [
   { id: "c04", words: ["Ein", "berühmter", "/", "Astronom", "sah", "/", "es", "angeblich."] },
   { id: "c05", words: ["Sein", "Teleskop", "/", "war", "*RIESIG."], shake: true },
   { id: "c06", words: ["Und", "was", "/", "gab", "es", "da?"] },
-  { id: "c07", words: ["Menschen,", "die", "/", "*FLEDERMAUS-", "/", "*FLÜGELN", "hatten!"] },
+  { id: "c07", words: ["Menschen", "mit", "/", "*FLEDERMAUS-", "/", "*FLÜGELN!"] },
   { id: "c08", words: ["Blaue", "Einhörner!"] },
   { id: "c09", words: ["*BIBER,", "die", "/", "auf", "zwei", "/", "Beinen", "laufen!"] },
   { id: "c10", words: ["Die", "Leute", "/", "waren", "begeistert."] },

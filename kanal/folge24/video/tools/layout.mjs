@@ -43,7 +43,11 @@ for (const c of caps) {
   }
   const last = res.lines[res.lines.length - 1];
   const issues = [];
-  if (res.lines.length > 1 && last.length === 1) issues.push("ORPHAN");
+  // Folge 24: a last line that only continues a compound broken at its hyphen ("FLEDERMAUS- / FLÜGELN!", both halves keywords and alone
+  // on their lines) is the second half of one word, not an orphan
+  const prev = res.lines[res.lines.length - 2] || [];
+  const compound = prev.length === 1 && prev[0].endsWith("-");
+  if (res.lines.length > 1 && last.length === 1 && !compound) issues.push("ORPHAN");
   if (res.box[0] < 80 || res.box[2] > 1000) issues.push("SIDE");
   if (res.box[1] < 280 || res.box[3] > 1500) issues.push("Y");
   if (res.box[2] - res.box[0] > 920) issues.push("WIDE");
