@@ -45,3 +45,6 @@ Quellen für die Beschreibung:
 - https://www.britannica.com/story/the-great-moon-hoax-of-1835-was-sci-fi-passed-off-as-news
 - https://blog.library.si.edu/2013/08/great_moon_hoax_1835
 - https://www.lindahall.org/about/news/scientist-of-the-day/richard-adams-locke
+
+## Endgültiger Wortlaut im Video (nach Prüfung, Sinn unverändert)
+Auf dem MOND Leben entdeckt?! · So stand es in der Zeitung. · Sechs Artikel. Ab dem 25. August. · Ein berühmter Astronom sah es angeblich. · Sein Teleskop war RIESIG. · Und was gab es da? · Menschen mit FLEDERMAUS-FLÜGELN! · Blaue Einhörner! · BIBER, die auf zwei Beinen laufen! · Die Leute waren begeistert. · Doch nichts davon war echt. · Der Astronom ahnte nichts. · Alles ERFUNDEN – vom Reporter! · „Der große Mond-Schwindel“ heißt es heute. · Welche FAKE-NEWS hast du geglaubt?
