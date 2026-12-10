@@ -140,22 +140,25 @@ const MOON = (p, S, halo = true) => SV(S, S, `<defs><radialGradient id="${p}-mg"
   <path d="${circ(S / 2, S / 2, S / 2 - 6)}" fill="url(#${p}-mg)"/>
   <g clip-path="url(#${p}-mc)">${CRATERS.map(([x, y, r]) => crater(x * S, y * S, r * S)).join("")}</g>
   <path d="${circ(S / 2, S / 2, S / 2 - 6)}" fill="none" stroke="${K}" stroke-width="${f1(Math.max(6, S * 0.016))}"/>`);
-// the bat-person (viewBox 420 x 330): a friendly comic creature - warm brown fur, a round face with big eyes, a smile, pink ears and cheeks,
-// tan wings with a scalloped edge (no black silhouette, no emblem shape, no cape, no fangs); wings rotate at the shoulders
-const BATWING = `<path d="M184 146 C150 96 92 64 18 70 C34 96 34 120 26 146 C52 138 70 150 80 172 C100 160 122 168 132 192 C150 182 168 190 182 206 Z" fill="${BATW}" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>
-    <path d="M184 146 C150 100 92 70 18 70 M118 102 L80 170 M152 124 L132 190" fill="none" stroke="${BATWD}" stroke-width="6" stroke-linecap="round"/>`;
-const BAT = (p) => SV(420, 330, `<g id="${p}-wl">${BATWING}</g><g id="${p}-wr"><g transform="matrix(-1 0 0 1 420 0)">${BATWING}</g></g>
-  <path d="M196 248 V280 M224 248 V280" stroke="${BATF}" stroke-width="15" stroke-linecap="round"/>
-  <path d="${ell(190, 284, 15, 8)}" fill="${BATF}" stroke="${K}" stroke-width="5"/><path d="${ell(230, 284, 15, 8)}" fill="${BATF}" stroke="${K}" stroke-width="5"/>
-  <path d="${ell(210, 204, 50, 58)}" fill="${BATF}" stroke="${K}" stroke-width="7"/><path d="${ell(210, 216, 30, 38)}" fill="${BATFL}"/>
-  <path d="M170 98 L152 38 Q182 52 198 78 Z" fill="${BATF}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/><path d="M170 90 L160 54 Q178 64 188 78 Z" fill="${PINKE}"/>
-  <path d="M250 98 L268 38 Q238 52 222 78 Z" fill="${BATF}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/><path d="M250 90 L260 54 Q242 64 232 78 Z" fill="${PINKE}"/>
-  <path d="${circ(210, 124, 52)}" fill="${BATF}" stroke="${K}" stroke-width="7"/><path d="${ell(210, 134, 37, 31)}" fill="${BATFL}"/>
-  <path d="${ell(192, 117, 15, 18)}" fill="#fff" stroke="${K}" stroke-width="4"/><path d="${ell(228, 117, 15, 18)}" fill="#fff" stroke="${K}" stroke-width="4"/>
-  <path d="${circ(194, 121, 8)}" fill="${K}"/><path d="${circ(230, 121, 8)}" fill="${K}"/><path d="${circ(197, 117, 3)}" fill="#fff"/><path d="${circ(233, 117, 3)}" fill="#fff"/>
-  <path d="${ell(210, 138, 7, 5)}" fill="#5A2A1E"/><path d="M194 148 Q210 163 226 148" fill="none" stroke="${K}" stroke-width="5" stroke-linecap="round"/>
-  <path d="${ell(178, 142, 9, 6)}" fill="${PINKE}" opacity=".9"/><path d="${ell(242, 142, 9, 6)}" fill="${PINKE}" opacity=".9"/>`);
-const batSet = (p) => `      gsap.set("#${p}-wl", { svgOrigin: "184 150" }); gsap.set("#${p}-wr", { svgOrigin: "236 150" });`;
+// the bat-PERSON (viewBox 440 x 420): an upright friendly comic creature - round head with big eyes, a smile, pink ears and cheeks, a furry
+// body with a light belly, two legs with feet, two arms stretched out sideways with little hands, and between arm and hip a tan scalloped
+// wing membrane (no black silhouette, no emblem shape, no cape, no mask, no fangs); each arm+wing rotates at its shoulder
+const BATWING = `<path d="M178 204 Q120 150 50 114 C36 146 40 176 58 200 C78 194 94 206 98 228 C118 222 136 236 140 258 C156 254 170 266 178 292 Z" fill="${BATW}" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M60 128 L96 224 M112 166 L138 254" fill="none" stroke="${BATWD}" stroke-width="6" stroke-linecap="round"/>
+    <path d="M180 210 Q122 160 56 118" fill="none" stroke="${K}" stroke-width="34" stroke-linecap="round"/><path d="M180 210 Q122 160 56 118" fill="none" stroke="${BATF}" stroke-width="20" stroke-linecap="round"/>
+    <path d="${circ(48, 112, 17)}" fill="${BATF}" stroke="${K}" stroke-width="6"/><path d="M36 100 L28 90 M46 96 L44 84 M56 98 L60 87" stroke="${K}" stroke-width="7" stroke-linecap="round"/>`;
+const BAT = (p) => SV(440, 420, `<g id="${p}-wl">${BATWING}</g><g id="${p}-wr"><g transform="matrix(-1 0 0 1 440 0)">${BATWING}</g></g>
+  <path d="M200 320 V370 M240 320 V370" stroke="${K}" stroke-width="34" stroke-linecap="round"/><path d="M200 320 V370 M240 320 V370" stroke="${BATF}" stroke-width="20" stroke-linecap="round"/>
+  <path d="${ell(190, 382, 24, 12)}" fill="${BATF}" stroke="${K}" stroke-width="6"/><path d="${ell(250, 382, 24, 12)}" fill="${BATF}" stroke="${K}" stroke-width="6"/>
+  <path d="${ell(220, 262, 62, 78)}" fill="${BATF}" stroke="${K}" stroke-width="7"/><path d="${ell(220, 278, 38, 54)}" fill="${BATFL}"/>
+  <path d="M182 96 L158 22 Q196 38 210 72 Z" fill="${BATF}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/><path d="M182 86 L168 40 Q190 52 200 72 Z" fill="${PINKE}"/>
+  <path d="M258 96 L282 22 Q244 38 230 72 Z" fill="${BATF}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/><path d="M258 86 L272 40 Q250 52 240 72 Z" fill="${PINKE}"/>
+  <path d="${circ(220, 132, 64)}" fill="${BATF}" stroke="${K}" stroke-width="7"/><path d="${ell(220, 146, 44, 36)}" fill="${BATFL}"/>
+  <path d="${ell(199, 124, 17, 20)}" fill="#fff" stroke="${K}" stroke-width="4"/><path d="${ell(241, 124, 17, 20)}" fill="#fff" stroke="${K}" stroke-width="4"/>
+  <path d="${circ(201, 128, 9)}" fill="${K}"/><path d="${circ(243, 128, 9)}" fill="${K}"/><path d="${circ(204, 124, 3.2)}" fill="#fff"/><path d="${circ(246, 124, 3.2)}" fill="#fff"/>
+  <path d="${ell(220, 148, 8, 6)}" fill="#5A2A1E"/><path d="M202 160 Q220 177 238 160" fill="none" stroke="${K}" stroke-width="5" stroke-linecap="round"/>
+  <path d="${ell(183, 152, 10, 6)}" fill="${PINKE}" opacity=".9"/><path d="${ell(257, 152, 10, 6)}" fill="${PINKE}" opacity=".9"/>`);
+const batSet = (p) => `      gsap.set("#${p}-wl", { svgOrigin: "180 210" }); gsap.set("#${p}-wr", { svgOrigin: "260 210" });`;
 const batFlap = (p, t0, d, per = 0.36, ex = "") => `${loopKF(`#${p}-wl`, "{ rotation: [0, -16, 0, 14, 0] }", t0, d, per, ex)}
 ${loopKF(`#${p}-wr`, "{ rotation: [0, 16, 0, -14, 0] }", t0, d, per, ex)}`;
 // the unicorn (viewBox 430 x 380, facing right): a blue goat - thin legs with hooves, a goatee beard, a floppy ear and ONE golden horn
@@ -260,20 +263,20 @@ const HAND = (sleeve) => SV(220, 300, `<path d="${rr(48, 240, 124, 60, 12)}" fil
 const HEART = (c = RED) => SV(80, 74, `<path d="M40 70 C14 50 4 36 4 22 C4 8 16 2 26 2 C34 2 38 8 40 14 C42 8 46 2 54 2 C64 2 76 8 76 22 C76 36 66 50 40 70 Z" fill="${c}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/><path d="M20 18 Q22 12 28 11" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/>`);
 
 // ================= HOOK picture (frame 0 = thumbnail motif): big moon, a small friendly bat-person in front, a tilted newspaper =================
-const HOOKSTARS = [[150, 790], [930, 800], [930, 1120]];
+const HOOKSTARS = [[110, 790], [948, 775], [950, 1240]];
 const hookCss = (p) => `
-   #${p}-mn{${abs(300, 770, 460, 460)}transform-origin:50% 50%;}
-   #${p}-bt{${abs(165, 805, 300, 236)}transform-origin:50% 50%;}
-   #${p}-np{${abs(120, 1165, 520, 290)}transform-origin:50% 100%;}`;
+   #${p}-mn{${abs(480, 740, 440, 440)}transform-origin:50% 50%;}
+   #${p}-bt{${abs(150, 745, 420, 400)}transform-origin:50% 100%;}
+   #${p}-np{${abs(180, 1148, 680, 280)}transform-origin:50% 100%;}`;
 const hookBody = (p) => `      <div id="${p}-mn">${MOON(p + "-mo", 460)}</div>
-      <div id="${p}-np" class="${p}-stk">${NEWS(p + "-nw", 520, 290, { mast: "THE SUN", mastSize: 96, seed: 11, cols: 3, margin: 26 })}</div>
+      <div id="${p}-np" class="${p}-stk">${NEWS(p + "-nw", 680, 280, { mast: "THE SUN", mastSize: 90, sub: "NEW YORK · 1835", subSize: 72, seed: 11, cols: 3, margin: 24, gapTop: 14 })}</div>
       <div id="${p}-bt" class="${p}-stk">${BAT(p + "-ba")}</div>
 ${SPARKS(p, HOOKSTARS, 50)}`;
 const hookSet = (p) => `${batSet(p + "-ba")}
-      gsap.set("#${p}-bt", { rotation: -10 }); gsap.set("#${p}-np", { rotation: -6 });`;
+      gsap.set("#${p}-bt", { rotation: -3 }); gsap.set("#${p}-np", { rotation: -1.5 });`;
 const hookIdle = (p, t0, d) => { const ex = t0 === 0 ? "" : ", immediateRender: false";
   return `${batFlap(p + "-ba", t0, d, 0.4, ex)}
-${loopKF(`#${p}-bt`, "{ y: [0, -14, 0], x: [0, 6, 0] }", t0, d, 0.8, ex)}
+${loopKF(`#${p}-bt`, "{ y: [0, -10, 0], x: [0, 6, 0] }", t0, d, 0.8, ex)}
 ${loopKF(`#${p}-mn`, "{ rotation: [0, 2, 0] }", t0, d, 1.3, ex)}
 ${loopKF(`#${p}-np`, "{ y: [0, -6, 0] }", t0, d, 1.0, ex)}
 ${twinkle(p, HOOKSTARS.length, t0, d, ex)}`; };
@@ -399,7 +402,7 @@ ${pop("#blick-ri", 0, 0.88, 0.3)}`));
   const [s, d] = S(p);
   scenes.push(scene(p, "Comic-Fledermausmensch flattert ueber Mondboden", s, d,
     `#fleder-gr{${abs(125, 1185, 830, 150)}}
-     #fleder-bt{${abs(230, 745, 500, 393)}transform-origin:50% 50%;}`,
+     #fleder-bt{${abs(260, 760, 440, 420)}transform-origin:50% 50%;}`,
     `      <div id="fleder-gr" class="fleder-stk">${GROUND("fleder-g", 830, 150, 7)}</div>
       <div id="fleder-bt" class="fleder-stk">${BAT("fleder-ba")}</div>
 ${SPARKS(p, [[140, 780], [900, 800], [880, 1080]], 46)}`,
@@ -485,7 +488,7 @@ ${loopKF(`#haende-he${i}`, "{ y: [0, -10, 0], scale: [1, 1.08, 1] }", f2(0.75 + 
   const p = "zerfall";
   const [s, d] = S(p);
   const CR = [ // id, box [l, t, w, h], crumble time, scrap tint
-    ["bt", [110, 700, 300, 236], 0.55, BATW], ["un", [560, 660, 360, 318], 0.8, UNI], ["bv", [400, 900, 230, 323], 1.05, BEAV]];
+    ["bt", [110, 690, 300, 286], 0.55, BATW], ["un", [560, 660, 360, 318], 0.8, UNI], ["bv", [400, 900, 230, 323], 1.05, BEAV]];
   const RS = mulberry32(11);
   const SC = [];
   CR.forEach(([id, [l, t, w, h], at, c], k) => { for (let i = 0; i < 12; i++) {
@@ -584,8 +587,8 @@ ${loopKF("#erfunden-qu", "{ rotation: [0, -5, 0] }", 0.6, f2(d - 0.7), 0.8)}`));
   scenes.push(scene(p, "Zeitungsseite mit Titel-Banner Der grosse Mond-Schwindel", s, d,
     `#banner-np{${abs(130, 700, 820, 640)}transform-origin:50% 50%;}
      #banner-bn{transform-origin:50% 50%;}`,
-    `      <div id="banner-np" class="banner-stk">${NEWS("banner-nw", 820, 640, { mast: "THE SUN", mastSize: 100, seed: 77, cols: 3, pic: { col: 0, h: 150 }, margin: 32, gapTop: 250 })}</div>
-${plate("banner-bn", 165, 885, 750, 230, "Der große|Mond-Schwindel", 84, `background:${YEL};border-radius:10px;`, K, "", "'Zeitung'")}
+    `      <div id="banner-np" class="banner-stk">${NEWS("banner-nw", 820, 640, { mast: "THE SUN", mastSize: 100, sub: "NEW YORK · 1835", subSize: 72, seed: 77, cols: 3, pic: { col: 0, h: 100 }, margin: 32, gapTop: 256 })}</div>
+${plate("banner-bn", 165, 942, 750, 230, "Der große|Mond-Schwindel", 84, `background:${YEL};border-radius:10px;`, K, "", "'Zeitung'")}
 ${SPARKS(p, [[150, 680], [935, 1380]], 46)}`,
     `${pop("#banner-np", 0, 0.85, 0.3, 4)}
 ${popWhole("#banner-bn", 0.2, -4, -2)}
@@ -627,7 +630,8 @@ ${hookIdle(p, LOOP, f2(d - LOOP))}`,
 // ================= background: night sky with stars (a few twinkle in whole periods, loop-seamless) and a dark moon-dust floor =================
 {
   const RS = mulberry32(24);
-  const ST = Array.from({ length: 90 }, () => [RS() * 1080, 40 + RS() * 1480, 1.5 + RS() * 3.2, 0.35 + RS() * 0.55]);
+  // no stars behind the caption block (x 40-1040, y 250-730): no dots between the words
+  const ST = Array.from({ length: 90 }, () => [RS() * 1080, 40 + RS() * 1480, 1.5 + RS() * 3.2, 0.35 + RS() * 0.55]).filter(([x, y]) => !(y > 250 && y < 730 && x > 40 && x < 1040));
   const TWC = ST.filter((_, i) => i % 11 === 0).slice(0, 8);
   const P = LAST + 1 / 30;
   fs.writeFileSync(path.join(OUT, "compositions", "bg.html"), `<template>
@@ -680,24 +684,26 @@ const HOOKW = ["#1835", "/", "Auf", "dem", "*MOND", "/", "Leben", "entdeckt?!"];
 const caps = [
   { id: "c01", words: HOOKW, still: true },
   { id: "c02", words: ["So", "stand", "es", "/", "in", "der", "Zeitung."] },
-  { id: "c03", words: ["Sechs", "Artikel.", "Ab", "/", "dem", "25.~August."] },
-  { id: "c04", words: ["Ein", "berühmter", "/", "Astronom", "habe", "/", "es", "gesehen."] },
+  { id: "c03", words: ["Sechs", "Artikel.", "/", "Ab", "dem", "#25.~August"] },
+  { id: "c04", words: ["Ein", "berühmter", "/", "Astronom", "sah", "/", "es", "angeblich."] },
   { id: "c05", words: ["Sein", "Teleskop", "/", "war", "*RIESIG."], shake: true },
   { id: "c06", words: ["Und", "was", "/", "gab", "es", "da?"] },
-  { id: "c07", words: ["Menschen", "mit", "/", "*FLEDERMAUS-", "/", "Flügeln", "dran!"] },
+  { id: "c07", words: ["Menschen,", "die", "/", "*FLEDERMAUS-", "/", "*FLÜGELN", "hatten!"] },
   { id: "c08", words: ["Blaue", "Einhörner!"] },
   { id: "c09", words: ["*BIBER,", "die", "/", "auf", "zwei", "/", "Beinen", "laufen!"] },
   { id: "c10", words: ["Die", "Leute", "/", "waren", "begeistert."] },
   { id: "c11", words: ["Doch", "nichts", "/", "davon", "war", "echt."] },
   { id: "c12", words: ["Der", "Astronom", "/", "ahnte", "nichts."] },
-  { id: "c13", words: ["!ERFUNDEN", "/", "hatte", "alles", "/", "ein", "Reporter!"], shake: "y" },
+  { id: "c13", words: ["Alles", "/", "!ERFUNDEN", "–", "/", "vom", "Reporter!"], shake: "y" },
   { id: "c14", words: ["„Der", "große", "/", "Mond-Schwindel“", "/", "heißt", "es", "heute."] },
   { id: "c15", words: ["Welche", "/", "*FAKE-NEWS", "/", "hast", "du", "geglaubt?"], hard: true },
   { id: "c16", words: HOOKW, loop: true },
 ].map((c) => ({ ...c, s: C[c.id][0], e: C[c.id][1] }));
 const STG = 0.055, PD = 0.2, KD = 0.22, EXIT = 0.12;
 // the first word of every caption starts ~2 frames before its cut (0.067 s), so no cut shows a moment entirely without text
-const LEAD = 0.067;
+// KANN 12: the clip and its first word start 0.1 s before the cut (visible from 2 frames before it); the old caption's exit ends 0.07 s
+// before its cut, so the frame where the new word starts shows only the fading old one and the next frame only the new one.
+const LEAD = 0.1;
 let capHtml = "", capJs = "";
 const report = [];
 for (const c of caps) {
@@ -707,9 +713,10 @@ for (const c of caps) {
   const spans = c.words.map((w, i) => {
     const k = kind(w);
     if (k === "br") return `<br/>`;
-    if (k === "#") return `<span id="${c.id}-yr" class="yr">${esc(w.slice(1))}</span>`;
+    if (k === "#") return `<span id="${c.id}-yr" class="yr"${i ? ' style="margin:0 11px 12px"' : ""}>${esc(w.slice(1))}</span>`;
     const cls = { "*": "w kw", "!": "w pt", "": "w" }[k];
-    return `<span id="${c.id}-o${i}" class="${cls}"><span id="${c.id}-w${i}" class="g">${esc(k ? w.slice(1) : w)}</span></span>`;
+    // a lone dash next to the punchline sits at its middle height, not on the baseline
+    return `<span id="${c.id}-o${i}" class="${cls}"${w === "–" ? ' style="vertical-align:42px"' : ""}><span id="${c.id}-w${i}" class="g">${esc(k ? w.slice(1) : w)}</span></span>`;
   });
   const inner = spans.join(" ").replace(/ <br\/> /g, "<br/>");
   const cs = c.still || c.loop ? c.s : f2(c.s - LEAD), cd = f2(c.e - cs);
@@ -730,7 +737,7 @@ for (const c of caps) {
       return;
     }
     if (c.loop) { full = c.s; return; }
-    const at = f2(c.s - LEAD + 0.02 + n * STG);
+    const at = f2(c.s - LEAD + n * STG);
     n++;
     if (k) {
       capJs += `      tl.fromTo("#${c.id}-w${i}", { opacity: 0, scale: 0.7, rotation: -6 }, { opacity: 1, scale: 1, rotation: 0, duration: ${KD}, ease: "power3.out" }, ${at});\n`;
@@ -746,14 +753,14 @@ for (const c of caps) {
   });
   if (wc > 6) throw new Error(c.id + " has more than 6 words");
   if (c.loop) { report.push(`${c.id} loop copy of c01, complete @${full.toFixed(2)} (end ${c.e})`); if (full > DUR - 0.1) throw new Error("loop caption not complete before the end"); continue; }
-  const ex = c.hard ? c.e : f2(c.e - EXIT - 0.01);
+  const ex = c.hard ? c.e : f2(c.e - EXIT - 0.07);
   if (!c.hard) capJs += `      tl.to("#${c.id} .g, #${c.id} .yr", { opacity: 0, scale: 0.85, duration: ${EXIT}, ease: "power2.in" }, ${ex});\n`;
   const readable = f2(ex - full), need = Math.max(1.1, 0.35 * (wc + bw));
   report.push(`${c.id} ${wc}w${bw ? "+" + bw + " badge" : ""} ${c.s}-${c.e} full@${full.toFixed(2)} readable ${readable}s need ${need.toFixed(2)}s ${readable >= need - 1e-6 ? "ok" : "TOO SHORT"}`);
   if (readable < need - 1e-6) throw new Error(c.id + " too short");
   if (c.still && full > 1.0) throw new Error("hook not readable by 1.0 s");
 }
-const PT = +(process.env.PT || 175); // punchline size: the largest type in the film
+const PT = +(process.env.PT || 165); // punchline size: the largest type in the film
 const BODY = +(process.env.BODY || 88);
 fs.writeFileSync(path.join(OUT, "compositions", "captions.html"), `<template>
   <style>
@@ -838,12 +845,15 @@ const KWING = (id, flip) => SV(180, 120, `<defs><clipPath id="${id}-c"><path d="
 const KCARD = SV(100, 90, `<path d="${rr(4, 4, 92, 82, 6)}" fill="${CARD}" stroke="${K}" stroke-width="5"/>
   <path d="M14 20 H86 M14 34 H86 M14 48 H86 M14 62 H86" stroke="${CARDD}" stroke-width="3" opacity=".5"/>
   <path d="M22 74 Q30 30 74 16 Q62 50 78 74 Z" fill="none" stroke="${K}" stroke-width="3.5" stroke-dasharray="7 6"/>`);
-const KPAPER = SV(280, 125, `<path d="${rr(5, 5, 270, 115, 6)}" fill="${PAPERL}" stroke="${K}" stroke-width="6"/>
-  <g transform="rotate(180 140 62.5)">
-    <path d="M70 24 H210" stroke="#15110A" stroke-width="14" stroke-linecap="round"/><path d="M20 40 H260" stroke="#15110A" stroke-width="3"/>
-    ${nest(22, 48, 72, 62, 300, 260, TOPHAT())}
-    <path d="${[0, 1, 2, 3, 4].map((i) => `M112 ${56 + i * 12} H${i === 4 ? 200 : 256}`).join(" ")}" stroke="${PRINT}" stroke-width="5" stroke-linecap="round"/></g>
-  <path d="${ell(8, 64, 12, 16)}" fill="#FF7A1A" stroke="#7A2E00" stroke-width="4"/><path d="${ell(272, 64, 12, 16)}" fill="#FF7A1A" stroke="#7A2E00" stroke-width="4"/>`);
+// Klotz's newspaper for the end gag (680 x 250, x 310-990 / y 1650-1900 on screen): "THE SUN" (96 px) and "NEW YORK · 1835" (72 px) in the
+// plain black serif, the whole page upside down (rotated 180 degrees), so "he reads it upside down" is obvious at once; his two thumbs on its top edge
+const KPAPER = SV(680, 250, `<rect id="k-pp-pa" x="5" y="5" width="670" height="240" rx="8" fill="${PAPERL}" stroke="${K}" stroke-width="7"/>
+  <g transform="rotate(180 340 125)">
+    <text id="k-pp-mt" x="340" y="102" font-family="Zeitung" font-size="96" text-anchor="middle" fill="#15110A" letter-spacing="3.8">THE SUN</text>
+    <path d="M34 120 H646" stroke="#15110A" stroke-width="5"/><path d="M34 129 H646" stroke="#15110A" stroke-width="2.5"/>
+    <text id="k-pp-sb" x="340" y="200" font-family="Zeitung" font-size="72" text-anchor="middle" fill="#15110A" letter-spacing="2.2">NEW YORK · 1835</text>
+    <path d="M34 218 H646" stroke="#15110A" stroke-width="3"/></g>
+  <path d="${ell(405, 14, 16, 12)}" fill="#FF7A1A" stroke="#7A2E00" stroke-width="4"/><path d="${ell(660, 14, 16, 12)}" fill="#FF7A1A" stroke="#7A2E00" stroke-width="4"/>`);
 let kJs = "";
 let prevAR = null;
 const setMood = (m, t, dur) => {
@@ -942,14 +952,13 @@ kJs += `      // GAG (${CARD_T}): a cardboard sheet in his raised hand, snip sni
       tl.to("#k-armL", { keyframes: { rotation: [130, 155, 130] }, duration: ${f2(HOP_P / 2)}, ease: "sine.inOut", repeat: ${HOP_N * 2 - 1} }, ${FLAP0});
       tl.to("#k-armR", { keyframes: { rotation: [-130, -155, -130] }, duration: ${f2(HOP_P / 2)}, ease: "sine.inOut", repeat: ${HOP_N * 2 - 1} }, ${FLAP0});
       tl.to("#k-sq", { keyframes: { y: [0, -26, 0] }, duration: ${HOP_P}, ease: "sine.inOut", repeat: ${HOP_N - 1} }, ${FLAP0});
-      // punchline (${FALL_T}): the wings drop off and land on the floor to his left (>= 40 px away from him)
-      tl.to("#k-wingL", { keyframes: { x: [0, -60, -150], y: [0, 40, 168], rotation: [0, -25, -8] }, duration: 0.5, ease: "power2.in" }, ${FALL_T});
-      tl.to("#k-wingR", { keyframes: { x: [0, -160, -330], y: [0, -30, 172], rotation: [-30, -100, -178] }, duration: 0.55, ease: "power1.in" }, ${FALL_T});
-      tl.to("#k-wingL", { keyframes: { y: [168, 160, 168] }, duration: 0.15, ease: "none" }, ${f2(FALL_T + 0.5)});
-      tl.to("#k-wingR", { keyframes: { y: [172, 164, 172] }, duration: 0.15, ease: "none" }, ${f2(FALL_T + 0.55)});
+      // punchline (${FALL_T}): the wings drop off and fall out of the bottom of the picture (gone at FALL_END)
+      tl.to("#k-wingL", { keyframes: { x: [0, -50, -110], y: [0, 30, 520], rotation: [0, -30, -120] }, duration: 0.5, ease: "power2.in" }, ${FALL_T});
+      tl.to("#k-wingR", { keyframes: { x: [0, -60, -120], y: [0, -20, 520], rotation: [-30, -10, 60] }, duration: 0.55, ease: "power2.in" }, ${FALL_T});
+      tl.set(["#k-wingL", "#k-wingR"], { opacity: 0 }, ${FALL_END});
       // the newspaper (${NEWS_T}), upside down
       tl.fromTo("#k-paper", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.25, ease: "power3.out", immediateRender: false }, ${NEWS_T});
-      tl.to("#k-paper", { keyframes: { rotation: [0, -2, 0, 2, 0] }, duration: ${f2((LOOPK - NEWS_T - 0.3) / 2)}, ease: "sine.inOut", repeat: 1 }, ${f2(NEWS_T + 0.3)});
+      tl.to("#k-paper", { keyframes: { rotation: [0, -1.2, 0, 1.2, 0] }, duration: ${f2((LOOPK - NEWS_T - 0.3) / 2)}, ease: "sine.inOut", repeat: 1 }, ${f2(NEWS_T + 0.3)});
       // loop (${LOOPK}): no cardboard, no wings, no paper; frame-0 shock pose - all in this very frame
       tl.set(["#k-card", "#k-wingL", "#k-wingR", "#k-paper"], { opacity: 0 }, ${LOOPK});
       tl.set("#k-wingL", { x: 0, y: 0, rotation: 0, scale: 1 }, ${LOOPK}); tl.set("#k-wingR", { x: 0, y: 0, rotation: -30, scale: 0.55 }, ${LOOPK});
@@ -962,7 +971,7 @@ fs.writeFileSync(path.join(OUT, "compositions", "klotz.html"), `<template>
   <style>
     #root { position: absolute; inset: 0; pointer-events: none; }
     /* Klotz at his usual place: x 700-960, y 1480-1766. Props are inside his squash layer (they move with him):
-       cardboard x 600-690 / y 1550-1631, wings behind his back (tips up to y ~1420), paper in his hands x 690-970 / y 1652-1777. */
+       cardboard x 600-690 / y 1550-1631, wings behind his back (tips up to y ~1420), paper in his hands x 310-990 / y 1650-1900. */
     #k-shadow { position: absolute; left: 715px; top: 1742px; width: 230px; height: 40px; border-radius: 50%; background: rgba(0,0,0,.3); }
     #k-wrap { position: absolute; left: 700px; top: 1480px; width: 260px; height: 286px; transform-origin: 50% 100%; }
     #k-bob, #k-sq, #k-body { position: absolute; inset: 0; transform-origin: 50% 100%; }
@@ -970,7 +979,7 @@ fs.writeFileSync(path.join(OUT, "compositions", "klotz.html"), `<template>
     #k-wingL { left: -100px; top: 6px; width: 170px; height: 113px; }
     #k-wingR { left: 190px; top: 6px; width: 170px; height: 113px; }
     #k-card { left: -100px; top: 70px; width: 90px; height: 81px; }
-    #k-paper { left: -10px; top: 172px; width: 280px; height: 125px; }
+    #k-paper { left: -390px; top: 170px; width: 680px; height: 250px; }
   </style>
   <div id="root" data-composition-id="klotz" data-width="1080" data-height="1920" data-layout-allow-overflow>
     <div id="k-shadow"></div>
@@ -1012,7 +1021,7 @@ const sfx = [
   [c("c11"), "pop1", 0.25], [c("c11") + 0.55, "plop", 0.35], [c("c11") + 0.8, "plop", 0.35], [c("c11") + 1.05, "plop", 0.35], [c("c11") + 0.6, "scraps", 0.3],
   [c("c12"), "pop2", 0.25], [c("c12") + 0.1, "hmm", 0.3], [c("c12") + 0.45, "blip", 0.15], [c("c12") + 0.6, "blip", 0.15],
   [PUNCH_T - 0.05, "whoosh1", 0.25], [PUNCH_T + 0.02, "scribble", 0.3], [PUNCH_T + 0.55, "stamp", 0.5], [PUNCH_T + 0.6, "gong", 0.22],
-  [FALL_T + 0.05, "fall", 0.25], [FALL_T + 0.55, "thump", 0.25], [FALL_T + 0.6, "boing", 0.12],
+  [FALL_T + 0.05, "fall", 0.25],
   [c("c14"), "paper", 0.35], [c("c14") + 0.2, "fanfare", 0.25], [c("c14") + 0.2, "pop1", 0.25],
   [c("c15"), "pop2", 0.3], [NEWS_T, "rustle", 0.3], [c("c15") + 0.5, "blip", 0.12], [c("c15") + 1.1, "blip", 0.12], [c("c15") + 1.3, "hmm", 0.25],
   [LOOPK - 0.15, "whoosh2", 0.3], [LOOPK, "impact", 0.2],
