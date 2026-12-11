@@ -274,12 +274,18 @@ const COIN = () => SV(200, 80, `<path d="M8 30 V48 A92 26 0 0 0 192 48 V30 Z" fi
   <path d="${ell(100, 30, 92, 26)}" fill="${GOLD}" stroke="${K}" stroke-width="6"/><path d="${ell(100, 30, 70, 18)}" fill="none" stroke="${GOLDD}" stroke-width="4"/>
   <g transform="matrix(1 0 0 0.36 0 19.2)">${POUND(100, 30, 1.3)}</g>`);
 // a cardboard box camera for Klotz (viewBox 130 x 100, lens = a cardboard tube to the left, grip point at 122 56): tape, a red dot, no text
-const KCAM = SV(130, 100, `<path d="${rr(4, 36, 36, 40, 6)}" fill="${CARDD}" stroke="${K}" stroke-width="5"/><path d="${ell(6, 56, 6, 18)}" fill="#3A2A1A" stroke="${K}" stroke-width="4"/>
-  <path d="${rr(36, 20, 90, 70, 8)}" fill="${CARD}" stroke="${K}" stroke-width="6"/>
-  <path d="M46 34 H116 M46 48 H116" stroke="${CARDD}" stroke-width="3" opacity=".6"/>
-  <path d="M70 18 L84 92" stroke="#EFE3A8" stroke-width="12" opacity=".95"/><path d="M70 18 L84 92" stroke="${K}" stroke-width="2" opacity=".25"/>
-  <path d="${rr(52, 6, 34, 18, 5)}" fill="${CARDL}" stroke="${K}" stroke-width="5"/>
-  <path d="${circ(108, 36, 8)}" fill="${RED}" stroke="${K}" stroke-width="4"/>`);
+// light cardboard camera (viewBox 180 x 138; his hand grips it at 169 77 = 94% 56%): pale cardboard, dark outline, big glass lens on the left
+const KCAM = SV(180, 138, `<path d="${rr(6, 44, 46, 56, 8)}" fill="#E2BE84" stroke="${K}" stroke-width="6"/>
+  <path d="${ell(10, 72, 10, 26)}" fill="#BFE6FF" stroke="${K}" stroke-width="6"/><path d="${ell(10, 72, 4, 12)}" fill="#5EA8D8"/><path d="M8 58 Q12 54 15 60" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="${rr(50, 26, 124, 96, 12)}" fill="#F2DAAE" stroke="${K}" stroke-width="7"/>
+  <path d="M62 50 H160 M62 70 H160 M62 90 H160" stroke="#D9B47C" stroke-width="4" opacity=".8"/>
+  <path d="M96 22 L108 126" stroke="#FFF4C8" stroke-width="16"/><path d="M96 22 L108 126" stroke="${K}" stroke-width="2" opacity=".3"/>
+  <path d="${rr(70, 6, 48, 24, 6)}" fill="#E2BE84" stroke="${K}" stroke-width="6"/>
+  <path d="${circ(150, 46, 10)}" fill="${RED}" stroke="${K}" stroke-width="5"/>`);
+// speed lines while he trots (viewBox 330 x 200 = his squash layer from x -60): three behind him, two above the mug
+const KLINES = SV(330, 200, `<g stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" fill="none" opacity=".9">
+  <path d="M300 56 H324"/><path d="M294 104 H324"/><path d="M300 152 H324"/>
+  <path d="M14 60 Q28 48 42 60"/><path d="M8 96 Q26 82 44 96"/></g>`);
 // Klotz's own mug (viewBox 100 x 90, handle on the right; his hand grips it at 84 47)
 const KMUG = SV(100, 90, `<path d="M64 26 C94 24 96 68 66 70" fill="none" stroke="${K}" stroke-width="18" stroke-linecap="round"/><path d="M64 26 C94 24 96 68 66 70" fill="none" stroke="${MUGK}" stroke-width="8" stroke-linecap="round"/>
   <path d="${rr(6, 10, 64, 74, 12)}" fill="${MUGK}" stroke="${K}" stroke-width="6"/>
@@ -633,14 +639,14 @@ ${loopKF("#auktion-pt", "{ y: [0, -6, 0] }", 0.35, f2(d - 0.45), 0.8)}`));
   const markup = all.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
   for (const [si, j, x] of markup) body += `      <div id="pfund-c${si}-${j}" class="pfund-cn" style="${abs(x, BASE - j * STEP, 200, 80)}">${COIN()}</div>\n`;
   for (const [si, j] of all) {
-    if (j === 0) continue;
+    if (j < 3) continue; // a visible stack from the first frame
     const at = f2(0.05 + k * 0.055); k++;
     js += `      tl.fromTo("#pfund-c${si}-${j}", { y: -160, opacity: 0 }, { y: 0, opacity: 1, duration: 0.2, ease: "power2.in", immediateRender: true }, ${at});\n`;
   }
   scenes.push(scene(p, "Goldmuenzen mit Pfund-Zeichen fallen und stapeln sich zu drei Tuermen", s, d,
     `.pfund-cn{filter: drop-shadow(0 8px 0 rgba(0,0,0,.3));}`,
     body + SPARKS(p, [[140, 1180], [960, 1040]], 50),
-    `${ST.map((_, si) => pop(`#pfund-c${si}-0`, 0, 0.8, 0.2)).join("\n")}
+    `${ST.map((_, si) => [0, 1, 2].map((j) => pop(`#pfund-c${si}-${j}`, 0, 0.8, 0.2)).join("\n")).join("\n")}
 ${js}${twinkle(p, 2, 0.1, f2(d - 0.2))}`));
 }
 
@@ -753,14 +759,14 @@ const caps = [
   { id: "c04", words: ["Oft", "war", "der", "/", "Weg", "umsonst."] },
   { id: "c05", words: ["Die", "Kanne:", "*LEER."], shake: true },
   { id: "c06", words: ["Also", "kam", "eine", "/", "Kamera", "davor."] },
-  { id: "c07", words: ["Das", "Bild", "auf", "/", "jedem", "Bildschirm."] },
+  { id: "c07", words: ["Die", "Labor-Monitore", "/", "zeigten", "das", "Bild."] },
   { id: "c08", words: ["Schwarz-weiß,", "/", "nur", "128~×~128~Pixel."] },
   { id: "c09", words: ["Noch", "Kaffee", "da?", "/", "Ein", "Blick", "genügt."] },
   { id: "c10", words: ["1993", "kam", "sie", "/", "ins", "*INTERNET."] },
   { id: "c11", words: ["Die", "Welt", "schaute", "/", "einer", "Kanne", "zu."] },
   { id: "c12", words: ["Sie", "gilt", "als", "/", "erste", "Webcam."] },
   { id: "c13", words: ["#2001", "/", "Versteigerung", "/", "bei", "eBay."] },
-  { id: "c14", words: ["Für", "3.350~Pfund."] },
+  { id: "c14", words: ["Für", "(", "*3.350", "Pfund.", ")"] },
   { id: "c15", words: ["Der", "Käufer:", "/", "!SPIEGEL", "/", "!ONLINE", "/", "aus", "Deutschland!"], shake: "y" },
   { id: "c16", words: ["Was", "würdest", "*DU", "/", "live", "filmen?"], hard: true },
   { id: "c17", words: HOOKW, loop: true },
@@ -773,23 +779,25 @@ let capHtml = "", capJs = "";
 const report = [];
 for (const c of caps) {
   const track = caps.indexOf(c) % 2;
-  const kind = (w) => (w === "/" ? "br" : "*!#^".includes(w[0]) && w.length > 1 ? w[0] : "");
+  const kind = (w) => (w === "/" ? "br" : w === "(" ? "open" : w === ")" ? "close" : "*!#^".includes(w[0]) && w.length > 1 ? w[0] : "");
   const esc = (t) => NUMDOT(t.replace(/</g, "&lt;"), 0.02).replace(/~/g, "&nbsp;");
   const spans = c.words.map((w, i) => {
     const k = kind(w);
     if (k === "br") return `<br/>`;
+    if (k === "open") return `<span class="nb">`; // number + unit never break apart
+    if (k === "close") return `</span><!--/nb-->`;
     if (k === "#") return `<span id="${c.id}-yr" class="yr"${i ? ' style="margin:0 11px 12px"' : ""}>${esc(w.slice(1))}</span>`;
     const cls = { "*": "w kw", "!": "w pt", "": "w" }[k];
     return `<span id="${c.id}-o${i}" class="${cls}"><span id="${c.id}-w${i}" class="g">${esc(k ? w.slice(1) : w)}</span></span>`;
   });
-  const inner = spans.join(" ").replace(/ <br\/> /g, "<br/>");
+  const inner = spans.join(" ").replace(/ <br\/> /g, "<br/>").replace(/<span class="nb"> /g, '<span class="nb">').replace(/ <\/span><!--\/nb-->/g, "</span>");
   const cs = c.still || c.loop ? c.s : f2(c.s - LEAD), cd = f2(c.e - cs);
   capHtml += `      <div id="${c.id}" class="cap clip" data-start="${cs}" data-duration="${cd}" data-track-index="${track}" data-layout-allow-overlap>${inner}</div>\n`;
   capJs += `      // ${c.id}\n`;
   let full = c.s, n = 0, wc = 0, bw = 0;
   c.words.forEach((w, i) => {
     const k = kind(w);
-    if (k === "br") return;
+    if (k === "br" || k === "open" || k === "close") return;
     if (k === "#") {
       bw += w.slice(1).split(/[ ~]/).length;
       if (!c.still && !c.loop) { const at = f2(c.s - LEAD); capJs += `      tl.fromTo("#${c.id}-yr", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: ${KD}, ease: "power3.out" }, ${at});\n`; full = Math.max(full, at + KD); n++; }
@@ -832,6 +840,7 @@ fs.writeFileSync(path.join(OUT, "compositions", "captions.html"), `<template>
     #root { position: absolute; inset: 0; }
     .cap { position: absolute; left: 60px; top: 300px; width: 960px; text-align: center; font-family: 'Inter', sans-serif; font-weight: 900;
       font-size: ${BODY}px; line-height: 1.12; color: #fff; letter-spacing: 0.015em; word-spacing: 0; }
+    .nb { white-space: nowrap; }
     .w { display: inline-block; margin: 0 11px; -webkit-text-stroke: 16px ${K}; paint-order: stroke fill; text-shadow: 0 9px 0 #050814; }
     .g { display: inline-block; }
     .kw { font-family: 'Lilita One'; font-weight: 400; color: ${YEL}; font-size: 140px; line-height: 1.0; text-transform: uppercase; letter-spacing: 0.01em; }
@@ -937,7 +946,7 @@ const setMoodNow = (m, t) => {
 const LOOPK = C.c17[0];
 const MUG_T = f2(C.c04[0] + 0.05);           // his mug pops into his left hand
 const RUN0 = f2(C.c04[0] + 0.3), RUN1 = f2(C.c05[0] - 0.05); // he runs on the spot (whole steps)
-const RUN_N = Math.max(1, Math.round((RUN1 - RUN0) / 0.3)), RUN_P = f2((RUN1 - RUN0) / RUN_N);
+const RUN_N = Math.max(1, Math.round((RUN1 - RUN0) / 0.2)), RUN_P = f2((RUN1 - RUN0) / RUN_N);
 const SAG_T = f2(C.c05[0] + 0.35);           // "LEER": he sags (disappointed, eyes open)
 const UNSAG_T = f2(C.c06[0] + 0.02);
 const DOWN_T = f2(C.c16[0] + 0.05);          // the mug hops down onto the floor
@@ -970,6 +979,7 @@ kJs += `      gsap.set("#k-armL", { svgOrigin: "48 190" }); gsap.set("#k-armR", 
       gsap.set("#k-armL", { rotation: ${p0.aL} }); gsap.set("#k-armR", { rotation: ${p0.aR} });
       gsap.set(["#k-footL", "#k-footR"], { y: 0 });
       gsap.set("#k-wrap", { x: 0, y: 0, rotation: 0, scale: 1 }); gsap.set("#k-sq", { scaleX: 1, scaleY: 1, rotation: 0 }); gsap.set("#k-body", { scale: 1 });
+      gsap.set("#k-lines", { opacity: 0, x: 0 });
       gsap.set(["#k-mug", "#k-cam"], { opacity: 0, x: 0, y: 0, rotation: 0, scale: 1, scaleX: 1 });
       gsap.set("#k-mug", { transformOrigin: "84% 52%" }); gsap.set("#k-cam", { transformOrigin: "94% 56%" });
       // idle bob: an even number of half-cycles over the whole film, so the last frame runs straight into frame 0 (y 0)
@@ -996,22 +1006,26 @@ kJs += `      // GAG 1 (${MUG_T}): his mug in his left hand; he runs on the spot
       tl.to("#k-armR", { keyframes: { rotation: [-40, -75, -40, -15, -40] }, duration: ${f2(RUN_P * 2)}, ease: "none", repeat: ${Math.max(1, Math.floor(RUN_N / 2)) - 1} }, ${RUN0});
       tl.to("#k-sweat", { keyframes: { opacity: [0, 1, 1, 0], scale: [0, 1, 1, 1], y: [0, 0, 10, 26] }, duration: 0.9, ease: "none" }, ${f2(RUN0 + 0.4)});
       tl.to("#k-sq", { rotation: 0, duration: 0.15, ease: "power2.out" }, ${RUN1});
+      tl.to("#k-lines", { opacity: 1, duration: 0.1, ease: "none" }, ${RUN0});
+      tl.to("#k-lines", { keyframes: { x: [0, 8, 0], opacity: [1, 0.55, 1] }, duration: ${RUN_P}, ease: "none", repeat: ${RUN_N - 1} }, ${f2(RUN0 + 0.1)});
+      tl.to("#k-lines", { opacity: 0, duration: 0.1, ease: "none" }, ${RUN1});
       // the pot is EMPTY (${SAG_T}): he sags - squashed down, wider, disappointed (eyes open), the mug hangs a little
       tl.to("#k-sq", { scaleY: 0.86, scaleX: 1.06, duration: 0.35, ease: "power2.out" }, ${SAG_T});
       tl.to("#k-mug", { rotation: 14, duration: 0.35, ease: "power2.out" }, ${SAG_T});
       tl.to("#k-sq", { scaleY: 1, scaleX: 1, duration: 0.3, ease: "power3.out" }, ${UNSAG_T});
       tl.to("#k-mug", { rotation: 0, duration: 0.3, ease: "power3.out" }, ${UNSAG_T});
       // GAG 2 (${DOWN_T}): the mug hops down onto the floor in front of him, the cardboard camera (${CAM_T}) films it
-      tl.to("#k-mug", { keyframes: { x: [0, -80, -150], y: [0, -40, 44] }, duration: 0.3, ease: "none" }, ${DOWN_T});
+      tl.to("#k-mug", { keyframes: { x: [0, -100, -190], y: [0, -46, 32] }, duration: 0.3, ease: "none" }, ${DOWN_T});
       tl.fromTo("#k-cam", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.22, ease: "power3.out", immediateRender: false }, ${CAM_T});
       tl.to("#k-cam", { keyframes: { rotation: [0, -3, 0, 3, 0] }, duration: 0.8, ease: "sine.inOut" }, ${f2(CAM_T + 0.25)});
       // (${WAVE_T}) the camera turns to him (mirrored at the grip), he waves into it
-      tl.to("#k-cam", { scaleX: -1, duration: 0.25, ease: "power2.inOut" }, ${WAVE_T});
+      tl.to("#k-cam", { scaleX: -1, x: -90, duration: 0.25, ease: "power2.inOut" }, ${WAVE_T}); // turned to him, held out in front so it never covers his eyes
       tl.to("#k-armR", { keyframes: { rotation: [-140, -165, -125, -165, -125, -150] }, duration: ${f2(LOOPK - WAVE_T - 0.35)}, ease: "sine.inOut" }, ${f2(WAVE_T + 0.3)});
       // loop (${LOOPK}): no mug, no camera; frame-0 amazed pose - all in this very frame
       tl.set(["#k-mug", "#k-cam"], { opacity: 0, x: 0, y: 0, rotation: 0, scale: 1, scaleX: 1 }, ${LOOPK});
       tl.set(["#k-chkL", "#k-chkR"], { opacity: 0.4, scale: 1 }, ${LOOPK});
       tl.set("#k-sweat", { opacity: 0, scale: 0, y: 0 }, ${LOOPK});
+      tl.set("#k-lines", { opacity: 0, x: 0 }, ${LOOPK});
       tl.set(["#k-footL", "#k-footR"], { y: 0 }, ${LOOPK});
       tl.set("#k-sq", { scaleX: 1, scaleY: 1, x: 0, y: 0, rotation: 0 }, ${LOOPK}); tl.set("#k-body", { scale: 1, y: 0 }, ${LOOPK});
 `;
@@ -1024,12 +1038,14 @@ fs.writeFileSync(path.join(OUT, "compositions", "klotz.html"), `<template>
     #k-wrap { position: absolute; left: 700px; top: 1480px; width: 260px; height: 286px; transform-origin: 50% 100%; }
     #k-bob, #k-sq, #k-body { position: absolute; inset: 0; transform-origin: 50% 100%; }
     .k-prop { position: absolute; }
-    #k-mug { left: -103px; top: 152px; width: 100px; height: 90px; }
-    #k-cam { left: -140px; top: 143px; width: 130px; height: 100px; }
+    #k-mug { left: -119px; top: 146px; width: 120px; height: 108px; }
+    #k-cam { left: -187px; top: 122px; width: 180px; height: 138px; }
+    #k-lines { position: absolute; left: -60px; top: 20px; width: 330px; height: 200px; opacity: 0; }
   </style>
   <div id="root" data-composition-id="klotz" data-width="1080" data-height="1920" data-layout-allow-overflow>
     <div id="k-shadow"></div>
     <div id="k-wrap"><div id="k-bob"><div id="k-sq">
+      <div id="k-lines">${KLINES}</div>
       <div id="k-mug" class="k-prop">${KMUG}</div>
       <div id="k-body">
 ${klotzSvg}
@@ -1053,7 +1069,7 @@ const sfx = [
   [0.0, "impact", 0.25], [0.05, "click", 0.3], [0.3, "boing", 0.15], [0.1, "hum", 0.2], [0.05, "hmm", 0.15],
   [c("c02") - 0.05, "whoosh1", 0.25], [c("c02"), "pop2", 0.25], [c("c02") + 0.12, "ding", 0.15], [c("c02") + 0.2, "step", 0.2], [c("c02") + 0.5, "step", 0.2],
   [c("c03"), "pop1", 0.3], [c("c03") + 0.05, "brew", 0.3], [c("c03") + 0.1, "hop", 0.2], [c("c03") + 0.2, "hop", 0.2], [c("c03") + 0.6, "clink", 0.3], [c("c03") + 1.0, "clink", 0.3], [c("c03") + 1.45, "clink", 0.25],
-  [c("c04"), "pop2", 0.3], [MUG_T, "pop1", 0.25], ...Array.from({ length: RUN_N }, (_, i) => [RUN0 + i * RUN_P + 0.05, "step", 0.28]),
+  [c("c04"), "pop2", 0.3], [MUG_T, "pop1", 0.25], ...Array.from({ length: RUN_N }, (_, i) => [RUN0 + i * RUN_P + 0.05, "step", 0.22]),
   ...Array.from({ length: 12 }, (_, i) => [c("c04") + 0.15 + i * 0.07, "blip", 0.08]), [c("c04") + 1.15, "hmm", 0.2],
   [c("c05"), "whoosh2", 0.2], [c("c05") + 0.15, "pour", 0.3], [c("c05") + 0.87, "drip", 0.4], [SAG_T, "fall", 0.25],
   [c("c06"), "whoosh1", 0.25], [c("c06") + 0.5, "click", 0.45], [c("c06") + 0.55, "rise", 0.15],

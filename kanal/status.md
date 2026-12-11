@@ -26,8 +26,9 @@
 | 22 | Die Spaghetti-Ernte (BBC-Aprilscherz 1957) | fertig (37,2 s), Prüfung bestanden, Upload manuell durch Nutzer | 2026-12-08 |
 | 23 | Der Creeper war ein Fehler (Minecraft) | fertig (36,8 s), Prüfung bestanden, Upload manuell durch Nutzer | 2026-12-09 |
 | 24 | Der große Mond-Schwindel (1835) | fertig (37,2 s), Prüfung bestanden, Upload manuell durch Nutzer | 2026-12-10 |
+| 25 | Die erste Webcam filmte Kaffee (Cambridge) | fertig (38,5 s), Prüfung bestanden, Upload manuell durch Nutzer | 2026-12-11 |
 
-Nächste Folge: **25** (Staffel 3, siehe serienplan.md)
+Nächste Folge: **26** (Staffel 3, siehe serienplan.md)
 
 Offene KANN-Punkte Folge 2 (nicht behoben): 3 Frames nur Hintergrund+Klotz bei 38,07–38,13 s; Zeilenumbrüche „echt.“ / „Land.“ allein in der Zeile.
 

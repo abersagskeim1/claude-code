@@ -13,7 +13,7 @@ Klotz-Gag (neu): Klotz rennt mit seiner Tasse zur Kanne – leer, er sackt zusam
 | 7,0 | Oft war der Weg umsonst. | Treppen-Pfeil, Klotz rennt mit Tasse hin |
 | 9,0 | Die Kanne: **LEER**. | leere Kanne, Klotz sackt zusammen |
 | 10,8 | Also kam eine Kamera davor. | Kamera auf Stativ fährt ein, zielt auf Kanne |
-| 13,0 | Das Bild auf den Laborbildschirmen. | mehrere Monitore zeigen die Kanne |
+| 13,0 | Die Labor-Monitore zeigten das Bild. | mehrere Monitore zeigen die Kanne |
 | 15,0 | Schwarz-weiß, nur 128 × 128 Pixel. | grobes Pixelbild, Zahl „128 × 128“ |
 | 17,6 | Noch Kaffee da? Ein Blick genügt. | Monitor: Kanne voll, grüner Haken |
 | 20,0 | 1993 kam sie ins **INTERNET**. | Weltkugel, Linien zu vielen Bildschirmen |

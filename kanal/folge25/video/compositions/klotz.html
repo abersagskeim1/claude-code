@@ -7,12 +7,16 @@
     #k-wrap { position: absolute; left: 700px; top: 1480px; width: 260px; height: 286px; transform-origin: 50% 100%; }
     #k-bob, #k-sq, #k-body { position: absolute; inset: 0; transform-origin: 50% 100%; }
     .k-prop { position: absolute; }
-    #k-mug { left: -103px; top: 152px; width: 100px; height: 90px; }
-    #k-cam { left: -140px; top: 143px; width: 130px; height: 100px; }
+    #k-mug { left: -119px; top: 146px; width: 120px; height: 108px; }
+    #k-cam { left: -187px; top: 122px; width: 180px; height: 138px; }
+    #k-lines { position: absolute; left: -60px; top: 20px; width: 330px; height: 200px; opacity: 0; }
   </style>
   <div id="root" data-composition-id="klotz" data-width="1080" data-height="1920" data-layout-allow-overflow>
     <div id="k-shadow"></div>
     <div id="k-wrap"><div id="k-bob"><div id="k-sq">
+      <div id="k-lines"><svg viewBox="0 0 330 200" width="100%" height="100%" overflow="visible"><g stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" fill="none" opacity=".9">
+  <path d="M300 56 H324"/><path d="M294 104 H324"/><path d="M300 152 H324"/>
+  <path d="M14 60 Q28 48 42 60"/><path d="M8 96 Q26 82 44 96"/></g></svg></div>
       <div id="k-mug" class="k-prop"><svg viewBox="0 0 100 90" width="100%" height="100%" overflow="visible"><path d="M64 26 C94 24 96 68 66 70" fill="none" stroke="#0A0F22" stroke-width="18" stroke-linecap="round"/><path d="M64 26 C94 24 96 68 66 70" fill="none" stroke="#2EC4B6" stroke-width="8" stroke-linecap="round"/>
   <path d="M18 10 H58 A12 12 0 0 1 70 22 V72 A12 12 0 0 1 58 84 H18 A12 12 0 0 1 6 72 V22 A12 12 0 0 1 18 10 Z" fill="#2EC4B6" stroke="#0A0F22" stroke-width="6"/>
   <path d="M8 40 H68" stroke="#FFD23F" stroke-width="9"/>
@@ -48,12 +52,13 @@
   <g id="k-sweat"><path d="M262 92 Q276 112 270 124 Q262 132 254 124 Q248 112 262 92 Z" fill="#9FD3FF" stroke="#2A4A7A" stroke-width="4"/></g>
 </svg>
       </div>
-      <div id="k-cam" class="k-prop"><svg viewBox="0 0 130 100" width="100%" height="100%" overflow="visible"><path d="M10 36 H34 A6 6 0 0 1 40 42 V70 A6 6 0 0 1 34 76 H10 A6 6 0 0 1 4 70 V42 A6 6 0 0 1 10 36 Z" fill="#A16E36" stroke="#0A0F22" stroke-width="5"/><path d="M0 56 A6 18 0 1 0 12 56 A6 18 0 1 0 0 56 Z" fill="#3A2A1A" stroke="#0A0F22" stroke-width="4"/>
-  <path d="M44 20 H118 A8 8 0 0 1 126 28 V82 A8 8 0 0 1 118 90 H44 A8 8 0 0 1 36 82 V28 A8 8 0 0 1 44 20 Z" fill="#D19A5C" stroke="#0A0F22" stroke-width="6"/>
-  <path d="M46 34 H116 M46 48 H116" stroke="#A16E36" stroke-width="3" opacity=".6"/>
-  <path d="M70 18 L84 92" stroke="#EFE3A8" stroke-width="12" opacity=".95"/><path d="M70 18 L84 92" stroke="#0A0F22" stroke-width="2" opacity=".25"/>
-  <path d="M57 6 H81 A5 5 0 0 1 86 11 V19 A5 5 0 0 1 81 24 H57 A5 5 0 0 1 52 19 V11 A5 5 0 0 1 57 6 Z" fill="#E8BE86" stroke="#0A0F22" stroke-width="5"/>
-  <path d="M100 36 A8 8 0 1 0 116 36 A8 8 0 1 0 100 36 Z" fill="#FF3B3B" stroke="#0A0F22" stroke-width="4"/></svg></div>
+      <div id="k-cam" class="k-prop"><svg viewBox="0 0 180 138" width="100%" height="100%" overflow="visible"><path d="M14 44 H44 A8 8 0 0 1 52 52 V92 A8 8 0 0 1 44 100 H14 A8 8 0 0 1 6 92 V52 A8 8 0 0 1 14 44 Z" fill="#E2BE84" stroke="#0A0F22" stroke-width="6"/>
+  <path d="M0 72 A10 26 0 1 0 20 72 A10 26 0 1 0 0 72 Z" fill="#BFE6FF" stroke="#0A0F22" stroke-width="6"/><path d="M6 72 A4 12 0 1 0 14 72 A4 12 0 1 0 6 72 Z" fill="#5EA8D8"/><path d="M8 58 Q12 54 15 60" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M62 26 H162 A12 12 0 0 1 174 38 V110 A12 12 0 0 1 162 122 H62 A12 12 0 0 1 50 110 V38 A12 12 0 0 1 62 26 Z" fill="#F2DAAE" stroke="#0A0F22" stroke-width="7"/>
+  <path d="M62 50 H160 M62 70 H160 M62 90 H160" stroke="#D9B47C" stroke-width="4" opacity=".8"/>
+  <path d="M96 22 L108 126" stroke="#FFF4C8" stroke-width="16"/><path d="M96 22 L108 126" stroke="#0A0F22" stroke-width="2" opacity=".3"/>
+  <path d="M76 6 H112 A6 6 0 0 1 118 12 V24 A6 6 0 0 1 112 30 H76 A6 6 0 0 1 70 24 V12 A6 6 0 0 1 76 6 Z" fill="#E2BE84" stroke="#0A0F22" stroke-width="6"/>
+  <path d="M140 46 A10 10 0 1 0 160 46 A10 10 0 1 0 140 46 Z" fill="#FF3B3B" stroke="#0A0F22" stroke-width="5"/></svg></div>
     </div></div></div>
   </div>
   <script>
@@ -75,6 +80,7 @@
       gsap.set("#k-armL", { rotation: 45 }); gsap.set("#k-armR", { rotation: -45 });
       gsap.set(["#k-footL", "#k-footR"], { y: 0 });
       gsap.set("#k-wrap", { x: 0, y: 0, rotation: 0, scale: 1 }); gsap.set("#k-sq", { scaleX: 1, scaleY: 1, rotation: 0 }); gsap.set("#k-body", { scale: 1 });
+      gsap.set("#k-lines", { opacity: 0, x: 0 });
       gsap.set(["#k-mug", "#k-cam"], { opacity: 0, x: 0, y: 0, rotation: 0, scale: 1, scaleX: 1 });
       gsap.set("#k-mug", { transformOrigin: "84% 52%" }); gsap.set("#k-cam", { transformOrigin: "94% 56%" });
       // idle bob: an even number of half-cycles over the whole film, so the last frame runs straight into frame 0 (y 0)
@@ -287,28 +293,32 @@
       // GAG 1 (7.15): his mug in his left hand; he runs on the spot (feet, hops, right arm swings, leaning left to the pot) in whole steps until 9.35
       tl.fromTo("#k-mug", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power3.out", immediateRender: false }, 7.15);
       tl.to("#k-sq", { rotation: -5, duration: 0.2, ease: "power2.out" }, 7.3);
-      tl.to("#k-sq", { keyframes: { y: [0, -16, 0] }, duration: 0.325, ease: "sine.inOut", repeat: 5 }, 7.4);
-      tl.to("#k-footL", { keyframes: { y: [0, -16, 0, 0, 0] }, duration: 0.65, ease: "none", repeat: 2 }, 7.4);
-      tl.to("#k-footR", { keyframes: { y: [0, 0, 0, -16, 0] }, duration: 0.65, ease: "none", repeat: 2 }, 7.4);
-      tl.to("#k-armR", { keyframes: { rotation: [-40, -75, -40, -15, -40] }, duration: 0.65, ease: "none", repeat: 2 }, 7.4);
+      tl.to("#k-sq", { keyframes: { y: [0, -16, 0] }, duration: 0.195, ease: "sine.inOut", repeat: 9 }, 7.4);
+      tl.to("#k-footL", { keyframes: { y: [0, -16, 0, 0, 0] }, duration: 0.39, ease: "none", repeat: 4 }, 7.4);
+      tl.to("#k-footR", { keyframes: { y: [0, 0, 0, -16, 0] }, duration: 0.39, ease: "none", repeat: 4 }, 7.4);
+      tl.to("#k-armR", { keyframes: { rotation: [-40, -75, -40, -15, -40] }, duration: 0.39, ease: "none", repeat: 4 }, 7.4);
       tl.to("#k-sweat", { keyframes: { opacity: [0, 1, 1, 0], scale: [0, 1, 1, 1], y: [0, 0, 10, 26] }, duration: 0.9, ease: "none" }, 7.8);
       tl.to("#k-sq", { rotation: 0, duration: 0.15, ease: "power2.out" }, 9.35);
+      tl.to("#k-lines", { opacity: 1, duration: 0.1, ease: "none" }, 7.4);
+      tl.to("#k-lines", { keyframes: { x: [0, 8, 0], opacity: [1, 0.55, 1] }, duration: 0.195, ease: "none", repeat: 9 }, 7.5);
+      tl.to("#k-lines", { opacity: 0, duration: 0.1, ease: "none" }, 9.35);
       // the pot is EMPTY (9.75): he sags - squashed down, wider, disappointed (eyes open), the mug hangs a little
       tl.to("#k-sq", { scaleY: 0.86, scaleX: 1.06, duration: 0.35, ease: "power2.out" }, 9.75);
       tl.to("#k-mug", { rotation: 14, duration: 0.35, ease: "power2.out" }, 9.75);
       tl.to("#k-sq", { scaleY: 1, scaleX: 1, duration: 0.3, ease: "power3.out" }, 11.22);
       tl.to("#k-mug", { rotation: 0, duration: 0.3, ease: "power3.out" }, 11.22);
       // GAG 2 (35.35): the mug hops down onto the floor in front of him, the cardboard camera (35.7) films it
-      tl.to("#k-mug", { keyframes: { x: [0, -80, -150], y: [0, -40, 44] }, duration: 0.3, ease: "none" }, 35.35);
+      tl.to("#k-mug", { keyframes: { x: [0, -100, -190], y: [0, -46, 32] }, duration: 0.3, ease: "none" }, 35.35);
       tl.fromTo("#k-cam", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.22, ease: "power3.out", immediateRender: false }, 35.7);
       tl.to("#k-cam", { keyframes: { rotation: [0, -3, 0, 3, 0] }, duration: 0.8, ease: "sine.inOut" }, 35.95);
       // (36.65) the camera turns to him (mirrored at the grip), he waves into it
-      tl.to("#k-cam", { scaleX: -1, duration: 0.25, ease: "power2.inOut" }, 36.65);
+      tl.to("#k-cam", { scaleX: -1, x: -90, duration: 0.25, ease: "power2.inOut" }, 36.65); // turned to him, held out in front so it never covers his eyes
       tl.to("#k-armR", { keyframes: { rotation: [-140, -165, -125, -165, -125, -150] }, duration: 0.9, ease: "sine.inOut" }, 36.95);
       // loop (37.9): no mug, no camera; frame-0 amazed pose - all in this very frame
       tl.set(["#k-mug", "#k-cam"], { opacity: 0, x: 0, y: 0, rotation: 0, scale: 1, scaleX: 1 }, 37.9);
       tl.set(["#k-chkL", "#k-chkR"], { opacity: 0.4, scale: 1 }, 37.9);
       tl.set("#k-sweat", { opacity: 0, scale: 0, y: 0 }, 37.9);
+      tl.set("#k-lines", { opacity: 0, x: 0 }, 37.9);
       tl.set(["#k-footL", "#k-footR"], { y: 0 }, 37.9);
       tl.set("#k-sq", { scaleX: 1, scaleY: 1, x: 0, y: 0, rotation: 0 }, 37.9); tl.set("#k-body", { scale: 1, y: 0 }, 37.9);
       window.__timelines["klotz"] = tl;

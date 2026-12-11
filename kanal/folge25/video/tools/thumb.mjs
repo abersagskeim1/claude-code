@@ -1,6 +1,6 @@
 // Upload thumbnail (Folge 25): the frame-0 motif (beige CRT with the pixel coffee pot, the camera with the REC dot; Klotz amazed bottom right),
-// rendered from the real composition at t = 0, captions hidden, "LIVE-TV FÜR KAFFEE?!" (3 yellow words, thick outline) in two lines
-// ("LIVE-TV FÜR" / "KAFFEE?!"), one common size fitted so that each line is <= 900 px wide.
+// rendered from the real composition at t = 0, captions hidden, "KAMERA FÜR KAFFEE?!" (3 yellow words, thick outline) in two lines
+// ("KAMERA FÜR" / "KAFFEE?!"), one common size fitted so that each line is <= 900 px wide.
 // It does not repeat the title and does not reveal the punchline (the sale to Spiegel Online). No negative letter spacing.
 // Usage: PUPPETEER_CORE=<path> node tools/thumb.mjs <preview_url> <out_png>
 import { createRequire } from "module";
@@ -21,7 +21,7 @@ await p.evaluate(() => {
     #thumb-a, #thumb-b { display: inline-block; font-size: 200px; -webkit-text-stroke: 34px #0A0F22; paint-order: stroke fill; }`;
   document.head.appendChild(st);
   const d = document.createElement("div"); d.id = "thumb-txt";
-  d.innerHTML = '<span id="thumb-a">LIVE-TV FÜR</span><br/><span id="thumb-b">KAFFEE?!</span>';
+  d.innerHTML = '<span id="thumb-a">KAMERA FÜR</span><br/><span id="thumb-b">KAFFEE?!</span>';
   document.querySelector("#root").appendChild(d);
 });
 await p.evaluate(() => document.fonts.ready);
