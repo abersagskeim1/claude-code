@@ -13,13 +13,13 @@ Klotz-Gag (neu): Klotz rennt mit seiner Tasse zur Kanne – leer, er sackt zusam
 | 7,0 | Oft war der Weg umsonst. | Treppen-Pfeil, Klotz rennt mit Tasse hin |
 | 9,0 | Die Kanne: **LEER**. | leere Kanne, Klotz sackt zusammen |
 | 10,8 | Also kam eine Kamera davor. | Kamera auf Stativ fährt ein, zielt auf Kanne |
-| 13,0 | Das Bild auf jedem Bildschirm. | mehrere Monitore zeigen die Kanne |
+| 13,0 | Das Bild auf den Laborbildschirmen. | mehrere Monitore zeigen die Kanne |
 | 15,0 | Schwarz-weiß, nur 128 × 128 Pixel. | grobes Pixelbild, Zahl „128 × 128“ |
-| 17,6 | Ist noch Kaffee da? Ein Blick genügt. | Monitor: Kanne voll, grüner Haken |
+| 17,6 | Noch Kaffee da? Ein Blick genügt. | Monitor: Kanne voll, grüner Haken |
 | 20,0 | 1993 kam sie ins **INTERNET**. | Weltkugel, Linien zu vielen Bildschirmen |
 | 22,4 | Die Welt schaute einer Kanne zu. | viele kleine Monitore mit Kanne rund um die Weltkugel |
 | 24,6 | Sie gilt als erste Webcam. | Pokal/Stern neben Kamera |
-| 26,6 | 2001: Versteigerung bei eBay. | Auktions-Hammer, Text „eBay“ |
+| 26,6 | [Badge: 2001] Versteigerung bei eBay. | Auktions-Hammer, Text „eBay“ |
 | 28,6 | Für 3.350 Pfund. | Pfund-Münzen stapeln sich |
 | 30,6 | Der Käufer: **SPIEGEL ONLINE** aus Deutschland! | Kanne fliegt nach Deutschland (einfache Umriss-Karte ohne Flagge), Klotz jubelt |
 | 33,4 | Was würdest DU live filmen? | Kommentar-Frage; Klotz filmt seine Tasse mit Papp-Kamera und winkt; Loop auf Frame 1 |
