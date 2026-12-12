@@ -13,7 +13,7 @@ Nintendo verkaufte früher SPIELKARTEN?! 🤯🃏 #Shorts
 ## Beschreibung
 ```
 1889 – im Jahr des Eiffelturms – begann Nintendo in Kyoto mit Blumen-Spielkarten. Danach kamen Taxis, Instant-Reis … und ein Spielzeug, das alles veränderte. 🃏🎮
-Welche Firma hat dich mit ihrer Geschichte überrascht? Schreib's in die Kommentare!
+Was hat dich am meisten überrascht? Schreib's in die Kommentare!
 
 WIRKLICH PASSIERT?! #26 – Staffel 3. Absurde Geschichten, die wirklich passiert sind.
 Fan-Video, nicht offiziell mit Nintendo verbunden.

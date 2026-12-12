@@ -21,9 +21,9 @@ Klotz-Gag (neu): Klotz mischt Karten, sie fliegen ihm davon; später fährt er e
 | 23,0 | Ein Greifarm, gebaut aus Spaß. | Scherengitter-Arm fährt aus; Klotz fährt Papp-Greifarm aus |
 | 25,2 | Von einem Techniker der Fabrik. | Schraubenschlüssel, Hände |
 | 27,2 | Über 1 Million Mal verkauft! | Kartons stapeln sich, Zähler „1.000.000+“ als Ganzes |
-| 29,6 | Dieser Techniker erfand später … | Werkbank, Licht geht an |
+| 29,6 | Dieser Techniker entwickelte später … | Werkbank, Licht geht an |
 | 31,6 | … den **GAME BOY**! | generische graue Handkonsole (eigene Form), Konfetti |
-| 34,0 | Welche Firma hat dich überrascht? | Kommentar-Frage; Klotz hält stolz die gerettete Karte; Loop auf Frame 1 |
+| 34,0 | Was hat dich am meisten überrascht? | Kommentar-Frage; Klotz hält stolz die gerettete Karte; Loop auf Frame 1 |
 
 ## Faktencheck (Websuche, 12.12.2026)
 | Aussage | Status | Quelle |
@@ -38,7 +38,7 @@ Klotz-Gag (neu): Klotz mischt Karten, sie fliegen ihm davon; später fährt er e
 | Instant-Reis – Flop | belegt | Wikipedia „History of Nintendo“, Listverse, CBR |
 | 1966 sah der Chef (Hiroshi Yamauchi) den Greifarm eines Wartungstechnikers (Gunpei Yokoi), aus Spaß gebaut | belegt | Wikipedia „History of Nintendo“ |
 | Ultra Hand: über 1 Million verkauft | belegt (Wikipedia „more than one million“; andere 1,2 Mio. → vorsichtig „über 1 Million“) | Wikipedia „Ultra Hand“, TechSpot |
-| Yokoi erfand später den Game Boy | belegt (leitete die Entwicklung) | Wikipedia „Gunpei Yokoi“, Mario Wiki |
+| Yokoi entwickelte später den Game Boy | belegt (leitete die Entwicklung) | Wikipedia „Gunpei Yokoi“, Mario Wiki |
 | ~~„Love Hotels“~~ | umstritten + nicht kindgerecht → gestrichen | – |
 | ~~„älter als das Auto“~~ | FALSCH (Benz-Patentwagen 1886) → Hook ersetzt | – |
 
