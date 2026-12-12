@@ -20,7 +20,7 @@ for (const c of caps) {
   const res = await p.evaluate((id) => {
     // words belong to one line when their boxes overlap vertically (mixed font sizes have different bottoms)
     let L = 1e9, T = 1e9, Rr = -1e9, B = -1e9; const ws = [];
-    document.querySelectorAll(`#${id} .g`).forEach((g) => { const r = g.getBoundingClientRect(); ws.push({ t: g.textContent, kw: !!g.parentElement.closest(".kw, .pt"), top: r.top, bot: r.bottom, l: r.left }); L = Math.min(L, r.left); T = Math.min(T, r.top); Rr = Math.max(Rr, r.right); B = Math.max(B, r.bottom); });
+    document.querySelectorAll(`#${id} .g`).forEach((g) => { const r = g.getBoundingClientRect(); ws.push({ t: g.textContent, kw: !!(g.parentElement.closest(".kw, .pt") || g.querySelector(".kwi")), top: r.top, bot: r.bottom, l: r.left }); L = Math.min(L, r.left); T = Math.min(T, r.top); Rr = Math.max(Rr, r.right); B = Math.max(B, r.bottom); });
     const lines = [];
     for (const w of ws) { const ln = lines.find((x) => Math.min(x.bot, w.bot) - Math.max(x.top, w.top) > 0.5 * Math.min(x.bot - x.top, w.bot - w.top)); if (ln) { ln.w.push(w); ln.top = Math.min(ln.top, w.top); ln.bot = Math.max(ln.bot, w.bot); } else lines.push({ top: w.top, bot: w.bot, w: [w] }); }
     lines.sort((a, b) => a.top - b.top);

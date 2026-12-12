@@ -44,6 +44,7 @@
       tl.fromTo("#kyoto-sg", { scale: 0.6, opacity: 0, rotation: -6 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.25, ease: "power3.out", immediateRender: true }, 0.15);
       tl.to("#kyoto-ln", { keyframes: { rotation: [0, 6, 0, -6, 0] }, duration: 0.9, ease: "sine.inOut", repeat: 1 }, 0.1);
       tl.to("#kyoto-sg", { keyframes: { rotation: [0, 2, 0, -2, 0] }, duration: 1.45, ease: "sine.inOut", repeat: 0 }, 0.45);
+      tl.to("#kyoto-sg", { scale: 0.6, opacity: 0, duration: 0.08, ease: "power2.in" }, 1.65);
       gsap.set("#kyoto-nr", { svgOrigin: "410 334" });
       tl.to("#kyoto-nr", { keyframes: { skewX: [0, 4, 0, -4, 0] }, duration: 0.85, ease: "sine.inOut", repeat: 1 }, 0.2);
       // exit: the old picture is gone exactly at the cut, the next one is there in the same frame

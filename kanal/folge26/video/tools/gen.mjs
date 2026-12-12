@@ -10,7 +10,7 @@
 // flying props leave the picture instead of lying around, no background detail behind the caption block.
 // New in Folge 26 (all own flat drawings; no logo, no product copy, no flag, no original card designs, no faces, no names):
 // flower cards with OWN simple flowers (pink blossom, orange maple leaf, yellow daisy, red tulip) and a plain card back,
-// a generic grey handheld (own layout: three round buttons in a row, a dot speaker, greenish screen, no lettering),
+// a generic turquoise handheld (own layout: three round buttons in a row, a dot speaker, light-blue screen, no lettering),
 // a red circle with a yellow ring behind the card fan (on night blue, half covered - not a flag), a Kyoto town house with a lantern
 // and a plain text plate "KYOTO", an Eiffel tower silhouette with lattice and the plate "1889", a card fan opening, a mulberry tree
 // with a peeled bark strip, a wooden stamp printing a card, a light bulb, a yellow taxi with checker band and the plate "TAXI",
@@ -41,7 +41,8 @@ const K = "#0A0F22";
 const YEL = "#FFD23F", RED = "#FF3B3B", CREAM = "#FFF1D6";
 const PINK = "#FF9EC4", PINKD = "#E2588F", LEAF = "#FF8A2A", LEAFD = "#C8561A", GRN = "#3FB66B", GRND = "#24834A";
 const CBACK = "#B8322E", CBACKL = "#F2C14E";
-const GREY = "#B9BDC9", GREYD = "#7E8396", GREYL = "#DADDE6", SCRG = "#A8C77A", SCRGD = "#3F5A2A";
+const GREY = "#B9BDC9", GREYD = "#7E8396", GREYL = "#DADDE6", SCRG = "#BFE6FF", SCRGD = "#1B2A6B";
+const CONS = "#2EC4B6", CONSD = "#1E8F86", CONSL = "#8FE8DF", HEART = "#FF3B3B", HEARTL = "#FFB3B3";
 const WOOD = "#9A5E2E", WOODD = "#6A3C18", WOODL = "#C98A4E";
 const ROOF = "#3E4660", ROOFL = "#5B6585";
 const TOWER = "#C88A4A", TOWERD = "#8A5726";
@@ -97,6 +98,8 @@ const pop = (sel, at, from = 0.7, d = 0.3, rot = 0, dy = 0) => `      tl.fromTo(
   (dy ? `\n      tl.fromTo("${sel}", { y: ${dy} }, { y: 0, duration: ${d}, ease: "back.out(2.2)", immediateRender: true }, ${at});` : "");
 // a whole plate (or sign, badge) appears as one piece: scale + opacity together
 const popWhole = (sel, at, rot = 0, rotTo = 0) => `      tl.fromTo("${sel}", { scale: 0.6, opacity: 0, rotation: ${rot} }, { scale: 1, opacity: 1, rotation: ${rotTo}, duration: 0.25, ease: "power3.out", immediateRender: true }, ${at});`;
+// a plate leaves before the next caption's first word (that starts 0.1 s before the cut): gone at d - 0.27, the scene stays (no empty frame)
+const plateOut = (sel, d) => `      tl.to("${sel}", { scale: 0.6, opacity: 0, duration: 0.08, ease: "power2.in" }, ${f2(d - 0.35)});`;
 // endless idle loop: keyframes over whole periods inside [t0, t0 + d]
 const loopKF = (sel, kf, t0, d, per0, extra = "") => { const n = Math.max(1, Math.round(d / per0)), per = f2(d / n);
   return `      tl.to("${sel}", { keyframes: ${kf}, duration: ${per}, ease: "sine.inOut", repeat: ${n - 1}${extra} }, ${t0});`; };
@@ -166,21 +169,21 @@ const CARD = (p, m, extra = "") => SV(120, 180, `<path d="${rr(4, 4, 112, 172, 1
 const CARDBACK = () => SV(120, 180, `<path d="${rr(4, 4, 112, 172, 14)}" fill="${CBACK}" stroke="${K}" stroke-width="6"/>
   <path d="${rr(16, 16, 88, 148, 8)}" fill="none" stroke="${CBACKL}" stroke-width="4"/>
   <path d="M60 58 L84 90 L60 122 L36 90 Z" fill="none" stroke="${CBACKL}" stroke-width="5" stroke-linejoin="round"/>`);
-// the generic handheld (viewBox 300 x 460): grey rounded box (all corners equal), greenish screen, three round buttons in a row,
+// the generic handheld (viewBox 300 x 460): turquoise rounded box (light-blue screen) (all corners equal), greenish screen, three round buttons in a row,
 // a speaker of round holes; no lettering, no cross pad
 const CONSOLE = (p, screen) => SV(300, 460, `<defs><clipPath id="${p}-sc"><path d="${rr(62, 64, 176, 142, 10)}"/></clipPath></defs>
-  <path d="${rr(10, 10, 280, 440, 42)}" fill="${GREY}" stroke="${K}" stroke-width="8"/>
-  <path d="M34 40 V420" stroke="${GREYL}" stroke-width="10" stroke-linecap="round" opacity=".8"/>
-  <path d="${rr(40, 42, 220, 186, 20)}" fill="#5E6375" stroke="${K}" stroke-width="6"/>
+  <path d="${rr(10, 10, 280, 440, 42)}" fill="${CONS}" stroke="${K}" stroke-width="8"/>
+  <path d="M34 40 V420" stroke="${CONSL}" stroke-width="10" stroke-linecap="round" opacity=".8"/>
+  <path d="${rr(40, 42, 220, 186, 20)}" fill="${CONSD}" stroke="${K}" stroke-width="6"/>
   <path d="${rr(62, 64, 176, 142, 10)}" fill="${SCRG}"/>
   <g clip-path="url(#${p}-sc)"><g id="${p}-scr">${screen}</g><path d="M76 84 Q96 72 130 72" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".35"/></g>
   <path d="${rr(62, 64, 176, 142, 10)}" fill="none" stroke="${K}" stroke-width="5"/>
-  ${[[90, "#2EC4B6"], [150, YEL], [210, LEAF]].map(([x, c], i) => `<g id="${p}-b${i}"><path d="${circ(x, 296, 27)}" fill="${c}" stroke="${K}" stroke-width="6"/><path d="M${x - 12} ${287} Q${x - 6} ${279} ${x + 4} ${279}" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/></g>`).join("")}
-  ${[0, 1, 2].map((r) => [0, 1, 2, 3, 4].map((c) => `<path d="${circ(102 + c * 24, 372 + r * 22, 6)}" fill="${GREYD}"/>`).join("")).join("")}`);
+  ${[[90, "#fff"], [150, YEL], [210, LEAF]].map(([x, c], i) => `<g id="${p}-b${i}"><path d="${circ(x, 296, 27)}" fill="${c}" stroke="${K}" stroke-width="6"/><path d="M${x - 12} ${287} Q${x - 6} ${279} ${x + 4} ${279}" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/></g>`).join("")}
+  ${[0, 1, 2].map((r) => [0, 1, 2, 3, 4].map((c) => `<path d="${circ(102 + c * 24, 372 + r * 22, 6)}" fill="${CONSD}"/>`).join("")).join("")}`);
 // screen content: a dark green "?" (for the hook) / a pixel blossom (for the punchline)
 const SCRQ = `<path d="M124 112 C124 82 176 80 176 110 C176 130 150 132 150 152" fill="none" stroke="${SCRGD}" stroke-width="16" stroke-linecap="round"/><path d="${circ(150, 178, 10)}" fill="${SCRGD}"/>`;
 const PIXB = (() => { const g = [".........", ".##...##.", "#oo#.####", "#o#######", "#########", ".#######.", "..#####..", "...###...", "....#...."]; let s = "";
-  g.forEach((row, j) => [...row].forEach((ch, i) => { if (ch !== ".") s += `<rect x="${86 + i * 14}" y="${74 + j * 14}" width="14.6" height="14.6" fill="${ch === "o" ? "#D8E8A8" : SCRGD}"/>`; })); return s; })();
+  g.forEach((row, j) => [...row].forEach((ch, i) => { if (ch !== ".") s += `<rect x="${86 + i * 14}" y="${74 + j * 14}" width="14.6" height="14.6" fill="${ch === "o" ? HEARTL : HEART}"/>`; })); return s; })();
 // a yellow round "?" (viewBox 100 x 140)
 const QM = () => SV(100, 140, `<path d="M24 40 C24 6 80 4 80 38 C80 62 50 64 50 90" fill="none" stroke="${K}" stroke-width="30" stroke-linecap="round"/><path d="M24 40 C24 6 80 4 80 38 C80 62 50 64 50 90" fill="none" stroke="${YEL}" stroke-width="15" stroke-linecap="round"/>
   <path d="${circ(50, 122, 15)}" fill="${YEL}" stroke="${K}" stroke-width="7"/>`);
@@ -191,7 +194,7 @@ const STEAM = (p, w = 120, h = 90) => SV(w, h, [0, 1, 2].map((i) => { const x = 
   return `<g id="${p}-m${i}"><path d="M${x} ${h - 6} q-14 -${f1(h * 0.2)} 0 -${f1(h * 0.4)} t0 -${f1(h * 0.4)}" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".8"/></g>`; }).join(""));
 const steamLoop = (p, t0, d, ex = "") => [0, 1, 2].map((i) => loopKF(`#${p}-m${i}`, "{ y: [0, -10, 0], opacity: [0.9, 0.35, 0.9] }", f2(t0 + i * 0.12), f2(d - i * 0.12), 0.8 + i * 0.1, ex)).join("\n");
 
-// ================= HOOK picture (frame 0 = thumbnail motif): card fan in front of a red circle, the grey handheld with "?" =================
+// ================= HOOK picture (frame 0 = thumbnail motif): card fan in front of a red circle, the turquoise handheld with "?" =================
 const FAN = [["bl", -32], ["lf", -16], ["da", 0], ["tu", 16], ["bl", 32]];
 const hookCss = (p) => `
    #${p}-rc{${abs(150, 880, 460, 460)}transform-origin:50% 50%;}
@@ -210,7 +213,7 @@ ${loopKF(`#${p}-cs-scr`, "{ scale: [1, 1.12, 1] }", t0, d, 0.65, ex)}`; };
 {
   const p = "hook";
   const [s, d] = S(p);
-  scenes.push(scene(p, "Hook: Faecher aus Blumen-Spielkarten vor rotem Kreis, graue Handkonsole mit Fragezeichen", s, d, hookCss(p), hookBody(p),
+  scenes.push(scene(p, "Hook: Faecher aus Blumen-Spielkarten vor rotem Kreis, tuerkise Handkonsole mit Fragezeichen", s, d, hookCss(p), hookBody(p),
     `      // frame 0 already shows the full motif (thumbnail picture)
 ${hookIdle(p, 0, d)}`, { kb: false }));
 }
@@ -251,6 +254,7 @@ ${pop("#kyoto-po", 0, 0.8, 0.25)}
 ${popWhole("#kyoto-sg", 0.15, -6, 0)}
 ${loopKF("#kyoto-ln", "{ rotation: [0, 6, 0, -6, 0] }", 0.1, f2(d - 0.2), 1.2)}
 ${loopKF("#kyoto-sg", "{ rotation: [0, 2, 0, -2, 0] }", 0.45, f2(d - 0.55), 1.4)}
+${plateOut("#kyoto-sg", d)}
       gsap.set("#kyoto-nr", { svgOrigin: "410 334" });
 ${loopKF("#kyoto-nr", "{ skewX: [0, 4, 0, -4, 0] }", 0.2, f2(d - 0.3), 1.0)}`));
 }
@@ -282,6 +286,7 @@ ${SPARKS(p, [[300, 680], [900, 1080]], 50)}`,
 ${pop("#eiffel-st", 0.05, 0.75, 0.25, 0, 30)}
 ${popWhole("#eiffel-pl", 0.3, -6, 0)}
 ${loopKF("#eiffel-pl", "{ y: [0, -6, 0] }", 0.6, f2(d - 0.7), 0.9)}
+${plateOut("#eiffel-pl", d)}
 ${loopKF("#eiffel-st", "{ rotation: [0, -2, 0, 2, 0] }", 0.35, f2(d - 0.45), 1.3)}
 ${twinkle(p, 2, 0.05, f2(d - 0.15))}`));
 }
@@ -486,7 +491,20 @@ ${twinkle(p, 2, 0.05, f2(d - 0.15))}`));
 ${loopKF("#flop-th", "{ rotation: [0, -4, 0, 4, 0] }", 1.4, f2(d - 1.5), 0.6)}`));
 }
 
-// ================= CHEF: a factory hall (sawtooth roof, big windows, crates), a suit silhouette without a face, a "!" (c11) =================
+// lattice: N cells; cell width w, constant bar length L: height h = sqrt(L^2 - w^2) (taller when contracted)
+const LAT = (N, L, w) => ({ w, h: f1(Math.sqrt(L * L - w * w)) });
+const latticeTweens = (pre, N, x0, cy, a, b, t0, dur, ease = "power2.inOut", dir = 1) => {
+  // a, b: {w, h} start and end; dir = +1 grows to the right of x0, -1 to the left
+  let js = "";
+  for (let i = 0; i < N; i++) {
+    const xa0 = x0 + dir * i * a.w, xa1 = x0 + dir * (i + 1) * a.w, xb0 = x0 + dir * i * b.w, xb1 = x0 + dir * (i + 1) * b.w;
+    js += `      tl.fromTo("#${pre}-u${i}", { attr: { x1: ${f1(xa0)}, y1: ${f1(cy - a.h / 2)}, x2: ${f1(xa1)}, y2: ${f1(cy + a.h / 2)} } }, { attr: { x1: ${f1(xb0)}, y1: ${f1(cy - b.h / 2)}, x2: ${f1(xb1)}, y2: ${f1(cy + b.h / 2)} }, duration: ${dur}, ease: "${ease}", immediateRender: ${t0 === 0} }, ${t0});\n`;
+    js += `      tl.fromTo("#${pre}-v${i}", { attr: { x1: ${f1(xa0)}, y1: ${f1(cy + a.h / 2)}, x2: ${f1(xa1)}, y2: ${f1(cy - a.h / 2)} } }, { attr: { x1: ${f1(xb0)}, y1: ${f1(cy + b.h / 2)}, x2: ${f1(xb1)}, y2: ${f1(cy - b.h / 2)} }, duration: ${dur}, ease: "${ease}", immediateRender: ${t0 === 0} }, ${t0});\n`;
+  }
+  return js;
+};
+// ================= CHEF: a factory hall as backdrop, a big toy scissor grabber in the middle extends and snaps, a "!" right above it,
+// a small suit silhouette without a face at the side (c11) =================
 {
   const p = "chef";
   const [s, d] = S(p);
@@ -500,7 +518,6 @@ ${loopKF("#flop-th", "{ rotation: [0, -4, 0, 4, 0] }", 1.4, f2(d - 1.5), 0.6)}`)
     ${[60, 300, 540].map((x) => `<path d="${rr(x, 170, 200, 170, 8)}" fill="${WIN}" stroke="${K}" stroke-width="6"/><path d="M${x + 100} 170 V340 M${x} 255 H${x + 200}" stroke="${K}" stroke-width="5"/>`).join("")}
     <path d="M0 470 H${W} V${H} H0 Z" fill="${FLOOR}"/><path d="M0 470 H${W}" stroke="${K}" stroke-width="6"/>
     <path d="M0 540 H${W} M0 600 H${W}" stroke="#4E5A8A" stroke-width="5"/>
-    ${[[40, 400], [120, 420], [620, 400], [700, 420]].map(([x, y], i) => `<path d="${rr(x, y, 90, i % 2 ? 60 : 80, 6)}" fill="${BOX}" stroke="${K}" stroke-width="6"/><path d="M${x + 45} ${y} V${y + (i % 2 ? 60 : 80)}" stroke="${BOXD}" stroke-width="8"/>`).join("")}
     </g><path d="${rr(4, 4, W - 8, H - 8, 26)}" fill="none" stroke="${K}" stroke-width="8"/>`);
   const SUITSVG = SV(260, 460, `<path d="M108 100 H152 V150 H108 Z" fill="${SUIT}" stroke="${SUITL}" stroke-width="6"/>
     <path d="${ell(130, 68, 52, 62)}" fill="${SUIT}" stroke="${SUITL}" stroke-width="6"/>
@@ -509,41 +526,49 @@ ${loopKF("#flop-th", "{ rotation: [0, -4, 0, 4, 0] }", 1.4, f2(d - 1.5), 0.6)}`)
     <path d="M122 152 H138 L146 236 L130 262 L114 236 Z" fill="${RED}" stroke="${K}" stroke-width="4" stroke-linejoin="round"/>
     <path d="M96 144 L130 300 M164 144 L130 300" stroke="${SUITL}" stroke-width="6" stroke-linecap="round"/>
     <path d="M130 316 V440" stroke="${SUITL}" stroke-width="4" opacity=".6"/>`);
-  const TOY = SV(200, 120, `<path d="${rr(6, 60, 44, 50, 10)}" fill="${GRIP}" stroke="${K}" stroke-width="5"/>
-    ${[0, 1, 2].map((i) => `<path d="M${50 + i * 40} 50 L${90 + i * 40} 90 M${50 + i * 40} 90 L${90 + i * 40} 50" stroke="${K}" stroke-width="12" stroke-linecap="round"/><path d="M${50 + i * 40} 50 L${90 + i * 40} 90 M${50 + i * 40} 90 L${90 + i * 40} 50" stroke="${STEEL}" stroke-width="6" stroke-linecap="round"/>`).join("")}
-    <path d="M170 50 Q196 44 194 70 M170 90 Q196 96 194 70" fill="none" stroke="${K}" stroke-width="10" stroke-linecap="round"/><path d="M170 50 Q196 44 194 70 M170 90 Q196 96 194 70" fill="none" stroke="${GRIP}" stroke-width="5" stroke-linecap="round"/>`);
-  scenes.push(scene(p, "Fabrikhalle, Anzug-Silhouette ohne Gesicht, Ausrufezeichen, kleines Spielzeug", s, d,
+  // the toy (viewBox 600 x 240): two ring grips, a 4-cell scissor lattice (true geometry, bar length 110), a claw with two jaws
+  const N = 4, Lb = 110, A = LAT(N, Lb, 40), B = LAT(N, Lb, 96), X0 = 130, CY = 120;
+  const bars = (st) => [[K, 24, "o"], [STEEL, 12, ""]].map(([col, sw, o]) => Array.from({ length: N }, (_, i) => { const xa = X0 + i * st.w, xb = X0 + (i + 1) * st.w;
+    return `<line id="${p}-t${o}-u${i}" x1="${f1(xa)}" y1="${f1(CY - st.h / 2)}" x2="${f1(xb)}" y2="${f1(CY + st.h / 2)}" stroke="${col}" stroke-width="${sw}" stroke-linecap="round"/><line id="${p}-t${o}-v${i}" x1="${f1(xa)}" y1="${f1(CY + st.h / 2)}" x2="${f1(xb)}" y2="${f1(CY - st.h / 2)}" stroke="${col}" stroke-width="${sw}" stroke-linecap="round"/>`; }).join("")).join("");
+  const JAW = (sg) => `<path d="M0 ${sg * 10} L8 ${sg * 34} Q38 ${sg * 58} 66 ${sg * 32} Q76 ${sg * 20} 64 ${sg * 12}" fill="none" stroke="${K}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 ${sg * 10} L8 ${sg * 34} Q38 ${sg * 58} 66 ${sg * 32} Q76 ${sg * 20} 64 ${sg * 12}" fill="none" stroke="${GRIP}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const TOY = SV(600, 240, `${bars(A)}
+    <path d="${rr(X0 - 11, CY - 66, 22, 132, 9)}" fill="${STEEL}" stroke="${K}" stroke-width="6"/>
+    ${Array.from({ length: N }, (_, i) => `<path id="${p}-tj${i}" d="${circ(X0 + (i + 0.5) * A.w, CY, 8)}" fill="${GRIP}" stroke="${K}" stroke-width="4"/>`).join("")}
+    <g id="${p}-tc"><g id="${p}-tju">${JAW(-1)}</g><g id="${p}-tjl">${JAW(1)}</g>
+      <path d="${rr(-11, -66, 22, 132, 9)}" fill="${STEEL}" stroke="${K}" stroke-width="6"/><path d="${circ(5, 0, 16)}" fill="${GRIP}" stroke="${K}" stroke-width="6"/></g>
+    ${[[K, 24], [STEEL, 11]].map(([c, w]) => `<path d="M${X0} ${CY - 24} L92 ${CY - 24} L52 ${CY - 78} M${X0} ${CY + 24} L92 ${CY + 24} L52 ${CY + 78}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`).join("")}
+    <path d="${circ(40, CY - 98, 26)} ${circ(40, CY + 98, 26)}" fill="none" stroke="${K}" stroke-width="24"/><path d="${circ(40, CY - 98, 26)} ${circ(40, CY + 98, 26)}" fill="none" stroke="${GRIP}" stroke-width="12"/>`);
+  const latT = (a, b, t0, dur, ease) => latticeTweens(`${p}-t`, N, X0, CY, a, b, t0, dur, ease) + latticeTweens(`${p}-to`, N, X0, CY, a, b, t0, dur, ease) +
+    Array.from({ length: N }, (_, i) => `      tl.fromTo("#${p}-tj${i}", { x: ${f1((i + 0.5) * (a.w - A.w))} }, { x: ${f1((i + 0.5) * (b.w - A.w))}, duration: ${dur}, ease: "${ease}", immediateRender: false }, ${t0});\n`).join("") +
+    `      tl.fromTo("#${p}-tc", { x: ${f1(X0 + N * a.w)} }, { x: ${f1(X0 + N * b.w)}, duration: ${dur}, ease: "${ease}", immediateRender: false }, ${t0});\n`;
+  const C2 = LAT(N, Lb, 70);
+  scenes.push(scene(p, "Fabrikhalle, grosser Scherengitter-Spielzeuggreifer in der Mitte faehrt aus, Ausrufezeichen darueber, kleine Anzug-Silhouette", s, d,
     `#chef-hl{${abs(130, 720, 820, 640)}transform-origin:50% 50%;}
-     #chef-su{${abs(300, 870, 260, 460)}transform-origin:50% 100%;}
-     #chef-ex{${abs(570, 760, 80, 160)}transform-origin:50% 100%;}
-     #chef-ty{${abs(690, 1150, 200, 120)}transform-origin:50% 100%;}`,
+     #chef-su{${abs(810, 1110, 160, 283)}transform-origin:50% 100%;}
+     #chef-ex{${abs(436, 878, 80, 160)}transform-origin:50% 100%;}
+     #chef-ty{${abs(180, 1080, 600, 240)}transform-origin:30% 50%;}`,
     `      <div id="chef-hl" class="chef-stk">${HALL}</div>
       <div id="chef-su">${SUITSVG}</div>
-      <div id="chef-ty">${TOY}</div>
+      <div id="chef-ty" class="chef-stk">${TOY}</div>
       <div id="chef-ex" class="chef-stk">${EXCL()}</div>`,
-    `${pop("#chef-hl", 0, 0.92, 0.3)}
+    `      gsap.set("#chef-tc", { x: ${f1(X0 + N * A.w)}, y: ${CY} });
+      gsap.set(["#chef-tju", "#chef-tjl"], { svgOrigin: "0 0", rotation: 0 });
+${pop("#chef-hl", 0, 0.92, 0.3)}
 ${pop("#chef-su", 0.05, 0.85, 0.25, 0, 30)}
-${pop("#chef-ty", 0.1, 0.7, 0.25)}
-      tl.fromTo("#chef-ex", { scale: 0.2, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.22, ease: "power3.out", immediateRender: true }, 0.75);
-      tl.to("#chef-ex", { keyframes: { rotation: [0, -10, 8, -4, 0] }, duration: 0.4, ease: "none" }, 1.0);
-      tl.to("#chef-su", { keyframes: { y: [0, -16, 0] }, duration: 0.3, ease: "none" }, 0.75);
-${loopKF("#chef-ty", "{ rotation: [0, -4, 0, 4, 0] }", 0.4, f2(d - 0.5), 0.8)}
-${loopKF("#chef-ex", "{ y: [0, -8, 0] }", 1.45, f2(d - 1.55), 0.7)}`));
+${pop("#chef-ty", 0, 0.75, 0.25)}
+      // the lattice extends (0.35-0.8), the jaws snap shut (0.82) and open again (1.05)
+${latT(A, B, 0.35, 0.45, "power2.inOut")}      tl.to("#chef-tju", { rotation: 22, duration: 0.1, ease: "power2.in" }, 0.82);
+      tl.to("#chef-tjl", { rotation: -22, duration: 0.1, ease: "power2.in" }, 0.82);
+      tl.to(["#chef-tju", "#chef-tjl"], { rotation: 0, duration: 0.15, ease: "power2.out" }, 1.05);
+      // the "!" pops right above the toy
+      tl.fromTo("#chef-ex", { scale: 0.2, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.22, ease: "power3.out", immediateRender: true }, 0.8);
+      tl.to("#chef-ex", { keyframes: { rotation: [0, -10, 8, -4, 0] }, duration: 0.4, ease: "none" }, 1.02);
+      tl.to("#chef-su", { keyframes: { y: [0, -14, 0] }, duration: 0.3, ease: "none" }, 0.82);
+      // a second short pump (1.5-2.2): in a little and out again
+${latT(B, C2, 1.5, 0.3, "power2.inOut")}${latT(C2, B, 1.85, 0.3, "power2.inOut")}${loopKF("#chef-ex", "{ y: [0, -8, 0] }", 1.45, f2(d - 1.55), 0.7)}`));
 }
 
 // ================= GREIFARM: a scissor-lattice grabber (true geometry) extends from its grips, the claw closes on a ball (c12) =================
-// lattice: N cells; cell width w, constant bar length L: height h = sqrt(L^2 - w^2) (taller when contracted)
-const LAT = (N, L, w) => ({ w, h: f1(Math.sqrt(L * L - w * w)) });
-const latticeTweens = (pre, N, x0, cy, a, b, t0, dur, ease = "power2.inOut", dir = 1) => {
-  // a, b: {w, h} start and end; dir = +1 grows to the right of x0, -1 to the left
-  let js = "";
-  for (let i = 0; i < N; i++) {
-    const xa0 = x0 + dir * i * a.w, xa1 = x0 + dir * (i + 1) * a.w, xb0 = x0 + dir * i * b.w, xb1 = x0 + dir * (i + 1) * b.w;
-    js += `      tl.fromTo("#${pre}-u${i}", { attr: { x1: ${f1(xa0)}, y1: ${f1(cy - a.h / 2)}, x2: ${f1(xa1)}, y2: ${f1(cy + a.h / 2)} } }, { attr: { x1: ${f1(xb0)}, y1: ${f1(cy - b.h / 2)}, x2: ${f1(xb1)}, y2: ${f1(cy + b.h / 2)} }, duration: ${dur}, ease: "${ease}", immediateRender: ${t0 === 0} }, ${t0});\n`;
-    js += `      tl.fromTo("#${pre}-v${i}", { attr: { x1: ${f1(xa0)}, y1: ${f1(cy + a.h / 2)}, x2: ${f1(xa1)}, y2: ${f1(cy - a.h / 2)} } }, { attr: { x1: ${f1(xb0)}, y1: ${f1(cy + b.h / 2)}, x2: ${f1(xb1)}, y2: ${f1(cy - b.h / 2)} }, duration: ${dur}, ease: "${ease}", immediateRender: ${t0 === 0} }, ${t0});\n`;
-  }
-  return js;
-};
 {
   const p = "greifarm";
   const [s, d] = S(p);
@@ -593,7 +618,7 @@ ${barT(B, C2, 1.0, 0.4, "power2.inOut")}${jointsT(B, C2, 1.0, 0.4, "power2.inOut
       tl.to("#greifarm-bl", { keyframes: { rotation: [0, -10, 8, 0] }, duration: 0.5, ease: "none" }, 1.45);`));
 }
 
-// ================= TECHNIK: gloved hands turn a wrench on the bolt of a gear (c13) =================
+// ================= TECHNIK: two bare hands turn a wrench on the bolt of a gear (c13) =================
 {
   const p = "technik";
   const [s, d] = S(p);
@@ -605,15 +630,17 @@ ${barT(B, C2, 1.0, 0.4, "power2.inOut")}${jointsT(B, C2, 1.0, 0.4, "power2.inOut
     ${[0, 1, 2, 3].map((i) => { const a = i * Math.PI / 2 + 0.6; return `<path d="${circ(160 + Math.cos(a) * 56, 160 + Math.sin(a) * 56, 12)}" fill="${WOODD}" opacity=".35"/>`; }).join("")}
     <path d="M160 132 L184 146 V174 L160 188 L136 174 V146 Z" fill="${GREYD}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>`);
   // the wrench points left from its head (head centre at 520 80 in a 600 x 160 viewBox); two blue work gloves hold the handle
-  const GLOVEW = (x) => `<path d="M${x - 34} 42 Q${x - 40} 80 ${x - 34} 120 Q${x} 134 ${x + 34} 120 Q${x + 40} 80 ${x + 34} 42 Q${x} 26 ${x - 34} 42 Z" fill="${WGLOVE}" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>
-    <path d="M${x - 28} 62 H${x + 28} M${x - 30} 84 H${x + 30} M${x - 28} 106 H${x + 28}" stroke="${WGLOVED}" stroke-width="6" stroke-linecap="round"/>
-    <path d="M${x - 30} 40 Q${x - 54} 24 ${x - 44} 6 Q${x - 26} 4 ${x - 14} 30" fill="${WGLOVE}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>
-    <path d="${rr(x - 40, 120, 80, 36, 8)}" fill="${SLEEVE}" stroke="${K}" stroke-width="6" transform="rotate(0)"/>`;
+  // a bare hand (skin tone) around the handle: palm, four fingers wrapped across the handle with nails, a thumb on top, a blue sleeve
+  const GLOVEW = (x) => `<path d="${rr(x - 30, 42, 62, 96, 24)}" fill="${GLOVE}" stroke="${K}" stroke-width="7"/>
+    ${[64, 72, 70, 58].map((w, k) => { const y = 50 + k * 21; return `<path d="${rr(x - 40, y, w, 23, 11.5)}" fill="${GLOVE}" stroke="${K}" stroke-width="5"/><path d="${rr(x - 40 + w - 15, y + 5, 9, 13, 4)}" fill="#FBE3CC" stroke="${GLOVED}" stroke-width="2"/>`; }).join("")}
+    <path d="M${x + 22} 60 Q${x + 14} 30 ${x - 16} 32 Q${x - 38} 36 ${x - 30} 50 Q${x - 6} 48 ${x + 6} 64 Z" fill="${GLOVE}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M${x - 24} 40 Q${x - 30} 42 ${x - 28} 47" fill="none" stroke="${GLOVED}" stroke-width="3" stroke-linecap="round"/>
+    <path d="${rr(x - 34, 134, 68, 30, 8)}" fill="${SLEEVE}" stroke="${K}" stroke-width="6"/>`;
   const WRENCH = SV(600, 160, `<path d="${rr(40, 62, 440, 36, 18)}" fill="${STEEL}" stroke="${K}" stroke-width="7"/>
     <path d="M60 72 H440" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/>
     <path d="M470 30 Q520 6 568 30 L548 58 L520 58 L520 102 L548 102 L568 130 Q520 154 470 130 Q450 80 470 30 Z" fill="${STEEL}" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>
     ${GLOVEW(150)}${GLOVEW(290)}`);
-  scenes.push(scene(p, "Haende in Arbeitshandschuhen drehen Schraubenschluessel am Zahnrad", s, d,
+  scenes.push(scene(p, "Zwei Haende (Hautton, Finger) drehen Schraubenschluessel am Zahnrad", s, d,
     `#technik-gr{${abs(470, 760, 320, 320)}transform-origin:50% 50%;}
      #technik-wr{${abs(110, 840, 600, 160)}transform-origin:86.67% 50%;}`,
     `      <div id="technik-gr" class="technik-stk">${GEAR}</div>
@@ -643,6 +670,7 @@ ${POS.slice(4).map((_, k) => `      tl.fromTo("#million-b${k + 4}", { y: -160, o
 ${popWhole("#million-pl", 0.85, -5, 0)}
       tl.to("#million-pl", { keyframes: { scale: [1, 1.06, 1] }, duration: 0.3, ease: "none" }, 1.2);
 ${loopKF("#million-pl", "{ rotation: [0, 1.5, 0, -1.5, 0] }", 1.55, f2(d - 1.65), 0.8)}
+${plateOut("#million-pl", d)}
 ${twinkle(p, 2, 0.1, f2(d - 0.2))}`));
 }
 
@@ -687,18 +715,18 @@ ${loopKF("#werkbank-cn", "{ opacity: [1, 0.85, 1] }", 0.85, f2(d - 0.95), 0.7)}
 ${loopKF("#werkbank-sk", "{ y: [0, -6, 0] }", 0.85, f2(d - 0.95), 0.9)}`));
 }
 
-// ================= KONSOLE (punchline): the generic grey handheld with a pixel blossom, confetti (c16) =================
+// ================= KONSOLE (punchline): the generic turquoise handheld with a red pixel heart, confetti (c16) =================
 {
   const p = "konsole";
   const [s, d] = S(p);
   const R = mulberry32(26);
-  const CF = Array.from({ length: 14 }, (_, i) => { const left = i % 2 === 0; return [left ? 130 + R() * 180 : 760 + R() * 180, 680 + (i >> 1) * 92 + R() * 40, [YEL, PINK, "#2EC4B6", LEAF, "#fff"][i % 5], R()]; });
-  scenes.push(scene(p, "Generische graue Handkonsole mit Pixel-Bluete, Konfetti", s, d,
-    `#konsole-gb{${abs(370, 700, 340, 521)}transform-origin:50% 60%;}
+  const CF = Array.from({ length: 14 }, (_, i) => { const left = i % 2 === 0; return [left ? 130 + R() * 170 : 780 + R() * 170, 900 + (i >> 1) * 74 + R() * 30, [YEL, PINK, "#2EC4B6", LEAF, "#fff"][i % 5], R()]; });
+  scenes.push(scene(p, "Generische Tuerkise Handkonsole mit rotem Pixel-Herz, Konfetti", s, d,
+    `#konsole-gb{${abs(390, 870, 300, 460)}transform-origin:50% 60%;}
      .konsole-cf{position:absolute;width:34px;height:20px;}`,
     `${CF.map(([x, y, c], i) => `      <div id="konsole-f${i}" class="konsole-cf" style="left:${f1(x - 17)}px;top:${f1(y - 10)}px;">${SV(34, 20, `<path d="${rr(2, 2, 30, 16, 4)}" fill="${c}" stroke="${K}" stroke-width="3"/>`)}</div>`).join("\n")}
       <div id="konsole-gb" class="konsole-stk">${CONSOLE("konsole-cs", PIXB)}</div>
-${SPARKS(p, [[300, 760], [800, 760], [260, 1280], [840, 1280]], 54)}`,
+${SPARKS(p, [[310, 900], [770, 900], [270, 1340], [810, 1340]], 54)}`,
     `${pop("#konsole-gb", 0, 0.6, 0.3, -8, 40)}
       tl.to("#konsole-gb", { keyframes: { rotation: [0, -4, 4, -2, 0] }, duration: 0.45, ease: "none" }, 0.62);
 ${CF.map(([, , , r], i) => `      tl.fromTo("#konsole-f${i}", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, ease: "power3.out", immediateRender: true }, ${f2(0.55 + (i % 7) * 0.04)});
@@ -720,7 +748,7 @@ ${twinkle(p, 4, 0.05, f2(d - 0.15))}`));
     ${[0, 1, 2].map((i) => `<path id="frage-d${i}" d="${circ(300 + i * 56, 300, 18)}" fill="#C9CFE6"/>`).join("")}`);
   const hookIds = [`#${p}-rc`, ...FAN.map((_, i) => `#${p}-c${i}`), `#${p}-gb`];
   scenes.push(scene(p, "Kommentar-Blase mit Fragezeichen und Karten, Tipp-Punkte; Loop", s, d, hookCss(p) + `
-     #frage-bb{${abs(160, 640, 640, 480)}transform-origin:50% 90%;}`,
+     #frage-bb{${abs(160, 720, 640, 480)}transform-origin:50% 90%;}`,
     hookBody(p) + `
       <div id="frage-bb" class="frage-stk">${BUB}</div>`,
     `      gsap.set([${hookIds.map((x) => `"${x}"`).join(", ")}], { opacity: 0 });
@@ -784,10 +812,12 @@ ${TWC.map((_, i) => `      tl.fromTo("#bg-t${i}", { opacity: ${f2(TWC[i][3])} },
 // "HANAFUDA / heißen die Karten." (the keyword first: "Die Karten heißen HANAFUDA" would leave it alone in the last line),
 // "Das heißt: Karten / mit BLUMEN." (= Blumen-Karten, "Das heißt: / Blumen-Karten." would be an orphan),
 // "Maulbeer-Rinde / war das Material." ("Gemacht aus Rinde vom Maulbeerbaum": "vom Maulbeerbaum." alone is 960 px),
-// "Eine Firma / für TAXIS!" ("Eine TAXI-Firma!" is 1107 px, any split an orphan), "1966" as date badge + "sieht der Chef / ein Spielzeug.",
+// "Dann eine / TAXI-Firma!" (TAXI glued as keyword, 696 px; the keyword word on its own line), "1966" as date badge + "sieht der Chef / ein Spielzeug.",
 // "Instant-REIS!" (the script's "Und Instant-REIS!" is 922 px with the 140 px keyword, any split an orphan),
 // "Von einem / Techniker / der Fabrik." ("Von einem Techniker" 996 px), "Über / 1 MILLION / Mal verkauft!",
-// "… den / GAME BOY!" (punchline at PT px: the largest type in the film; keywords 140, plates <= 100, badge 80).
+// "Dieser Techniker / entwickelte später" ("entwickelte später …" is 1016 px; the "…" opens the next caption),
+// "… den GAME / BOY!" (punchline at PT 200 px, cap height ~140: the largest type; "GAME BOY!" is 1083 px; keywords 140 = cap ~98,
+// plates <= 100, badge 80), "Was hat dich / am meisten / ÜBERRASCHT?" ("meisten überrascht?" is 967 px; keyword line 907 px).
 const NB = " ";
 const HOOKW = ["#1889", "/", "Nintendo", "/", "verkaufte", "nur", "/", "*SPIELKARTEN."];
 const caps = [
@@ -798,16 +828,16 @@ const caps = [
   { id: "c05", words: ["Das", "heißt:", "Karten", "/", "mit", "*BLUMEN."] },
   { id: "c06", words: ["Maulbeer-Rinde", "/", "war", "das", "Material."] },
   { id: "c07", words: ["Später", "probiert", "/", "Nintendo", "Neues."] },
-  { id: "c08", words: ["Eine", "Firma", "/", "für", "*TAXIS!"] },
+  { id: "c08", words: ["Dann", "eine", "/", "^TAXI^-Firma!"] },
   { id: "c09", words: ["Instant-^REIS!"], shake: true },
   { id: "c10", words: ["Der", "Reis", "floppt."] },
   { id: "c11", words: ["#1966", "/", "sieht", "der", "Chef", "/", "ein", "Spielzeug."] },
   { id: "c12", words: ["Ein", "*GREIFARM,", "/", "gebaut", "aus", "Spaß."] },
   { id: "c13", words: ["Von", "einem", "/", "Techniker", "/", "der", "Fabrik."] },
   { id: "c14", words: ["Über", "/", "*1~MILLION", "/", "Mal", "verkauft!"] },
-  { id: "c15", words: ["Dieser", "Techniker", "/", "erfand", `später${NB}…`] },
-  { id: "c16", words: [`…${NB}den`, "/", "!GAME", "!BOY!"], shake: "y" },
-  { id: "c17", words: ["Welche", "Firma", "hat", "/", "dich", "überrascht?"], hard: true },
+  { id: "c15", words: ["Dieser", "Techniker", "/", "entwickelte", "später"] },
+  { id: "c16", words: [`…${NB}den`, "!GAME", "/", "!BOY!"], shake: "y" },
+  { id: "c17", words: ["Was", "hat", "dich", "/", "am", "meisten", "/", "*ÜBERRASCHT?"], hard: true },
   { id: "c18", words: HOOKW, loop: true },
 ].map((c) => ({ ...c, s: C[c.id][0], e: C[c.id][1] }));
 const STG = 0.055, PD = 0.2, KD = 0.22, EXIT = 0.12;
@@ -826,7 +856,8 @@ for (const c of caps) {
     if (k === "#") return `<span id="${c.id}-yr" class="yr"${i ? ' style="margin:0 11px 12px"' : ""}>${esc(w.slice(1))}</span>`;
     const cls = { "*": "w kw", "!": "w pt", "": "w" }[k];
     const txt = k ? w.slice(1) : w;
-    const body = txt.includes("^") ? `${esc(txt.split("^")[0])}<span class="kwi">${esc(txt.split("^")[1])}</span>` : esc(txt);
+    // "^" segments alternate plain / keyword: "Instant-^REIS!", "^TAXI^-Firma!"
+    const body = txt.includes("^") ? txt.split("^").map((t, j) => (j % 2 ? `<span class="kwi">${esc(t)}</span>` : esc(t))).join("") : esc(txt);
     return `<span id="${c.id}-o${i}" class="${cls}"><span id="${c.id}-w${i}" class="g">${body}</span></span>`;
   });
   const inner = spans.join(" ").replace(/ <br\/> /g, "<br/>");
@@ -872,7 +903,7 @@ for (const c of caps) {
   if (readable < need - 1e-6) throw new Error(c.id + " too short");
   if (c.still && full > 1.0) throw new Error("hook not readable by 1.0 s");
 }
-const PT = +(process.env.PT || 164); // punchline size: the largest type in the film
+const PT = +(process.env.PT || 200); // punchline size: the largest type in the film
 const BODY = +(process.env.BODY || 88);
 fs.writeFileSync(path.join(OUT, "compositions", "captions.html"), `<template>
   <style>

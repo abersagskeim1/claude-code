@@ -41,6 +41,7 @@
       tl.fromTo("#eiffel-st", { y: 30 }, { y: 0, duration: 0.25, ease: "back.out(2.2)", immediateRender: true }, 0.05);
       tl.fromTo("#eiffel-pl", { scale: 0.6, opacity: 0, rotation: -6 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.25, ease: "power3.out", immediateRender: true }, 0.3);
       tl.to("#eiffel-pl", { keyframes: { y: [0, -6, 0] }, duration: 0.75, ease: "sine.inOut", repeat: 1 }, 0.6);
+      tl.to("#eiffel-pl", { scale: 0.6, opacity: 0, duration: 0.08, ease: "power2.in" }, 1.85);
       tl.to("#eiffel-st", { keyframes: { rotation: [0, -2, 0, 2, 0] }, duration: 1.75, ease: "sine.inOut", repeat: 0 }, 0.35);
       gsap.set("#eiffel-s0", { transformOrigin: "50% 50%" });
       tl.to("#eiffel-s0", { keyframes: { scale: [1, 0.6, 1], rotation: [0, 45, 90] }, duration: 0.683, ease: "sine.inOut", repeat: 2 }, 0.05);
