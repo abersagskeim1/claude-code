@@ -1,6 +1,6 @@
-// Upload thumbnail (Folge 27): the frame-0 motif (the huge bicorne hat over the tiny measuring stick, the "?"; Klotz amazed bottom right),
-// rendered from the real composition at t = 0, captions hidden, "WIE GROSS WIRKLICH?!" (3 yellow words, thick outline) in two lines
-// ("WIE GROSS" / "WIRKLICH?!"; GROSS with SS: Lilita One has no capital sharp s), one common size fitted so each line is <= 900 px wide.
+// Upload thumbnail (Folge 27): the frame-0 motif (the tilted bicorne hat beside a big measuring board, the "?"; Klotz amazed bottom right),
+// rendered from the real composition at t = 0, captions hidden, "WIE GROSS WAR ER?!" (3 yellow words, thick outline) in two lines
+// ("WIE GROSS" / "WAR ER?!"; GROSS with SS: Lilita One has no capital sharp s), one common size fitted so each line is <= 900 px wide.
 // It does not repeat the title ("War NAPOLEON wirklich so klein?!") and does not reveal the punchline (normal height). No negative letter spacing.
 // Usage: PUPPETEER_CORE=<path> node tools/thumb.mjs <preview_url> <out_png>
 import { createRequire } from "module";
@@ -16,12 +16,12 @@ const seek = (t) => p.evaluate(async (t) => { window.__player.renderSeek(t); if 
 await p.evaluate(() => {
   const st = document.createElement("style");
   st.textContent = `[data-composition-id="captions"] { opacity: 0 !important; }
-    #thumb-txt { position: absolute; left: 80px; top: 400px; width: 920px; text-align: center; z-index: 99; font-family: 'Lilita One'; color: #FFD23F;
+    #thumb-txt { position: absolute; left: 80px; top: 250px; width: 920px; text-align: center; z-index: 99; font-family: 'Lilita One'; color: #FFD23F;
       line-height: 1.0; letter-spacing: 0.02em; word-spacing: 0; white-space: nowrap; paint-order: stroke fill; text-shadow: 0 20px 0 #050814; }
     #thumb-a, #thumb-b { display: inline-block; font-size: 200px; -webkit-text-stroke: 34px #0A0F22; paint-order: stroke fill; }`;
   document.head.appendChild(st);
   const d = document.createElement("div"); d.id = "thumb-txt";
-  d.innerHTML = '<span id="thumb-a">WIE GROSS</span><br/><span id="thumb-b">WIRKLICH?!</span>';
+  d.innerHTML = '<span id="thumb-a">WIE GROSS</span><br/><span id="thumb-b">WAR ER?!</span>';
   document.querySelector("#root").appendChild(d);
 });
 await p.evaluate(() => document.fonts.ready);

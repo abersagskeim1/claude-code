@@ -12,7 +12,7 @@
   <div id="root" data-composition-id="messen" data-width="1080" data-height="1920" data-layout-allow-overflow>
     <div id="messen-out"><div id="messen-kb">
       <div id="messen-bd" class="messen-stk"><svg viewBox="0 0 150 790" width="100%" height="100%" overflow="visible"><path d="M22 4 H128 A12 12 0 0 1 140 16 V774 A12 12 0 0 1 128 786 H22 A12 12 0 0 1 10 774 V16 A12 12 0 0 1 22 4 Z" fill="#FFF1D6" stroke="#0A0F22" stroke-width="7"/><path d="M140 766 H78 M140 746 H116 M140 726 H98 M140 706 H116 M140 686 H78 M140 666 H116 M140 646 H98 M140 626 H116 M140 606 H78 M140 586 H116 M140 566 H98 M140 546 H116 M140 526 H78 M140 506 H116 M140 486 H98 M140 466 H116 M140 446 H78 M140 426 H116 M140 406 H98 M140 386 H116 M140 366 H78 M140 346 H116 M140 326 H98 M140 306 H116 M140 286 H78 M140 266 H116 M140 246 H98 M140 226 H116 M140 206 H78 M140 186 H116 M140 166 H98 M140 146 H116 M140 126 H78 M140 106 H116 M140 86 H98 M140 66 H116 M140 46 H78 M140 26 H116 " stroke="#0A0F22" stroke-width="5" stroke-linecap="round"/></svg></div>
-      <div id="messen-mk" class="messen-stk"><svg viewBox="0 0 180 140" width="100%" height="100%" overflow="visible"><path d="M4 104 L46 72 H172 V136 H46 Z" fill="#FF3B3B" stroke="#0A0F22" stroke-width="6" stroke-linejoin="round"/><svg x="44" y="22" width="128" height="67" viewBox="0 0 400 210" overflow="visible"><path d="M12 170 C56 162 92 44 200 32 C308 44 344 162 388 170 C326 150 268 156 200 156 C132 156 74 150 12 170 Z" fill="#1E2440" stroke="#0A0F22" stroke-width="8" stroke-linejoin="round"/>
+      <div id="messen-mk" class="messen-stk"><svg viewBox="0 0 180 140" width="100%" height="100%" overflow="visible"><path d="M4 104 L46 72 H172 V136 H46 Z" fill="#FF3B3B" stroke="#0A0F22" stroke-width="6" stroke-linejoin="round"/><svg x="44" y="22" width="128" height="67" viewBox="0 0 400 210" overflow="visible"><path d="M12 170 C56 162 92 44 200 32 C308 44 344 162 388 170 C326 150 268 156 200 156 C132 156 74 150 12 170 Z" fill="#2B2830" stroke="#0A0F22" stroke-width="8" stroke-linejoin="round"/>
   <path d="M40 160 C82 120 110 60 200 50 C290 60 318 120 360 160" fill="none" stroke="#FFC23A" stroke-width="7" stroke-linecap="round"/>
   <path d="M30 164 C110 146 290 146 370 164" fill="none" stroke="#FFC23A" stroke-width="5" stroke-linecap="round"/>
   <path d="M120 86 Q156 62 194 60" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".22"/>
@@ -21,22 +21,25 @@
     <path d="M282 94 L293 94 M280.1 101 L289.7 106.5 M275 106.1 L280.5 115.7 M268 108 L268 119 M261 106.1 L255.5 115.7 M255.9 101 L246.3 106.5 M254 94 L243 94 M255.9 87 L246.3 81.5 M261 81.9 L255.5 72.3 M268 80 L268 69 M275 81.9 L280.5 72.3 M280.1 87 L289.7 81.5" stroke="#C8891A" stroke-width="4" stroke-linecap="round"/>
     <path d="M258 94 A10 10 0 1 0 278 94 A10 10 0 1 0 258 94 Z" fill="#C8891A" stroke="#0A0F22" stroke-width="4"/></g></svg></svg></div>
       <div id="messen-pl" class="plate" style="position:absolute;left:500px;top:900px;width:466px;height:128px;background:#FF3B3B;"><div id="messen-pl-t" style="position:absolute;left:0;top:20px;width:100%;font-family:'Lilita One';font-size:80px;line-height:1;color:#fff;white-space:nowrap;text-align:center;letter-spacing:0.02em;word-spacing:0;line-height:82px;-webkit-text-stroke:16px #0A0F22;paint-order:stroke fill;">5&nbsp;Fuß 2&nbsp;Zoll</div></div>
+      <div id="messen-p2" class="plate" style="position:absolute;left:340px;top:1064px;width:620px;height:220px;background:#3566C8;"><div id="messen-p2-t" style="position:absolute;left:0;top:34px;width:100%;font-family:'Lilita One';font-size:72px;line-height:1;color:#fff;white-space:nowrap;text-align:center;letter-spacing:0.02em;word-spacing:0;line-height:73px;-webkit-text-stroke:16px #0A0F22;paint-order:stroke fill;">englisch gelesen:<br/>≈&nbsp;1<span class="nd" style="display:inline-block;margin:0 0.08em;">,</span>57&nbsp;m</div></div>
     </div></div>
   </div>
   <script>
     (function () {
       const tl = gsap.timeline({ paused: true });
       // visible from the cut frame on (no delayed fade-in), so no cut shows an empty picture
-      tl.fromTo("#messen-kb", { scale: 1 }, { scale: 1.03, duration: 2.4, ease: "none" }, 0);
+      tl.fromTo("#messen-kb", { scale: 1 }, { scale: 1.03, duration: 2.8, ease: "none" }, 0);
       tl.fromTo("#messen-bd", { scale: 0.85, rotation: 0 }, { scale: 1, rotation: 0, duration: 0.3, ease: "power3.out", immediateRender: true }, 0);
       tl.fromTo("#messen-mk", { scale: 0.7, rotation: 0 }, { scale: 1, rotation: 0, duration: 0.25, ease: "power3.out", immediateRender: true }, 0);
       tl.to("#messen-mk", { y: -376, duration: 0.55, ease: "power2.out" }, 0.1);
-      tl.to("#messen-mk", { keyframes: { y: [-376, -368, -376] }, duration: 0.7, ease: "sine.inOut", repeat: 1 }, 0.9);
+      tl.to("#messen-mk", { keyframes: { y: [-376, -368, -376] }, duration: 0.6, ease: "sine.inOut", repeat: 2 }, 0.9);
       tl.fromTo("#messen-pl", { scale: 0.6, opacity: 0, rotation: -5 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.25, ease: "power3.out", immediateRender: true }, 0.62);
-      tl.to("#messen-pl", { keyframes: { rotation: [0, 1.5, 0, -1.5, 0] }, duration: 1.2, ease: "sine.inOut", repeat: 0 }, 1.1);
-      tl.to("#messen-pl", { scale: 0.6, opacity: 0, duration: 0.08, ease: "power2.in" }, 2.05);
+      tl.to("#messen-pl", { keyframes: { rotation: [0, 1.5, 0, -1.5, 0] }, duration: 0.8, ease: "sine.inOut", repeat: 1 }, 1.1);
+      tl.to("#messen-pl", { scale: 0.6, opacity: 0, duration: 0.08, ease: "power2.in" }, 2.45);
+      tl.fromTo("#messen-p2", { scale: 0.6, opacity: 0, rotation: 4 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.25, ease: "power3.out", immediateRender: true }, 1);
+      tl.to("#messen-p2", { scale: 0.6, opacity: 0, duration: 0.08, ease: "power2.in" }, 2.45);
       // exit: the old picture is gone exactly at the cut, the next one is there in the same frame
-      tl.to("#messen-out", { keyframes: { scale: [1, 0.95, 0.88] }, duration: 0.1, ease: "none" }, 2.3);
+      tl.to("#messen-out", { keyframes: { scale: [1, 0.95, 0.88] }, duration: 0.1, ease: "none" }, 2.7);
       window.__timelines["messen"] = tl;
     })();
   </script>

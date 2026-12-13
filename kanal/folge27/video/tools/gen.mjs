@@ -39,7 +39,7 @@ const f1 = (x) => +(+x).toFixed(1);
 
 const K = "#0A0F22";
 const YEL = "#FFD23F", RED = "#FF3B3B", CREAM = "#FFF1D6";
-const HATC = "#1E2440", GOLD = "#FFC23A", GOLDD = "#C8891A";
+const HATC = "#2B2830", GOLD = "#FFC23A", GOLDD = "#C8891A";
 const CUSH = "#C8324A", CUSHD = "#8E1F33";
 const MARB = "#DADDE6", MARBD = "#9EA4B8";
 const PAPER = "#F7F3E8", PAPERD = "#D9D3C2", INK = "#2A2F4A";
@@ -53,8 +53,8 @@ const GREEN = "#3FD17A";
 const GREYD = "#7E8396", GREYL = "#C9CFE6";
 
 // ================= timing: one row per caption; cuts on whole tenths =================
-const CD = [["c01", 2.6], ["c02", 2.3], ["c03", 2.4], ["c04", 2.0], ["c05", 2.5], ["c06", 2.4], ["c07", 2.4], ["c08", 2.1], ["c09", 2.8],
-  ["c10", 2.4], ["c11", 2.2], ["c12", 2.8], ["c13", 2.4], ["c14", 2.8], ["c15", 0.6]];
+const CD = [["c01", 2.6], ["c02", 2.3], ["c03", 2.8], ["c04", 2.0], ["c05", 2.5], ["c06", 2.4], ["c07", 2.4], ["c08", 2.1], ["c09", 2.8],
+  ["c10", 2.4], ["c11", 2.4], ["c12", 2.8], ["c13", 2.4], ["c14", 2.8], ["c15", 0.6]];
 const C = {};
 { let t = 0; for (const [id, d] of CD) { C[id] = [f2(t), f2(t + d)]; t += d; } }
 export const DUR = C.c15[1];
@@ -214,18 +214,20 @@ const PIN = () => SV(40, 40, `<path d="${circ(20, 20, 15)}" fill="${RED}" stroke
 const ARROW = (dir = "R") => SV(90, 60, `<g${dir === "L" ? ' transform="translate(90 0) scale(-1 1)"' : ""}><path d="M4 20 H50 V4 L86 30 L50 56 V40 H4 Z" fill="${YEL}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/></g>`);
 const XMARK = () => SV(200, 200, `<path d="M30 54 L54 30 L100 76 L146 30 L170 54 L124 100 L170 146 L146 170 L100 124 L54 170 L30 146 L76 100 Z" fill="${RED}" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>`);
 
-// ================= HOOK picture (frame 0 = thumbnail motif): the huge bicorne hat on a tiny measuring stick, a "?" =================
+// ================= HOOK picture (frame 0 = thumbnail motif): a big wall measuring board with ticks on the left; with a clear gap
+// to its right the wide bicorne with its golden cockade, tilted -9 degrees (so it reads as a hat, not an umbrella); a "?" below =================
+const HOOKROT = -9;
 const hookCss = (p) => `
-   #${p}-st{${abs(422, 1200, 56, 210)}transform-origin:50% 100%;}
-   #${p}-hat{${abs(170, 930, 560, 294)}transform-origin:50% 74%;}
-   #${p}-qm{${abs(790, 960, 110, 154)}transform-origin:50% 100%;}`;
-const hookBody = (p) => `      <div id="${p}-st" class="${p}-stk">${MSTICK()}</div>
+   #${p}-st{${abs(130, 700, 150, 720)}transform-origin:50% 100%;}
+   #${p}-hat{${abs(370, 900, 580, 305)}transform-origin:50% 74%;transform:rotate(${HOOKROT}deg);}
+   #${p}-qm{${abs(500, 1290, 110, 154)}transform-origin:50% 100%;}`;
+const hookBody = (p) => `      <div id="${p}-st" class="${p}-stk">${BOARD(720, "R")}</div>
       <div id="${p}-hat" class="${p}-stk">${HAT(p + "-h")}</div>
       <div id="${p}-qm" class="${p}-stk">${QM()}</div>
-${SPARKS(p, [[160, 1000], [830, 1250], [250, 1330]], 54)}`;
+${SPARKS(p, [[380, 820], [930, 1300], [370, 1400]], 54)}`;
 const hookIdle = (p, t0, d) => { const ex = t0 === 0 ? "" : ", immediateRender: false";
-  return `${loopKF(`#${p}-hat`, "{ rotation: [0, -3, 0, 3, 0] }", t0, d, 1.6, ex)}
-${loopKF(`#${p}-st`, "{ scaleY: [1, 0.97, 1] }", t0, d, 0.8, ex)}
+  return `      gsap.set("#${p}-hat", { rotation: ${HOOKROT} });
+${loopKF(`#${p}-hat`, `{ rotation: [${HOOKROT}, ${HOOKROT - 3}, ${HOOKROT}, ${HOOKROT + 3}, ${HOOKROT}], y: [0, -6, 0, -6, 0] }`, t0, d, 1.6, ex)}
 ${loopKF(`#${p}-qm`, "{ rotation: [0, -8, 0, 8, 0] }", t0, d, 1.2, ex)}
       gsap.set("#${p}-h-ck", { svgOrigin: "268 94" });
 ${loopKF(`#${p}-h-ck`, "{ scale: [1, 1.15, 1] }", t0, d, 0.65, ex)}
@@ -233,7 +235,7 @@ ${twinkle(p, 3, t0, d, ex)}`; };
 {
   const p = "hook";
   const [s, d] = S(p);
-  scenes.push(scene(p, "Hook: riesiger Zweispitz-Hut auf winziger Messlatte, Fragezeichen", s, d, hookCss(p), hookBody(p),
+  scenes.push(scene(p, "Hook: grosse Messlatte, daneben breiter Zweispitz mit Kokarde, gekippt, Fragezeichen", s, d, hookCss(p), hookBody(p),
     `      // frame 0 already shows the full motif (thumbnail picture)
 ${hookIdle(p, 0, d)}`, { kb: false }));
 }
@@ -280,14 +282,17 @@ ${twinkle(p, 4, 0.05, f2(d - 0.15))}`));
      #messen-mk{${abs(306, 1240, 180, 140)}transform-origin:0% 75%;}`,
     `      <div id="messen-bd" class="messen-stk">${BOARD(790, "R")}</div>
       <div id="messen-mk" class="messen-stk">${MARKER("L")}</div>
-${plate("messen-pl", 500, 900, 466, 128, "5&nbsp;Fuß 2&nbsp;Zoll", 80, `background:${RED};`, "#fff")}`,
+${plate("messen-pl", 500, 900, 466, 128, "5&nbsp;Fuß 2&nbsp;Zoll", 80, `background:${RED};`, "#fff")}
+${plate("messen-p2", 340, 1064, 620, 220, "englisch gelesen:|≈&nbsp;1,57&nbsp;m", 72, `background:${COAT};`, "#fff")}`,
     `${pop("#messen-bd", 0, 0.85, 0.3)}
 ${pop("#messen-mk", 0, 0.7, 0.25)}
       tl.to("#messen-mk", { y: -376, duration: 0.55, ease: "power2.out" }, 0.1);
 ${loopKF("#messen-mk", "{ y: [-376, -368, -376] }", 0.9, f2(d - 1.0), 0.7)}
 ${popWhole("#messen-pl", 0.62, -5, 0)}
 ${loopKF("#messen-pl", "{ rotation: [0, 1.5, 0, -1.5, 0] }", 1.1, f2(d - 1.2), 1.0)}
-${plateOut("#messen-pl", d)}`));
+${plateOut("#messen-pl", d)}
+${popWhole("#messen-p2", 1.0, 4, 0)}
+${plateOut("#messen-p2", d)}`));
 }
 
 // ================= WINZIG: the hat shrinks with a wobble, a magnifier comes over the tiny hat, two arrows point at it (c04) =================
@@ -639,7 +644,7 @@ const HOOKW = ["Alle", "denken:", "/", "Napoleon", "war", "/", "*KLEIN."];
 const caps = [
   { id: "c01", words: HOOKW, still: true },
   { id: "c02", words: ["Frankreichs", "/", "berühmter", "Kaiser."] },
-  { id: "c03", words: ["Gemessen:", "/", "5~Fuß,", "2~Zoll."] },
+  { id: "c03", words: ["Gemessen:", "/", "5~Fuß", "2~Zoll."] },
   { id: "c04", words: ["Klingt", "/", "*WINZIG,", "oder?"] },
   { id: "c05", words: ["#1803", "/", "Ein", "britischer", "/", "Zeichner", "spottet."] },
   { id: "c06", words: ["Er", "malt", "ihn", "als", "/", "*{130}MINI-KAISER."] },
@@ -647,12 +652,13 @@ const caps = [
   { id: "c08", words: ["Das", "Witzbild", "/", "bleibt", "hängen."] },
   { id: "c09", words: ["*{120}FRANZÖSISCHES", "/", "Maß", "war", "das,", "/", "kein", "englisches!"] },
   { id: "c10", words: ["Ein", "französischer", "/", "Zoll", "war", "länger."] },
-  { id: "c11", words: ["In", "Metern:", "/", "etwa", "1,69."] },
+  { id: "c11", words: ["In", "Metern:", "/", "etwa", "1,69~m."] },
   { id: "c12", words: ["Ganz", "/", "!NORMAL", "/", "für", "seine", "Zeit!"], shake: "y" },
   { id: "c13", words: ["Der", "kleine", "/", "Napoleon?", "/", "Ein", "Witzbild."] },
   { id: "c14", words: ["Welchen", "Mythos", "/", "hast", "du", "/", "*GEGLAUBT?"], hard: true },
   { id: "c15", words: HOOKW, loop: true },
 ].map((c) => ({ ...c, s: C[c.id][0], e: C[c.id][1] }));
+const GAPW = 28; // the one fixed word gap (px) between word boxes
 const STG = 0.055, PD = 0.2, KD = 0.22, EXIT = 0.12;
 // the first word of every caption starts ~2 frames before its cut; the old caption's exit ends 0.07 s before its cut,
 // so the frame where the new word starts shows only the fading old one and the next frame only the new one (never both, never empty).
@@ -662,18 +668,19 @@ const report = [];
 for (const c of caps) {
   const track = caps.indexOf(c) % 2;
   const kind = (w) => (w === "/" ? "br" : "*!#".includes(w[0]) && w.length > 1 ? w[0] : "");
-  const esc = (t) => NUMDOT(t.replace(/</g, "&lt;"), 0.02).replace(/~/g, "&nbsp;");
+  // "~" (number + unit stay together) is a box of exactly the word gap, so "5 Fuß 2 Zoll" has one even gap everywhere
+  const esc = (t) => NUMDOT(t.replace(/</g, "&lt;"), 0.02).replace(/~/g, `<span class="sp" style="display:inline-block;width:${GAPW}px;"></span>`);
   const spans = c.words.map((w, i) => {
     const k = kind(w);
     if (k === "br") return `<br/>`;
-    if (k === "#") return `<span id="${c.id}-yr" class="yr"${i ? ' style="margin:0 11px 12px"' : ""}>${esc(w.slice(1))}</span>`;
+    if (k === "#") return `<span id="${c.id}-yr" class="yr"${i ? ` style="margin:0 ${GAPW / 2}px 12px"` : ""}>${esc(w.slice(1))}</span>`;
     const cls = { "*": "w kw", "!": "w pt", "": "w" }[k];
     let txt = k ? w.slice(1) : w, size = "";
     const m = txt.match(/^\{(\d+)\}(.*)$/);
     if (m) { size = ` style="font-size:${m[1]}px"`; txt = m[2]; }
     return `<span id="${c.id}-o${i}" class="${cls}"${size}><span id="${c.id}-w${i}" class="g">${esc(txt)}</span></span>`;
   });
-  const inner = spans.join(" ").replace(/ <br\/> /g, "<br/>");
+  const inner = spans.join(""); // no text spaces between the word boxes: the margin of .w is the only word gap
   const cs = c.still || c.loop ? c.s : f2(c.s - LEAD), cd = f2(c.e - cs);
   capHtml += `      <div id="${c.id}" class="cap clip" data-start="${cs}" data-duration="${cd}" data-track-index="${track}" data-layout-allow-overlap>${inner}</div>\n`;
   capJs += `      // ${c.id}\n`;
@@ -722,8 +729,8 @@ fs.writeFileSync(path.join(OUT, "compositions", "captions.html"), `<template>
     #root { position: absolute; inset: 0; }
     .cap { position: absolute; left: 60px; top: 300px; width: 960px; text-align: center; font-family: 'Inter', sans-serif; font-weight: 900;
       font-size: ${BODY}px; line-height: 1.12; color: #fff; letter-spacing: 0.015em; word-spacing: 0; }
-    .w { display: inline-block; margin: 0 11px; -webkit-text-stroke: 16px ${K}; paint-order: stroke fill; text-shadow: 0 9px 0 #050814; }
-    .g { display: inline-block; }
+    .w { display: inline-block; margin: 0 ${GAPW / 2}px; -webkit-text-stroke: 16px ${K}; paint-order: stroke fill; text-shadow: 0 9px 0 #050814; }
+    .g { display: inline-block; white-space: nowrap; }
     .kw { font-family: 'Lilita One'; font-weight: 400; color: ${YEL}; font-size: 140px; line-height: 1.0; text-transform: uppercase; letter-spacing: 0.01em; }
     .yr { display: inline-block; margin: 0 0 22px; padding: 12px 30px 14px; border: 7px solid ${K}; border-radius: 24px; background: ${RED}; vertical-align: middle;
       font-family: 'Lilita One'; font-weight: 400; font-size: 80px; line-height: 1.0; letter-spacing: 0.02em; word-spacing: 0; color: #fff;
@@ -798,21 +805,24 @@ const setMoodNow = (m, t) => {
 // eyes always open: no mood closes the lids.
 const LOOPK = C.c15[0];
 const RUL_T = f2(C.c04[0] + 0.05);      // a ruler (side A: three big ticks) pops up at his left side
-const READ_T = f2(C.c04[0] + 0.6);      // he reads a small number: droops
+const READ_T = f2(C.c04[0] + 0.6);      // he reads a small number: puzzled (not sad)
 const DROP_T = f2(C.c05[0] + 0.3), DROP_D = 0.7; // the ruler tips over and falls out of the picture (bottom edge)
 const RUL2_T = f2(C.c12[0] + 0.12);     // at the punchline the ruler is back (side A)
 const FLIP_T = f2(C.c12[0] + 0.7);      // he flips it to side B (many fine ticks)
-const GROW_T = f2(FLIP_T + 0.32);       // and grows a little, proud
+const GROW_T = f2(FLIP_T + 0.32);       // he raises the ruler and nods, pleased: NORMAL (he does not grow)
 const HAT_T = f2(C.c14[0] + 0.3);       // the folded paper hat lands on his head
+const RDROP2_T = f2(LOOPK - 0.75);      // loop end, soft: the ruler tips over and falls out at the bottom ...
+const HATOFF_T = f2(LOOPK - 0.42);      // ... the paper hat flies off (up a little, then down out of the picture) ...
+const SOFT_T = f2(LOOPK - 0.5);         // ... and his face eases into the frame-0 amazed look
 const moods = [
-  [C.c02[0], "impressed"], [C.c03[0], "curious"], [RUL_T, "lookup"], [READ_T, "sad"], [C.c05[0], "surprised"], [C.c06[0], "wow"],
+  [C.c02[0], "impressed"], [C.c03[0], "curious"], [RUL_T, "lookup"], [READ_T, "surprised"], [C.c05[0], "surprised"], [C.c06[0], "wow"],
   [C.c07[0], "look"], [C.c08[0], "surprised"], [C.c09[0], "wow"], [C.c10[0], "curious"], [C.c11[0], "impressed"], [RUL2_T, "lookup"],
-  [GROW_T, "cheer"], [C.c13[0], "happy"], [C.c14[0], "proud"], [LOOPK, "shock"],
+  [GROW_T, "cheer"], [C.c13[0], "happy"], [C.c14[0], "proud"], [SOFT_T, "shock"], [LOOPK, "shock"],
 ];
-const HOLD = (t) => (t >= RUL_T && t < DROP_T) || (t >= RUL2_T && t < LOOPK); // while he holds the ruler the left arm stays at 60 degrees
-export const KLOTZ_INFO = { RUL_T, READ_T, DROP_T, RUL2_T, FLIP_T, GROW_T, HAT_T, LOOPK,
+const HOLD = (t) => (t >= RUL_T && t < DROP_T) || (t >= RUL2_T && t < RDROP2_T); // while he holds the ruler the left arm stays at 60 degrees
+export const KLOTZ_INFO = { RUL_T, READ_T, DROP_T, RUL2_T, FLIP_T, GROW_T, HAT_T, RDROP2_T, HATOFF_T, LOOPK,
   PLATE_TIMES: [f2(READ_T + 0.3), f2(GROW_T + 0.5), f2(HAT_T + 0.8)],
-  EXEMPT: { "k-rul": [[RUL_T, f2(DROP_T + DROP_D + 0.1)], [RUL2_T, LOOPK]], "k-phat": [[HAT_T, LOOPK]] } };
+  EXEMPT: { "k-rul": [[RUL_T, f2(DROP_T + DROP_D + 0.1)], [RUL2_T, f2(RDROP2_T + DROP_D + 0.1)]], "k-phat": [[HAT_T, LOOPK]] } };
 
 // Klotz's ruler (viewBox 56 x 306): side A yellow with three big ticks (unit 96), side B light blue with many fine ticks (unit 24)
 const KRUL = SV(56, 306, `<g id="k-rA"><path d="${rr(4, 4, 48, 298, 10)}" fill="${RULY}" stroke="${K}" stroke-width="6"/>
@@ -861,11 +871,8 @@ for (const [t, m] of moods) {
 }
 kJs += `      // GAG 1 (${RUL_T}): a ruler (three big ticks) pops up at his left side; he looks up at its top ...
       tl.fromTo("#k-rul", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power3.out", immediateRender: false }, ${RUL_T});
-      // ... (${READ_T}) reads a small number: a little sweat drop, he droops (frown, right arm down, a small sag - eyes open)
-      tl.to("#k-sweat", { keyframes: { opacity: [0, 1, 1, 0], scale: [0, 1, 1, 1], y: [0, 0, 10, 26] }, duration: 0.9, ease: "none" }, ${f2(READ_T + 0.05)});
-      tl.set("#k-sweat", { y: 0, scale: 0 }, ${f2(READ_T + 1.0)});
-      tl.to("#k-body", { scaleY: 0.95, duration: 0.25, ease: "power2.out" }, ${f2(READ_T + 0.05)});
-      tl.to("#k-body", { scaleY: 1, duration: 0.25, ease: "power2.out" }, ${f2(C.c05[0])});
+      // ... (${READ_T}) reads a small number: puzzled - a little head tilt, eyes wide open (no frown, no sag)
+      tl.to("#k-body", { keyframes: { rotation: [0, -5, -5, 0] }, duration: 0.9, ease: "sine.inOut" }, ${f2(READ_T + 0.05)});
       // (${DROP_T}) the ruler tips over to the left and falls out of the picture at the bottom
       tl.to("#k-rul", { rotation: -28, duration: 0.25, ease: "power2.in" }, ${DROP_T});
       tl.to("#k-rul", { y: 760, duration: ${f2(DROP_D - 0.15)}, ease: "power2.in" }, ${f2(DROP_T + 0.15)});
@@ -875,13 +882,20 @@ kJs += `      // GAG 1 (${RUL_T}): a ruler (three big ticks) pops up at his left
       tl.to("#k-rul", { scaleX: 0, duration: 0.15, ease: "power2.in" }, ${FLIP_T});
       tl.set("#k-rA", { opacity: 0 }, ${f2(FLIP_T + 0.15)}); tl.set("#k-rB", { opacity: 1 }, ${f2(FLIP_T + 0.15)});
       tl.to("#k-rul", { scaleX: 1, duration: 0.15, ease: "power2.out" }, ${f2(FLIP_T + 0.15)});
-      // ... (${GROW_T}) and grows a little (no overshoot)
-      tl.to("#k-body", { scaleY: 1.08, duration: 0.35, ease: "power3.out" }, ${GROW_T});
+      // ... (${GROW_T}) he lifts the ruler up and nods, pleased: his size is NORMAL (he does not grow); lowered again at c13
+      tl.to("#k-rul", { y: -24, duration: 0.2, ease: "power3.out" }, ${GROW_T});
+      tl.to("#k-body", { keyframes: { y: [0, 6, 0, 6, 0] }, duration: 0.8, ease: "sine.inOut" }, ${f2(GROW_T + 0.05)});
+      tl.to("#k-rul", { y: 0, duration: 0.25, ease: "power2.inOut" }, ${f2(C.c13[0] + 0.1)});
       tl.set(["#k-chkL", "#k-chkR"], { opacity: 0.4 }, ${GROW_T}); tl.to(["#k-chkL", "#k-chkR"], { opacity: 0.7, duration: 0.3 }, ${GROW_T});
       // (${HAT_T}) the folded paper hat drops onto his head; a proud little wiggle
       tl.fromTo("#k-phat", { opacity: 0, y: -90, rotation: -12 }, { opacity: 1, y: 0, rotation: -6, duration: 0.35, ease: "power2.in", immediateRender: false }, ${HAT_T});
-      tl.to("#k-phat", { keyframes: { rotation: [-6, 4, -6] }, duration: 0.8, ease: "sine.inOut", repeat: ${Math.max(1, Math.round((LOOPK - HAT_T - 0.45) / 0.8)) - 1} }, ${f2(HAT_T + 0.4)});
-      // loop (${LOOPK}): no props; frame-0 amazed pose - all in this very frame
+      tl.to("#k-phat", { keyframes: { rotation: [-6, 4, -6] }, duration: 0.8, ease: "sine.inOut", repeat: ${Math.max(1, Math.floor((HATOFF_T - HAT_T - 0.4) / 0.8)) - 1} }, ${f2(HAT_T + 0.4)});
+      // soft loop end: (${RDROP2_T}) the ruler tips over and falls out at the bottom; (${HATOFF_T}) the paper hat hops off and falls out
+      tl.to("#k-rul", { rotation: -28, duration: 0.25, ease: "power2.in" }, ${RDROP2_T});
+      tl.to("#k-rul", { y: 760, duration: ${f2(DROP_D - 0.15)}, ease: "power2.in" }, ${f2(RDROP2_T + 0.15)});
+      tl.set("#k-rul", { opacity: 0 }, ${f2(RDROP2_T + DROP_D + 0.02)});
+      tl.to("#k-phat", { keyframes: { y: [0, -50, 620], x: [0, -14, -40], rotation: [-6, -24, -70] }, duration: 0.38, ease: "power1.in" }, ${HATOFF_T});
+      // loop (${LOOPK}): no props; frame-0 amazed pose - the face already eased there from ${SOFT_T}; this frame only pins it
       tl.set(["#k-rul", "#k-phat"], { opacity: 0, x: 0, y: 0, rotation: 0, scale: 1, scaleX: 1 }, ${LOOPK});
       tl.set("#k-rA", { opacity: 1 }, ${LOOPK}); tl.set("#k-rB", { opacity: 0 }, ${LOOPK});
       tl.set(["#k-chkL", "#k-chkR"], { opacity: 0.4, scale: 1 }, ${LOOPK});
@@ -927,7 +941,7 @@ const sfx = [
   [0.0, "impact", 0.2], [0.3, "boing", 0.15], [0.35, "clack", 0.12],
   [c("c02") - 0.05, "whoosh1", 0.25], [c("c02"), "thump", 0.2], [c("c02") + 0.1, "pop2", 0.22], [c("c02") + 0.3, "fanfare2", 0.22], [c("c02") + 0.4, "sparkle", 0.15],
   [c("c03"), "pop1", 0.25], [c("c03") + 0.15, "rise", 0.16], [c("c03") + 0.62, "clack", 0.3], [c("c03") + 0.66, "ding", 0.2],
-  [c("c04"), "pop2", 0.22], [c("c04") + 0.2, "shrink", 0.25], [RUL_T, "clack", 0.25], [READ_T, "fall", 0.12], [c("c04") + 1.0, "pop1", 0.2],
+  [c("c04"), "pop2", 0.22], [c("c04") + 0.2, "shrink", 0.25], [RUL_T, "clack", 0.25], [READ_T, "blip", 0.12], [c("c04") + 1.0, "pop1", 0.2],
   [c("c05") - 0.05, "whoosh2", 0.2], [c("c05"), "wave", 0.25], [c("c05") + 0.4, "quill", 0.32], [c("c05") + 1.2, "quill", 0.28],
   [DROP_T, "whoosh1", 0.14], [DROP_T + 0.25, "fall", 0.1],
   [c("c06"), "pop1", 0.25], [c("c06") + 0.12, "quill", 0.22], ...[0.5, 0.86, 1.22, 1.58].map((t) => [c("c06") + t, "hop", 0.1]), [c("c06") + 0.5, "boing", 0.1],
@@ -937,10 +951,10 @@ const sfx = [
   [c("c10"), "pop1", 0.22], [c("c10") + 0.1, "clack", 0.25], [c("c10") + 0.25, "clack", 0.22], ...[0, 1, 2, 3, 4].map((k) => [c("c10") + 0.55 + k * 0.18, "blip", 0.12]),
   [c("c11"), "pop2", 0.22], [c("c11") + 0.2, "boing", 0.2], [c("c11") + 0.5, "clack", 0.25], [c("c11") + 0.75, "ding", 0.2], [c("c11") + 0.8, "sparkle", 0.12],
   [PUNCH_T - 0.05, "whoosh1", 0.25], [PUNCH_T + 0.34, "stamp", 0.4], [PUNCH_T + 0.36, "impact", 0.18], [RUL2_T, "clack", 0.18], [FLIP_T, "flick", 0.28],
-  [GROW_T, "grow", 0.22], [GROW_T + 0.15, "fanfare2", 0.3], [PUNCH_T + 1.6, "cheer", 0.2],
+  [GROW_T, "clack", 0.2], [GROW_T + 0.1, "hop", 0.12], [GROW_T + 0.5, "hop", 0.12], [GROW_T + 0.15, "fanfare2", 0.3], [PUNCH_T + 1.6, "cheer", 0.2],
   [c("c13"), "pop2", 0.22], [c("c13") + 0.2, "grow", 0.2], [c("c13") + 1.05, "ding", 0.18], [c("c13") + 1.2, "twinkle", 0.18],
   [c("c14"), "pop2", 0.28], [HAT_T, "paper", 0.25], [HAT_T + 0.35, "hop", 0.14], ...[0, 1, 2].map((i) => [c("c14") + 0.7 + i * 0.25, "blip", 0.1]),
-  [LOOPK - 0.15, "whoosh2", 0.28], [LOOPK, "impact", 0.18], [LOOPK + 0.3, "boing", 0.12],
+  [RDROP2_T + 0.2, "fall", 0.1], [HATOFF_T, "whoosh1", 0.16], [LOOPK - 0.15, "whoosh2", 0.28], [LOOPK, "impact", 0.18], [LOOPK + 0.3, "boing", 0.12],
 ].map(([t, n, v]) => [f2(t), n, v]).filter(([t, , v]) => v > 0 && t < DUR - 0.05);
 const wavDur = (n) => { const st = fs.statSync(path.join(OUT, "assets", "sfx", n + ".wav")); return f2((st.size - 44) / (44100 * 4)); };
 const lanes = [];
