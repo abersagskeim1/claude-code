@@ -9,6 +9,7 @@
     #matrose-cp{position:absolute;left:140px;top:800px;width:340px;height:240px;transform-origin:50% 100%;}
      #matrose-bu{position:absolute;left:560px;top:920px;width:260px;height:309px;transform-origin:50% 100%;}
      .matrose-cr{position:absolute;width:30px;height:30px;left:560px;top:1010px;}
+     #matrose-th{position:absolute;left:150px;top:1060px;width:300px;height:260px;transform-origin:85% 0%;}
   </style>
   <div id="root" data-composition-id="matrose" data-width="1080" data-height="1920" data-layout-allow-overflow>
     <div id="matrose-out"><div id="matrose-kb">
@@ -19,6 +20,12 @@
   <path d="M28 66 Q170 136 312 66" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
   <path d="M80 52 Q170 26 250 44" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".3"/>
   <path d="M170 116 V146 M158 122 H182 M154 136 Q170 156 186 136" fill="none" stroke="#FFC23A" stroke-width="6" stroke-linecap="round"/><path d="M165 112 A5 5 0 1 0 175 112 A5 5 0 1 0 165 112 Z" fill="none" stroke="#FFC23A" stroke-width="4"/></svg></div>
+      <div id="matrose-th" class="matrose-stk"><svg viewBox="0 0 300 260" width="100%" height="100%" overflow="visible"><path d="M241 18 A9 9 0 1 0 259 18 A9 9 0 1 0 241 18 Z" fill="#fff" stroke="#0A0F22" stroke-width="5"/><path d="M212 44 A14 14 0 1 0 240 44 A14 14 0 1 0 212 44 Z" fill="#fff" stroke="#0A0F22" stroke-width="5"/>
+    <path d="M60 110 Q40 70 84 62 Q100 30 144 46 Q180 30 204 62 Q252 62 244 110 Q272 150 232 184 Q220 228 170 216 Q140 246 104 220 Q56 230 52 188 Q14 160 60 110 Z" fill="#fff" stroke="#0A0F22" stroke-width="7" stroke-linejoin="round"/>
+    <svg x="58" y="74" width="96" height="114" viewBox="0 0 160 190" overflow="visible"><path d="M60 180 L54 190 M72 182 L70 190 M88 182 L90 190 M100 180 L106 190" stroke="#E8D5B0" stroke-width="5" stroke-linecap="round"/>
+  <path d="M80 30 C130 30 152 80 150 118 C148 162 118 182 80 182 C42 182 12 162 10 118 C8 80 30 30 80 30 Z" fill="#F4CE6A" stroke="#0A0F22" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M80 36 C46 62 36 140 64 178 M80 36 C114 62 124 140 96 178 M80 36 C70 80 70 140 80 180" fill="none" stroke="#C98A2E" stroke-width="4" stroke-linecap="round"/>
+  <path d="M70 36 C72 22 76 12 80 2 C84 12 88 22 90 36 Z" fill="#D8B070" stroke="#0A0F22" stroke-width="5" stroke-linejoin="round"/></svg><g transform="translate(-6 30)"><path d="M150 120 C170 96 214 96 236 120 C214 144 170 144 150 120 Z" fill="#9FC3E8" stroke="#0A0F22" stroke-width="6" stroke-linejoin="round"/><path d="M150 120 L128 102 V138 Z" fill="#9FC3E8" stroke="#0A0F22" stroke-width="6" stroke-linejoin="round"/><path d="M215 116 A5 5 0 1 0 225 116 A5 5 0 1 0 215 116 Z" fill="#0A0F22"/></g></svg></div>
       <div id="matrose-bu" class="matrose-stk"><svg viewBox="0 0 160 190" width="100%" height="100%" overflow="visible"><defs><mask id="matrose-b-mk" maskUnits="userSpaceOnUse" x="-50" y="-50" width="300" height="300"><path d="M-50 -50 H250 V250 H-50 Z" fill="#fff"/><circle id="matrose-b-m0" cx="16" cy="70" r="0" fill="#000"/><circle id="matrose-b-m1" cx="6" cy="96" r="0" fill="#000"/><circle id="matrose-b-m2" cx="16" cy="122" r="0" fill="#000"/></mask>
       <clipPath id="matrose-b-cl"><path d="M80 8 C94 40 150 70 148 120 C146 160 116 178 80 178 C44 178 14 160 12 120 C10 70 66 40 80 8 Z"/></clipPath>
       <mask id="matrose-b-mi" maskUnits="userSpaceOnUse" x="-50" y="-50" width="300" height="300"><path d="M-50 -50 H250 V250 H-50 Z" fill="#fff"/><circle id="matrose-b-n0" cx="16" cy="70" r="0" fill="#000"/><circle id="matrose-b-n1" cx="6" cy="96" r="0" fill="#000"/><circle id="matrose-b-n2" cx="16" cy="122" r="0" fill="#000"/></mask></defs><g mask="url(#matrose-b-mk)"><path d="M58 176 L50 188 M80 178 V190 M102 176 L110 188 M70 178 L66 190 M90 178 L94 190" stroke="#E8D5B0" stroke-width="5" stroke-linecap="round"/>
@@ -40,6 +47,8 @@
       tl.fromTo("#matrose-cp", { scale: 0.75, rotation: -10 }, { scale: 1, rotation: 0, duration: 0.3, ease: "power3.out", immediateRender: true }, 0);
       tl.fromTo("#matrose-cp", { y: -40 }, { y: 0, duration: 0.3, ease: "back.out(2.2)", immediateRender: true }, 0);
       tl.fromTo("#matrose-bu", { scale: 0.8, rotation: 0 }, { scale: 1, rotation: 0, duration: 0.3, ease: "power3.out", immediateRender: true }, 0.05);
+      tl.fromTo("#matrose-th", { scale: 0.6, opacity: 0, rotation: 0 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.25, ease: "power3.out", immediateRender: true }, 0.35);
+      tl.to("#matrose-th", { keyframes: { y: [0, -8, 0] }, duration: 0.667, ease: "sine.inOut", repeat: 2 }, 0.6);
       tl.to("#matrose-cp", { keyframes: { y: [0, -30, 0], rotation: [0, -5, 0] }, duration: 0.563, ease: "sine.inOut", repeat: 3 }, 0.35);
       gsap.set("#matrose-rb", { svgOrigin: "240 120" });
       tl.to("#matrose-rb", { keyframes: { rotation: [0, 8, 0, -4, 0] }, duration: 0.46, ease: "sine.inOut", repeat: 4 }, 0.3);

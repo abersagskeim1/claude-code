@@ -61,7 +61,7 @@ const SKIN = "#F1C9A5", SKIND = "#C9946A", SLEEVE = "#2E9C8F";
 const HC = ["#C2503C", "#3F7D5C", "#D9963A", "#4E6FA8"]; // house colours
 
 // ================= timing: one row per caption; cuts on whole tenths =================
-const CD = [["c01", 2.6], ["c02", 2.3], ["c03", 2.3], ["c04", 2.0], ["c05", 2.3], ["c06", 2.4], ["c07", 2.7], ["c08", 2.7], ["c09", 2.0],
+const CD = [["c01", 2.6], ["c02", 2.7], ["c03", 2.3], ["c04", 2.0], ["c05", 2.3], ["c06", 2.4], ["c07", 2.7], ["c08", 2.7], ["c09", 2.0],
   ["c10", 2.7], ["c11", 2.7], ["c12", 2.0], ["c13", 2.0], ["c14", 2.6], ["c15", 2.6], ["c16", 0.6]];
 const C = {};
 { let t = 0; for (const [id, d] of CD) { C[id] = [f2(t), f2(t + d)]; t += d; } }
@@ -186,6 +186,10 @@ const BULBSV = (extra = "") => SV(160, 190, `<path d="M58 176 L50 188 M80 178 V1
   <path d="M40 90 Q46 70 60 60" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".3"/>${extra}`);
 // --- a kitchen onion (viewBox 160 x 190): round, light golden with darker shell rings, a dry neck, a root beard ---
 const ONIONP = "M80 30 C130 30 152 80 150 118 C148 162 118 182 80 182 C42 182 12 162 10 118 C8 80 30 30 80 30 Z";
+const ONIONSV = () => SV(160, 190, `<path d="M60 180 L54 190 M72 182 L70 190 M88 182 L90 190 M100 180 L106 190" stroke="#E8D5B0" stroke-width="5" stroke-linecap="round"/>
+  <path d="${ONIONP}" fill="${ONI}" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M80 36 C46 62 36 140 64 178 M80 36 C114 62 124 140 96 178 M80 36 C70 80 70 140 80 180" fill="none" stroke="${ONID}" stroke-width="4" stroke-linecap="round"/>
+  <path d="M70 36 C72 22 76 12 80 2 C84 12 88 22 90 36 Z" fill="#D8B070" stroke="${K}" stroke-width="5" stroke-linejoin="round"/>`);
 // --- a gulden coin face (viewBox 120 x 120): own "G" stamp as a path (no letters as text) ---
 const COIN = () => SV(120, 120, `<path d="${circ(60, 60, 54)}" fill="${GOLD}" stroke="${K}" stroke-width="7"/><path d="${circ(60, 60, 42)}" fill="none" stroke="${GOLDD}" stroke-width="4"/>
   <path d="M77 43 A25 25 0 1 0 85 62 H66" fill="none" stroke="${GOLDD}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
@@ -387,7 +391,7 @@ ${loopKF("#preise-hd", "{ scale: [1, 1.12, 1] }", 1.1, f2(d - 1.2), 0.5)}`));
   const DOME = SV(340, 400, `<path d="M30 392 V200 C30 90 90 30 170 30 C250 30 310 90 310 200 V392" fill="#DFF3FF" fill-opacity=".16" stroke="${K}" stroke-width="8"/>
     <path d="M70 200 C70 130 104 84 150 70" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".7"/><path d="M76 240 V330" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".5"/>
     <path d="${circ(170, 22, 20)}" fill="${GOLD}" stroke="${K}" stroke-width="6"/><path d="${rr(14, 380, 312, 22, 10)}" fill="${GOLD}" stroke="${K}" stroke-width="6"/>`);
-  scenes.push(scene(p, "Tulpenzwiebel unter Glasglocke auf Samtkissen, Plakette 5.000 Gulden", s, d,
+  scenes.push(scene(p, "Tulpenzwiebel unter Glasglocke auf Samtkissen", s, d,
     `#zwiebel-cu{${abs(300, 1150, 480, 170)}transform-origin:50% 100%;}
      #zwiebel-ha{${abs(400, 900, 280, 280)}transform-origin:50% 50%;}
      #zwiebel-bu{${abs(458, 996, 164, 194)}transform-origin:50% 100%;}
@@ -396,7 +400,6 @@ ${loopKF("#preise-hd", "{ scale: [1, 1.12, 1] }", 1.1, f2(d - 1.2), 0.5)}`));
       <div id="zwiebel-cu" class="zwiebel-stk">${CUSH}</div>
       <div id="zwiebel-bu" class="zwiebel-stk">${BULBSV()}</div>
       <div id="zwiebel-do">${DOME}</div>
-${plate("zwiebel-pl", 230, 580, 620, 132, "5.000&nbsp;Gulden", 84, `background:${RED};`, "#fff")}
 ${SPARKS(p, [[250, 900], [840, 960], [230, 1250]], 52)}`,
     `${pop("#zwiebel-cu", 0, 0.85, 0.25)}
 ${pop("#zwiebel-bu", 0.04, 0.6, 0.3)}
@@ -404,9 +407,6 @@ ${pop("#zwiebel-bu", 0.04, 0.6, 0.3)}
       tl.fromTo("#zwiebel-ha", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: true }, 0.25);
 ${loopKF("#zwiebel-ha", "{ scale: [1, 1.1, 1] }", 0.55, f2(d - 0.65), 0.7)}
 ${loopKF("#zwiebel-bu", "{ rotation: [0, -3, 0, 3, 0] }", 0.4, f2(d - 0.5), 1.0)}
-${popWhole("#zwiebel-pl", 0.55, -4, 0)}
-${loopKF("#zwiebel-pl", "{ rotation: [0, 1.5, 0, -1.5, 0] }", 0.85, f2(d - 1.25), 1.0)}
-${plateOut("#zwiebel-pl", d)}
 ${twinkle(p, 3, 0.05, f2(d - 0.15))}`));
 }
 
@@ -548,15 +548,23 @@ const BITE = (p, cx, cy, rs, flesh, rings, shape = BULBP) => {
   const B = BITE("matrose-b", 16, 96, 26, "#F6EBD2", false);
   const BIT = SV(160, 190, `<defs>${B.defs}</defs><g mask="url(#matrose-b-mk)">${inner(BULBSV())}</g>${B.rim}`);
   const CRUMB = SV(30, 30, `<path d="M6 10 L20 4 L26 18 L12 26 Z" fill="#F6EBD2" stroke="${K}" stroke-width="4" stroke-linejoin="round"/>`);
-  scenes.push(scene(p, "Matrosenmuetze mit Baendern huepft, Tulpenzwiebel bekommt einen Biss", s, d,
+  const FISH = `<path d="M150 120 C170 96 214 96 236 120 C214 144 170 144 150 120 Z" fill="#9FC3E8" stroke="${K}" stroke-width="6" stroke-linejoin="round"/><path d="M150 120 L128 102 V138 Z" fill="#9FC3E8" stroke="${K}" stroke-width="6" stroke-linejoin="round"/><path d="${circ(220, 116, 5)}" fill="${K}"/>`;
+  const THINK = SV(300, 260, `<path d="${circ(250, 18, 9)}" fill="#fff" stroke="${K}" stroke-width="5"/><path d="${circ(226, 44, 14)}" fill="#fff" stroke="${K}" stroke-width="5"/>
+    <path d="M60 110 Q40 70 84 62 Q100 30 144 46 Q180 30 204 62 Q252 62 244 110 Q272 150 232 184 Q220 228 170 216 Q140 246 104 220 Q56 230 52 188 Q14 160 60 110 Z" fill="#fff" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>
+    ${nest(58, 74, 96, 114, 160, 190, ONIONSV())}<g transform="translate(-6 30)">${FISH}</g>`);
+  scenes.push(scene(p, "Matrosenmuetze mit Baendern huepft, Tulpenzwiebel bekommt einen Biss, Denkblase mit Kuechenzwiebel und Fisch", s, d,
     `#matrose-cp{${abs(140, 800, 340, 240)}transform-origin:50% 100%;}
      #matrose-bu{${abs(560, 920, 260, 309)}transform-origin:50% 100%;}
-     .matrose-cr{position:absolute;width:30px;height:30px;left:560px;top:1010px;}`,
+     .matrose-cr{position:absolute;width:30px;height:30px;left:560px;top:1010px;}
+     #matrose-th{${abs(150, 1060, 300, 260)}transform-origin:85% 0%;}`,
     `      <div id="matrose-cp" class="matrose-stk">${CAP("matrose")}</div>
+      <div id="matrose-th" class="matrose-stk">${THINK}</div>
       <div id="matrose-bu" class="matrose-stk">${BIT}</div>
 ${[0, 1, 2].map((i) => `      <div id="matrose-k${i}" class="matrose-cr">${CRUMB}</div>`).join("\n")}`,
     `${pop("#matrose-cp", 0, 0.75, 0.3, -10, -40)}
 ${pop("#matrose-bu", 0.05, 0.8, 0.3)}
+${popWhole("#matrose-th", 0.35)}
+${loopKF("#matrose-th", "{ y: [0, -8, 0] }", 0.6, f2(d - 0.7), 0.8)}
 ${loopKF("#matrose-cp", "{ y: [0, -30, 0], rotation: [0, -5, 0] }", 0.35, f2(d - 0.45), 0.6)}
       gsap.set("#matrose-rb", { svgOrigin: "240 120" });
 ${loopKF("#matrose-rb", "{ rotation: [0, 8, 0, -4, 0] }", 0.3, f2(d - 0.4), 0.5)}
@@ -729,20 +737,20 @@ ${TWC.map((_, i) => `      tl.fromTo("#bg-t${i}", { opacity: ${f2(TWC[i][3])} },
 const HOOKW = ["#1637", "/", "Eine", "*TULPE", "/", "für", "ein", "*HAUS?!"];
 const caps = [
   { id: "c01", words: HOOKW, still: true },
-  { id: "c02", words: ["Holland,", "vor", "/", "fast", "400~Jahren."] },
+  { id: "c02", words: ["Holland,", "1637.", "/", "Fast", "400~Jahre", "her."] },
   { id: "c03", words: ["Gestreifte", "Tulpen", "/", "sind", "der", "Hit."] },
   { id: "c04", words: ["Die", "Streifen?", "/", "Ein", "*VIRUS!"] },
   { id: "c05", words: ["Die", "Preise", "steigen", "/", "und", "steigen."] },
-  { id: "c06", words: ["Seltene", "Zwiebeln:", "/", "bis", "5.000~Gulden."] },
-  { id: "c07", words: ["So", "viel", "wie", "/", "ein", "schönes", "Haus!"] },
-  { id: "c08", words: ["Februar~1637:", "/", "Keiner", "will", "/", "mehr", "kaufen."] },
+  { id: "c06", words: ["Tulpenzwiebeln:", "/", "bis", "5.000~Gulden."] },
+  { id: "c07", words: ["So", "viel", "wie", "ein", "/", "schönes", "*HAUS!"] },
+  { id: "c08", words: ["Februar~1637:", "/", "Keiner", "will", "/", "mehr", "*KAUFEN."] },
   { id: "c09", words: ["Die", "Preise", "/", "*STÜRZEN", "ab."] },
-  { id: "c10", words: ["Später", "heißt", "es:", "/", "Alle", "waren", "pleite!"] },
-  { id: "c11", words: ["Angeblich", "aß", "/", "ein", "Matrose", "/", "eine", "Zwiebel."] },
-  { id: "c12", words: ["Und", "kam", "/", "ins", "Gefängnis!"] },
+  { id: "c10", words: ["Später", "hieß", "es:", "/", "Viele", "waren", "/", "*PLEITE!"] },
+  { id: "c11", words: ["Angeblich", "aß", "ein", "/", "Matrose", "eine", "/", `*{${process.env.KWZ || 118}}TULPENZWIEBEL.`] },
+  { id: "c12", words: ["Und", "kam", "ins", "/", "*GEFÄNGNIS!"] },
   { id: "c13", words: ["Eine", "Historikerin", "/", "hat", "nachgeprüft."] },
   { id: "c14", words: ["Pleitefälle?", "/", "Sie", "fand", "/", "!KEINEN."], shake: "y" },
-  { id: "c15", words: ["Welche", "Geschichte", "/", "war", "zu", "schön?"], hard: true },
+  { id: "c15", words: ["Zu", "schön,", "um", "/", "*WAHR", "zu", "sein?"], hard: true },
   { id: "c16", words: HOOKW, loop: true },
 ].map((c) => ({ ...c, s: C[c.id][0], e: C[c.id][1] }));
 const GAPW = 28; // the one fixed word gap (px) between word boxes
