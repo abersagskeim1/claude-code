@@ -1,0 +1,408 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    /* Klotz at his usual place: x 700-960, y 1480-1766. Props are inside his squash layer (they move with him):
+       mini safe at his left side x 520-650 / y 1636-1766, onion in his right hand x 850-950 / y 1640-1759. */
+    #k-shadow { position: absolute; left: 715px; top: 1742px; width: 230px; height: 40px; border-radius: 50%; background: rgba(0,0,0,.3); }
+    #k-wrap { position: absolute; left: 700px; top: 1480px; width: 260px; height: 286px; transform-origin: 50% 100%; }
+    #k-bob, #k-sq, #k-body { position: absolute; inset: 0; transform-origin: 50% 100%; }
+    .k-prop { position: absolute; }
+    #k-safe { left: -180px; top: 156px; width: 130px; height: 130px; }
+    #k-onion { left: 150px; top: 160px; width: 100px; height: 119px; }
+  </style>
+  <div id="root" data-composition-id="klotz" data-width="1080" data-height="1920" data-layout-allow-overflow>
+    <div id="k-shadow"></div>
+    <div id="k-wrap"><div id="k-bob"><div id="k-sq">
+      <div id="k-safe" class="k-prop"><svg viewBox="0 0 130 130" width="100%" height="100%" overflow="visible"><path d="M18 118 H36 A4 4 0 0 1 40 122 V126 A4 4 0 0 1 36 130 H18 A4 4 0 0 1 14 126 V122 A4 4 0 0 1 18 118 Z M94 118 H112 A4 4 0 0 1 116 122 V126 A4 4 0 0 1 112 130 H94 A4 4 0 0 1 90 126 V122 A4 4 0 0 1 94 118 Z" fill="#5E6A88" stroke="#0A0F22" stroke-width="4"/>
+  <path d="M18 4 H112 A14 14 0 0 1 126 18 V108 A14 14 0 0 1 112 122 H18 A14 14 0 0 1 4 108 V18 A14 14 0 0 1 18 4 Z" fill="#8C9AB8" stroke="#0A0F22" stroke-width="6"/>
+  <path d="M24 16 H106 A8 8 0 0 1 114 24 V98 A8 8 0 0 1 106 106 H24 A8 8 0 0 1 16 98 V24 A8 8 0 0 1 24 16 Z" fill="#1B2350" stroke="#0A0F22" stroke-width="4"/>
+  <svg x="40" y="30" width="50" height="60" viewBox="0 0 160 190" overflow="visible"><path d="M58 176 L50 188 M80 178 V190 M102 176 L110 188 M70 178 L66 190 M90 178 L94 190" stroke="#E8D5B0" stroke-width="5" stroke-linecap="round"/>
+  <path d="M80 8 C94 40 150 70 148 120 C146 160 116 178 80 178 C44 178 14 160 12 120 C10 70 66 40 80 8 Z" fill="#9A5E2E" stroke="#0A0F22" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M80 22 C66 70 48 118 56 170 M80 22 C96 70 114 118 106 170" fill="none" stroke="#5E3516" stroke-width="5" stroke-linecap="round"/>
+  <path d="M80 10 C84 24 90 34 98 44" fill="none" stroke="#C99060" stroke-width="5" stroke-linecap="round"/>
+  <path d="M40 90 Q46 70 60 60" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".3"/></svg>
+  <g id="k-sglint"><svg x="78" y="22" width="26" height="26" viewBox="0 0 100 100" overflow="visible"><path d="M50 2 Q56 44 98 50 Q56 56 50 98 Q44 56 2 50 Q44 44 50 2 Z" fill="#FFD23F" stroke="#0A0F22" stroke-width="6" stroke-linejoin="round"/></svg></g>
+  <g id="k-sdoor"><path d="M24 16 H106 A8 8 0 0 1 114 24 V98 A8 8 0 0 1 106 106 H24 A8 8 0 0 1 16 98 V24 A8 8 0 0 1 24 16 Z" fill="#AEB8D2" stroke="#0A0F22" stroke-width="5"/>
+    <path d="M45 58 A21 21 0 1 0 87 58 A21 21 0 1 0 45 58 Z" fill="#C9CFE6" stroke="#0A0F22" stroke-width="5"/><path d="M66 40 V48 M84 58 H76 M66 76 V68 M48 58 H56" stroke="#0A0F22" stroke-width="4" stroke-linecap="round"/>
+    <path d="M66 58 L76 48" stroke="#FF3B3B" stroke-width="5" stroke-linecap="round"/>
+    <path d="M98 46 H98 A6 6 0 0 1 104 52 V66 A6 6 0 0 1 98 72 H98 A6 6 0 0 1 92 66 V52 A6 6 0 0 1 98 46 Z" fill="#5E6A88" stroke="#0A0F22" stroke-width="4"/>
+    <path d="M14 26 H18 A4 4 0 0 1 22 30 V38 A4 4 0 0 1 18 42 H14 A4 4 0 0 1 10 38 V30 A4 4 0 0 1 14 26 Z M14 80 H18 A4 4 0 0 1 22 84 V92 A4 4 0 0 1 18 96 H14 A4 4 0 0 1 10 92 V84 A4 4 0 0 1 14 80 Z" fill="#5E6A88" stroke="#0A0F22" stroke-width="4"/></g></svg></div>
+      <div id="k-body">
+<svg viewBox="0 0 300 330" width="100%" height="100%" overflow="visible">
+  <defs>
+    <clipPath id="k-clipL"><ellipse cx="108" cy="140" rx="40" ry="46"/></clipPath>
+    <clipPath id="k-clipR"><ellipse cx="192" cy="140" rx="40" ry="46"/></clipPath>
+  </defs>
+  <g id="k-armR"><rect x="235" y="186" width="34" height="84" rx="17" fill="#F06A0C" stroke="#7A2E00" stroke-width="6"/><circle cx="252" cy="270" r="21" fill="#FF7A1A" stroke="#7A2E00" stroke-width="6"/></g>
+  <g id="k-armL"><rect x="31" y="186" width="34" height="84" rx="17" fill="#F06A0C" stroke="#7A2E00" stroke-width="6"/><circle cx="48" cy="270" r="21" fill="#FF7A1A" stroke="#7A2E00" stroke-width="6"/></g>
+  <ellipse id="k-footL" cx="105" cy="304" rx="36" ry="17" fill="#D95F0A" stroke="#7A2E00" stroke-width="6"/>
+  <ellipse id="k-footR" cx="195" cy="304" rx="36" ry="17" fill="#D95F0A" stroke="#7A2E00" stroke-width="6"/>
+  <rect x="40" y="48" width="220" height="250" rx="72" fill="#FF7A1A" stroke="#7A2E00" stroke-width="8"/>
+  <path d="M48 220 Q60 290 150 292 Q240 290 252 220 L252 236 Q246 294 150 294 Q54 294 48 236 Z" fill="#E8650C"/>
+  <ellipse cx="92" cy="86" rx="38" ry="18" fill="#fff" opacity=".28" transform="rotate(-24 92 86)"/>
+  <ellipse id="k-chkL" cx="72" cy="198" rx="20" ry="12" fill="#FF5A6E" opacity=".4"/><ellipse id="k-chkR" cx="228" cy="198" rx="20" ry="12" fill="#FF5A6E" opacity=".4"/>
+  <g id="k-eyes">
+    <g id="k-eyeL"><ellipse cx="108" cy="140" rx="40" ry="46" fill="#fff" stroke="#3A1400" stroke-width="5"/>
+      <g clip-path="url(#k-clipL)"><g id="k-pupL"><circle cx="108" cy="142" r="18" fill="#141414"/><circle cx="114" cy="135" r="6" fill="#fff"/></g>
+      <path id="k-wetL" d="M62 162 Q108 186 154 162 V192 H62 Z" fill="#9FD3FF" opacity="0"/>
+      <rect id="k-lidL" x="64" y="90" width="88" height="100" fill="#FF7A1A"/></g></g>
+    <g id="k-eyeR"><ellipse cx="192" cy="140" rx="40" ry="46" fill="#fff" stroke="#3A1400" stroke-width="5"/>
+      <g clip-path="url(#k-clipR)"><g id="k-pupR"><circle cx="192" cy="142" r="18" fill="#141414"/><circle cx="198" cy="135" r="6" fill="#fff"/></g>
+      <path id="k-wetR" d="M146 162 Q192 186 238 162 V192 H146 Z" fill="#9FD3FF" opacity="0"/>
+      <rect id="k-lidR" x="148" y="90" width="88" height="100" fill="#FF7A1A"/></g></g>
+  </g>
+  <rect id="k-browL" x="80" y="74" width="58" height="15" rx="7.5" fill="#5A2200"/>
+  <rect id="k-browR" x="162" y="74" width="58" height="15" rx="7.5" fill="#5A2200"/>
+  <g id="k-mouth"><ellipse cx="150" cy="228" rx="26" ry="28" fill="#3A0A0A" stroke="#2A0505" stroke-width="4"/><ellipse cx="150" cy="244" rx="15" ry="8" fill="#FF5A6E"/></g>
+  <g id="k-grin"><path d="M98 212 Q150 278 202 212 Q150 226 98 212 Z" fill="#3A0A0A" stroke="#2A0505" stroke-width="4" stroke-linejoin="round"/><path d="M128 246 Q150 256 172 246 Q150 238 128 246 Z" fill="#FF5A6E"/></g>
+  <g id="k-frown"><path d="M116 246 Q150 214 184 246" fill="none" stroke="#3A0A0A" stroke-width="11" stroke-linecap="round"/></g>
+  <g id="k-tears" opacity="0"><path id="k-tearL" d="M70 174 Q80 192 76 202 Q70 210 63 203 Q59 192 70 174 Z" fill="#9FD3FF" stroke="#2A4A7A" stroke-width="4"/><path id="k-tearR" d="M230 174 Q241 192 237 202 Q231 210 224 203 Q220 192 230 174 Z" fill="#9FD3FF" stroke="#2A4A7A" stroke-width="4"/></g>
+  <g id="k-puff" opacity="0"><path d="M190 230 Q190 212 208 214 Q214 198 232 204 Q250 200 252 218 Q262 230 248 240 Q240 252 222 246 Q206 252 196 242 Q184 240 190 230 Z" fill="#fff" stroke="#9AA4C8" stroke-width="4"/></g>
+  <g id="k-sweat"><path d="M262 92 Q276 112 270 124 Q262 132 254 124 Q248 112 262 92 Z" fill="#9FD3FF" stroke="#2A4A7A" stroke-width="4"/></g>
+</svg>
+
+      </div>
+      <div id="k-onion" class="k-prop"><svg viewBox="0 0 160 190" width="100%" height="100%" overflow="visible"><defs><mask id="k-ob-mk" maskUnits="userSpaceOnUse" x="-50" y="-50" width="300" height="300"><path d="M-50 -50 H250 V250 H-50 Z" fill="#fff"/><circle id="k-ob-m0" cx="18" cy="78" r="0" fill="#000"/><circle id="k-ob-m1" cx="8" cy="104" r="0" fill="#000"/><circle id="k-ob-m2" cx="18" cy="130" r="0" fill="#000"/></mask>
+      <clipPath id="k-ob-cl"><path d="M80 30 C130 30 152 80 150 118 C148 162 118 182 80 182 C42 182 12 162 10 118 C8 80 30 30 80 30 Z"/></clipPath>
+      <mask id="k-ob-mi" maskUnits="userSpaceOnUse" x="-50" y="-50" width="300" height="300"><path d="M-50 -50 H250 V250 H-50 Z" fill="#fff"/><circle id="k-ob-n0" cx="18" cy="78" r="0" fill="#000"/><circle id="k-ob-n1" cx="8" cy="104" r="0" fill="#000"/><circle id="k-ob-n2" cx="18" cy="130" r="0" fill="#000"/></mask></defs><g mask="url(#k-ob-mk)">
+  <path d="M60 180 L54 190 M72 182 L70 190 M88 182 L90 190 M100 180 L106 190" stroke="#E8D5B0" stroke-width="5" stroke-linecap="round"/>
+  <path d="M80 30 C130 30 152 80 150 118 C148 162 118 182 80 182 C42 182 12 162 10 118 C8 80 30 30 80 30 Z" fill="#F4CE6A" stroke="#0A0F22" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M80 36 C46 62 36 140 64 178 M80 36 C114 62 124 140 96 178 M80 36 C70 80 70 140 80 180" fill="none" stroke="#C98A2E" stroke-width="4" stroke-linecap="round"/>
+  <path d="M40 86 Q48 62 64 52" fill="none" stroke="#FFF3CF" stroke-width="8" stroke-linecap="round" opacity=".8"/></g><g clip-path="url(#k-ob-cl)"><g mask="url(#k-ob-mi)"><circle id="k-ob-r0" cx="18" cy="78" r="0" fill="#FFFDF2" stroke="#0A0F22" stroke-width="4"/><circle id="k-ob-r1" cx="8" cy="104" r="0" fill="#FFFDF2" stroke="#0A0F22" stroke-width="4"/><circle id="k-ob-r2" cx="18" cy="130" r="0" fill="#FFFDF2" stroke="#0A0F22" stroke-width="4"/>
+      <g id="k-ob-rg" opacity="0"><path d="M-10 78 A28 28 0 1 0 46 78 A28 28 0 1 0 -10 78 Z M-16 78 A34 34 0 1 0 52 78 A34 34 0 1 0 -16 78 Z" fill="none" stroke="#C98A2E" stroke-width="3" opacity=".7"/><path d="M-20 104 A28 28 0 1 0 36 104 A28 28 0 1 0 -20 104 Z M-26 104 A34 34 0 1 0 42 104 A34 34 0 1 0 -26 104 Z" fill="none" stroke="#C98A2E" stroke-width="3" opacity=".7"/><path d="M-10 130 A28 28 0 1 0 46 130 A28 28 0 1 0 -10 130 Z M-16 130 A34 34 0 1 0 52 130 A34 34 0 1 0 -16 130 Z" fill="none" stroke="#C98A2E" stroke-width="3" opacity=".7"/></g></g></g>
+  <path d="M70 36 C72 22 76 12 80 2 C84 12 88 22 90 36 Z" fill="#D8B070" stroke="#0A0F22" stroke-width="5" stroke-linejoin="round"/></svg></div>
+    </div></div></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      gsap.set("#k-armL", { svgOrigin: "48 190" }); gsap.set("#k-armR", { svgOrigin: "252 190" });
+      gsap.set(["#k-eyeL"], { svgOrigin: "108 140" }); gsap.set(["#k-eyeR"], { svgOrigin: "192 140" });
+      gsap.set("#k-pupL", { svgOrigin: "108 142" }); gsap.set("#k-pupR", { svgOrigin: "192 142" });
+      gsap.set("#k-lidL", { svgOrigin: "108 90" }); gsap.set("#k-lidR", { svgOrigin: "192 90" });
+      gsap.set("#k-browL", { svgOrigin: "109 81" }); gsap.set("#k-browR", { svgOrigin: "191 81" });
+      gsap.set("#k-mouth", { svgOrigin: "150 228" }); gsap.set("#k-grin", { svgOrigin: "150 230" }); gsap.set("#k-frown", { opacity: 0 });
+      gsap.set(["#k-chkL", "#k-chkR"], { svgOrigin: "150 198", opacity: 0.4 });
+      gsap.set("#k-sweat", { svgOrigin: "262 92", opacity: 0, scale: 0 });
+      gsap.set("#k-puff", { svgOrigin: "200 232", opacity: 0, scale: 0.5, x: 0 });
+      gsap.set(["#k-wetL", "#k-wetR"], { opacity: 0 }); gsap.set("#k-tears", { opacity: 0 }); gsap.set(["#k-tearL", "#k-tearR"], { y: 0, opacity: 1 });
+      gsap.set(["#k-eyeL", "#k-eyeR"], { scale: 1.12 });
+      gsap.set(["#k-pupL", "#k-pupR"], { x: 0, y: 0, scale: 0.6 });
+      gsap.set(["#k-lidL", "#k-lidR"], { scaleY: 0 });
+      gsap.set("#k-browL", { y: -18, rotation: -6 }); gsap.set("#k-browR", { y: -18, rotation: 6 });
+      gsap.set("#k-mouth", { scaleX: 1, scaleY: 1.1, y: 0, opacity: 1 }); gsap.set("#k-grin", { scale: 0.2, opacity: 0 });
+      gsap.set("#k-armL", { rotation: 45 }); gsap.set("#k-armR", { rotation: -45 });
+      gsap.set(["#k-footL", "#k-footR"], { y: 0 });
+      gsap.set("#k-wrap", { x: 0, y: 0, rotation: 0, scale: 1 }); gsap.set("#k-sq", { scaleX: 1, scaleY: 1, rotation: 0 }); gsap.set("#k-body", { scale: 1 });
+      gsap.set(["#k-safe", "#k-onion"], { opacity: 0, x: 0, y: 0, rotation: 0, scale: 1 });
+      gsap.set("#k-safe", { transformOrigin: "50% 100%" }); gsap.set("#k-onion", { transformOrigin: "50% 50%" });
+      gsap.set("#k-sdoor", { svgOrigin: "16 61", scaleX: 1 }); gsap.set("#k-sglint", { svgOrigin: "91 35", scale: 0, opacity: 0 });
+      // idle bob: an even number of half-cycles over the whole film, so the last frame runs straight into frame 0 (y 0)
+      tl.fromTo("#k-bob", { y: 0 }, { y: -8, duration: 0.553, ease: "sine.inOut", yoyo: true, repeat: 65 }, 0);
+      // hook: amazed jump, a sweat drop
+      tl.to("#k-sq", { keyframes: { y: [0, -22, 0, -10, 0] }, duration: 0.6, ease: "none" }, 0.3);
+      tl.to("#k-sweat", { opacity: 1, scale: 1, duration: 0.2, ease: "power3.out" }, 0.2);
+      tl.to("#k-sweat", { keyframes: { y: [0, 30], opacity: [1, 0] }, duration: 0.6, ease: "power1.in" }, 1.2);
+      tl.set("#k-sweat", { y: 0, scale: 0 }, 1.85);
+      // impressed @ 2.6
+      tl.to("#k-sq", { keyframes: { scaleY: [1, 0.93, 1.04, 1], scaleX: [1, 1.02, 0.99, 1] }, duration: 0.3, ease: "none" }, 2.55);
+      tl.to(["#k-eyeL", "#k-eyeR"], { scale: 1.05, duration: 0.22, ease: "power3.out" }, 2.63);
+      tl.to(["#k-pupL", "#k-pupR"], { x: -6, y: -4, scale: 0.9, duration: 0.22, ease: "power3.out" }, 2.63);
+      tl.to(["#k-lidL", "#k-lidR"], { scaleY: 0, duration: 0.22, ease: "power2.out" }, 2.63);
+      tl.to("#k-browL", { y: -12, rotation: -4, duration: 0.22, ease: "power3.out" }, 2.63);
+      tl.to("#k-browR", { y: -12, rotation: 4, duration: 0.22, ease: "power3.out" }, 2.63);
+      tl.to("#k-mouth", { scaleX: 0.45, scaleY: 0.45, y: 0, opacity: 1, duration: 0.22, ease: "power3.out" }, 2.63);
+      tl.to("#k-grin", { scale: 0.2, opacity: 0, duration: 0.22, ease: "power3.out" }, 2.63);
+      tl.to("#k-frown", { opacity: 0, duration: 0.22, ease: "power3.out" }, 2.63);
+      tl.to("#k-armR", { rotation: -40, duration: 0.286, ease: "power3.out" }, 2.71);
+      tl.to("#k-armL", { rotation: 40, duration: 0.286, ease: "power3.out" }, 2.71);
+      // wow @ 4.9
+      tl.to("#k-sq", { keyframes: { scaleY: [1, 0.93, 1.04, 1], scaleX: [1, 1.02, 0.99, 1] }, duration: 0.3, ease: "none" }, 4.85);
+      tl.to(["#k-eyeL", "#k-eyeR"], { scale: 1.12, duration: 0.22, ease: "power3.out" }, 4.93);
+      tl.to(["#k-pupL", "#k-pupR"], { x: -10, y: -6, scale: 0.7, duration: 0.22, ease: "power3.out" }, 4.93);
+      tl.to(["#k-lidL", "#k-lidR"], { scaleY: 0, duration: 0.22, ease: "power2.out" }, 4.93);
+      tl.to("#k-browL", { y: -18, rotation: -6, duration: 0.22, ease: "power3.out" }, 4.93);
+      tl.to("#k-browR", { y: -18, rotation: 6, duration: 0.22, ease: "power3.out" }, 4.93);
+      tl.to("#k-mouth", { scaleX: 0.8, scaleY: 0.9, y: 0, opacity: 1, duration: 0.22, ease: "power3.out" }, 4.93);
+      tl.to("#k-grin", { scale: 0.2, opacity: 0, duration: 0.22, ease: "power3.out" }, 4.93);
+      tl.to("#k-frown", { opacity: 0, duration: 0.22, ease: "power3.out" }, 4.93);
+      tl.to("#k-armR", { rotation: -45, duration: 0.286, ease: "power3.out" }, 5.01);
+      tl.to("#k-armL", { rotation: 45, duration: 0.286, ease: "power3.out" }, 5.01);
+      // curious @ 7.2
+      tl.to("#k-sq", { keyframes: { scaleY: [1, 0.93, 1.04, 1], scaleX: [1, 1.02, 0.99, 1] }, duration: 0.3, ease: "none" }, 7.15);
+      tl.to(["#k-eyeL", "#k-eyeR"], { scale: 1.05, duration: 0.22, ease: "power3.out" }, 7.23);
+      tl.to(["#k-pupL", "#k-pupR"], { x: -14, y: -10, scale: 1.1, duration: 0.22, ease: "power3.out" }, 7.23);
+      tl.to(["#k-lidL", "#k-lidR"], { scaleY: 0, duration: 0.22, ease: "power2.out" }, 7.23);
+      tl.to("#k-browL", { y: -18, rotation: 0, duration: 0.22, ease: "power3.out" }, 7.23);
+      tl.to("#k-browR", { y: -4, rotation: 0, duration: 0.22, ease: "power3.out" }, 7.23);
+      tl.to("#k-mouth", { scaleX: 0.5, scaleY: 0.35, y: 0, opacity: 1, duration: 0.22, ease: "power3.out" }, 7.23);
+      tl.to("#k-grin", { scale: 0.2, opacity: 0, duration: 0.22, ease: "power3.out" }, 7.23);
+      tl.to("#k-frown", { opacity: 0, duration: 0.22, ease: "power3.out" }, 7.23);
+      tl.to("#k-armR", { rotation: -40, duration: 0.286, ease: "power3.out" }, 7.31);
+      tl.to("#k-armL", { rotation: 10, duration: 0.286, ease: "power3.out" }, 7.31);
+      // surprised @ 9.2
+      tl.to("#k-sq", { keyframes: { scaleY: [1, 0.93, 1.04, 1], scaleX: [1, 1.02, 0.99, 1] }, duration: 0.3, ease: "none" }, 9.15);
+      tl.to(["#k-eyeL", "#k-eyeR"], { scale: 1.08, duration: 0.22, ease: "power3.out" }, 9.23);
+      tl.to(["#k-pupL", "#k-pupR"], { x: 0, y: 6, scale: 0.8, duration: 0.22, ease: "power3.out" }, 9.23);
+      tl.to(["#k-lidL", "#k-lidR"], { scaleY: 0, duration: 0.22, ease: "power2.out" }, 9.23);
+      tl.to("#k-browL", { y: -16, rotation: 0, duration: 0.22, ease: "power3.out" }, 9.23);
+      tl.to("#k-browR", { y: -16, rotation: 0, duration: 0.22, ease: "power3.out" }, 9.23);
+      tl.to("#k-mouth", { scaleX: 0.55, scaleY: 0.6, y: 0, opacity: 1, duration: 0.22, ease: "power3.out" }, 9.23);
+      tl.to("#k-grin", { scale: 0.2, opacity: 0, duration: 0.22, ease: "power3.out" }, 9.23);
+      tl.to("#k-frown", { opacity: 0, duration: 0.22, ease: "power3.out" }, 9.23);
+      tl.to("#k-armR", { rotation: -40, duration: 0.286, ease: "power3.out" }, 9.31);
+      tl.to("#k-armL", { rotation: 30, duration: 0.286, ease: "power3.out" }, 9.31);
+      // guard @ 9.55
+      tl.to("#k-sq", { keyframes: { scaleY: [1, 0.93, 1.04, 1], scaleX: [1, 1.02, 0.99, 1] }, duration: 0.3, ease: "none" }, 9.5);
+      tl.to(["#k-eyeL", "#k-eyeR"], { scale: 1.06, duration: 0.22, ease: "power3.out" }, 9.58);
+      tl.to(["#k-pupL", "#k-pupR"], { x: -18, y: 8, scale: 1, duration: 0.22, ease: "power3.out" }, 9.58);
+      tl.to(["#k-lidL", "#k-lidR"], { scaleY: 0, duration: 0.22, ease: "power2.out" }, 9.58);
+      tl.to("#k-browL", { y: -10, rotation: 8, duration: 0.22, ease: "power3.out" }, 9.58);
+      tl.to("#k-browR", { y: -10, rotation: -8, duration: 0.22, ease: "power3.out" }, 9.58);
+      tl.to("#k-mouth", { scaleX: 0.35, scaleY: 0.25, y: 0, opacity: 1, duration: 0.22, ease: "power3.out" }, 9.58);
+      tl.to("#k-grin", { scale: 0.2, opacity: 0, duration: 0.22, ease: "power3.out" }, 9.58);
+      tl.to("#k-frown", { opacity: 0, duration: 0.22, ease: "power3.out" }, 9.58);
+      tl.to("#k-armR", { rotation: -30, duration: 0.286, ease: "power3.out" }, 9.66);
+      tl.to("#k-armL", { rotation: 60, duration: 0.286, ease: "power3.out" }, 9.66);
+      // wow @ 11.5
+      tl.to("#k-sq", { keyframes: { scaleY: [1, 0.93, 1.04, 1], scaleX: [1, 1.02, 0.99, 1] }, duration: 0.3, ease: "none" }, 11.45);
+      tl.to(["#k-eyeL", "#k-eyeR"], { scale: 1.12, duration: 0.22, ease: "power3.out" }, 11.53);
+      tl.to(["#k-pupL", "#k-pupR"], { x: -10, y: -6, scale: 0.7, duration: 0.22, ease: "power3.out" }, 11.53);
+      tl.to(["#k-lidL", "#k-lidR"], { scaleY: 0, duration: 0.22, ease: "power2.out" }, 11.53);
+      tl.to("#k-browL", { y: -18, rotation: -6, duration: 0.22, ease: "power3.out" }, 11.53);
+      tl.to("#k-browR", { y: -18, rotation: 6, duration: 0.22, ease: "power3.out" }, 11.53);
+      tl.to("#k-mouth", { scaleX: 0.8, scaleY: 0.9, y: 0, opacity: 1, duration: 0.22, ease: "power3.out" }, 11.53);
+      tl.to("#k-grin", { scale: 0.2, opacity: 0, duration: 0.22, ease: "power3.out" }, 11.53);
+      tl.to("#k-frown", { opacity: 0, duration: 0.22, ease: "power3.out" }, 11.53);
+      tl.to("#k-armR", { rotation: -45, duration: 0.286, ease: "power3.out" }, 11.61);
+      tl.to("#k-armL", { rotation: 60, duration: 0.286, ease: "power3.out" }, 11.61);
+      // guard @ 12.7
+      tl.to("#k-sq", { keyframes: { scaleY: [1, 0.93, 1.04, 1], scaleX: [1, 1.02, 0.99, 1] }, duration: 0.3, ease: "none" }, 12.65);
+      tl.to(["#k-eyeL", "#k-eyeR"], { scale: 1.06, duration: 0.22, ease: "power3.out" }, 12.73);
+      tl.to(["#k-pupL", "#k-pupR"], { x: -18, y: 8, scale: 1, duration: 0.22, ease: "power3.out" }, 12.73);
+      tl.to(["#k-lidL", "#k-lidR"], { scaleY: 0, duration: 0.22, ease: "power2.out" }, 12.73);
+      tl.to("#k-browL", { y: -10, rotation: 8, duration: 0.22, ease: "power3.out" }, 12.73);
+      tl.to("#k-browR", { y: -10, rotation: -8, duration: 0.22, ease: "power3.out" }, 12.73);
+      tl.to("#k-mouth", { scaleX: 0.35, scaleY: 0.25, y: 0, opacity: 1, duration: 0.22, ease: "power3.out" }, 12.73);
+      tl.to("#k-grin", { scale: 0.2, opacity: 0, duration: 0.22, ease: "power3.out" }, 12.73);
+      tl.to("#k-frown", { opacity: 0, duration: 0.22, ease: "power3.out" }, 12.73);
+      tl.to("#k-armR", { rotation: -30, duration: 0.286, ease: "power3.out" }, 12.81);
+      tl.to("#k-armL", { rotation: 60, duration: 0.286, ease: "power3.out" }, 12.81);
+      // impressed @ 13.9
+      tl.to("#k-sq", { keyframes: { scaleY: [1, 0.93, 1.04, 1], scaleX: [1, 1.02, 0.99, 1] }, duration: 0.3, ease: "none" }, 13.85);
+      tl.to(["#k-eyeL", "#k-eyeR"], { scale: 1.05, duration: 0.22, ease: "power3.out" }, 13.93);
+      tl.to(["#k-pupL", "#k-pupR"], { x: -6, y: -4, scale: 0.9, duration: 0.22, ease: "power3.out" }, 13.93);
+      tl.to(["#k-lidL", "#k-lidR"], { scaleY: 0, duration: 0.22, ease: "power2.out" }, 13.93);
+      tl.to("#k-browL", { y: -12, rotation: -4, duration: 0.22, ease: "power3.out" }, 13.93);
+      tl.to("#k-browR", { y: -12, rotation: 4, duration: 0.22, ease: "power3.out" }, 13.93);
+      tl.to("#k-mouth", { scaleX: 0.45, scaleY: 0.45, y: 0, opacity: 1, duration: 0.22, ease: "power3.out" }, 13.93);
+      tl.to("#k-grin", { scale: 0.2, opacity: 0, duration: 0.22, ease: "power3.out" }, 13.93);
+      tl.to("#k-frown", { opacity: 0, duration: 0.22, ease: "power3.out" }, 13.93);
+      tl.to("#k-armR", { rotation: -40, duration: 0.286, ease: "power3.out" }, 14.01);
+      tl.to("#k-armL", { rotation: 60, duration: 0.286, ease: "power3.out" }, 14.01);
+      // curious @ 16.6
+      tl.to("#k-sq", { keyframes: { scaleY: [1, 0.93, 1.04, 1], scaleX: [1, 1.02, 0.99, 1] }, duration: 0.3, ease: "none" }, 16.55);
+      tl.to(["#k-eyeL", "#k-eyeR"], { scale: 1.05, duration: 0.22, ease: "power3.out" }, 16.63);
+      tl.to(["#k-pupL", "#k-pupR"], { x: -14, y: -10, scale: 1.1, duration: 0.22, ease: "power3.out" }, 16.63);
+      tl.to(["#k-lidL", "#k-lidR"], { scaleY: 0, duration: 0.22, ease: "power2.out" }, 16.63);
+      tl.to("#k-browL", { y: -18, rotation: 0, duration: 0.22, ease: "power3.out" }, 16.63);
+      tl.to("#k-browR", { y: -4, rotation: 0, duration: 0.22, ease: "power3.out" }, 16.63);
+      tl.to("#k-mouth", { scaleX: 0.5, scaleY: 0.35, y: 0, opacity: 1, duration: 0.22, ease: "power3.out" }, 16.63);
+      tl.to("#k-grin", { scale: 0.2, opacity: 0, duration: 0.22, ease: "power3.out" }, 16.63);
+      tl.to("#k-frown", { opacity: 0, duration: 0.22, ease: "power3.out" }, 16.63);
+      tl.to("#k-armR", { rotation: -40, duration: 0.286, ease: "power3.out" }, 16.71);
+      tl.to("#k-armL", { rotation: 60, duration: 0.286, ease: "power3.out" }, 16.71);
+      // worried @ 19.3
+      tl.to("#k-sq", { keyframes: { scaleY: [1, 0.93, 1.04, 1], scaleX: [1, 1.02, 0.99, 1] }, duration: 0.3, ease: "none" }, 19.25);
+      tl.to(["#k-eyeL", "#k-eyeR"], { scale: 1.1, duration: 0.22, ease: "power3.out" }, 19.33);
+      tl.to(["#k-pupL", "#k-pupR"], { x: -10, y: 2, scale: 0.8, duration: 0.22, ease: "power3.out" }, 19.33);
+      tl.to(["#k-lidL", "#k-lidR"], { scaleY: 0, duration: 0.22, ease: "power2.out" }, 19.33);
+      tl.to("#k-browL", { y: -16, rotation: -14, duration: 0.22, ease: "power3.out" }, 19.33);
+      tl.to("#k-browR", { y: -16, rotation: 14, duration: 0.22, ease: "power3.out" }, 19.33);
+      tl.to("#k-mouth", { scaleX: 0.45, scaleY: 0.55, y: 0, opacity: 1, duration: 0.22, ease: "power3.out" }, 19.33);
+      tl.to("#k-grin", { scale: 0.2, opacity: 0, duration: 0.22, ease: "power3.out" }, 19.33);
+      tl.to("#k-frown", { opacity: 0, duration: 0.22, ease: "power3.out" }, 19.33);
+      tl.to("#k-armR", { rotation: -45, duration: 0.286, ease: "power3.out" }, 19.41);
+      tl.to("#k-armL", { rotation: 60, duration: 0.286, ease: "power3.out" }, 19.41);
+      // shock @ 21.3
+      tl.to("#k-sq", { keyframes: { scaleY: [1, 0.93, 1.04, 1], scaleX: [1, 1.02, 0.99, 1] }, duration: 0.3, ease: "none" }, 21.25);
+      tl.to(["#k-eyeL", "#k-eyeR"], { scale: 1.12, duration: 0.22, ease: "power3.out" }, 21.33);
+      tl.to(["#k-pupL", "#k-pupR"], { x: 0, y: 0, scale: 0.6, duration: 0.22, ease: "power3.out" }, 21.33);
+      tl.to(["#k-lidL", "#k-lidR"], { scaleY: 0, duration: 0.22, ease: "power2.out" }, 21.33);
+      tl.to("#k-browL", { y: -18, rotation: -6, duration: 0.22, ease: "power3.out" }, 21.33);
+      tl.to("#k-browR", { y: -18, rotation: 6, duration: 0.22, ease: "power3.out" }, 21.33);
+      tl.to("#k-mouth", { scaleX: 1, scaleY: 1.1, y: 0, opacity: 1, duration: 0.22, ease: "power3.out" }, 21.33);
+      tl.to("#k-grin", { scale: 0.2, opacity: 0, duration: 0.22, ease: "power3.out" }, 21.33);
+      tl.to("#k-frown", { opacity: 0, duration: 0.22, ease: "power3.out" }, 21.33);
+      tl.to("#k-armR", { rotation: -45, duration: 0.286, ease: "power3.out" }, 21.41);
+      tl.to("#k-armL", { rotation: 60, duration: 0.286, ease: "power3.out" }, 21.41);
+      // surprised @ 24
+      tl.to("#k-sq", { keyframes: { scaleY: [1, 0.93, 1.04, 1], scaleX: [1, 1.02, 0.99, 1] }, duration: 0.3, ease: "none" }, 23.95);
+      tl.to(["#k-eyeL", "#k-eyeR"], { scale: 1.08, duration: 0.22, ease: "power3.out" }, 24.03);
+      tl.to(["#k-pupL", "#k-pupR"], { x: 0, y: 6, scale: 0.8, duration: 0.22, ease: "power3.out" }, 24.03);
+      tl.to(["#k-lidL", "#k-lidR"], { scaleY: 0, duration: 0.22, ease: "power2.out" }, 24.03);
+      tl.to("#k-browL", { y: -16, rotation: 0, duration: 0.22, ease: "power3.out" }, 24.03);
+      tl.to("#k-browR", { y: -16, rotation: 0, duration: 0.22, ease: "power3.out" }, 24.03);
+      tl.to("#k-mouth", { scaleX: 0.55, scaleY: 0.6, y: 0, opacity: 1, duration: 0.22, ease: "power3.out" }, 24.03);
+      tl.to("#k-grin", { scale: 0.2, opacity: 0, duration: 0.22, ease: "power3.out" }, 24.03);
+      tl.to("#k-frown", { opacity: 0, duration: 0.22, ease: "power3.out" }, 24.03);
+      tl.to("#k-armR", { rotation: -40, duration: 0.286, ease: "power3.out" }, 24.11);
+      tl.to("#k-armL", { rotation: 60, duration: 0.286, ease: "power3.out" }, 24.11);
+      // wow @ 26.7
+      tl.to("#k-sq", { keyframes: { scaleY: [1, 0.93, 1.04, 1], scaleX: [1, 1.02, 0.99, 1] }, duration: 0.3, ease: "none" }, 26.65);
+      tl.to(["#k-eyeL", "#k-eyeR"], { scale: 1.12, duration: 0.22, ease: "power3.out" }, 26.73);
+      tl.to(["#k-pupL", "#k-pupR"], { x: -10, y: -6, scale: 0.7, duration: 0.22, ease: "power3.out" }, 26.73);
+      tl.to(["#k-lidL", "#k-lidR"], { scaleY: 0, duration: 0.22, ease: "power2.out" }, 26.73);
+      tl.to("#k-browL", { y: -18, rotation: -6, duration: 0.22, ease: "power3.out" }, 26.73);
+      tl.to("#k-browR", { y: -18, rotation: 6, duration: 0.22, ease: "power3.out" }, 26.73);
+      tl.to("#k-mouth", { scaleX: 0.8, scaleY: 0.9, y: 0, opacity: 1, duration: 0.22, ease: "power3.out" }, 26.73);
+      tl.to("#k-grin", { scale: 0.2, opacity: 0, duration: 0.22, ease: "power3.out" }, 26.73);
+      tl.to("#k-frown", { opacity: 0, duration: 0.22, ease: "power3.out" }, 26.73);
+      tl.to("#k-armR", { rotation: -45, duration: 0.286, ease: "power3.out" }, 26.81);
+      tl.to("#k-armL", { rotation: 60, duration: 0.286, ease: "power3.out" }, 26.81);
+      // curious @ 28.7
+      tl.to("#k-sq", { keyframes: { scaleY: [1, 0.93, 1.04, 1], scaleX: [1, 1.02, 0.99, 1] }, duration: 0.3, ease: "none" }, 28.65);
+      tl.to(["#k-eyeL", "#k-eyeR"], { scale: 1.05, duration: 0.22, ease: "power3.out" }, 28.73);
+      tl.to(["#k-pupL", "#k-pupR"], { x: -14, y: -10, scale: 1.1, duration: 0.22, ease: "power3.out" }, 28.73);
+      tl.to(["#k-lidL", "#k-lidR"], { scaleY: 0, duration: 0.22, ease: "power2.out" }, 28.73);
+      tl.to("#k-browL", { y: -18, rotation: 0, duration: 0.22, ease: "power3.out" }, 28.73);
+      tl.to("#k-browR", { y: -4, rotation: 0, duration: 0.22, ease: "power3.out" }, 28.73);
+      tl.to("#k-mouth", { scaleX: 0.5, scaleY: 0.35, y: 0, opacity: 1, duration: 0.22, ease: "power3.out" }, 28.73);
+      tl.to("#k-grin", { scale: 0.2, opacity: 0, duration: 0.22, ease: "power3.out" }, 28.73);
+      tl.to("#k-frown", { opacity: 0, duration: 0.22, ease: "power3.out" }, 28.73);
+      tl.to("#k-armR", { rotation: -40, duration: 0.286, ease: "power3.out" }, 28.81);
+      tl.to("#k-armL", { rotation: 60, duration: 0.286, ease: "power3.out" }, 28.81);
+      // look @ 30.7
+      tl.to("#k-sq", { keyframes: { scaleY: [1, 0.93, 1.04, 1], scaleX: [1, 1.02, 0.99, 1] }, duration: 0.3, ease: "none" }, 30.65);
+      tl.to(["#k-eyeL", "#k-eyeR"], { scale: 1.06, duration: 0.22, ease: "power3.out" }, 30.73);
+      tl.to(["#k-pupL", "#k-pupR"], { x: -14, y: -12, scale: 1, duration: 0.22, ease: "power3.out" }, 30.73);
+      tl.to(["#k-lidL", "#k-lidR"], { scaleY: 0, duration: 0.22, ease: "power2.out" }, 30.73);
+      tl.to("#k-browL", { y: -14, rotation: -4, duration: 0.22, ease: "power3.out" }, 30.73);
+      tl.to("#k-browR", { y: -14, rotation: 4, duration: 0.22, ease: "power3.out" }, 30.73);
+      tl.to("#k-mouth", { scaleX: 0.5, scaleY: 0.5, y: 0, opacity: 1, duration: 0.22, ease: "power3.out" }, 30.73);
+      tl.to("#k-grin", { scale: 0.2, opacity: 0, duration: 0.22, ease: "power3.out" }, 30.73);
+      tl.to("#k-frown", { opacity: 0, duration: 0.22, ease: "power3.out" }, 30.73);
+      tl.to("#k-armR", { rotation: -30, duration: 0.286, ease: "power3.out" }, 30.81);
+      tl.to("#k-armL", { rotation: 60, duration: 0.286, ease: "power3.out" }, 30.81);
+      // relieved @ 31.25
+      tl.to("#k-sq", { keyframes: { scaleY: [1, 0.93, 1.04, 1], scaleX: [1, 1.02, 0.99, 1] }, duration: 0.3, ease: "none" }, 31.2);
+      tl.to(["#k-eyeL", "#k-eyeR"], { scale: 1.04, duration: 0.22, ease: "power3.out" }, 31.28);
+      tl.to(["#k-pupL", "#k-pupR"], { x: 0, y: -4, scale: 1, duration: 0.22, ease: "power3.out" }, 31.28);
+      tl.to(["#k-lidL", "#k-lidR"], { scaleY: 0, duration: 0.22, ease: "power2.out" }, 31.28);
+      tl.to("#k-browL", { y: -10, rotation: -6, duration: 0.22, ease: "power3.out" }, 31.28);
+      tl.to("#k-browR", { y: -10, rotation: 6, duration: 0.22, ease: "power3.out" }, 31.28);
+      tl.to("#k-mouth", { scaleX: 0.001, scaleY: 0.001, y: 0, opacity: 0, duration: 0.22, ease: "power3.out" }, 31.28);
+      tl.to("#k-grin", { scale: 0.85, opacity: 1, duration: 0.22, ease: "power3.out" }, 31.28);
+      tl.to("#k-frown", { opacity: 0, duration: 0.22, ease: "power3.out" }, 31.28);
+      tl.to("#k-armR", { rotation: -30, duration: 0.286, ease: "power3.out" }, 31.36);
+      tl.to("#k-armL", { rotation: 60, duration: 0.286, ease: "power3.out" }, 31.36);
+      // happy @ 33.3
+      tl.to("#k-sq", { keyframes: { scaleY: [1, 0.93, 1.04, 1], scaleX: [1, 1.02, 0.99, 1] }, duration: 0.3, ease: "none" }, 33.25);
+      tl.to(["#k-eyeL", "#k-eyeR"], { scale: 1.04, duration: 0.22, ease: "power3.out" }, 33.33);
+      tl.to(["#k-pupL", "#k-pupR"], { x: -8, y: -4, scale: 1, duration: 0.22, ease: "power3.out" }, 33.33);
+      tl.to(["#k-lidL", "#k-lidR"], { scaleY: 0, duration: 0.22, ease: "power2.out" }, 33.33);
+      tl.to("#k-browL", { y: -10, rotation: -4, duration: 0.22, ease: "power3.out" }, 33.33);
+      tl.to("#k-browR", { y: -10, rotation: 4, duration: 0.22, ease: "power3.out" }, 33.33);
+      tl.to("#k-mouth", { scaleX: 0.001, scaleY: 0.001, y: 0, opacity: 0, duration: 0.22, ease: "power3.out" }, 33.33);
+      tl.to("#k-grin", { scale: 0.8, opacity: 1, duration: 0.22, ease: "power3.out" }, 33.33);
+      tl.to("#k-frown", { opacity: 0, duration: 0.22, ease: "power3.out" }, 33.33);
+      tl.to("#k-armR", { rotation: -35, duration: 0.286, ease: "power3.out" }, 33.41);
+      tl.to("#k-armL", { rotation: 60, duration: 0.286, ease: "power3.out" }, 33.41);
+      // hungry @ 33.7
+      tl.to("#k-sq", { keyframes: { scaleY: [1, 0.93, 1.04, 1], scaleX: [1, 1.02, 0.99, 1] }, duration: 0.3, ease: "none" }, 33.65);
+      tl.to(["#k-eyeL", "#k-eyeR"], { scale: 1.08, duration: 0.22, ease: "power3.out" }, 33.73);
+      tl.to(["#k-pupL", "#k-pupR"], { x: 14, y: 4, scale: 1, duration: 0.22, ease: "power3.out" }, 33.73);
+      tl.to(["#k-lidL", "#k-lidR"], { scaleY: 0, duration: 0.22, ease: "power2.out" }, 33.73);
+      tl.to("#k-browL", { y: -14, rotation: -2, duration: 0.22, ease: "power3.out" }, 33.73);
+      tl.to("#k-browR", { y: -14, rotation: 2, duration: 0.22, ease: "power3.out" }, 33.73);
+      tl.to("#k-mouth", { scaleX: 0.8, scaleY: 0.9, y: 0, opacity: 1, duration: 0.22, ease: "power3.out" }, 33.73);
+      tl.to("#k-grin", { scale: 0.2, opacity: 0, duration: 0.22, ease: "power3.out" }, 33.73);
+      tl.to("#k-frown", { opacity: 0, duration: 0.22, ease: "power3.out" }, 33.73);
+      tl.to("#k-armR", { rotation: -50, duration: 0.286, ease: "power3.out" }, 33.81);
+      tl.to("#k-armL", { rotation: 30, duration: 0.286, ease: "power3.out" }, 33.81);
+      // teary @ 34.5
+      tl.to("#k-sq", { keyframes: { scaleY: [1, 0.93, 1.04, 1], scaleX: [1, 1.02, 0.99, 1] }, duration: 0.3, ease: "none" }, 34.45);
+      tl.to(["#k-eyeL", "#k-eyeR"], { scale: 1.1, duration: 0.22, ease: "power3.out" }, 34.53);
+      tl.to(["#k-pupL", "#k-pupR"], { x: 0, y: 6, scale: 0.85, duration: 0.22, ease: "power3.out" }, 34.53);
+      tl.to(["#k-lidL", "#k-lidR"], { scaleY: 0, duration: 0.22, ease: "power2.out" }, 34.53);
+      tl.to("#k-browL", { y: -16, rotation: -16, duration: 0.22, ease: "power3.out" }, 34.53);
+      tl.to("#k-browR", { y: -16, rotation: 16, duration: 0.22, ease: "power3.out" }, 34.53);
+      tl.to("#k-mouth", { scaleX: 0.001, scaleY: 0.001, y: 0, opacity: 0, duration: 0.22, ease: "power3.out" }, 34.53);
+      tl.to("#k-grin", { scale: 0.2, opacity: 0, duration: 0.22, ease: "power3.out" }, 34.53);
+      tl.to("#k-frown", { opacity: 1, duration: 0.22, ease: "power3.out" }, 34.53);
+      tl.to("#k-armR", { rotation: -50, duration: 0.286, ease: "power3.out" }, 34.61);
+      tl.to("#k-armL", { rotation: 30, duration: 0.286, ease: "power3.out" }, 34.61);
+      // shock @ 35.4
+      tl.to("#k-sq", { keyframes: { scaleY: [1, 0.93, 1.04, 1], scaleX: [1, 1.02, 0.99, 1] }, duration: 0.3, ease: "none" }, 35.35);
+      tl.to(["#k-eyeL", "#k-eyeR"], { scale: 1.12, duration: 0.3, ease: "power3.out" }, 35.43);
+      tl.to(["#k-pupL", "#k-pupR"], { x: 0, y: 0, scale: 0.6, duration: 0.3, ease: "power3.out" }, 35.43);
+      tl.to(["#k-lidL", "#k-lidR"], { scaleY: 0, duration: 0.3, ease: "power2.out" }, 35.43);
+      tl.to("#k-browL", { y: -18, rotation: -6, duration: 0.3, ease: "power3.out" }, 35.43);
+      tl.to("#k-browR", { y: -18, rotation: 6, duration: 0.3, ease: "power3.out" }, 35.43);
+      tl.to("#k-mouth", { scaleX: 1, scaleY: 1.1, y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 35.43);
+      tl.to("#k-grin", { scale: 0.2, opacity: 0, duration: 0.3, ease: "power3.out" }, 35.43);
+      tl.to("#k-frown", { opacity: 0, duration: 0.3, ease: "power3.out" }, 35.43);
+      tl.to("#k-armR", { rotation: -45, duration: 0.39, ease: "power3.out" }, 35.51);
+      tl.to("#k-armL", { rotation: 45, duration: 0.39, ease: "power3.out" }, 35.51);
+      // shock @ 35.9
+      tl.set(["#k-eyeL", "#k-eyeR"], { scale: 1.12 }, 35.9);
+      tl.set(["#k-pupL", "#k-pupR"], { x: 0, y: 0, scale: 0.6 }, 35.9);
+      tl.set(["#k-lidL", "#k-lidR"], { scaleY: 0 }, 35.9);
+      tl.set("#k-browL", { y: -18, rotation: -6 }, 35.9);
+      tl.set("#k-browR", { y: -18, rotation: 6 }, 35.9);
+      tl.set("#k-mouth", { scaleX: 1, scaleY: 1.1, y: 0, opacity: 1 }, 35.9);
+      tl.set("#k-grin", { scale: 0.2, opacity: 0 }, 35.9);
+      tl.set("#k-frown", { opacity: 0 }, 35.9);
+      tl.set("#k-armL", { rotation: 45 }, 35.9);
+      tl.set("#k-armR", { rotation: -45 }, 35.9);
+      // GAG 1 (9.55): a mini safe pops up at his left side; (9.95) the door opens: ONE tulip bulb, it glints; (10.7) shut
+      tl.fromTo("#k-safe", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.22, ease: "power3.out", immediateRender: false }, 9.55);
+      tl.to("#k-sdoor", { scaleX: 0.12, duration: 0.2, ease: "power2.inOut" }, 9.95);
+      tl.to("#k-sglint", { keyframes: { scale: [0, 1.3, 0.9, 1.2, 0], opacity: [1, 1, 1, 1, 0], rotation: [0, 45, 90, 135, 180] }, duration: 0.6, ease: "none" }, 10.07);
+      tl.to("#k-sdoor", { scaleX: 1, duration: 0.15, ease: "power2.in" }, 10.7);
+      tl.to("#k-safe", { keyframes: { y: [0, -8, 0] }, duration: 0.18, ease: "none" }, 10.85);
+      // (19.6) prices crash: the safe hops twice under his patting arm, a sweat drop
+      tl.to("#k-safe", { keyframes: { y: [0, -10, 0, -6, 0] }, duration: 0.5, ease: "none" }, 19.6);
+      tl.to("#k-armL", { keyframes: { rotation: [60, 70, 60, 70, 60] }, duration: 0.5, ease: "none" }, 19.6);
+      tl.fromTo("#k-sweat", { opacity: 0, scale: 0, y: 0 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power3.out", immediateRender: false }, 19.7);
+      tl.to("#k-sweat", { keyframes: { y: [0, 30], opacity: [1, 0] }, duration: 0.6, ease: "power1.in" }, 20.5);
+      tl.set("#k-sweat", { y: 0, scale: 0 }, 21.15);
+      // (31.25) "KEINEN": he breathes out - a small puff drifts from his mouth, his body sinks a little
+      tl.fromTo("#k-puff", { opacity: 0, scale: 0.5, x: 0 }, { keyframes: { opacity: [0, 1, 1, 0], scale: [0.5, 1, 1.1, 1.2], x: [0, 8, 14, 20] }, duration: 0.9, ease: "none", immediateRender: false }, 31.25);
+      tl.to("#k-body", { keyframes: { scaleY: [1, 0.95, 1], scaleX: [1, 1.03, 1] }, duration: 0.6, ease: "sine.inOut" }, 31.25);
+      // GAG 2 (33.5): he opens the safe again; (33.7) a "bulb" flies into his right hand - a golden kitchen onion ...
+      tl.to("#k-sdoor", { scaleX: 0.12, duration: 0.18, ease: "power2.inOut" }, 33.5);
+      tl.set("#k-onion", { opacity: 1, x: -315, y: 26, scale: 0.4, rotation: 0 }, 33.7);
+      tl.to("#k-onion", { keyframes: { x: [-315, -160, 0], y: [26, -120, 0], scale: [0.4, 0.8, 1], rotation: [0, -120, -360] }, duration: 0.4, ease: "none" }, 33.7);
+      tl.set("#k-onion", { rotation: 0 }, 34.11);
+      tl.to("#k-sdoor", { scaleX: 1, duration: 0.15, ease: "power2.in" }, 34);
+      // ... (34.25) he bites: the onion goes to his mouth, a chomp, white rings at the bite
+      tl.to("#k-onion", { keyframes: { x: [0, -24, -24, 0] }, duration: 0.4, ease: "none" }, 34.13);
+      tl.to("#k-mouth", { keyframes: { scaleY: [0.9, 0.15, 0.9, 0.2] }, duration: 0.24, ease: "none" }, 34.19);
+      tl.to(["#k-ob-m0", "#k-ob-m1", "#k-ob-m2"], { attr: { r: 24 }, duration: 0.08, ease: "power2.out" }, 34.25);
+      tl.to(["#k-ob-r0", "#k-ob-r1", "#k-ob-r2"], { attr: { r: 38 }, duration: 0.08, ease: "power2.out" }, 34.25);
+      tl.to(["#k-ob-n0", "#k-ob-n1", "#k-ob-n2"], { attr: { r: 24 }, duration: 0.08, ease: "power2.out" }, 34.25);
+      tl.to("#k-ob-rg", { opacity: 1, duration: 0.08 }, 34.25);
+      // (34.5) tears in his wide-open eyes; drops run down his cheeks
+      tl.to(["#k-wetL", "#k-wetR"], { opacity: 0.9, duration: 0.25 }, 34.5);
+      tl.set("#k-tears", { opacity: 1 }, 34.5);
+      tl.fromTo(["#k-tearL", "#k-tearR"], { y: 0, opacity: 1 }, { y: 46, opacity: 0, duration: 0.42, ease: "power1.in", repeat: 1, immediateRender: false }, 34.5);
+      tl.to("#k-body", { keyframes: { x: [0, -3, 3, -3, 3, 0] }, duration: 0.5, ease: "none" }, 34.55);
+      // soft loop end: (35.28) the onion and the safe fall out of the picture at the bottom; (35.4) tears fade, frame-0 face
+      tl.to("#k-onion", { keyframes: { y: [0, -30, 420], x: [0, -10, -30], rotation: [0, -30, -160] }, duration: 0.45, ease: "power1.in" }, 35.28);
+      tl.to("#k-safe", { y: 400, duration: 0.42, ease: "power2.in" }, 35.33);
+      tl.to(["#k-wetL", "#k-wetR", "#k-tears"], { opacity: 0, duration: 0.3 }, 35.4);
+      // loop (35.9): no props; frame-0 amazed pose - the face already eased there from 35.4; this frame only pins it
+      tl.set(["#k-safe", "#k-onion"], { opacity: 0, x: 0, y: 0, rotation: 0, scale: 1 }, 35.9);
+      tl.set(["#k-ob-m0", "#k-ob-r0", "#k-ob-n0", "#k-ob-m1", "#k-ob-r1", "#k-ob-n1", "#k-ob-m2", "#k-ob-r2", "#k-ob-n2"], { attr: { r: 0 } }, 35.9);
+      tl.set("#k-ob-rg", { opacity: 0 }, 35.9);
+      tl.set("#k-sdoor", { scaleX: 1 }, 35.9);
+      tl.set(["#k-wetL", "#k-wetR", "#k-tears"], { opacity: 0 }, 35.9); tl.set(["#k-tearL", "#k-tearR"], { y: 0, opacity: 1 }, 35.9);
+      tl.set(["#k-chkL", "#k-chkR"], { opacity: 0.4, scale: 1 }, 35.9);
+      tl.set("#k-sweat", { opacity: 0, scale: 0, y: 0 }, 35.9); tl.set("#k-puff", { opacity: 0, scale: 0.5, x: 0 }, 35.9);
+      tl.set(["#k-footL", "#k-footR"], { y: 0 }, 35.9);
+      tl.set("#k-sq", { scaleX: 1, scaleY: 1, x: 0, y: 0, rotation: 0 }, 35.9); tl.set("#k-body", { scale: 1, scaleX: 1, scaleY: 1, x: 0, y: 0 }, 35.9);
+      window.__timelines["klotz"] = tl;
+    })();
+  </script>
+</template>
