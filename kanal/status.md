@@ -29,8 +29,9 @@
 | 25 | Die erste Webcam filmte Kaffee (Cambridge) | fertig (38,5 s), Prüfung bestanden, Upload manuell durch Nutzer | 2026-12-11 |
 | 26 | Nintendo verkaufte erst Spielkarten (1889) | fertig (38,6 s), Prüfung bestanden, Upload manuell durch Nutzer | 2026-12-12 |
 | 27 | War Napoleon wirklich klein? (Mythos-Check) | fertig (35,3 s), Prüfung bestanden, Upload manuell durch Nutzer | 2026-12-13 |
+| 28 | Tulpenmanie (Mythos-Check) | fertig (36,9 s), Prüfung bestanden, Upload manuell durch Nutzer | 2026-12-14 |
 
-Nächste Folge: **28** (Staffel 3, siehe serienplan.md)
+Nächste Folge: **29** (Staffel 3, siehe serienplan.md)
 
 Offene KANN-Punkte Folge 2 (nicht behoben): 3 Frames nur Hintergrund+Klotz bei 38,07–38,13 s; Zeilenumbrüche „echt.“ / „Land.“ allein in der Zeile.
 

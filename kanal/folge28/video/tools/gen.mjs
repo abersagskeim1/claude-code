@@ -452,8 +452,8 @@ ${twinkle(p, 2, 1.4, f2(d - 1.5))}
   const TUMB = SV(110, 110, `<path d="${circ(55, 55, 48)}" fill="#C9A86A" fill-opacity=".35" stroke="${K}" stroke-width="6"/>
     <path d="M20 40 Q55 10 90 44 Q60 70 24 70 Q50 90 86 74 M34 24 Q30 60 56 96 M78 22 Q92 60 64 98 M14 58 Q56 40 98 60" fill="none" stroke="#8A6A3A" stroke-width="6" stroke-linecap="round"/>`);
   scenes.push(scene(p, "Kalenderblatt FEB, leerer Auktionstisch mit Glocke, leere Stuehle, rollender Steppenlaeufer", s, d,
-    `#februar-ca{${abs(130, 680, 320, 380)}transform-origin:50% 0%;}
-     .februar-ch{position:absolute;top:760px;width:120px;height:210px;transform-origin:50% 100%;}
+    `#februar-ca{${abs(130, 710, 320, 380)}transform-origin:50% 0%;}
+     .februar-ch{position:absolute;top:790px;width:120px;height:210px;transform-origin:50% 100%;}
      #februar-ta{${abs(220, 1150, 640, 220)}transform-origin:50% 100%;}
      #februar-be{${abs(480, 1040, 120, 140)}transform-origin:50% 0%;}
      #februar-tw{${abs(120, 1290, 110, 110)}transform-origin:50% 50%;}`,
