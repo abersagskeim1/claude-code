@@ -10,15 +10,15 @@ Klotz-Gag (neu): Klotz will in ein Pizzastück beißen – es rutscht ihm weg; a
 | 0,0 | [Badge: 1980] Pac-Man ist eine **PIZZA**?! | Frame 1 = Thumbnail-Motiv: große Pizza mit einem fehlenden Stück, daneben das Stück mit Fragezeichen; Klotz unten rechts staunend |
 | 2,6 | Ein Spiel-Erfinder in Japan. | Schreibtisch, Zeichenblock, Bleistift |
 | 4,6 | Thema seines Spiels: **ESSEN**. | Gabel + Messer, Glühbirne |
-| 6,6 | Er isst eine ganze Pizza. | Pizzakarton klappt auf, Pizza |
+| 6,6 | Vor ihm: eine ganze **PIZZA**. | Pizzakarton klappt auf, Pizza |
 | 8,6 | Ein Stück fehlt – Idee! | Hand nimmt ein Stück, Glühbirne leuchtet; Klotz greift nach Stück, es rutscht weg |
 | 11,0 | Und der Name? Japanisch! | Fragezeichen, Sprechblase |
 | 13,0 | „Paku paku“ – Mund auf, Mund zu. | Sprechblase „paku paku“, zwei einfache Mund-Linien (offen/zu) ohne Figur |
-| 15,6 | Darum hieß er zuerst Puck-Man. | Namensschild „PUCK-MAN“ (Text), Pfeil zu „PAC-MAN“ (Text) |
+| 15,6 | Zuerst hieß das Spiel **PUCK-MAN**. | Namensschild „PUCK-MAN“ (Text), Pfeil zu „PAC-MAN“ (Text) |
 | 18,0 | Doch 1986 sagt der Erfinder: | Zeitungsinterview-Blatt, Badge 1986 |
 | 20,2 | Die Pizza-Story? Nur **HALB** wahr! | Pizza teilt sich in zwei Hälften |
 | 22,8 | Die andere Hälfte: ein Schriftzeichen. | großes 口 erscheint |
-| 25,0 | Das Zeichen heißt „Mund“. | 口 mit Plakette „= MUND“ |
+| 25,0 | Das Zeichen bedeutet „**MUND**“. | 口 mit Plakette „= MUND“ |
 | 27,2 | Eckig – er macht es rund. | 口 rundet sich zu einem Kreis (ohne Kerbe) |
 | 29,4 | Halb Pizza, halb **MUND**! | links halbe Pizza, rechts halber Kreis aus 口 – zusammen ein Ganzes; Klotz erwischt das Stück |
 | 32,0 | Welches Essen wäre dein Held? | Kommentar-Frage; Klotz mit Soßen-Bart grinst; Loop auf Frame 1 |
@@ -28,7 +28,7 @@ Klotz-Gag (neu): Klotz will in ein Pizzastück beißen – es rutscht ihm weg; a
 |---|---|---|
 | Pac-Man 1980 in Japan (Namco), Erfinder Toru Iwatani | belegt | Wikipedia „Pac-Man“, Computer History Museum |
 | Spiel mit dem Thema „Essen“ | belegt (Iwatani 2020: „a game themed after ‘eating’“) | Game Informer 2020 |
-| er aß eine ganze Pizza, ein Stück fehlte → Idee | belegt (Iwatani 2020) | Game Informer 2020 |
+| eine ganze Pizza vor ihm, ein Stück fehlte → Idee | belegt (Iwatani 2020) | Game Informer 2020 |
 | Name von „paku paku“ (Mund auf/zu beim Essen) | belegt | Wikipedia „Pac-Man (character)“ |
 | ursprünglich Puck-Man (Pakkuman) | belegt (japanischer Flyer) | Computer History Museum, Wikipedia |
 | 1986-Interview: Pizza-Geschichte „nur halb wahr“ | belegt | Mental Floss („half true“), Wikipedia |
