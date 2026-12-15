@@ -57,7 +57,7 @@ const HC = ["#C2503C", "#3F7D5C", "#D9963A", "#4E6FA8"]; // house colours
 
 // ================= timing: one row per caption; cuts on whole tenths =================
 const CD = [["c01", 2.6], ["c02", 2.0], ["c03", 2.0], ["c04", 2.3], ["c05", 2.4], ["c06", 2.0], ["c07", 2.7], ["c08", 2.4], ["c09", 2.4],
-  ["c10", 2.6], ["c11", 2.3], ["c12", 2.2], ["c13", 2.3], ["c14", 2.6], ["c15", 2.8], ["c16", 0.6]];
+  ["c10", 2.6], ["c11", 2.7], ["c12", 2.2], ["c13", 2.3], ["c14", 2.6], ["c15", 2.8], ["c16", 0.6]];
 const C = {};
 { let t = 0; for (const [id, d] of CD) { C[id] = [f2(t), f2(t + d)]; t += d; } }
 export const DUR = C.c16[1];
@@ -217,7 +217,7 @@ const LBULB = (p) => SV(160, 230, `<g id="${p}-ry" opacity="0">${[-150, -120, -9
 // Drawn, not a font glyph. <p>-k0..k2 are the strokes (pathLength 1, revealed by dash offset) ---
 const KUCHI_S = ["M104 100 C106 170 108 250 110 318", "M100 100 C170 96 236 94 298 92 C304 92 306 98 304 106 C302 170 300 250 298 316", "M112 300 C170 299 232 298 294 297"];
 const KUCHI = (p, drawn = true) => SV(400, 400, KUCHI_S.map((d, i) => `<path${p ? ` id="${p}-k${i}"` : ""} d="${d}" fill="none" stroke="${BRUSH}" stroke-width="${[54, 50, 48][i]}" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="${drawn ? 0 : 1}"/>`).join("") +
-  `<path d="M86 84 Q96 76 112 82 M282 78 Q300 74 314 86" fill="none" stroke="${BRUSH}" stroke-width="14" stroke-linecap="round"/>`);
+  ``);
 // --- a sheet of rice paper (viewBox 480 x 480) ---
 const RICEP = () => SV(480, 480, `<path d="${rr(6, 6, 468, 468, 16)}" fill="${RICE}" stroke="${K}" stroke-width="7"/><path d="M30 40 H120 M360 440 H450" stroke="#E9DCC0" stroke-width="6" stroke-linecap="round"/>`);
 // --- an open mouth and a closed mouth (only lips, no face) ---
@@ -459,8 +459,8 @@ ${plate("puck-b", 250, 1190, 580, 176, "PAC-MAN", 112, `background:#fff;border-c
       tl.fromTo("#puck-ar", { scaleY: 0, opacity: 1 }, { scaleY: 1, opacity: 1, duration: 0.25, ease: "power3.out", immediateRender: false }, 0.75);
       tl.fromTo("#puck-b", { scale: 0.6, opacity: 0, rotation: 4 }, { scale: 1, opacity: 1, rotation: 2, duration: 0.25, ease: "power3.out", immediateRender: false }, 1.0);
 ${loopKF("#puck-ar", "{ y: [0, 10, 0] }", 1.0, f2(d - 1.4), 0.5)}
-${plateOut("#puck-a", d)}
-${plateOut("#puck-b", d)}`));
+      // the plates and the arrow stay until the cut (the exit shrinks them with the scene), so 18.0-18.4 s is never empty
+`));
 }
 
 // ================= INTERVIEW: a newspaper page with a picture box (microphone), text lines and a red quote mark; a hand holds a
@@ -607,8 +607,8 @@ ${loopKF("#rund-ri", "{ scale: [1, 1.04, 1] }", 1.45, f2(d - 1.55), 0.5)}`));
 {
   const p = "pointe";
   const [s, d] = S(p);
-  const HRING = SV(400, 400, `<path d="M200 22 A178 178 0 0 1 200 378" fill="none" stroke="${K}" stroke-width="66" stroke-linecap="butt"/><path d="M200 22 A178 178 0 0 1 200 378" fill="none" stroke="${RED}" stroke-width="50"/>
-    <path d="M250 60 A140 140 0 0 1 340 160" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".5"/>`);
+  // the right half of the ring: same centre (200 200) and same outer radius (190) as the half pizza, so both make one clean circle
+  const HRING = SV(400, 400, `<path d="M200 10 A190 190 0 0 1 200 390 L200 336 A136 136 0 0 0 200 64 Z" fill="${RED}" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>`);
   scenes.push(scene(p, "Halbe Pizza links und halber roter Kreis rechts fuegen sich zu einem Ganzen", s, d,
     `.pointe-h{position:absolute;left:260px;top:850px;width:520px;height:520px;transform-origin:50% 50%;}`,
     `      <div id="pointe-l" class="pointe-h pointe-stk">${HALF("pointe-l", "L")}</div>
@@ -709,14 +709,14 @@ const caps = [
   { id: "c01", words: HOOKW, still: true },
   { id: "c02", words: ["Ein", "Spiel-Erfinder", "/", "in", "*JAPAN."] },
   { id: "c03", words: ["Thema", "des", "Spiels:", "/", "*ESSEN."] },
-  { id: "c04", words: ["Er", "isst", "eine", "/", "ganze", "*PIZZA."] },
+  { id: "c04", words: ["Vor", "ihm:", "eine", "/", "ganze", "*PIZZA."] },
   { id: "c05", words: ["Ein", "Stück", "fehlt:", "/", "*IDEE!"] },
   { id: "c06", words: ["Und", "der", "Name?", "/", "*JAPANISCH!"] },
   { id: "c07", words: ["„Paku", "paku“:", "/", "Mund", "auf,", "/", "Mund", "*ZU."] },
-  { id: "c08", words: ["Zuerst", "hieß", "er", "/", "*PUCK-MAN."] },
+  { id: "c08", words: ["Erster", "Name:", "/", "*PUCK-MAN."] },
   { id: "c09", words: ["#1986", "/", "Doch", "der", "/", "Erfinder", "sagt:"] },
   { id: "c10", words: ["Die", "Pizza-Story?", "/", "!HALB", "wahr!"], shake: "y" },
-  { id: "c11", words: ["Die", "andere", "Hälfte:", "/", "ein", "*ZEICHEN!"] },
+  { id: "c11", words: ["Die", "andere", "Hälfte:", "/", "ein", "japanisches", "/", "*ZEICHEN!"] },
   { id: "c12", words: ["Das", "Zeichen", "heißt", "/", "*‚MUND‘."] },
   { id: "c13", words: ["Er", "macht", "das", "/", "Eckige", "*RUND."] },
   { id: "c14", words: ["Halb", "Pizza,", "/", "halb", "!MUND!"], shake: "y" },
@@ -754,7 +754,7 @@ for (const c of caps) {
     if (k === "br") return;
     if (k === "#") {
       bw += w.slice(1).split(/[ ~]/).length;
-      if (!c.still && !c.loop) { const at = f2(c.s - LEAD); capJs += `      tl.fromTo("#${c.id}-yr", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: ${KD}, ease: "power3.out" }, ${at});\n`; full = Math.max(full, at + KD); n++; }
+      if (!c.still && !c.loop) { const at = c.s; capJs += `      tl.fromTo("#${c.id}-yr", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: ${KD}, ease: "power3.out" }, ${at});\n`; full = Math.max(full, at + KD); } // the date badge comes with the new scene (at the cut), not before
       return;
     }
     wc += w.split("~").length;
@@ -898,8 +898,8 @@ const KSLICE = SLICE("k-sl", KSA0, KSA1, `<mask id="k-sl-mk" maskUnits="userSpac
 const [, , KSW, KSH] = wedgeBox(KSA0, KSA1);
 const KS_W = 124, KS_H = f1((124 * KSH) / KSW);
 // the tomato sauce beard (in Klotz's body svg, under his mouth)
-const BEARD = `<g id="k-beard" opacity="0"><path d="M108 258 Q150 282 192 258 Q198 278 182 288 Q178 306 166 298 Q156 312 146 300 Q132 310 126 294 Q104 284 108 258 Z" fill="#D9362B" stroke="#7A1410" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M128 272 Q150 282 172 272" fill="none" stroke="#FF6A5A" stroke-width="5" stroke-linecap="round"/></g>
+const BEARD = `<g id="k-beard" opacity="0"><path d="M126 276 Q150 288 174 276 Q172 290 150 292 Q128 290 126 276 Z" fill="#F0522E" stroke="#A8321A" stroke-width="3" stroke-linejoin="round"/>
+    <path d="${circ(118, 272, 5)} ${circ(184, 274, 4)} ${circ(142, 299, 4)}" fill="#F0522E" stroke="#A8321A" stroke-width="2"/></g>
   `;
 const klotzSvg29 = klotzSvg.replace('<g id="k-tears"', BEARD + '<g id="k-tears"');
 
@@ -949,7 +949,7 @@ kJs += `      // GAG 1 (${SLIP_T}): a pizza slice pops up on the floor at his le
       tl.set("#k-sweat", { y: 0, scale: 0 }, ${f2(SLIDE_T + 1.65)});
       // GAG 2 (${CATCH_T}): the slice bounces back up from below the picture in an arc - he catches it in his right hand
       tl.set("#k-slice", { opacity: 1, x: 40, y: 440, rotation: 140, scale: 1 }, ${CATCH_T});
-      tl.to("#k-slice", { keyframes: { x: [40, 190, 330], y: [440, -150, -24], rotation: [140, 50, 0] }, duration: 0.5, ease: "none" }, ${CATCH_T});
+      tl.to("#k-slice", { keyframes: { x: [40, 200, 330], y: [440, 70, -24], rotation: [140, 50, 0] }, duration: 0.5, ease: "none" }, ${CATCH_T});
       tl.to("#k-sq", { keyframes: { y: [0, -20, 0] }, duration: 0.3, ease: "none" }, ${f2(CATCH_T + 0.35)});
       // (${BITE_T}) he bites: the slice goes to his mouth, a chomp, the tip is gone and a tomato sauce beard appears
       tl.to("#k-slice", { keyframes: { x: [330, 296, 296, 330] }, duration: 0.4, ease: "none" }, ${f2(BITE_T - 0.12)});

@@ -14,11 +14,11 @@ Klotz-Gag (neu): Klotz will in ein Pizzastück beißen – es rutscht ihm weg; a
 | 8,6 | Ein Stück fehlt – Idee! | Hand nimmt ein Stück, Glühbirne leuchtet; Klotz greift nach Stück, es rutscht weg |
 | 11,0 | Und der Name? Japanisch! | Fragezeichen, Sprechblase |
 | 13,0 | „Paku paku“ – Mund auf, Mund zu. | Sprechblase „paku paku“, zwei einfache Mund-Linien (offen/zu) ohne Figur |
-| 15,6 | Zuerst hieß das Spiel **PUCK-MAN**. | Namensschild „PUCK-MAN“ (Text), Pfeil zu „PAC-MAN“ (Text) |
+| 15,6 | Erster Name: **PUCK-MAN**. | Namensschild „PUCK-MAN“ (Text), Pfeil zu „PAC-MAN“ (Text) |
 | 18,0 | Doch 1986 sagt der Erfinder: | Zeitungsinterview-Blatt, Badge 1986 |
 | 20,2 | Die Pizza-Story? Nur **HALB** wahr! | Pizza teilt sich in zwei Hälften |
 | 22,8 | Die andere Hälfte: ein Schriftzeichen. | großes 口 erscheint |
-| 25,0 | Das Zeichen bedeutet „**MUND**“. | 口 mit Plakette „= MUND“ |
+| 25,0 | Das Zeichen heißt „**MUND**“. | 口 mit Plakette „= MUND“ |
 | 27,2 | Eckig – er macht es rund. | 口 rundet sich zu einem Kreis (ohne Kerbe) |
 | 29,4 | Halb Pizza, halb **MUND**! | links halbe Pizza, rechts halber Kreis aus 口 – zusammen ein Ganzes; Klotz erwischt das Stück |
 | 32,0 | Welches Essen wäre dein Held? | Kommentar-Frage; Klotz mit Soßen-Bart grinst; Loop auf Frame 1 |
