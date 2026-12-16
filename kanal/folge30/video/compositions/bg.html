@@ -1,0 +1,60 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0E1530; }
+    #bg-sky { position: absolute; inset: 0; background: linear-gradient(180deg, #0B1432 0%, #0E1F46 45%, #10305A 78%, #133A66 100%); }
+    #bg-dec, #bg-fl { position: absolute; left: 0; top: 0; }
+    .bg-w { position: absolute; }
+  </style>
+  <div id="root" data-composition-id="bg" data-width="1080" data-height="1920" data-layout-allow-overflow>
+    <div id="bg-sky"></div>
+    <svg id="bg-dec" width="1080" height="1920" viewBox="0 0 1080 1920">
+      <path d="M0 70 Q135 50 270 70 T540 70 T810 70 T1080 70 M0 140 Q135 122 270 140 T540 140 T810 140 T1080 140" fill="none" stroke="#5FA8E8" stroke-width="5" opacity=".1"/>
+      <circle id="bg-b0" cx="47.8" cy="1525.1" r="9" fill="none" stroke="#8FD3FF" stroke-width="3" opacity="0"/>
+      <circle id="bg-b1" cx="1035.5" cy="1553.7" r="9" fill="none" stroke="#8FD3FF" stroke-width="3" opacity="0"/>
+      <circle id="bg-b2" cx="48.1" cy="1542.3" r="12.5" fill="none" stroke="#8FD3FF" stroke-width="3" opacity="0"/>
+      <circle id="bg-b3" cx="1041.1" cy="1527" r="9" fill="none" stroke="#8FD3FF" stroke-width="3" opacity="0"/>
+      <circle id="bg-b4" cx="48" cy="1530.7" r="11.6" fill="none" stroke="#8FD3FF" stroke-width="3" opacity="0"/>
+      <circle id="bg-b5" cx="1053" cy="1533.4" r="9.4" fill="none" stroke="#8FD3FF" stroke-width="3" opacity="0"/>
+      <circle id="bg-b6" cx="40" cy="1551.8" r="8.2" fill="none" stroke="#8FD3FF" stroke-width="3" opacity="0"/>
+      <circle id="bg-b7" cx="1058" cy="1559.8" r="12.2" fill="none" stroke="#8FD3FF" stroke-width="3" opacity="0"/>
+      <circle id="bg-b8" cx="33" cy="1547.8" r="10.2" fill="none" stroke="#8FD3FF" stroke-width="3" opacity="0"/>
+      <circle id="bg-b9" cx="1056.4" cy="1540.8" r="7.3" fill="none" stroke="#8FD3FF" stroke-width="3" opacity="0"/>
+    </svg>
+    <svg id="bg-fl" width="1080" height="1920" viewBox="0 0 1080 1920">
+      <g id="bg-w0"><path d="M30 1600 C60 1486 0 1372 40 1220" fill="none" stroke="#14513F" stroke-width="22" stroke-linecap="round"/><path d="M30 1600 C60 1486 0 1372 40 1220" fill="none" stroke="#1F7A5A" stroke-width="10" stroke-linecap="round"/></g>
+      <g id="bg-w1"><path d="M62 1600 C32 1522 92 1444 52 1340" fill="none" stroke="#14513F" stroke-width="22" stroke-linecap="round"/><path d="M62 1600 C32 1522 92 1444 52 1340" fill="none" stroke="#1F7A5A" stroke-width="10" stroke-linecap="round"/></g>
+      <g id="bg-w2"><path d="M1050 1600 C1020 1492 1080 1384 1040 1240" fill="none" stroke="#14513F" stroke-width="22" stroke-linecap="round"/><path d="M1050 1600 C1020 1492 1080 1384 1040 1240" fill="none" stroke="#1F7A5A" stroke-width="10" stroke-linecap="round"/></g>
+      <g id="bg-w3"><path d="M1016 1600 C1046 1528 986 1456 1026 1360" fill="none" stroke="#14513F" stroke-width="22" stroke-linecap="round"/><path d="M1016 1600 C1046 1528 986 1456 1026 1360" fill="none" stroke="#1F7A5A" stroke-width="10" stroke-linecap="round"/></g>
+      <path d="M0 1600 Q140 1580 280 1598 T560 1596 T840 1598 T1080 1592 V1920 H0 Z" fill="#2C3A6E"/>
+      <path d="M0 1600 Q140 1580 280 1598 T560 1596 T840 1598 T1080 1592" fill="none" stroke="#4A5A9A" stroke-width="6"/>
+      <path d="M40 1690 Q160 1676 280 1690 M600 1720 Q720 1706 840 1720 M200 1830 Q320 1816 440 1830 M760 1860 Q880 1846 1000 1860" fill="none" stroke="#3A4A86" stroke-width="5" stroke-linecap="round"/>
+      <path d="M983.1 1806.6 A21.1 12.6 0 1 0 1025.2 1806.6 A21.1 12.6 0 1 0 983.1 1806.6 Z M1046.7 1812.8 A10.9 6.6 0 1 0 1068.6 1812.8 A10.9 6.6 0 1 0 1046.7 1812.8 Z M461 1865.3 A15.7 9.4 0 1 0 492.3 1865.3 A15.7 9.4 0 1 0 461 1865.3 Z M154.7 1863.2 A9 5.4 0 1 0 172.6 1863.2 A9 5.4 0 1 0 154.7 1863.2 Z M3.9 1711.6 A15.8 9.5 0 1 0 35.6 1711.6 A15.8 9.5 0 1 0 3.9 1711.6 Z M238 1818.4 A8.2 4.9 0 1 0 254.3 1818.4 A8.2 4.9 0 1 0 238 1818.4 Z M480 1641.6 A20.9 12.5 0 1 0 521.8 1641.6 A20.9 12.5 0 1 0 480 1641.6 Z M776.3 1859.4 A21.6 13 0 1 0 819.6 1859.4 A21.6 13 0 1 0 776.3 1859.4 Z M546 1727.8 A13.6 8.1 0 1 0 573.1 1727.8 A13.6 8.1 0 1 0 546 1727.8 Z M89.3 1847.1 A11.3 6.8 0 1 0 111.8 1847.1 A11.3 6.8 0 1 0 89.3 1847.1 Z M779.2 1728.4 A9.5 5.7 0 1 0 798.3 1728.4 A9.5 5.7 0 1 0 779.2 1728.4 Z M368.8 1768.4 A14.8 8.9 0 1 0 398.5 1768.4 A14.8 8.9 0 1 0 368.8 1768.4 Z M943.3 1715.9 A21.1 12.6 0 1 0 985.4 1715.9 A21.1 12.6 0 1 0 943.3 1715.9 Z M557.9 1881.2 A20.2 12.1 0 1 0 598.2 1881.2 A20.2 12.1 0 1 0 557.9 1881.2 Z M140.7 1787.9 A9.5 5.7 0 1 0 159.6 1787.9 A9.5 5.7 0 1 0 140.7 1787.9 Z M458.7 1741.9 A21.5 12.9 0 1 0 501.6 1741.9 A21.5 12.9 0 1 0 458.7 1741.9 Z" fill="#3A4A86"/>
+    </svg>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // bubbles at the edges rise from the floor to y ~1050 and fade; whole cycles over the film, invisible at both ends of a cycle
+      tl.fromTo("#bg-b0", { y: 0, opacity: 0 }, { keyframes: { y: [0, -500], opacity: [0, 0.5, 0.5, 0] }, duration: 12.40011, ease: "none", repeat: 2 }, 0.00);
+      tl.fromTo("#bg-b1", { y: 0, opacity: 0 }, { keyframes: { y: [0, -500], opacity: [0, 0.5, 0.5, 0] }, duration: 9.30008, ease: "none", repeat: 3 }, 0.00);
+      tl.fromTo("#bg-b2", { y: 0, opacity: 0 }, { keyframes: { y: [0, -500], opacity: [0, 0.5, 0.5, 0] }, duration: 7.44007, ease: "none", repeat: 4 }, 0.00);
+      tl.fromTo("#bg-b3", { y: 0, opacity: 0 }, { keyframes: { y: [0, -500], opacity: [0, 0.5, 0.5, 0] }, duration: 6.20006, ease: "none", repeat: 5 }, 0.00);
+      tl.fromTo("#bg-b4", { y: 0, opacity: 0 }, { keyframes: { y: [0, -500], opacity: [0, 0.5, 0.5, 0] }, duration: 12.40011, ease: "none", repeat: 2 }, 0.00);
+      tl.fromTo("#bg-b5", { y: 0, opacity: 0 }, { keyframes: { y: [0, -500], opacity: [0, 0.5, 0.5, 0] }, duration: 9.30008, ease: "none", repeat: 3 }, 0.00);
+      tl.fromTo("#bg-b6", { y: 0, opacity: 0 }, { keyframes: { y: [0, -500], opacity: [0, 0.5, 0.5, 0] }, duration: 7.44007, ease: "none", repeat: 4 }, 0.00);
+      tl.fromTo("#bg-b7", { y: 0, opacity: 0 }, { keyframes: { y: [0, -500], opacity: [0, 0.5, 0.5, 0] }, duration: 6.20006, ease: "none", repeat: 5 }, 0.00);
+      tl.fromTo("#bg-b8", { y: 0, opacity: 0 }, { keyframes: { y: [0, -500], opacity: [0, 0.5, 0.5, 0] }, duration: 12.40011, ease: "none", repeat: 2 }, 0.00);
+      tl.fromTo("#bg-b9", { y: 0, opacity: 0 }, { keyframes: { y: [0, -500], opacity: [0, 0.5, 0.5, 0] }, duration: 9.30008, ease: "none", repeat: 3 }, 0.00);
+      // seaweed sways: an even number of half-cycles over the film, so the last frame leads straight back into frame 0
+      gsap.set("#bg-w0", { svgOrigin: "30 1600" });
+      tl.fromTo("#bg-w0", { rotation: -3 }, { rotation: 3, duration: 3.72003, ease: "sine.inOut", yoyo: true, repeat: 9 }, 0);
+      gsap.set("#bg-w1", { svgOrigin: "62 1600" });
+      tl.fromTo("#bg-w1", { rotation: 3 }, { rotation: -3, duration: 3.10003, ease: "sine.inOut", yoyo: true, repeat: 11 }, 0);
+      gsap.set("#bg-w2", { svgOrigin: "1050 1600" });
+      tl.fromTo("#bg-w2", { rotation: -3 }, { rotation: 3, duration: 2.65717, ease: "sine.inOut", yoyo: true, repeat: 13 }, 0);
+      gsap.set("#bg-w3", { svgOrigin: "1016 1600" });
+      tl.fromTo("#bg-w3", { rotation: 3 }, { rotation: -3, duration: 2.32502, ease: "sine.inOut", yoyo: true, repeat: 15 }, 0);
+      window.__timelines["bg"] = tl;
+    })();
+  </script>
+</template>
