@@ -7,7 +7,7 @@ Reihenfolge wie in YouTube Studio:
 
 ## Titel
 ```
-Dieser KRAKE wusste den Weltmeister?! 🤯🐙 #Shorts
+Dieser KRAKE kannte den Weltmeister?! 🤯🐙 #Shorts
 ```
 
 ## Beschreibung
