@@ -19,7 +19,7 @@ const caps = [
   { id: "c11", words: ["Im", "Finale", "tippt", "er", "/", "*SPANIEN."] },
   { id: "c12", words: ["*SPANIEN", "/", "wird", "Weltmeister!"] },
   { id: "c13", words: ["Bei", "der", "WM:", "/", "*8~von~8!"] },
-  { id: "c14", words: ["Paul", "tippt", "gegen", "/", "*ENGLAND."] },
+  { id: "c14", words: ["Und", "gegen", "/", "England?", "/", "*{130}DEUTSCHLAND!"] },
   { id: "c15", words: ["Dabei", "kam", "Paul", "aus", "/", "!ENGLAND!"], shake: "y" },
   { id: "c16", words: ["Wer", "tippt", "die", "/", "nächste", "*WM?"], hard: true },
   { id: "c17", words: HOOKW, loop: true },
@@ -47,7 +47,7 @@ for (const c of caps) {
   });
   const inner = spans.join(""); // no text spaces between the word boxes: the margin of .w is the only word gap
   const cs = c.still || c.loop ? c.s : f2(c.s - LEAD), cd = f2(c.e - cs);
-  capHtml += `      <div id="${c.id}" class="cap clip" data-start="${cs}" data-duration="${cd}" data-track-index="${track}" data-layout-allow-overlap>${inner}</div>\n`;
+  capHtml += `      <div id="${c.id}" class="cap clip" data-start="${cs}" data-duration="${cd}" data-track-index="${track}" data-layout-allow-overlap><div id="${c.id}-in" class="ci">${inner}</div></div>\n`;
   capJs += `      // ${c.id}\n`;
   let full = c.s, n = 0, wc = 0, bw = 0;
   c.words.forEach((w, i) => {
@@ -80,7 +80,7 @@ for (const c of caps) {
   if (wc > 6) throw new Error(c.id + " has more than 6 words");
   if (c.loop) { report.push(`${c.id} loop copy of c01, complete @${full.toFixed(2)} (end ${c.e})`); if (full > DUR - 0.1) throw new Error("loop caption not complete before the end"); continue; }
   const ex = c.hard ? c.e : f2(c.e - EXIT - 0.07);
-  if (!c.hard) capJs += `      tl.to("#${c.id} .g, #${c.id} .yr", { opacity: 0, scale: 0.85, duration: ${EXIT}, ease: "power2.in" }, ${ex});\n`;
+  if (!c.hard) capJs += `      tl.to("#${c.id}-in", { opacity: 0, scale: 0.85, duration: ${EXIT}, ease: "power2.in" }, ${ex});\n`;
   const readable = f2(ex - full), need = Math.max(1.1, 0.35 * (wc + bw));
   report.push(`${c.id} ${wc}w${bw ? "+" + bw + " badge" : ""} ${c.s}-${c.e} full@${full.toFixed(2)} readable ${readable}s need ${need.toFixed(2)}s ${readable >= need - 1e-6 ? "ok" : "TOO SHORT"}`);
   if (readable < need - 1e-6) throw new Error(c.id + " too short");
@@ -96,6 +96,7 @@ fs.writeFileSync(path.join(OUT, "compositions", "captions.html"), `<template>
       font-size: ${BODY}px; line-height: 1.12; color: #fff; letter-spacing: 0.015em; word-spacing: 0; }
     .w { display: inline-block; margin: 0 ${GAPW / 2}px; -webkit-text-stroke: 16px ${K}; paint-order: stroke fill; text-shadow: 0 9px 0 #050814; }
     .g { display: inline-block; white-space: nowrap; }
+    .ci { transform-origin: 50% 30%; } /* exit: the whole caption block fades and scales as one (word gaps scale with the words, no spacing tween) */
     .kw { font-family: 'Lilita One'; font-weight: 400; color: ${YEL}; font-size: 140px; line-height: 1.0; text-transform: uppercase; letter-spacing: 0.01em; }
     .yr { display: inline-block; margin: 0 0 22px; padding: 12px 30px 14px; border: 7px solid ${K}; border-radius: 24px; background: ${RED}; vertical-align: middle;
       font-family: 'Lilita One'; font-weight: 400; font-size: 80px; line-height: 1.0; letter-spacing: 0.02em; word-spacing: 0; color: #fff;

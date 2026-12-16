@@ -486,14 +486,14 @@ ${plateOut("#engl-sr", d)}`));
     <path d="${rr(300, 90, 100, 16, 8)} ${rr(300, 124, 80, 16, 8)} ${rr(300, 158, 100, 16, 8)}" fill="${GREYL}"/>`);
   const TOOL = SV(200, 240, `<path d="${ell(100, 36, 44, 30)}" fill="${WOODL}" stroke="${K}" stroke-width="7"/><path d="${rr(84, 56, 32, 90, 10)}" fill="${WOOD}" stroke="${K}" stroke-width="7"/>
     <path d="${rr(20, 140, 160, 56, 12)}" fill="${WOODD}" stroke="${K}" stroke-width="7"/><path d="${rr(28, 194, 144, 28, 6)}" fill="${STAMPR}" stroke="${K}" stroke-width="6"/>`);
-  scenes.push(scene(p, "Offener Reisepass mit Krakenfoto und PAUL, Stempel kommt runter: GEBOREN: ENGLAND", s, d,
+  scenes.push(scene(p, "Offener Reisepass mit Krakenfoto und PAUL, Stempel kommt runter: GESCHLÜPFT: ENGLAND", s, d,
     `#pointe-pp{${abs(110, 840, 860, 520)}transform-origin:50% 50%;}
      #pointe-nm{transform-origin:50% 50%;}
      #pointe-st{transform-origin:50% 50%;}
      #pointe-tl{${abs(650, 740, 200, 240)}transform-origin:50% 100%;}`,
     `      <div id="pointe-pp" class="pointe-stk">${PASS}</div>
 ${plate("pointe-nm", 190, 1170, 210, 100, "PAUL", 72, `background:#fff;`, K)}
-${plate("pointe-st", 560, 980, 390, 200, "GEBOREN:|ENGLAND", 72, `background:rgba(255,248,236,.92);border-color:${STAMPR};`, STAMPR)}
+${plate("pointe-st", 485, 980, 470, 200, "GESCHLÜPFT:|ENGLAND", 72, `background:rgba(255,248,236,.92);border-color:${STAMPR};`, STAMPR)}
       <div id="pointe-tl" class="pointe-stk">${TOOL}</div>
 ${SPARKS(p, [[170, 820], [560, 1420]], 50)}`,
     `${pop("#pointe-pp", 0, 0.85, 0.3)}

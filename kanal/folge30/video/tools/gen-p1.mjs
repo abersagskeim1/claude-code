@@ -11,7 +11,7 @@
 // big round open eyes, a smile, 8 curling arms with suckers); transparent food boxes with a lid and a scallop shell inside; text-only
 // country signs (DEUTSCHLAND / GEGNER / SPANIEN / ENGLAND - no flags, no crests); a generic black-and-white football; a tally board
 // with 7 and 8 squares and green ticks; angry speech bubbles with "!!" (shapes); a generic cup trophy with two handles (NOT the real
-// World Cup trophy); a passport with a rubber stamp "GEBOREN: ENGLAND"; a comment bubble. No FIFA/World Cup logo, no Sea Life logo.
+// World Cup trophy); a passport with a rubber stamp "GESCHLÜPFT: ENGLAND"; a comment bubble. No FIFA/World Cup logo, no Sea Life logo.
 // Klotz gag: he ties eight cardboard arms around his waist and plays oracle himself; at "8 von 8" two mini boxes pop up, he opens both
 // at once and ends up with two shells in his mouth; at the end he waves with all eight cardboard arms; before the loop they fall out.
 import fs from "node:fs";
