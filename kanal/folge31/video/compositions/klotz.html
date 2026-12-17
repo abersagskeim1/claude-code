@@ -2,7 +2,7 @@
   <style>
     #root { position: absolute; inset: 0; pointer-events: none; }
     /* Klotz at his usual place: x 700-960, y 1480-1766. Props are inside his squash layer (they move with him):
-       egg x 590-670 / y 1600-1700 (in his left hand), burst x 530-730 / y 1550-1728, cloth on his forehead x 820-930 / y 1480-1560. */
+       egg x 590-670 / y 1600-1700 (in his left hand), burst x 530-730 / y 1550-1728, cloth in his raised right hand over his forehead x ~800-940 / y ~1470-1560. */
     #k-shadow { position: absolute; left: 715px; top: 1742px; width: 230px; height: 40px; border-radius: 50%; background: rgba(0,0,0,.3); }
     #k-wrap { position: absolute; left: 700px; top: 1480px; width: 260px; height: 286px; transform-origin: 50% 100%; }
     #k-bob, #k-sq, #k-body { position: absolute; inset: 0; transform-origin: 50% 100%; }
@@ -11,7 +11,7 @@
     #k-pow { left: -170px; top: 70px; width: 200px; height: 178px; }
     #k-sh0 { left: -116px; top: 130px; width: 60px; height: 45px; }
     #k-sh1 { left: -86px; top: 172px; width: 60px; height: 45px; }
-    #k-tuch { left: 112px; top: 6px; width: 110px; height: 80px; }
+    #k-tuch { left: -45px; top: -33px; width: 90px; height: 66px; }
   </style>
   <div id="root" data-composition-id="klotz" data-width="1080" data-height="1920" data-layout-allow-overflow>
     <div id="k-shadow"></div>
@@ -51,6 +51,7 @@
   <g id="k-tears" opacity="0"><path id="k-tearL" d="M70 174 Q80 192 76 202 Q70 210 63 203 Q59 192 70 174 Z" fill="#9FD3FF" stroke="#2A4A7A" stroke-width="4"/><path id="k-tearR" d="M230 174 Q241 192 237 202 Q231 210 224 203 Q220 192 230 174 Z" fill="#9FD3FF" stroke="#2A4A7A" stroke-width="4"/></g>
   <g id="k-puff" opacity="0"><path d="M190 230 Q190 212 208 214 Q214 198 232 204 Q250 200 252 218 Q262 230 248 240 Q240 252 222 246 Q206 252 196 242 Q184 240 190 230 Z" fill="#fff" stroke="#9AA4C8" stroke-width="4"/></g>
   <g id="k-sweat"><path d="M262 92 Q276 112 270 124 Q262 132 254 124 Q248 112 262 92 Z" fill="#9FD3FF" stroke="#2A4A7A" stroke-width="4"/></g>
+<g id="k-armF" opacity="0"><rect x="235" y="186" width="34" height="84" rx="17" fill="#F06A0C" stroke="#7A2E00" stroke-width="6"/><circle cx="252" cy="270" r="21" fill="#FF7A1A" stroke="#7A2E00" stroke-width="6"/></g>
 </svg>
 
       </div>
@@ -342,15 +343,26 @@
       tl.fromTo("#k-yolk", { opacity: 1, scale: 0.2 }, { scale: 1, opacity: 1, duration: 0.18, ease: "back.out(2)", immediateRender: false }, 20.57);
       tl.fromTo("#k-drip", { scaleY: 0.2 }, { scaleY: 1, duration: 0.8, ease: "power1.inOut", immediateRender: false }, 20.83);
       tl.to("#k-sq", { keyframes: { x: [0, 10, 0], rotation: [0, 4, 0], scaleY: [1, 0.92, 1] }, duration: 0.35, ease: "none" }, 20.53);
-      // (33.9) the checked cloth comes up to his forehead and wipes twice; the stain goes with it; (34.65) the cloth falls out
-      tl.fromTo("#k-tuch", { opacity: 0, y: 60, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.2, ease: "power3.out", immediateRender: false }, 33.9);
-      tl.to("#k-tuch", { keyframes: { x: [0, -50, 30, -40, 0] }, duration: 0.5, ease: "none" }, 34.1);
-      tl.to("#k-yolk", { keyframes: { scaleX: [1, 0.8, 0.5, 0.2], opacity: [1, 0.8, 0.5, 0] }, duration: 0.5, ease: "none" }, 34.1);
-      tl.to("#k-tuch", { y: 440, rotation: -40, duration: 0.5, ease: "power2.in" }, 34.65);
+      // (33.9) he raises his right arm (front copy over his face), the cloth in his hand; he wipes the stain off his forehead
+      // (two strokes); (34.65) he lets the cloth fall out of the picture, the arm goes back down to the frame-0 side pose
+      gsap.set("#k-armF", { svgOrigin: "252 190", rotation: 0, scaleY: 1 });
+      tl.set("#k-armF", { opacity: 1, rotation: -45, scaleY: 1 }, 33.9);
+      tl.set("#k-armR", { opacity: 0 }, 33.9);
+      tl.to("#k-armF", { rotation: 150, scaleY: 1.35, duration: 0.2, ease: "power2.out" }, 33.9);
+      tl.set("#k-tuch", { x: 141.3, y: 53.3, rotation: -10 }, 33.9);
+      tl.fromTo("#k-tuch", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.15, ease: "power3.out", immediateRender: false }, 33.98);
+      tl.to("#k-armF", { keyframes: { rotation: [150, 162, 140, 162, 150] }, duration: 0.45, ease: "none" }, 34.12);
+      tl.to("#k-tuch", { keyframes: { x: [141.3, 159.1, 127.9, 159.1, 141.3], y: [53.3, 45.3, 62.6, 45.3, 53.3] }, duration: 0.45, ease: "none" }, 34.12);
+      tl.to("#k-yolk", { keyframes: { scaleX: [1, 0.8, 0.5, 0.2], opacity: [1, 0.8, 0.5, 0] }, duration: 0.45, ease: "none" }, 34.12);
+      tl.to("#k-tuch", { y: 493.3, rotation: -60, duration: 0.5, ease: "power2.in" }, 34.65);
+      tl.to("#k-armF", { rotation: -35, scaleY: 1, duration: 0.3, ease: "power2.inOut" }, 34.67);
+      tl.set("#k-armR", { opacity: 1, rotation: -35 }, 34.99);
+      tl.set("#k-armF", { opacity: 0, rotation: 0, scaleY: 1 }, 34.99);
       tl.to("#k-sq", { keyframes: { scaleY: [1, 0.95, 1.03, 1] }, duration: 0.3, ease: "none" }, 34.7);
       // loop (35.8): no props, no stain, frame-0 amazed pose (the face already eased there from 35.3); this frame only pins it
       tl.set(["#k-egg", "#k-pow", "#k-sh0", "#k-sh1", "#k-tuch"], { opacity: 0, x: 0, y: 0, rotation: 0, scale: 1 }, 35.8);
       tl.set("#k-yolk", { opacity: 0, scale: 1, scaleX: 1 }, 35.8);
+      tl.set("#k-armF", { opacity: 0, rotation: 0, scaleY: 1 }, 35.8); tl.set("#k-armR", { opacity: 1 }, 35.8);
       tl.set(["#k-chkL", "#k-chkR"], { opacity: 0.4, scale: 1 }, 35.8);
       tl.set("#k-sweat", { opacity: 0, scale: 0, y: 0 }, 35.8);
       tl.set("#k-sq", { scaleX: 1, scaleY: 1, x: 0, y: 0, rotation: 0 }, 35.8); tl.set("#k-body", { scale: 1, scaleX: 1, scaleY: 1, x: 0, y: 0 }, 35.8);

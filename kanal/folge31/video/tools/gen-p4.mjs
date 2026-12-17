@@ -101,7 +101,14 @@ const YOLKSVG = `<g id="k-yolk" opacity="0"><g transform="translate(-60 -16) sca
   <path d="${circ(152, 52, 15)}" fill="${YOLK}" stroke="${YOLKD}" stroke-width="4"/><path d="M146 46 Q150 42 156 43" fill="none" stroke="#FFF1A8" stroke-width="4" stroke-linecap="round"/>
   <g id="k-drip"><path d="M146 64 Q144 84 150 92 Q158 84 156 64 Z" fill="${YOLK}" stroke="${YOLKD}" stroke-width="3"/></g></g></g>
   `;
-const klotzSvg = fs.readFileSync(new URL("./klotz-body.svg", import.meta.url), "utf8").replace('<rect id="k-browL"', YOLKSVG + '<rect id="k-browL"');
+// a front copy of his right arm (drawn over the face) for the wipe: same shapes as k-armR, hidden except while he wipes
+const ARMF = `<g id="k-armF" opacity="0"><rect x="235" y="186" width="34" height="84" rx="17" fill="#F06A0C" stroke="#7A2E00" stroke-width="6"/><circle cx="252" cy="270" r="21" fill="#FF7A1A" stroke="#7A2E00" stroke-width="6"/></g>
+`;
+const klotzSvg = fs.readFileSync(new URL("./klotz-body.svg", import.meta.url), "utf8").replace('<rect id="k-browL"', YOLKSVG + '<rect id="k-browL"').replace("</svg>", ARMF + "</svg>");
+// the wipe: the front arm (pivot 252 190, stretched 1.35 along its length) swings up over his head; the cloth sits in the hand,
+// offset towards the forehead. Cloth position in px inside his 260 x 286 box (body svg units * 260/300).
+const ARMS_K = 1.35, WIPE_A = [150, 162, 140, 162, 150];
+const clothAt = (a) => { const r = (a * Math.PI) / 180, U = 260 / 300; return [f1((252 - 80 * ARMS_K * Math.sin(r) - 35) * U), f1((190 + 80 * ARMS_K * Math.cos(r) - 35) * U)]; };
 // the checked cloth (viewBox 110 x 80)
 const TUCH = SV(110, 80, `<defs><clipPath id="k-tc"><path d="M8 14 Q50 2 102 10 Q108 40 100 70 Q56 80 10 68 Q2 40 8 14 Z"/></clipPath></defs>
   <path d="M8 14 Q50 2 102 10 Q108 40 100 70 Q56 80 10 68 Q2 40 8 14 Z" fill="#fff"/>
@@ -157,15 +164,26 @@ ${loopKF("#k-egg", "{ rotation: [0, -6, 0, 6, 0] }", f2(EGG_T + 0.25), f2(BURST_
       tl.fromTo("#k-yolk", { opacity: 1, scale: 0.2 }, { scale: 1, opacity: 1, duration: 0.18, ease: "back.out(2)", immediateRender: false }, ${f2(BURST_T + 0.04)});
       tl.fromTo("#k-drip", { scaleY: 0.2 }, { scaleY: 1, duration: 0.8, ease: "power1.inOut", immediateRender: false }, ${f2(BURST_T + 0.3)});
       tl.to("#k-sq", { keyframes: { x: [0, 10, 0], rotation: [0, 4, 0], scaleY: [1, 0.92, 1] }, duration: 0.35, ease: "none" }, ${BURST_T});
-      // (${WIPE_T}) the checked cloth comes up to his forehead and wipes twice; the stain goes with it; (${DROP_T}) the cloth falls out
-      tl.fromTo("#k-tuch", { opacity: 0, y: 60, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.2, ease: "power3.out", immediateRender: false }, ${WIPE_T});
-      tl.to("#k-tuch", { keyframes: { x: [0, -50, 30, -40, 0] }, duration: 0.5, ease: "none" }, ${f2(WIPE_T + 0.2)});
-      tl.to("#k-yolk", { keyframes: { scaleX: [1, 0.8, 0.5, 0.2], opacity: [1, 0.8, 0.5, 0] }, duration: 0.5, ease: "none" }, ${f2(WIPE_T + 0.2)});
-      tl.to("#k-tuch", { y: 440, rotation: -40, duration: 0.5, ease: "power2.in" }, ${DROP_T});
+      // (${WIPE_T}) he raises his right arm (front copy over his face), the cloth in his hand; he wipes the stain off his forehead
+      // (two strokes); (${DROP_T}) he lets the cloth fall out of the picture, the arm goes back down to the frame-0 side pose
+      gsap.set("#k-armF", { svgOrigin: "252 190", rotation: 0, scaleY: 1 });
+      tl.set("#k-armF", { opacity: 1, rotation: -45, scaleY: 1 }, ${WIPE_T});
+      tl.set("#k-armR", { opacity: 0 }, ${WIPE_T});
+      tl.to("#k-armF", { rotation: ${WIPE_A[0]}, scaleY: ${ARMS_K}, duration: 0.2, ease: "power2.out" }, ${WIPE_T});
+      tl.set("#k-tuch", { x: ${clothAt(WIPE_A[0])[0]}, y: ${clothAt(WIPE_A[0])[1]}, rotation: -10 }, ${WIPE_T});
+      tl.fromTo("#k-tuch", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.15, ease: "power3.out", immediateRender: false }, ${f2(WIPE_T + 0.08)});
+      tl.to("#k-armF", { keyframes: { rotation: [${WIPE_A.join(", ")}] }, duration: 0.45, ease: "none" }, ${f2(WIPE_T + 0.22)});
+      tl.to("#k-tuch", { keyframes: { x: [${WIPE_A.map((a) => clothAt(a)[0]).join(", ")}], y: [${WIPE_A.map((a) => clothAt(a)[1]).join(", ")}] }, duration: 0.45, ease: "none" }, ${f2(WIPE_T + 0.22)});
+      tl.to("#k-yolk", { keyframes: { scaleX: [1, 0.8, 0.5, 0.2], opacity: [1, 0.8, 0.5, 0] }, duration: 0.45, ease: "none" }, ${f2(WIPE_T + 0.22)});
+      tl.to("#k-tuch", { y: ${f1(clothAt(WIPE_A[WIPE_A.length - 1])[1] + 440)}, rotation: -60, duration: 0.5, ease: "power2.in" }, ${DROP_T});
+      tl.to("#k-armF", { rotation: -35, scaleY: 1, duration: 0.3, ease: "power2.inOut" }, ${f2(DROP_T + 0.02)});
+      tl.set("#k-armR", { opacity: 1, rotation: -35 }, ${f2(DROP_T + 0.34)});
+      tl.set("#k-armF", { opacity: 0, rotation: 0, scaleY: 1 }, ${f2(DROP_T + 0.34)});
       tl.to("#k-sq", { keyframes: { scaleY: [1, 0.95, 1.03, 1] }, duration: 0.3, ease: "none" }, ${f2(DROP_T + 0.05)});
       // loop (${LOOPK}): no props, no stain, frame-0 amazed pose (the face already eased there from ${SOFT_T}); this frame only pins it
       tl.set(["#k-egg", "#k-pow", "#k-sh0", "#k-sh1", "#k-tuch"], { opacity: 0, x: 0, y: 0, rotation: 0, scale: 1 }, ${LOOPK});
       tl.set("#k-yolk", { opacity: 0, scale: 1, scaleX: 1 }, ${LOOPK});
+      tl.set("#k-armF", { opacity: 0, rotation: 0, scaleY: 1 }, ${LOOPK}); tl.set("#k-armR", { opacity: 1 }, ${LOOPK});
       tl.set(["#k-chkL", "#k-chkR"], { opacity: 0.4, scale: 1 }, ${LOOPK});
       tl.set("#k-sweat", { opacity: 0, scale: 0, y: 0 }, ${LOOPK});
       tl.set("#k-sq", { scaleX: 1, scaleY: 1, x: 0, y: 0, rotation: 0 }, ${LOOPK}); tl.set("#k-body", { scale: 1, scaleX: 1, scaleY: 1, x: 0, y: 0 }, ${LOOPK});
@@ -174,7 +192,7 @@ fs.writeFileSync(path.join(OUT, "compositions", "klotz.html"), `<template>
   <style>
     #root { position: absolute; inset: 0; pointer-events: none; }
     /* Klotz at his usual place: x 700-960, y 1480-1766. Props are inside his squash layer (they move with him):
-       egg x 590-670 / y 1600-1700 (in his left hand), burst x 530-730 / y 1550-1728, cloth on his forehead x 820-930 / y 1480-1560. */
+       egg x 590-670 / y 1600-1700 (in his left hand), burst x 530-730 / y 1550-1728, cloth in his raised right hand over his forehead x ~800-940 / y ~1470-1560. */
     #k-shadow { position: absolute; left: 715px; top: 1742px; width: 230px; height: 40px; border-radius: 50%; background: rgba(0,0,0,.3); }
     #k-wrap { position: absolute; left: 700px; top: 1480px; width: 260px; height: 286px; transform-origin: 50% 100%; }
     #k-bob, #k-sq, #k-body { position: absolute; inset: 0; transform-origin: 50% 100%; }
@@ -183,7 +201,7 @@ fs.writeFileSync(path.join(OUT, "compositions", "klotz.html"), `<template>
     #k-pow { left: -170px; top: 70px; width: 200px; height: 178px; }
     #k-sh0 { left: -116px; top: 130px; width: 60px; height: 45px; }
     #k-sh1 { left: -86px; top: 172px; width: 60px; height: 45px; }
-    #k-tuch { left: 112px; top: 6px; width: 110px; height: 80px; }
+    #k-tuch { left: -45px; top: -33px; width: 90px; height: 66px; }
   </style>
   <div id="root" data-composition-id="klotz" data-width="1080" data-height="1920" data-layout-allow-overflow>
     <div id="k-shadow"></div>

@@ -25,19 +25,19 @@ Klotz-Gag (neu): Klotz hält neugierig sein eigenes Ei an das Gerät – es plat
 ## Endwortlaut im Video (Stand Render, 36,4 s)
 | Zeit | Text im Bild („/“ = Zeilenumbruch, **fett** = gelb) | Abweichung vom Skript |
 |---|---|---|
-| 0,0 | [Badge 1945] / **SCHOKORIEGEL** / erfindet / die Mikrowelle?! | „Ein“ gestrichen: SCHOKORIEGEL misst bei 140 px 1090 px, mit „Ein“ in keiner Größe ≤ 920 px; Schlagwort 112 px in eigener Zeile, „Mikrowelle?!“ nicht als Waise |
+| 0,0 | [Badge 1940er] / **SCHOKORIEGEL** / erfindet / die Mikrowelle?! | Badge „1940er“ statt „1945“ (Jahr des Schmelz-Vorfalls in den Quellen uneinheitlich 1945/1946; 1945 nur fürs Patent belegt). „Ein“ gestrichen: SCHOKORIEGEL misst bei 140 px 1090 px, mit „Ein“ in keiner Größe ≤ 920 px; Schlagwort 112 px in eigener Zeile, weiße Zeilen auf 76 px verkleinert, damit das Schlagwort heraussticht; „Mikrowelle?!“ nicht als Waise |
 | 2,6 | Percy Spencer baut / **RADAR**-Geräte. | – |
 | 4,8 | Er steht direkt / neben dem / **GERÄT.** | Umbruch dreizeilig („neben dem GERÄT.“ 998 px) |
 | 7,5 | In seiner / Tasche: ein / **SCHOKORIEGEL.** | Umbruch dreizeilig, Schlagwort 114 px (bei 140 px 1004 px) |
-| 9,8 | Plötzlich ist er / **GESCHMOLZEN!** | Schlagwort 126 px (bei 140 px 980 px) |
+| 9,8 | Der Riegel? / **GESCHMOLZEN!** | Statt „Plötzlich ist er“ (eindeutiger Bezug); Schlagwort 126 px (bei 140 px 980 px) |
 | 11,9 | Was ist da / **PASSIERT?** | – |
-| 13,9 | Er testet / **POPCORN.** | – |
+| 13,9 | Spencer testet / **POPCORN.** | „Er“ → „Spencer“ (eindeutiger Bezug) |
 | 15,9 | Es poppt / **ÜBERALL!** | – |
 | 17,9 | Dann probiert er / ein **EI.** | – |
 | 20,2 | Das Ei / **EXPLODIERT!** | – |
-| 22,3 | [Badge 1945] / Seine Firma meldet / ein **PATENT** an. | „1945 meldet seine Firma“ = 7 Wörter > 6; Jahr als Datums-Badge, Wortstellung „Seine Firma meldet“ |
+| 22,3 | [Badge 1945] / Spencers Firma / meldet ein / **PATENT** an. | „1945 meldet seine Firma“ = 7 Wörter > 6; Jahr als Datums-Badge; „Seine“ → „Spencers“, Umbruch dreizeilig |
 | 25,4 | [Badge 1947] / Der erste / **MIKROWELLEN-** / **OFEN.** | „1947:“ als Badge; MIKROWELLENOFEN. misst bei 140 px 1316 px → am Bindestrich getrennt, 120 px |
-| 27,9 | Fast 1,80 m / **HOCH!** | – |
+| 27,9 | Fast 1,80 m / **HOCH!** | – (Grafik: Maßband reicht bis zur Marke 1,80 m, Ofen-Oberkante ca. 20 px darunter = „fast“) |
 | 30,2 | Und er wiegt rund / **340 KILO!** (Pointe, 196 px, größte Schrift) | – |
 | 33,0 | Was machst du / in der / **MIKROWELLE?** | Umbruch dreizeilig („der MIKROWELLE?“ zu breit), Schlagwort 126 px |
 | 35,8 | Loop: Hook-Bild und Hook-Text wie Frame 0 | – |

@@ -5,19 +5,19 @@
 // Fixed word gap: ONE source - every word box has GAPW/2 margins (each word is an inline-block, no text spaces between word boxes;
 // "~" is a box of exactly GAPW). No negative letter spacing anywhere. Body 88 px + 1.5 % letter spacing.
 // "[X]" inside a word: only X is a yellow keyword (Lilita 140 px), the rest of the word stays body text ("[RADAR]-Geräte.").
-const HOOKW = ["#1945", "/", "*{112}SCHOKORIEGEL", "/", "erfindet", "/", "die", "Mikrowelle?!"];
+const HOOKW = ["#1940er", "/", "*{112}SCHOKORIEGEL", "/", "{76}erfindet", "/", "{76}die", "{76}Mikrowelle?!"];
 const caps = [
   { id: "c01", words: HOOKW, still: true },
   { id: "c02", words: ["Percy", "Spencer", "baut", "/", "[RADAR]-Geräte."] },
   { id: "c03", words: ["Er", "steht", "direkt", "/", "neben", "dem", "/", "*GERÄT."] },
   { id: "c04", words: ["In", "seiner", "/", "Tasche:", "ein", "/", "*{114}SCHOKORIEGEL."] },
-  { id: "c05", words: ["Plötzlich", "ist", "er", "/", "*{126}GESCHMOLZEN!"] },
+  { id: "c05", words: ["Der", "Riegel?", "/", "*{126}GESCHMOLZEN!"] },
   { id: "c06", words: ["Was", "ist", "da", "/", "*PASSIERT?"] },
-  { id: "c07", words: ["Er", "testet", "/", "*POPCORN."] },
+  { id: "c07", words: ["Spencer", "testet", "/", "*POPCORN."] },
   { id: "c08", words: ["Es", "poppt", "/", "*ÜBERALL!"] },
   { id: "c09", words: ["Dann", "probiert", "er", "/", "ein", "*EI."] },
   { id: "c10", words: ["Das", "Ei", "/", "*EXPLODIERT!"] },
-  { id: "c11", words: ["#1945", "/", "Seine", "Firma", "meldet", "/", "ein", "*PATENT", "an."] },
+  { id: "c11", words: ["#1945", "/", "Spencers", "Firma", "/", "meldet", "ein", "/", "*PATENT", "an."] },
   { id: "c12", words: ["#1947", "/", "Der", "erste", "/", "*{120}MIKROWELLEN-", "/", "*{120}OFEN."] },
   { id: "c13", words: ["Fast", "1,80~m", "/", "*HOCH!"] },
   { id: "c14", words: ["Und", "er", "wiegt", "rund", "/", "!340~KILO!"], shake: "y" },

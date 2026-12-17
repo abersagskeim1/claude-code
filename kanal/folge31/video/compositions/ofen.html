@@ -49,7 +49,7 @@
       gsap.set("#ofen-s1", { transformOrigin: "50% 50%" });
       tl.to("#ofen-s1", { keyframes: { scale: [1, 0.6, 1], rotation: [0, 45, 90] }, duration: 0.925, ease: "sine.inOut", repeat: 1 }, 0.55);
       tl.to("#ofen-sg", { keyframes: { rotation: [-2, 1, -2] }, duration: 0.675, ease: "sine.inOut", repeat: 1 }, 0.75);
-      tl.to("#ofen-sg", { scale: 0.6, opacity: 0, duration: 0.08, ease: "power2.in" }, 2.15);
+      tl.to("#ofen-sg", { opacity: 0, scale: 0.9, duration: 0.2, ease: "power1.in" }, 2.05);
       // exit: the old picture is gone exactly at the cut, the next one is there in the same frame
       tl.to("#ofen-out", { keyframes: { scale: [1, 0.95, 0.88] }, duration: 0.1, ease: "none" }, 2.4);
       window.__timelines["ofen"] = tl;

@@ -173,23 +173,28 @@ const radarIdle = (p, t0, d, hot = false, ex = "") => `${loopKF(`#${p}-n1`, hot 
 ${loopKF(`#${p}-n2`, "{ rotation: [20, -25, 10, -35, 20] }", t0, d, 0.5, ex)}
 ${loopKF(`#${p}-gl`, hot ? "{ scale: [1, 1.25, 1], opacity: [1, 0.75, 1] }" : "{ scale: [1, 1.12, 1], opacity: [1, 0.85, 1] }", t0, d, 0.4, ex)}`;
 const wavesIdle = (p, t0, d, ex = "") => [0, 1, 2].map((i) => loopKF(`#${p}-w${i}`, "{ opacity: [1, 0.25, 1], x: [0, -14, 0] }", t0, d, 0.5, ex)).join("\n");
+const CHUNK = (x, y, w, h, r = 0) => `<g transform="rotate(${r} ${x + w / 2} ${y + h / 2})"><path d="${rr(x, y, w, h, 6)}" fill="${CHOC}" stroke="${K}" stroke-width="6"/>
+  <path d="${rr(x + 6, y + 6, w - 12, h - 12, 4)}" fill="${CHOCL}"/><path d="${rr(x + 11, y + 11, w - 22, h - 22, 3)}" fill="${CHOC}"/>
+  <path d="M${x + 9} ${y + 9} H${x + w - 14}" stroke="#B5794A" stroke-width="4" stroke-linecap="round"/></g>`;
 // --- the chocolate bar (viewBox 320 x 130): plain cream wrapper with a red band (no brand, no text), the chocolate end on the right ---
-const BAR = () => SV(320, 130, `<path d="${rr(212, 28, 98, 74, 10)}" fill="${CHOC}" stroke="${K}" stroke-width="7"/>
-  <path d="M244 30 V100 M276 30 V100 M214 65 H308" stroke="${CHOCD}" stroke-width="5"/><path d="M224 42 H238 M256 42 H268" stroke="${CHOCL}" stroke-width="6" stroke-linecap="round"/>
+const BAR = () => SV(320, 130, `${CHUNK(212, 26, 50, 40)}${CHUNK(212, 64, 50, 40)}${CHUNK(260, 26, 48, 40)}${CHUNK(260, 64, 48, 40)}
   <path d="M26 20 H230 V110 H26 L14 99 L26 88 L14 77 L26 66 L14 55 L26 44 L14 33 Z" fill="${WRAP}" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>
   <path d="M96 22 H150 V108 H96 Z" fill="${RED}"/><path d="M96 20 V110 M150 20 V110" stroke="${K}" stroke-width="5"/>
   <path d="M40 36 H84 M162 36 H214" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".75"/>
   <path d="M226 22 Q238 65 226 108" fill="none" stroke="${WRAPD}" stroke-width="5"/>`);
 // --- the melted bar (viewBox 360 x 260): sagging wrapper, drooping chocolate, drips <p>-d0/<p>-d1 (grow from their tops), puddle <p>-pd ---
 const MELT = (p) => SV(360, 260, `<g id="${p}-pd"><path d="${ell(282, 236, 74, 17)}" fill="${CHOC}" stroke="${K}" stroke-width="6"/><path d="${ell(262, 231, 26, 5)}" fill="${CHOCL}"/></g>
-  <g id="${p}-d0"><path d="M286 136 Q284 190 296 204 Q310 192 306 136 Z" fill="${CHOC}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/></g>
-  <g id="${p}-d1"><path d="M246 128 Q246 160 254 168 Q264 160 262 128 Z" fill="${CHOC}" stroke="${K}" stroke-width="5" stroke-linejoin="round"/></g>
-  <path d="M222 52 Q298 50 322 92 Q338 132 312 146 Q280 156 250 138 Q236 132 222 130 Z" fill="${CHOC}" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>
-  <path d="M248 70 Q286 66 304 90" fill="none" stroke="${CHOCL}" stroke-width="7" stroke-linecap="round"/>
-  <path d="M30 44 Q128 32 230 50 Q238 90 230 132 Q128 112 30 126 L18 114 L30 102 L18 90 L30 78 L18 66 L30 56 Z" fill="${WRAP}" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>
+  <g id="${p}-d0"><path d="M300 150 Q298 190 308 204 Q322 192 318 150 Z" fill="${CHOC}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/></g>
+  <g id="${p}-d1"><path d="M262 140 Q262 166 270 174 Q280 166 278 140 Z" fill="${CHOC}" stroke="${K}" stroke-width="5" stroke-linejoin="round"/></g>
+  ${CHUNK(226, 48, 44, 40, 4)}${CHUNK(228, 88, 44, 40, 8)}
+  ${CHUNK(270, 60, 40, 40, 16)}${CHUNK(266, 100, 40, 38, 22)}
+  <path d="M306 80 Q336 92 332 130 Q328 156 304 150 Q286 146 290 120 Q294 96 306 80 Z" fill="${CHOC}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M312 96 Q324 104 322 122" fill="none" stroke="${CHOCL}" stroke-width="6" stroke-linecap="round"/>
+  <path d="M30 44 Q128 32 230 46 Q236 90 230 134 Q128 112 30 126 L18 114 L30 102 L18 90 L30 78 L18 66 L30 56 Z" fill="${WRAP}" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M212 42 L230 46 L242 54 L232 66 L244 78 L232 92 L244 106 L232 120 L240 132 L230 134 L212 132 Z" fill="#D9DEE8" stroke="${K}" stroke-width="5" stroke-linejoin="round"/>
   <path d="M102 40 Q126 38 156 40 L154 118 Q126 116 100 120 Z" fill="${RED}" stroke="${K}" stroke-width="5" stroke-linejoin="round"/>
-  <path d="M44 58 Q70 52 90 54 M168 54 Q196 54 214 60" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".75"/>`);
-const meltSet = (p, grown = 1) => `      gsap.set("#${p}-d0", { svgOrigin: "296 136", scaleY: ${grown} }); gsap.set("#${p}-d1", { svgOrigin: "254 128", scaleY: ${grown} });
+  <path d="M44 58 Q70 52 90 54 M168 54 Q196 54 206 58" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".75"/>`);
+const meltSet = (p, grown = 1) => `      gsap.set("#${p}-d0", { svgOrigin: "309 150", scaleY: ${grown} }); gsap.set("#${p}-d1", { svgOrigin: "270 140", scaleY: ${grown} });
       gsap.set("#${p}-pd", { svgOrigin: "282 236", scale: ${grown} });`;
 // --- the lab-coat figure ONLY as a silhouette (viewBox 300 x 720): dark head without any face, white coat, a chest pocket with the bar's
 // top peeking out, a dark hand reaching to the right. Not a portrait of anybody. ---
@@ -275,8 +280,8 @@ const OVEN = (p) => SV(380, 700, `<path d="${rr(10, 10, 360, 660, 22)}" fill="${
   <path d="${[494, 520, 546, 572, 598].map((y) => rr(50, y, 280, 12, 6)).join(" ")}" fill="${STEELD}"/>
   <path d="${rr(30, 664, 64, 30, 8)} ${rr(286, 664, 64, 30, 8)}" fill="#3A4256" stroke="${K}" stroke-width="6"/>`);
 // --- a measuring tape (viewBox 80 x 700): yellow band, a tick every 35 units, a red top mark ---
-const TAPE = () => SV(80, 700, `<path d="${rr(10, 0, 60, 700, 8)}" fill="${YEL}" stroke="${K}" stroke-width="6"/>
-  <path d="${Array.from({ length: 19 }, (_, i) => `M10 ${35 + i * 35} H${i % 2 ? 34 : 50}`).join(" ")}" stroke="${K}" stroke-width="5"/>
+const TAPE = (h = 757) => SV(80, h, `<path d="${rr(10, 0, 60, h, 8)}" fill="${YEL}" stroke="${K}" stroke-width="6"/>
+  <path d="${Array.from({ length: Math.floor((h - 10) / 35) }, (_, i) => `M10 ${h - 35 - i * 35} H${i % 2 ? 34 : 50}`).join(" ")}" stroke="${K}" stroke-width="5"/>
   <path d="${rr(4, -6, 72, 18, 6)}" fill="${RED}" stroke="${K}" stroke-width="5"/>`);
 // --- a floor scale: the platform (viewBox 560 x 140, a pipe to the dial on the right) and the dial on its post (viewBox 300 x 620,
 // needle <p>-nd around 150 150, from -120 deg (empty) to +120 deg (full); red zone at the end) ---
@@ -543,10 +548,10 @@ ${loopKF("#explod-bs", "{ scale: [1, 1.05, 1], rotation: [0, 3, 0] }", 0.6, f2(d
   const p = "patent";
   const [s, d] = S(p);
   scenes.push(scene(p, "Patent-Urkunde, Hand mit Stempel kommt runter, roter Stempel PATENT", s, d, "",
-    `${box("patent-ct", "patent-stk", 150, 790, 768, 576, CERT())}
-${plate("patent-st", 500, 1122, 390, 116, "PATENT", 92, `background:rgba(255,248,236,.94);border-color:${STAMPR};`, STAMPR)}
-${box("patent-hd", "patent-stk", 600, 790, 200, 300, STAMPH(), "50% 100%")}
-${SPARKS(p, [[200, 800], [880, 1360]], 50)}`,
+    `${box("patent-ct", "patent-stk", 162, 858, 744, 558, CERT())}
+${plate("patent-st", 501, 1180, 390, 116, "PATENT", 92, `background:rgba(255,248,236,.94);border-color:${STAMPR};`, STAMPR)}
+${box("patent-hd", "patent-stk", 601, 858, 200, 300, STAMPH(), "50% 100%")}
+${SPARKS(p, [[140, 1010], [940, 920]], 50)}`,
     `${pop("#patent-ct", 0, 0.85, 0.3, -3, 30)}
 ${loopKF("#patent-ct", "{ rotation: [0, -1, 0, 1, 0] }", 0.35, 0.9, 0.9)}
       gsap.set("#patent-st", { opacity: 0, rotation: -9 });
@@ -586,7 +591,7 @@ ${loopKF("#ofen-ov-in", "{ opacity: [1, 0.7, 1] }", 1.0, f2(d - 1.1), 0.5)}
       tl.fromTo(["#ofen-s0", "#ofen-s1"], { opacity: 0 }, { opacity: 1, duration: 0.15, immediateRender: true }, 0.55);
 ${twinkle(p, 2, 0.55, f2(d - 0.65))}
 ${loopKF("#ofen-sg", "{ rotation: [-2, 1, -2] }", 0.75, f2(d - 1.15), 0.8)}
-${plateOut("#ofen-sg", d)}`));
+      tl.to("#ofen-sg", { opacity: 0, scale: 0.9, duration: 0.2, ease: "power1.in" }, ${f2(d - 0.45)});`));
 }
 
 // ================= HOCH: the oven next to a measuring tape that rolls up to "1,80 m"; a dashed line at the top (c13) =================
@@ -595,9 +600,9 @@ ${plateOut("#ofen-sg", d)}`));
   const [s, d] = S(p);
   scenes.push(scene(p, "Ofen neben Massband bis 1,80 m", s, d, "",
     `${box("hoch-ov", "hoch-stk", 130, 700, 400, 737, OVEN("hoch-ov"), "50% 100%")}
-${box("hoch-ln", "hoch-stk", 130, 692, 500, 16, SV(500, 16, `<path d="M8 8 H492" stroke="${RED}" stroke-width="7" stroke-dasharray="22 14" stroke-linecap="round"/>`), "100% 50%")}
-${box("hoch-tp", "hoch-stk", 578, 700, 70, 737, TAPE(), "50% 100%")}
-${plate("hoch-sg", 600, 618, 300, 130, "1,80 m", 76, `background:#fff;`, K)}`,
+${box("hoch-ln", "hoch-stk", 130, 672, 500, 16, SV(500, 16, `<path d="M8 8 H492" stroke="${RED}" stroke-width="7" stroke-dasharray="22 14" stroke-linecap="round"/>`), "100% 50%")}
+${box("hoch-tp", "hoch-stk", 576, 680, 80, 757, TAPE(757), "50% 100%")}
+${plate("hoch-sg", 664, 615, 300, 130, "1,80 m", 76, `background:#fff;`, K)}`,
     `${pop("#hoch-ov", 0, 0.9, 0.3)}
       gsap.set("#hoch-ov-in", { opacity: 1 });
       tl.fromTo("#hoch-tp", { scaleY: 0.05 }, { scaleY: 1, duration: 0.55, ease: "power2.out", immediateRender: true }, 0.1);
@@ -679,19 +684,19 @@ ${loopKF("#mikro-cb", "{ rotation: [0, -3, 0, 3, 0] }", 0.3, f2(LOOP - 0.4), 0.9
 // Fixed word gap: ONE source - every word box has GAPW/2 margins (each word is an inline-block, no text spaces between word boxes;
 // "~" is a box of exactly GAPW). No negative letter spacing anywhere. Body 88 px + 1.5 % letter spacing.
 // "[X]" inside a word: only X is a yellow keyword (Lilita 140 px), the rest of the word stays body text ("[RADAR]-Geräte.").
-const HOOKW = ["#1945", "/", "*{112}SCHOKORIEGEL", "/", "erfindet", "/", "die", "Mikrowelle?!"];
+const HOOKW = ["#1940er", "/", "*{112}SCHOKORIEGEL", "/", "{76}erfindet", "/", "{76}die", "{76}Mikrowelle?!"];
 const caps = [
   { id: "c01", words: HOOKW, still: true },
   { id: "c02", words: ["Percy", "Spencer", "baut", "/", "[RADAR]-Geräte."] },
   { id: "c03", words: ["Er", "steht", "direkt", "/", "neben", "dem", "/", "*GERÄT."] },
   { id: "c04", words: ["In", "seiner", "/", "Tasche:", "ein", "/", "*{114}SCHOKORIEGEL."] },
-  { id: "c05", words: ["Plötzlich", "ist", "er", "/", "*{126}GESCHMOLZEN!"] },
+  { id: "c05", words: ["Der", "Riegel?", "/", "*{126}GESCHMOLZEN!"] },
   { id: "c06", words: ["Was", "ist", "da", "/", "*PASSIERT?"] },
-  { id: "c07", words: ["Er", "testet", "/", "*POPCORN."] },
+  { id: "c07", words: ["Spencer", "testet", "/", "*POPCORN."] },
   { id: "c08", words: ["Es", "poppt", "/", "*ÜBERALL!"] },
   { id: "c09", words: ["Dann", "probiert", "er", "/", "ein", "*EI."] },
   { id: "c10", words: ["Das", "Ei", "/", "*EXPLODIERT!"] },
-  { id: "c11", words: ["#1945", "/", "Seine", "Firma", "meldet", "/", "ein", "*PATENT", "an."] },
+  { id: "c11", words: ["#1945", "/", "Spencers", "Firma", "/", "meldet", "ein", "/", "*PATENT", "an."] },
   { id: "c12", words: ["#1947", "/", "Der", "erste", "/", "*{120}MIKROWELLEN-", "/", "*{120}OFEN."] },
   { id: "c13", words: ["Fast", "1,80~m", "/", "*HOCH!"] },
   { id: "c14", words: ["Und", "er", "wiegt", "rund", "/", "!340~KILO!"], shake: "y" },
@@ -892,7 +897,14 @@ const YOLKSVG = `<g id="k-yolk" opacity="0"><g transform="translate(-60 -16) sca
   <path d="${circ(152, 52, 15)}" fill="${YOLK}" stroke="${YOLKD}" stroke-width="4"/><path d="M146 46 Q150 42 156 43" fill="none" stroke="#FFF1A8" stroke-width="4" stroke-linecap="round"/>
   <g id="k-drip"><path d="M146 64 Q144 84 150 92 Q158 84 156 64 Z" fill="${YOLK}" stroke="${YOLKD}" stroke-width="3"/></g></g></g>
   `;
-const klotzSvg = fs.readFileSync(new URL("./klotz-body.svg", import.meta.url), "utf8").replace('<rect id="k-browL"', YOLKSVG + '<rect id="k-browL"');
+// a front copy of his right arm (drawn over the face) for the wipe: same shapes as k-armR, hidden except while he wipes
+const ARMF = `<g id="k-armF" opacity="0"><rect x="235" y="186" width="34" height="84" rx="17" fill="#F06A0C" stroke="#7A2E00" stroke-width="6"/><circle cx="252" cy="270" r="21" fill="#FF7A1A" stroke="#7A2E00" stroke-width="6"/></g>
+`;
+const klotzSvg = fs.readFileSync(new URL("./klotz-body.svg", import.meta.url), "utf8").replace('<rect id="k-browL"', YOLKSVG + '<rect id="k-browL"').replace("</svg>", ARMF + "</svg>");
+// the wipe: the front arm (pivot 252 190, stretched 1.35 along its length) swings up over his head; the cloth sits in the hand,
+// offset towards the forehead. Cloth position in px inside his 260 x 286 box (body svg units * 260/300).
+const ARMS_K = 1.35, WIPE_A = [150, 162, 140, 162, 150];
+const clothAt = (a) => { const r = (a * Math.PI) / 180, U = 260 / 300; return [f1((252 - 80 * ARMS_K * Math.sin(r) - 35) * U), f1((190 + 80 * ARMS_K * Math.cos(r) - 35) * U)]; };
 // the checked cloth (viewBox 110 x 80)
 const TUCH = SV(110, 80, `<defs><clipPath id="k-tc"><path d="M8 14 Q50 2 102 10 Q108 40 100 70 Q56 80 10 68 Q2 40 8 14 Z"/></clipPath></defs>
   <path d="M8 14 Q50 2 102 10 Q108 40 100 70 Q56 80 10 68 Q2 40 8 14 Z" fill="#fff"/>
@@ -948,15 +960,26 @@ ${loopKF("#k-egg", "{ rotation: [0, -6, 0, 6, 0] }", f2(EGG_T + 0.25), f2(BURST_
       tl.fromTo("#k-yolk", { opacity: 1, scale: 0.2 }, { scale: 1, opacity: 1, duration: 0.18, ease: "back.out(2)", immediateRender: false }, ${f2(BURST_T + 0.04)});
       tl.fromTo("#k-drip", { scaleY: 0.2 }, { scaleY: 1, duration: 0.8, ease: "power1.inOut", immediateRender: false }, ${f2(BURST_T + 0.3)});
       tl.to("#k-sq", { keyframes: { x: [0, 10, 0], rotation: [0, 4, 0], scaleY: [1, 0.92, 1] }, duration: 0.35, ease: "none" }, ${BURST_T});
-      // (${WIPE_T}) the checked cloth comes up to his forehead and wipes twice; the stain goes with it; (${DROP_T}) the cloth falls out
-      tl.fromTo("#k-tuch", { opacity: 0, y: 60, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.2, ease: "power3.out", immediateRender: false }, ${WIPE_T});
-      tl.to("#k-tuch", { keyframes: { x: [0, -50, 30, -40, 0] }, duration: 0.5, ease: "none" }, ${f2(WIPE_T + 0.2)});
-      tl.to("#k-yolk", { keyframes: { scaleX: [1, 0.8, 0.5, 0.2], opacity: [1, 0.8, 0.5, 0] }, duration: 0.5, ease: "none" }, ${f2(WIPE_T + 0.2)});
-      tl.to("#k-tuch", { y: 440, rotation: -40, duration: 0.5, ease: "power2.in" }, ${DROP_T});
+      // (${WIPE_T}) he raises his right arm (front copy over his face), the cloth in his hand; he wipes the stain off his forehead
+      // (two strokes); (${DROP_T}) he lets the cloth fall out of the picture, the arm goes back down to the frame-0 side pose
+      gsap.set("#k-armF", { svgOrigin: "252 190", rotation: 0, scaleY: 1 });
+      tl.set("#k-armF", { opacity: 1, rotation: -45, scaleY: 1 }, ${WIPE_T});
+      tl.set("#k-armR", { opacity: 0 }, ${WIPE_T});
+      tl.to("#k-armF", { rotation: ${WIPE_A[0]}, scaleY: ${ARMS_K}, duration: 0.2, ease: "power2.out" }, ${WIPE_T});
+      tl.set("#k-tuch", { x: ${clothAt(WIPE_A[0])[0]}, y: ${clothAt(WIPE_A[0])[1]}, rotation: -10 }, ${WIPE_T});
+      tl.fromTo("#k-tuch", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.15, ease: "power3.out", immediateRender: false }, ${f2(WIPE_T + 0.08)});
+      tl.to("#k-armF", { keyframes: { rotation: [${WIPE_A.join(", ")}] }, duration: 0.45, ease: "none" }, ${f2(WIPE_T + 0.22)});
+      tl.to("#k-tuch", { keyframes: { x: [${WIPE_A.map((a) => clothAt(a)[0]).join(", ")}], y: [${WIPE_A.map((a) => clothAt(a)[1]).join(", ")}] }, duration: 0.45, ease: "none" }, ${f2(WIPE_T + 0.22)});
+      tl.to("#k-yolk", { keyframes: { scaleX: [1, 0.8, 0.5, 0.2], opacity: [1, 0.8, 0.5, 0] }, duration: 0.45, ease: "none" }, ${f2(WIPE_T + 0.22)});
+      tl.to("#k-tuch", { y: ${f1(clothAt(WIPE_A[WIPE_A.length - 1])[1] + 440)}, rotation: -60, duration: 0.5, ease: "power2.in" }, ${DROP_T});
+      tl.to("#k-armF", { rotation: -35, scaleY: 1, duration: 0.3, ease: "power2.inOut" }, ${f2(DROP_T + 0.02)});
+      tl.set("#k-armR", { opacity: 1, rotation: -35 }, ${f2(DROP_T + 0.34)});
+      tl.set("#k-armF", { opacity: 0, rotation: 0, scaleY: 1 }, ${f2(DROP_T + 0.34)});
       tl.to("#k-sq", { keyframes: { scaleY: [1, 0.95, 1.03, 1] }, duration: 0.3, ease: "none" }, ${f2(DROP_T + 0.05)});
       // loop (${LOOPK}): no props, no stain, frame-0 amazed pose (the face already eased there from ${SOFT_T}); this frame only pins it
       tl.set(["#k-egg", "#k-pow", "#k-sh0", "#k-sh1", "#k-tuch"], { opacity: 0, x: 0, y: 0, rotation: 0, scale: 1 }, ${LOOPK});
       tl.set("#k-yolk", { opacity: 0, scale: 1, scaleX: 1 }, ${LOOPK});
+      tl.set("#k-armF", { opacity: 0, rotation: 0, scaleY: 1 }, ${LOOPK}); tl.set("#k-armR", { opacity: 1 }, ${LOOPK});
       tl.set(["#k-chkL", "#k-chkR"], { opacity: 0.4, scale: 1 }, ${LOOPK});
       tl.set("#k-sweat", { opacity: 0, scale: 0, y: 0 }, ${LOOPK});
       tl.set("#k-sq", { scaleX: 1, scaleY: 1, x: 0, y: 0, rotation: 0 }, ${LOOPK}); tl.set("#k-body", { scale: 1, scaleX: 1, scaleY: 1, x: 0, y: 0 }, ${LOOPK});
@@ -965,7 +988,7 @@ fs.writeFileSync(path.join(OUT, "compositions", "klotz.html"), `<template>
   <style>
     #root { position: absolute; inset: 0; pointer-events: none; }
     /* Klotz at his usual place: x 700-960, y 1480-1766. Props are inside his squash layer (they move with him):
-       egg x 590-670 / y 1600-1700 (in his left hand), burst x 530-730 / y 1550-1728, cloth on his forehead x 820-930 / y 1480-1560. */
+       egg x 590-670 / y 1600-1700 (in his left hand), burst x 530-730 / y 1550-1728, cloth in his raised right hand over his forehead x ~800-940 / y ~1470-1560. */
     #k-shadow { position: absolute; left: 715px; top: 1742px; width: 230px; height: 40px; border-radius: 50%; background: rgba(0,0,0,.3); }
     #k-wrap { position: absolute; left: 700px; top: 1480px; width: 260px; height: 286px; transform-origin: 50% 100%; }
     #k-bob, #k-sq, #k-body { position: absolute; inset: 0; transform-origin: 50% 100%; }
@@ -974,7 +997,7 @@ fs.writeFileSync(path.join(OUT, "compositions", "klotz.html"), `<template>
     #k-pow { left: -170px; top: 70px; width: 200px; height: 178px; }
     #k-sh0 { left: -116px; top: 130px; width: 60px; height: 45px; }
     #k-sh1 { left: -86px; top: 172px; width: 60px; height: 45px; }
-    #k-tuch { left: 112px; top: 6px; width: 110px; height: 80px; }
+    #k-tuch { left: -45px; top: -33px; width: 90px; height: 66px; }
   </style>
   <div id="root" data-composition-id="klotz" data-width="1080" data-height="1920" data-layout-allow-overflow>
     <div id="k-shadow"></div>
