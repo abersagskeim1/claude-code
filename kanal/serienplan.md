@@ -59,3 +59,20 @@ Entworfen am 07.12.2026 nach Bibel und Lehren aus Staffel 1–2 (Mythos-Checks u
 | 28 | **Tulpenmanie** (Mythos-Check) | „Eine TULPE für ein Haus?!“ | Vieles davon übertrieben. | Geld-Anker + Mythos |
 | 29 | **Pac-Man und die Pizza** (Mythos-Check) | „Pac-Man ist eine PIZZA?!“ | Teilweise – sagt der Erfinder. | Gaming-Ikone |
 | 30 | **Krake Paul tippt die WM** (2010) | „Ein KRAKE tippt die WM.“ | 8 von 8 Spielen richtig. (prüfen) | Deutscher Bezug, Finale |
+
+# Serienplan: „WIRKLICH PASSIERT?!“ (Staffel 4)
+
+Entworfen am 17.12.2026 nach Bibel und Lehren aus Staffel 1–3 (Erfindungs-Zufälle, Mythos-Checks und harmlose, gut belegte Geschichten liefen am saubersten; keine Themen mit Opfern, Krankheit oder Nachahmungsgefahr; keine Marken-Logos oder Original-Figuren). Alle Zahlen werden erst im Skript geprüft.
+
+| # | Geschichte | Hook-Idee (≤ 2 s) | Pointe / Wendung | Warum stark |
+|---|---|---|---|---|
+| 31 | **Ein Schokoriegel erfindet die Mikrowelle** (1945) | „Ein SCHOKORIEGEL erfand die Mikrowelle?!“ | Er schmolz in der Hosentasche neben einem Radar-Gerät. (prüfen) | Alltag, Zufall |
+| 32 | **Post-its waren ein Fehlschlag** (1968) | „Dieser KLEBER war ein Flop.“ | Er klebte zu schwach – genau richtig für Zettel. | Erfindungs-Zufall |
+| 33 | **Wombats machen Würfel** (Mythos-Check) | „Dieses Tier macht WÜRFEL?!“ | Stimmt – dafür gab's sogar einen Preis. (prüfen) | Tiere, absurd |
+| 34 | **Der Teddybär und der Präsident** (1902) | „Ein PRÄSIDENT erfand den Teddy?!“ | Er wollte einen Bären nicht schießen. | Herkunft, harmlos |
+| 35 | **Ketchup war Medizin** (Mythos-Check) | „Ketchup als MEDIZIN?!“ | In den 1830ern als Pille verkauft. (prüfen) | Essen, Mythos |
+| 36 | **Kinder per Post verschickt** (USA 1913) | „Ein KIND per Post verschickt?!“ | Mit Briefmarken – danach verboten. (prüfen) | Absurd, belegt |
+| 37 | **Monopoly sollte warnen** (Mythos-Check) | „Monopoly war eine WARNUNG?!“ | Das Vorbild sollte zeigen, wie unfair Monopole sind. | Spiele, Wendung |
+| 38 | **Der Earl of Sandwich** (Mythos-Check) | „Das Sandwich hat einen BESITZER?!“ | Benannt nach einem Grafen – Grund umstritten. | Essen, Mythos |
+| 39 | **Die Ersten im All waren Fliegen** (1947) | „Die ersten im ALL waren … Fliegen.“ | Sie kamen lebend zurück. (prüfen) | Weltraum, harmlos |
+| 40 | **Der Hauptmann von Köpenick** (1906, Staffelfinale) | „Ein SCHUSTER erobert ein Rathaus.“ | Mit gebrauchter Uniform – und wurde berühmt. | Deutscher Bezug, Finale |
