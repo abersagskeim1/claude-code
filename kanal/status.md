@@ -32,8 +32,9 @@
 | 28 | Tulpenmanie (Mythos-Check) | fertig (36,9 s), Prüfung bestanden, Upload manuell durch Nutzer | 2026-12-14 |
 | 29 | Pac-Man und die Pizza (Mythos-Check) | fertig (36,6 s), Prüfung bestanden, Upload manuell durch Nutzer | 2026-12-15 |
 | 30 | Krake Paul tippt die WM (Staffelfinale) | fertig (37,2 s), Prüfung bestanden, Upload manuell durch Nutzer | 2026-12-16 |
+| 31 | Ein Schokoriegel erfindet die Mikrowelle (Staffel 4) | fertig (36,4 s), Prüfung bestanden, Upload manuell durch Nutzer | 2026-12-17 |
 
-Nächste Folge: **31** (Staffel 4, siehe serienplan.md)
+Nächste Folge: **32** (Staffel 4, siehe serienplan.md)
 
 Offene KANN-Punkte Folge 2 (nicht behoben): 3 Frames nur Hintergrund+Klotz bei 38,07–38,13 s; Zeilenumbrüche „echt.“ / „Land.“ allein in der Zeile.
 

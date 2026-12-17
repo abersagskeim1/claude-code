@@ -47,6 +47,7 @@ Klotz-Gag (neu): Klotz hält neugierig sein eigenes Ei an das Gerät – es plat
 |---|---|---|
 | Percy Spencer, Ingenieur bei Raytheon, arbeitete an Magnetrons für Radar | belegt | Wikipedia „Percy Spencer“, Lemelson-MIT |
 | Schokoriegel in der Tasche schmolz nahe einem aktiven Radar-Gerät | belegt (so überliefert; Marke unklar → keine Marke) | APS News, Library of Congress, Wikipedia |
+| Jahr des Schmelz-Vorfalls | uneinheitlich (1945 laut History.com, 1946 laut IEEE) → Hook-Badge „1940er“, 1945 nur fürs Patent | History.com, IEEE Spectrum |
 | danach Test mit Popcorn, das im Labor poppte | belegt | APS News, Wikipedia |
 | Ei explodierte | belegt (Reihenfolge Popcorn/Ei in Quellen uneinheitlich → „Dann“ ist Wikipedia-Reihenfolge) | Wikipedia, History.com |
 | Patentanmeldung 8. Oktober 1945 durch Raytheon | belegt | History.com, APS News |
