@@ -22,6 +22,26 @@ Klotz-Gag (neu): Klotz hält neugierig sein eigenes Ei an das Gerät – es plat
 | 29,3 | Und er wiegt rund / **340 KILO!** (Pointe, größte Schrift) | Ofen auf Waage, Zeiger knallt an, Boden bebt |
 | 32,1 | Was machst du in / der **MIKROWELLE?** | Kommentar-Frage; Klotz wischt sich das Eigelb ab; Loop auf Frame 1 |
 
+## Endwortlaut im Video (Stand Render, 36,4 s)
+| Zeit | Text im Bild („/“ = Zeilenumbruch, **fett** = gelb) | Abweichung vom Skript |
+|---|---|---|
+| 0,0 | [Badge 1945] / **SCHOKORIEGEL** / erfindet / die Mikrowelle?! | „Ein“ gestrichen: SCHOKORIEGEL misst bei 140 px 1090 px, mit „Ein“ in keiner Größe ≤ 920 px; Schlagwort 112 px in eigener Zeile, „Mikrowelle?!“ nicht als Waise |
+| 2,6 | Percy Spencer baut / **RADAR**-Geräte. | – |
+| 4,8 | Er steht direkt / neben dem / **GERÄT.** | Umbruch dreizeilig („neben dem GERÄT.“ 998 px) |
+| 7,5 | In seiner / Tasche: ein / **SCHOKORIEGEL.** | Umbruch dreizeilig, Schlagwort 114 px (bei 140 px 1004 px) |
+| 9,8 | Plötzlich ist er / **GESCHMOLZEN!** | Schlagwort 126 px (bei 140 px 980 px) |
+| 11,9 | Was ist da / **PASSIERT?** | – |
+| 13,9 | Er testet / **POPCORN.** | – |
+| 15,9 | Es poppt / **ÜBERALL!** | – |
+| 17,9 | Dann probiert er / ein **EI.** | – |
+| 20,2 | Das Ei / **EXPLODIERT!** | – |
+| 22,3 | [Badge 1945] / Seine Firma meldet / ein **PATENT** an. | „1945 meldet seine Firma“ = 7 Wörter > 6; Jahr als Datums-Badge, Wortstellung „Seine Firma meldet“ |
+| 25,4 | [Badge 1947] / Der erste / **MIKROWELLEN-** / **OFEN.** | „1947:“ als Badge; MIKROWELLENOFEN. misst bei 140 px 1316 px → am Bindestrich getrennt, 120 px |
+| 27,9 | Fast 1,80 m / **HOCH!** | – |
+| 30,2 | Und er wiegt rund / **340 KILO!** (Pointe, 196 px, größte Schrift) | – |
+| 33,0 | Was machst du / in der / **MIKROWELLE?** | Umbruch dreizeilig („der MIKROWELLE?“ zu breit), Schlagwort 126 px |
+| 35,8 | Loop: Hook-Bild und Hook-Text wie Frame 0 | – |
+
 ## Faktencheck (Websuche, 17.12.2026)
 | Aussage | Status | Quelle |
 |---|---|---|

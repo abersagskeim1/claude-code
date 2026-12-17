@@ -1,0 +1,536 @@
+// ================= own drawings (Folge 31) =================
+const box = (id, cls, l, t, w, h, svg, org = "50% 50%") => `      <div id="${id}" class="${cls}" style="${abs(l, t, w, h)}transform-origin:${org};">${svg}</div>`;
+const outl = (d, col, w, ow = 12) => `<path d="${d}" fill="none" stroke="${K}" stroke-width="${w + ow}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+// --- a generic 1940s radar set (viewBox 440 x 520): green-grey cabinet with rivets, a horn antenna on the left, two needle meters
+// (<p>-n1 around 190 290, <p>-n2 around 338 300), knobs, vent slots, a glass tube on top with an orange glow (<p>-gl around 250 80). No logo. ---
+const RADAR = (p) => SV(440, 520, `<path d="${circ(250, 76, 92)}" fill="${GLOW}" opacity=".14"/><path d="${circ(250, 78, 66)}" fill="${GLOW}" opacity=".24"/>
+  <path d="M86 232 L14 190 V350 L86 308 Z" fill="${METD}" stroke="${K}" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M30 206 V334" stroke="${METL}" stroke-width="6" stroke-linecap="round" opacity=".7"/>
+  <path d="${rr(80, 150, 340, 350, 26)}" fill="${MET}" stroke="${K}" stroke-width="8"/>
+  <path d="${rr(98, 166, 304, 34, 14)}" fill="${METL}" opacity=".55"/>
+  <path d="${circ(102, 176, 6)} ${circ(398, 176, 6)} ${circ(102, 476, 6)} ${circ(398, 476, 6)}" fill="${METD}" stroke="${K}" stroke-width="3"/>
+  <path d="${circ(190, 292, 64)}" fill="#FBF6E6" stroke="${K}" stroke-width="7"/>
+  ${[-70, -50, -30, -10, 10, 30, 50, 70].map((a) => { const r = (a * Math.PI) / 180; return `<path d="M${f1(190 + 44 * Math.sin(r))} ${f1(292 - 44 * Math.cos(r))} L${f1(190 + 54 * Math.sin(r))} ${f1(292 - 54 * Math.cos(r))}" stroke="${K}" stroke-width="5" stroke-linecap="round"/>`; }).join("")}
+  <path d="M${f1(190 + 50 * Math.sin(0.79))} ${f1(292 - 50 * Math.cos(0.79))} A50 50 0 0 1 ${f1(190 + 50 * Math.sin(1.22))} ${f1(292 - 50 * Math.cos(1.22))}" fill="none" stroke="${RED}" stroke-width="9"/>
+  <g id="${p}-n1"><path d="M190 300 L190 246" stroke="${K}" stroke-width="8" stroke-linecap="round"/></g><path d="${circ(190, 292, 10)}" fill="${K}"/>
+  <path d="${circ(338, 300, 46)}" fill="#FBF6E6" stroke="${K}" stroke-width="6"/>
+  ${[-60, -30, 0, 30, 60].map((a) => { const r = (a * Math.PI) / 180; return `<path d="M${f1(338 + 30 * Math.sin(r))} ${f1(300 - 30 * Math.cos(r))} L${f1(338 + 38 * Math.sin(r))} ${f1(300 - 38 * Math.cos(r))}" stroke="${K}" stroke-width="4" stroke-linecap="round"/>`; }).join("")}
+  <g id="${p}-n2"><path d="M338 306 L338 268" stroke="${RED}" stroke-width="6" stroke-linecap="round"/></g><path d="${circ(338, 300, 7)}" fill="${K}"/>
+  <path d="${circ(150, 410, 22)} ${circ(222, 410, 22)} ${circ(294, 410, 22)}" fill="${STEELD}" stroke="${K}" stroke-width="6"/>
+  <path d="M150 410 L150 392 M222 410 L236 398 M294 410 L280 396" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+  <path d="${rr(342, 392, 52, 36, 8)}" fill="${METD}" stroke="${K}" stroke-width="5"/><path d="M360 410 L380 398" stroke="${YEL}" stroke-width="8" stroke-linecap="round"/>
+  <path d="${rr(120, 452, 260, 10, 5)} ${rr(120, 470, 260, 10, 5)}" fill="${METD}"/>
+  <path d="${rr(200, 118, 100, 40, 10)}" fill="${METD}" stroke="${K}" stroke-width="7"/>
+  <g id="${p}-gl"><path d="${ell(250, 80, 28, 38)}" fill="${GLOW}"/><path d="${ell(250, 86, 14, 22)}" fill="${GLOWL}"/></g>
+  <path d="M236 118 V98 Q250 66 264 98 V118" fill="none" stroke="#8A3A10" stroke-width="4"/>
+  <path d="M212 120 V64 Q212 22 250 22 Q288 22 288 64 V120 Z" fill="#DDF3FF" fill-opacity=".25" stroke="${K}" stroke-width="7"/>
+  <path d="M224 62 Q226 42 240 34" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".8"/>`);
+const WAVEC = "#7FE8FF";
+// wave arcs sent to the left (viewBox 160 x 240), <p>-w0 nearest the antenna
+const WAVES = (p) => SV(160, 240, [0, 1, 2].map((i) => { const x = 140 - i * 50; return `<g id="${p}-w${i}">${outl(`M${x} 40 Q${x - 56} 120 ${x} 200`, WAVEC, 9, 10)}</g>`; }).join(""));
+const radarSet = (p) => `      gsap.set("#${p}-n1", { svgOrigin: "190 292", rotation: -30 }); gsap.set("#${p}-n2", { svgOrigin: "338 300", rotation: 20 });
+      gsap.set("#${p}-gl", { svgOrigin: "250 80", scale: 1 });`;
+// idle: needles twitch, the tube glows (whole periods); hot: the needles jump further
+const radarIdle = (p, t0, d, hot = false, ex = "") => `${loopKF(`#${p}-n1`, hot ? "{ rotation: [-30, 40, 10, 55, -30] }" : "{ rotation: [-30, -5, -22, 8, -30] }", t0, d, hot ? 0.45 : 0.6, ex)}
+${loopKF(`#${p}-n2`, "{ rotation: [20, -25, 10, -35, 20] }", t0, d, 0.5, ex)}
+${loopKF(`#${p}-gl`, hot ? "{ scale: [1, 1.25, 1], opacity: [1, 0.75, 1] }" : "{ scale: [1, 1.12, 1], opacity: [1, 0.85, 1] }", t0, d, 0.4, ex)}`;
+const wavesIdle = (p, t0, d, ex = "") => [0, 1, 2].map((i) => loopKF(`#${p}-w${i}`, "{ opacity: [1, 0.25, 1], x: [0, -14, 0] }", t0, d, 0.5, ex)).join("\n");
+// --- the chocolate bar (viewBox 320 x 130): plain cream wrapper with a red band (no brand, no text), the chocolate end on the right ---
+const BAR = () => SV(320, 130, `<path d="${rr(212, 28, 98, 74, 10)}" fill="${CHOC}" stroke="${K}" stroke-width="7"/>
+  <path d="M244 30 V100 M276 30 V100 M214 65 H308" stroke="${CHOCD}" stroke-width="5"/><path d="M224 42 H238 M256 42 H268" stroke="${CHOCL}" stroke-width="6" stroke-linecap="round"/>
+  <path d="M26 20 H230 V110 H26 L14 99 L26 88 L14 77 L26 66 L14 55 L26 44 L14 33 Z" fill="${WRAP}" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M96 22 H150 V108 H96 Z" fill="${RED}"/><path d="M96 20 V110 M150 20 V110" stroke="${K}" stroke-width="5"/>
+  <path d="M40 36 H84 M162 36 H214" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".75"/>
+  <path d="M226 22 Q238 65 226 108" fill="none" stroke="${WRAPD}" stroke-width="5"/>`);
+// --- the melted bar (viewBox 360 x 260): sagging wrapper, drooping chocolate, drips <p>-d0/<p>-d1 (grow from their tops), puddle <p>-pd ---
+const MELT = (p) => SV(360, 260, `<g id="${p}-pd"><path d="${ell(282, 236, 74, 17)}" fill="${CHOC}" stroke="${K}" stroke-width="6"/><path d="${ell(262, 231, 26, 5)}" fill="${CHOCL}"/></g>
+  <g id="${p}-d0"><path d="M286 136 Q284 190 296 204 Q310 192 306 136 Z" fill="${CHOC}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/></g>
+  <g id="${p}-d1"><path d="M246 128 Q246 160 254 168 Q264 160 262 128 Z" fill="${CHOC}" stroke="${K}" stroke-width="5" stroke-linejoin="round"/></g>
+  <path d="M222 52 Q298 50 322 92 Q338 132 312 146 Q280 156 250 138 Q236 132 222 130 Z" fill="${CHOC}" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M248 70 Q286 66 304 90" fill="none" stroke="${CHOCL}" stroke-width="7" stroke-linecap="round"/>
+  <path d="M30 44 Q128 32 230 50 Q238 90 230 132 Q128 112 30 126 L18 114 L30 102 L18 90 L30 78 L18 66 L30 56 Z" fill="${WRAP}" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M102 40 Q126 38 156 40 L154 118 Q126 116 100 120 Z" fill="${RED}" stroke="${K}" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M44 58 Q70 52 90 54 M168 54 Q196 54 214 60" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".75"/>`);
+const meltSet = (p, grown = 1) => `      gsap.set("#${p}-d0", { svgOrigin: "296 136", scaleY: ${grown} }); gsap.set("#${p}-d1", { svgOrigin: "254 128", scaleY: ${grown} });
+      gsap.set("#${p}-pd", { svgOrigin: "282 236", scale: ${grown} });`;
+// --- the lab-coat figure ONLY as a silhouette (viewBox 300 x 720): dark head without any face, white coat, a chest pocket with the bar's
+// top peeking out, a dark hand reaching to the right. Not a portrait of anybody. ---
+const COATFIG = () => SV(300, 720, `<path d="${rr(102, 560, 40, 150, 16)} ${rr(160, 560, 40, 150, 16)}" fill="${SIL}" stroke="${K}" stroke-width="5"/>
+  <path d="${ell(118, 708, 34, 13)} ${ell(186, 708, 34, 13)}" fill="${SIL}" stroke="${K}" stroke-width="5"/>
+  ${outl("M94 190 Q62 290 70 404", COAT, 34)}<path d="${circ(70, 424, 21)}" fill="${SIL}" stroke="${K}" stroke-width="5"/>
+  <path d="M86 172 Q150 146 214 172 L242 592 Q150 612 58 592 Z" fill="${COAT}" stroke="${K}" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M204 182 L230 588 Q214 594 198 594 Z" fill="${COATD}"/>
+  <path d="${rr(178, 226, 16, 40, 4)}" fill="${WRAP}" stroke="${K}" stroke-width="4"/><path d="${rr(181, 216, 10, 14, 3)}" fill="${CHOC}" stroke="${K}" stroke-width="3"/>
+  <path d="${rr(166, 250, 50, 46, 6)}" fill="${COAT}" stroke="${K}" stroke-width="5"/>
+  <path d="${rr(84, 440, 50, 46, 6)}" fill="${COAT}" stroke="${K}" stroke-width="5"/>
+  <path d="M124 160 L150 262 L176 160" fill="none" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M150 262 V590" stroke="${COATD}" stroke-width="5"/>
+  <path d="${circ(150, 310, 7)} ${circ(150, 380, 7)} ${circ(150, 450, 7)}" fill="${COATD}" stroke="${K}" stroke-width="4"/>
+  <path d="${rr(132, 128, 36, 40, 8)}" fill="${SIL}"/>
+  <path d="${circ(150, 88, 58)}" fill="${SIL}" stroke="${K}" stroke-width="6"/><path d="${ell(96, 96, 10, 16)}" fill="${SIL}" stroke="${K}" stroke-width="5"/>
+  <g id="coatarm">${outl("M208 188 Q262 236 286 330", COAT, 34)}<path d="${circ(290, 350, 21)}" fill="${SIL}" stroke="${K}" stroke-width="5"/></g>`);
+// --- a coat pocket close-up (viewBox 620 x 560); the bar <p>-bar stands upright in the pocket (behind the pocket front) ---
+const POCK = (p) => SV(620, 560, `<path d="${rr(10, 10, 600, 540, 44)}" fill="${COAT}" stroke="${K}" stroke-width="8"/>
+  <path d="M40 40 Q150 240 70 530 M560 60 Q520 300 580 520" fill="none" stroke="${COATD}" stroke-width="22" stroke-linecap="round" opacity=".7"/>
+  <path d="M470 14 L556 290 L606 300" fill="none" stroke="${K}" stroke-width="7" stroke-linejoin="round"/><path d="M490 40 L566 276" fill="none" stroke="${COATD}" stroke-width="4" stroke-dasharray="12 10"/>
+  <g id="${p}-bar"><g transform="translate(244 430) rotate(-90)">${inner(BAR())}</g></g>
+  <path d="M146 250 H474 L456 516 Q310 536 164 516 Z" fill="${COAT}" stroke="${K}" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M166 272 H454 L440 498 Q310 514 178 498 Z" fill="none" stroke="${COATD}" stroke-width="5" stroke-dasharray="14 10"/>
+  <path d="M190 300 Q240 290 290 300" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/>`);
+// --- popcorn: one popped piece (viewBox 100 x 90) and a corn kernel (viewBox 40 x 50) ---
+const PCP = `${circ(36, 52, 24)} ${circ(62, 46, 26)} ${circ(48, 28, 21)} ${circ(72, 68, 17)} ${circ(30, 72, 15)}`;
+const PC = () => SV(100, 90, `<path d="${PCP}" fill="${K}" stroke="${K}" stroke-width="12"/><path d="${PCP}" fill="#FFF8E6"/>
+  <path d="${ell(56, 60, 11, 8)} ${ell(34, 40, 6, 5)}" fill="${CORN}"/><path d="M40 22 Q48 16 56 20" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`);
+const KERN = (x, y, r = 0) => `<g transform="translate(${x} ${y}) rotate(${r})"><path d="M0 -15 Q13 -12 12 4 Q8 16 0 16 Q-8 16 -12 4 Q-13 -12 0 -15 Z" fill="${CORN}" stroke="${K}" stroke-width="4"/><path d="M-4 -8 Q-2 -12 3 -12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>`;
+// --- a striped bowl full of corn kernels (viewBox 360 x 220); <p>-kn the kernel heap ---
+const BOWL = (p) => { const RK = mulberry32(31); const ks = Array.from({ length: 22 }, (_, i) => KERN(f1(60 + (i % 11) * 24 + RK() * 8), f1(i < 11 ? 66 : 50 + RK() * 6 - (Math.abs(5 - (i % 11)) < 3 ? 14 : 0)), f1(RK() * 80 - 40))).join("");
+  return SV(360, 220, `<defs><clipPath id="${p}-bc"><path d="M20 70 H340 Q330 200 180 206 Q30 200 20 70 Z"/></clipPath></defs>
+  <g id="${p}-kn">${ks}</g>
+  <path d="M20 70 H340 Q330 200 180 206 Q30 200 20 70 Z" fill="#fff"/>
+  <g clip-path="url(#${p}-bc)"><path d="${[40, 110, 180, 250, 320].map((x) => `M${x - 18} 60 H${x + 18} L${x + 10} 220 H${x - 10} Z`).join(" ")}" fill="${RED}"/></g>
+  <path d="M20 70 H340 Q330 200 180 206 Q30 200 20 70 Z" fill="none" stroke="${K}" stroke-width="8" stroke-linejoin="round"/>
+  <path d="${ell(180, 70, 162, 14)}" fill="none" stroke="${K}" stroke-width="8"/>`); };
+// --- an egg (viewBox 140 x 180) and an egg cup (viewBox 160 x 120) ---
+const EGG = () => SV(140, 180, `<path d="M70 8 C110 8 132 76 132 112 C132 150 104 174 70 174 C36 174 8 150 8 112 C8 76 30 8 70 8 Z" fill="${EGGC}" stroke="${K}" stroke-width="7"/>
+  <path d="M100 120 C100 146 86 160 64 164 C96 166 120 146 120 116 Z" fill="${EGGD}"/><path d="M40 60 Q48 36 64 28" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>`);
+const CUP = () => SV(160, 120, `<path d="M18 8 H142 Q138 66 98 78 V94 H130 Q134 112 126 112 H34 Q26 112 30 94 H62 V78 Q22 66 18 8 Z" fill="#5FA8E8" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M34 22 Q44 52 66 62" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".6"/>`);
+// --- a comic burst cloud (viewBox 360 x 320): spiky white star, a yolk splash in the middle, droplets (no text) ---
+const BURSTP = (() => { let d = ""; for (let i = 0; i < 24; i++) { const a = (i / 24) * Math.PI * 2, r = i % 2 ? 92 : 150 + (i % 4 === 0 ? 10 : -8); d += `${i ? "L" : "M"}${f1(180 + r * Math.cos(a))} ${f1(160 + r * 0.86 * Math.sin(a))} `; } return d + "Z"; })();
+const BURST = () => SV(360, 320, `<path d="${BURSTP}" fill="#fff" stroke="${K}" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M120 150 Q118 104 166 112 Q196 84 226 116 Q262 122 248 164 Q262 204 216 206 Q186 230 156 204 Q112 200 120 150 Z" fill="${YOLK}" stroke="${YOLKD}" stroke-width="7"/>
+  <path d="M156 136 Q170 122 190 126" fill="none" stroke="#FFF1A8" stroke-width="9" stroke-linecap="round"/>
+  <path d="${circ(96, 104, 11)} ${circ(272, 230, 9)} ${circ(262, 96, 8)} ${circ(98, 222, 8)}" fill="${YOLK}" stroke="${YOLKD}" stroke-width="4"/>`);
+// two egg-shell halves (viewBox 120 x 90)
+const SHELLH = (flip) => SV(120, 90, `<path d="M10 40 Q14 ${flip ? 84 : 6} 60 ${flip ? 86 : 4} Q106 ${flip ? 84 : 6} 110 40 L94 30 L80 46 L64 30 L48 46 L32 30 Z" fill="${EGGC}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>`);
+// --- a patent certificate (viewBox 640 x 480): ornamental border, title bars, a sketch of a box with waves, a gold seal with ribbons ---
+const CERT = () => SV(640, 480, `<path d="${rr(10, 10, 620, 460, 14)}" fill="${PAPER}" stroke="${K}" stroke-width="8"/>
+  <path d="${rr(34, 34, 572, 412, 6)}" fill="none" stroke="${GOLDD}" stroke-width="6"/><path d="${rr(48, 48, 544, 384, 4)}" fill="none" stroke="${GOLDD}" stroke-width="2"/>
+  <path d="${[[34, 34], [606, 34], [34, 446], [606, 446]].map(([x, y]) => circ(x, y, 12)).join(" ")}" fill="${GOLD}" stroke="${K}" stroke-width="4"/>
+  <path d="${rr(170, 72, 300, 28, 14)}" fill="#5B6280"/><path d="${rr(214, 114, 212, 18, 9)}" fill="${GREYL}"/>
+  <path d="${[170, 206, 242, 278, 314].map((y, i) => rr(80, y, i % 2 ? 230 : 270, 14, 7)).join(" ")}" fill="${GREYL}"/>
+  <path d="${rr(392, 164, 170, 150, 8)}" fill="#fff" stroke="#3E6FB0" stroke-width="5"/><path d="${rr(412, 186, 96, 100, 6)}" fill="none" stroke="#3E6FB0" stroke-width="4"/>
+  <path d="M530 196 V276 M430 220 Q446 236 430 252 M452 214 Q474 236 452 258 M474 208 Q502 236 474 264" fill="none" stroke="#3E6FB0" stroke-width="4" stroke-linecap="round"/>
+  <path d="M98 400 L82 462 L110 446 L126 470 L136 410 Z M162 400 L178 462 L150 446 L134 470 L124 410 Z" fill="${RED}" stroke="${K}" stroke-width="5" stroke-linejoin="round"/>
+  <path d="${circ(130, 380, 46)}" fill="${GOLD}" stroke="${K}" stroke-width="6"/><path d="${circ(130, 380, 32)}" fill="none" stroke="${GOLDD}" stroke-width="4"/>
+  <path d="${STAR(130, 380, 22)}" fill="${GOLDL}" stroke="${GOLDD}" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M398 404 Q418 380 432 404 T466 400 Q480 386 500 402" fill="none" stroke="#23304F" stroke-width="5" stroke-linecap="round"/>`);
+// --- a hand (dark silhouette, coat sleeve) holding a red-knobbed metal stamp (viewBox 200 x 300) ---
+const STAMPH = () => SV(200, 300, `<path d="${rr(72, 0, 56, 116, 10)}" fill="${COAT}" stroke="${K}" stroke-width="7"/><path d="M76 96 H124" stroke="${COATD}" stroke-width="6"/>
+  <path d="${rr(90, 186, 20, 56, 6)}" fill="${STEELD}" stroke="${K}" stroke-width="6"/>
+  <path d="${ell(100, 168, 32, 24)}" fill="${RED}" stroke="${K}" stroke-width="7"/>
+  <path d="M66 150 Q62 112 100 112 Q138 112 134 150 Q130 166 112 162 Q100 172 88 162 Q70 166 66 150 Z" fill="${SIL}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>
+  <path d="${rr(38, 236, 124, 40, 10)}" fill="${METD}" stroke="${K}" stroke-width="7"/><path d="${rr(46, 272, 108, 18, 4)}" fill="${STAMPR}" stroke="${K}" stroke-width="5"/>`);
+// --- the giant cabinet oven (viewBox 380 x 700): steel cabinet, control panel with dials and lamps (<p>-lp), a door with a window and
+// its glow (<p>-in), vents, feet. The sign "RADARANGE" is a separate text plate. ---
+const OVEN = (p) => SV(380, 700, `<path d="${rr(10, 10, 360, 660, 22)}" fill="${STEEL}" stroke="${K}" stroke-width="8"/>
+  <path d="${rr(318, 20, 44, 640, 16)}" fill="${STEELD}" opacity=".55"/><path d="M30 30 V650" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".35"/>
+  <path d="${rr(34, 32, 312, 112, 10)}" fill="#2B3550" stroke="${K}" stroke-width="6"/>
+  <path d="${circ(96, 88, 30)} ${circ(190, 88, 30)}" fill="${STEELL}" stroke="${K}" stroke-width="5"/><path d="M96 88 L96 64 M190 88 L210 70" stroke="${K}" stroke-width="6" stroke-linecap="round"/>
+  <g id="${p}-lp"><path d="${circ(268, 74, 13)}" fill="${GLOW}" stroke="${K}" stroke-width="4"/></g><path d="${circ(310, 74, 13)}" fill="${GREEN}" stroke="${K}" stroke-width="4"/>
+  <path d="${rr(250, 104, 80, 18, 6)}" fill="${STEELD}"/>
+  <path d="${rr(34, 166, 312, 300, 14)}" fill="${STEELL}" stroke="${K}" stroke-width="7"/>
+  <path d="${rr(62, 194, 232, 200, 10)}" fill="#1B2236" stroke="${K}" stroke-width="6"/>
+  <g id="${p}-in" opacity="0"><path d="${rr(72, 204, 212, 180, 8)}" fill="${GLOW}" opacity=".85"/><path d="${ell(178, 360, 80, 12)}" fill="${GLOWL}"/></g>
+  <path d="M84 228 L132 204 M84 270 L176 214" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".35"/>
+  <path d="${rr(308, 232, 20, 140, 10)}" fill="${STEELD}" stroke="${K}" stroke-width="5"/>
+  <path d="${[494, 520, 546, 572, 598].map((y) => rr(50, y, 280, 12, 6)).join(" ")}" fill="${STEELD}"/>
+  <path d="${rr(30, 664, 64, 30, 8)} ${rr(286, 664, 64, 30, 8)}" fill="#3A4256" stroke="${K}" stroke-width="6"/>`);
+// --- a measuring tape (viewBox 80 x 700): yellow band, a tick every 35 units, a red top mark ---
+const TAPE = () => SV(80, 700, `<path d="${rr(10, 0, 60, 700, 8)}" fill="${YEL}" stroke="${K}" stroke-width="6"/>
+  <path d="${Array.from({ length: 19 }, (_, i) => `M10 ${35 + i * 35} H${i % 2 ? 34 : 50}`).join(" ")}" stroke="${K}" stroke-width="5"/>
+  <path d="${rr(4, -6, 72, 18, 6)}" fill="${RED}" stroke="${K}" stroke-width="5"/>`);
+// --- a floor scale: the platform (viewBox 560 x 140, a pipe to the dial on the right) and the dial on its post (viewBox 300 x 620,
+// needle <p>-nd around 150 150, from -120 deg (empty) to +120 deg (full); red zone at the end) ---
+const PLAT = () => SV(560, 140, `<path d="M540 70 H620" stroke="${K}" stroke-width="26" stroke-linecap="round"/><path d="M540 70 H620" stroke="${STEELD}" stroke-width="14" stroke-linecap="round"/>
+  <path d="${rr(10, 30, 540, 76, 14)}" fill="${STEELD}" stroke="${K}" stroke-width="8"/><path d="${rr(28, 14, 504, 30, 10)}" fill="${STEELL}" stroke="${K}" stroke-width="6"/>
+  <path d="${rr(40, 100, 60, 30, 6)} ${rr(460, 100, 60, 30, 6)}" fill="#3A4256" stroke="${K}" stroke-width="6"/><path d="M60 70 H500" stroke="#3A4256" stroke-width="6" stroke-dasharray="20 14"/>`);
+const DIAL = (p) => SV(300, 620, `<path d="${rr(128, 250, 44, 340, 10)}" fill="${STEELD}" stroke="${K}" stroke-width="7"/><path d="${rr(90, 584, 120, 30, 10)}" fill="#3A4256" stroke="${K}" stroke-width="6"/>
+  <path d="${circ(150, 150, 142)}" fill="${METD}" stroke="${K}" stroke-width="8"/><path d="${circ(150, 150, 120)}" fill="#FBF6E6" stroke="${K}" stroke-width="6"/>
+  <path d="M${f1(150 + 100 * Math.sin(1.57))} ${f1(150 - 100 * Math.cos(1.57))} A100 100 0 0 1 ${f1(150 + 100 * Math.sin(2.09))} ${f1(150 - 100 * Math.cos(2.09))}" fill="none" stroke="${RED}" stroke-width="18"/>
+  ${Array.from({ length: 13 }, (_, i) => { const a = ((-120 + i * 20) * Math.PI) / 180; return `<path d="M${f1(150 + 84 * Math.sin(a))} ${f1(150 - 84 * Math.cos(a))} L${f1(150 + (i % 2 ? 100 : 108) * Math.sin(a))} ${f1(150 - (i % 2 ? 100 : 108) * Math.cos(a))}" stroke="${K}" stroke-width="${i % 2 ? 4 : 6}" stroke-linecap="round"/>`; }).join("")}
+  <g id="${p}-nd"><path d="M150 168 L150 52" stroke="${RED}" stroke-width="9" stroke-linecap="round"/><path d="M150 168 L150 52" stroke="${K}" stroke-width="3" stroke-linecap="round" opacity=".4"/></g>
+  <path d="${circ(150, 150, 16)}" fill="${K}"/><path d="M70 92 Q96 56 140 46" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".6"/>`);
+// --- dust puff (viewBox 120 x 80) and a floor crack (viewBox 200 x 60) ---
+const DUST = () => SV(120, 80, `<path d="M20 60 Q8 40 30 34 Q34 12 60 18 Q86 8 94 32 Q116 36 104 58 Q92 72 62 66 Q36 74 20 60 Z" fill="#E8E2D2" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>`);
+const CRACK = () => SV(200, 60, outl("M10 30 L50 20 L74 40 L110 16 L140 36 L190 26", "#2B3550", 6, 6));
+// --- a small generic microwave (viewBox 420 x 260): window with a turntable and a mug (<p>-mg), glow (<p>-gw), buttons, a dial ---
+const MICRO = (p) => SV(420, 260, `<path d="${rr(10, 10, 400, 240, 20)}" fill="#E9EEF5" stroke="${K}" stroke-width="8"/>
+  <path d="${rr(32, 34, 254, 192, 12)}" fill="#26304C" stroke="${K}" stroke-width="6"/>
+  <g id="${p}-gw"><path d="${rr(40, 42, 238, 176, 8)}" fill="${GLOW}" opacity=".55"/></g>
+  <path d="${ell(160, 196, 96, 14)}" fill="#9FB4CC" stroke="${K}" stroke-width="5"/>
+  <g id="${p}-mg"><path d="M184 136 Q212 136 212 158 Q212 178 186 176" fill="none" stroke="${K}" stroke-width="16"/><path d="M184 136 Q212 136 212 158 Q212 178 186 176" fill="none" stroke="#fff" stroke-width="7"/>
+    <path d="${rr(128, 120, 62, 70, 10)}" fill="#fff" stroke="${K}" stroke-width="6"/><path d="${rr(128, 138, 62, 14, 0)}" fill="${RED}"/></g>
+  <path d="M60 60 L110 42 M60 96 L150 52" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".3"/>
+  <path d="${rr(304, 34, 86, 192, 10)}" fill="#D3DBE6" stroke="${K}" stroke-width="5"/>
+  <path d="${[0, 1, 2].map((r) => [0, 1].map((c) => rr(316 + c * 38, 50 + r * 32, 26, 20, 6)).join(" ")).join(" ")}" fill="#fff" stroke="${K}" stroke-width="4"/>
+  <path d="${circ(347, 190, 24)}" fill="${STEELL}" stroke="${K}" stroke-width="5"/><path d="M347 190 L347 170" stroke="${K}" stroke-width="5" stroke-linecap="round"/>`);
+// --- a comment bubble with three typing dots (viewBox 360 x 240) ---
+const COMM = (p) => SV(360, 240, `<path d="M28 12 H332 Q348 12 348 28 V160 Q348 176 332 176 H130 L70 232 L84 176 H28 Q12 176 12 160 V28 Q12 12 28 12 Z" fill="#fff" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>
+  ${[110, 180, 250].map((x, i) => `<g id="${p}-dt${i}"><path d="${circ(x, 94, 22)}" fill="${i === 1 ? YEL : "#5B6280"}" stroke="${K}" stroke-width="5"/></g>`).join("")}`);
+// --- a big "?" (viewBox 100 x 140) ---
+const QM = (col = YEL) => SV(100, 140, `<path d="M24 40 C24 6 80 4 80 38 C80 62 50 64 50 90" fill="none" stroke="${K}" stroke-width="30" stroke-linecap="round"/><path d="M24 40 C24 6 80 4 80 38 C80 62 50 64 50 90" fill="none" stroke="${col}" stroke-width="15" stroke-linecap="round"/>
+  <path d="${circ(50, 122, 15)}" fill="${col}" stroke="${K}" stroke-width="7"/>`);
+const STAR = (cx, cy, r) => { let d = ""; for (let i = 0; i < 10; i++) { const [x, y] = pp(-90 + i * 36, i % 2 ? r * 0.45 : r, 0); d += `${i ? "L" : "M"}${f1(cx + x)} ${f1(cy + y)} `; } return d + "Z"; };
+// --- the lab workbench (viewBox 900 x 190): wooden top, apron, two legs, a hanging cable ---
+const BENCH = (w = 900) => SV(w, 190, `<path d="${rr(60, 60, 40, 130, 8)} ${rr(w - 100, 60, 40, 130, 8)}" fill="${WOODD}" stroke="${K}" stroke-width="7"/>
+  <path d="${rr(16, 30, w - 32, 44, 8)}" fill="${WOOD}" stroke="${K}" stroke-width="7"/>
+  <path d="${rr(0, 0, w, 38, 10)}" fill="${WOODL}" stroke="${K}" stroke-width="7"/><path d="M24 14 H${w - 220}" stroke="#E8B47A" stroke-width="6" stroke-linecap="round"/>
+  ${outl(`M${w * 0.32} 40 Q${w * 0.38} 150 ${w * 0.48} 46`, "#2B3550", 10, 8)}`);
+// --- a small lab instrument (viewBox 240 x 220): a box with a round green screen and a moving trace <p>-tr ---
+const SCOPE = (p) => SV(240, 220, `<defs><clipPath id="${p}-sc"><path d="${circ(98, 100, 62)}"/></clipPath></defs>
+  <path d="${rr(10, 20, 220, 190, 18)}" fill="${METD}" stroke="${K}" stroke-width="8"/>
+  <path d="${circ(98, 100, 70)}" fill="#2B3550" stroke="${K}" stroke-width="7"/><path d="${circ(98, 100, 62)}" fill="#14402F"/>
+  <g clip-path="url(#${p}-sc)"><g id="${p}-tr"><path d="M-60 100 ${Array.from({ length: 10 }, (_, i) => `Q${-45 + i * 30} ${i % 2 ? 130 : 70} ${-30 + i * 30} 100`).join(" ")}" fill="none" stroke="#6BFFB0" stroke-width="6" stroke-linecap="round"/></g></g>
+  <path d="M40 100 H156 M98 42 V158" stroke="#2E6A50" stroke-width="2"/>
+  <path d="${circ(198, 70, 16)} ${circ(198, 130, 16)}" fill="${STEELD}" stroke="${K}" stroke-width="5"/><path d="M198 70 L198 58 M198 130 L208 122" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  <path d="${rr(28, 6, 60, 18, 6)}" fill="${STEELD}" stroke="${K}" stroke-width="5"/>`);
+// --- heat waves above the melting bar (viewBox 300 x 160) ---
+const HEAT = (p) => SV(300, 160, [60, 150, 240].map((x, i) => `<g id="${p}-h${i}">${outl(`M${x} 150 Q${x - 26} 120 ${x} 90 Q${x + 26} 60 ${x} 30`, "#FFB36B", 8, 8)}</g>`).join(""));
+
+// ================= HOOK picture (frame 0 = thumbnail motif): the glowing radar set, wave arcs, the melted bar dripping in front =================
+const hookBody = (p) => `${box(`${p}-rd`, `${p}-stk`, 400, 830, 470, 555, RADAR(`${p}-rd`))}
+${box(`${p}-wv`, `${p}-stk`, 250, 940, 150, 225, WAVES(`${p}-wv`))}
+${box(`${p}-mb`, `${p}-stk`, 96, 1090, 540, 390, MELT(`${p}-mb`))}
+${SPARKS(p, [[300, 880], [930, 900], [950, 1200]], 54)}`;
+const hookSet = (p) => `${radarSet(`${p}-rd`)}
+${meltSet(`${p}-mb`)}
+      gsap.set("#${p}-rd", { scale: 1 });`;
+{
+  const p = "hook";
+  const [s, d] = S(p);
+  scenes.push(scene(p, "Hook: geschmolzener Schokoriegel vor gluehendem Radar-Geraet, Wellen", s, d, "", hookBody(p),
+    `      // frame 0 already shows the full motif (thumbnail picture)
+${hookSet(p)}
+${radarIdle(`${p}-rd`, 0, d, true)}
+${wavesIdle(`${p}-wv`, 0, d)}
+${loopKF(`#${p}-mb-d0`, "{ scaleY: [1, 1.12, 1] }", 0, d, 0.65)}
+${loopKF(`#${p}-mb-d1`, "{ scaleY: [1, 1.15, 1] }", 0, d, 0.5)}
+${loopKF(`#${p}-mb`, "{ scaleY: [1, 0.97, 1] }", 0, d, 0.9)}
+${twinkle(p, 3, 0, d)}`, { kb: false }));
+}
+
+// ================= RADAR: the lab workbench with the radar set and a small screen instrument; needles twitch (c02) =================
+{
+  const p = "radar";
+  const [s, d] = S(p);
+  scenes.push(scene(p, "Labor-Werkbank mit Radar-Geraet und kleinem Messgeraet, Zeiger zucken", s, d, "",
+    `${box("radar-bn", "radar-stk", 112, 1232, 860, 188, BENCH(860), "50% 100%")}
+${box("radar-sc", "radar-stk", 130, 1022, 240, 220, SCOPE("radar-sc"), "50% 100%")}
+${box("radar-rd", "radar-stk", 470, 742, 418, 494, RADAR("radar-rd"), "50% 100%")}
+${box("radar-wv", "radar-stk", 330, 860, 130, 195, WAVES("radar-wv"))}`,
+    `${radarSet("radar-rd")}
+${pop("#radar-bn", 0, 0.9, 0.3)}
+${pop("#radar-rd", 0, 0.8, 0.3, 0, 40)}
+${pop("#radar-sc", 0.06, 0.75, 0.3, -6, 30)}
+      tl.fromTo("#radar-wv", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: true }, 0.45);
+${radarIdle("radar-rd", 0.2, f2(d - 0.3))}
+${wavesIdle("radar-wv", 0.5, f2(d - 0.6))}
+${loopKF("#radar-sc-tr", "{ x: [0, -60] }", 0.1, f2(d - 0.2), 0.4)}
+${loopKF("#radar-sc", "{ rotation: [0, -2, 0, 2, 0] }", 0.4, f2(d - 0.5), 0.5)}`));
+}
+
+// ================= GERAET: the lab-coat silhouette right next to the radar set; waves run from the antenna to him (c03) =================
+{
+  const p = "geraet";
+  const [s, d] = S(p);
+  scenes.push(scene(p, "Silhouette im Laborkittel direkt neben dem Radar-Geraet, Wellenlinien", s, d, "",
+    `${box("geraet-fg", "geraet-stk", 120, 744, 284, 682, COATFIG(), "50% 100%")}
+${box("geraet-rd", "geraet-stk", 596, 880, 374, 442, RADAR("geraet-rd"), "50% 100%")}
+${box("geraet-wv", "geraet-stk", 440, 1000, 140, 210, WAVES("geraet-wv"))}`,
+    `${radarSet("geraet-rd")}
+${pop("#geraet-fg", 0, 0.85, 0.3, 0, 40)}
+${pop("#geraet-rd", 0.05, 0.8, 0.3, 0, 30)}
+      tl.fromTo("#geraet-wv", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: true }, 0.4);
+${radarIdle("geraet-rd", 0.2, f2(d - 0.3), true)}
+${wavesIdle("geraet-wv", 0.45, f2(d - 0.55))}
+${loopKF("#geraet-fg", "{ rotation: [0, 1.5, 0, -1, 0] }", 0.35, f2(d - 0.45), 1.1)}`));
+}
+
+// ================= TASCHE: a close-up of the coat pocket; the bar slides up a bit and wobbles; sparkles (c04) =================
+{
+  const p = "tasche";
+  const [s, d] = S(p);
+  scenes.push(scene(p, "Nahaufnahme Kitteltasche, Schokoriegel schaut heraus", s, d, "",
+    `${box("tasche-pk", "tasche-stk", 170, 720, 744, 672, POCK("tasche-pk"))}
+${SPARKS(p, [[300, 760], [800, 790]], 56)}`,
+    `${pop("#tasche-pk", 0, 0.88, 0.3)}
+      gsap.set("#tasche-pk-bar", { svgOrigin: "310 250" });
+      tl.fromTo("#tasche-pk-bar", { y: 70 }, { y: 0, duration: 0.35, ease: "back.out(2)", immediateRender: true }, 0.3);
+${loopKF("#tasche-pk-bar", "{ rotation: [0, -4, 0, 4, 0] }", 0.7, f2(d - 0.8), 0.7)}
+      tl.fromTo(["#tasche-s0", "#tasche-s1"], { opacity: 0 }, { opacity: 1, duration: 0.15, immediateRender: true }, 0.55);
+${twinkle(p, 2, 0.55, f2(d - 0.65))}`));
+}
+
+// ================= SCHMILZ: the bar big, melting: drips grow, a drop falls, the puddle spreads; heat waves (c05) =================
+{
+  const p = "schmilz";
+  const [s, d] = S(p);
+  scenes.push(scene(p, "Riegel schmilzt: Tropfen wachsen, Schoko-Pfuetze breitet sich aus, Hitzewellen", s, d, "",
+    `${box("schmilz-ht", "schmilz-stk", 380, 600, 300, 160, HEAT("schmilz-ht"))}
+${box("schmilz-mb", "schmilz-stk", 130, 700, 792, 572, MELT("schmilz-mb"))}
+${box("schmilz-dp", "schmilz-stk", 742, 1150, 36, 50, SV(36, 50, `<path d="M18 2 Q32 28 30 36 Q26 48 18 48 Q10 48 6 36 Q4 28 18 2 Z" fill="${CHOC}" stroke="${K}" stroke-width="5"/>`))}`,
+    `${meltSet("schmilz-mb", 0.25)}
+${pop("#schmilz-mb", 0, 0.85, 0.3)}
+      tl.to("#schmilz-mb-d0", { scaleY: 1, duration: 0.9, ease: "power1.in" }, 0.2);
+      tl.to("#schmilz-mb-d1", { scaleY: 1, duration: 0.8, ease: "power1.in" }, 0.45);
+      tl.to("#schmilz-mb-pd", { scale: 1, duration: 1.2, ease: "power2.out" }, 0.3);
+      // a drop falls from the long drip into the puddle (twice)
+      gsap.set("#schmilz-dp", { opacity: 0 });
+      tl.fromTo("#schmilz-dp", { y: 0, opacity: 1 }, { y: 100, opacity: 1, duration: 0.35, ease: "power2.in", immediateRender: false }, 1.05);
+      tl.set("#schmilz-dp", { opacity: 0 }, 1.4);
+      tl.fromTo("#schmilz-dp", { y: 0, opacity: 1 }, { y: 100, opacity: 1, duration: 0.35, ease: "power2.in", immediateRender: false }, 1.5);
+      tl.set("#schmilz-dp", { opacity: 0 }, 1.85);
+      tl.fromTo("#schmilz-ht", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: true }, 0.1);
+${[0, 1, 2].map((i) => loopKF(`#schmilz-ht-h${i}`, "{ y: [0, -14, 0], opacity: [1, 0.5, 1] }", f2(0.1 + i * 0.08), f2(d - 0.3), 0.55)).join("\n")}
+${loopKF("#schmilz-mb", "{ scaleY: [1, 0.97, 1] }", 0.35, f2(d - 0.45), 0.8)}`));
+}
+
+// ================= WARUM: the radar set in the middle, question marks pop up around it, the melted bar at its foot (c06) =================
+{
+  const p = "warum";
+  const [s, d] = S(p);
+  scenes.push(scene(p, "Radar-Geraet, Fragezeichen ploppen auf, geschmolzener Riegel davor", s, d, "",
+    `${box("warum-rd", "warum-stk", 330, 660, 440, 520, RADAR("warum-rd"), "50% 100%")}
+${box("warum-mb", "warum-stk", 130, 1150, 360, 260, MELT("warum-mb"))}
+${box("warum-q0", "warum-stk", 150, 700, 100, 140, QM(), "50% 100%")}
+${box("warum-q1", "warum-stk", 830, 680, 100, 140, QM("#fff"), "50% 100%")}
+${box("warum-q2", "warum-stk", 800, 1010, 80, 112, QM(), "50% 100%")}`,
+    `${radarSet("warum-rd")}
+${meltSet("warum-mb")}
+${pop("#warum-rd", 0, 0.85, 0.3, 0, 30)}
+${pop("#warum-mb", 0.04, 0.8, 0.3)}
+${popWhole("#warum-q0", 0.3, -20, 0)}
+${popWhole("#warum-q1", 0.45, 20, 0)}
+${popWhole("#warum-q2", 0.6, -15, 0)}
+${radarIdle("warum-rd", 0.2, f2(d - 0.3))}
+${loopKF("#warum-q0", "{ y: [0, -14, 0] }", 0.6, f2(d - 0.7), 0.6)}
+${loopKF("#warum-q1", "{ y: [0, -12, 0], rotation: [0, 8, 0] }", 0.75, f2(d - 0.85), 0.7)}
+${loopKF("#warum-q2", "{ y: [0, -10, 0] }", 0.9, f2(d - 1.0), 0.5)}
+${loopKF("#warum-rd", "{ rotation: [0, -1.5, 0, 1.5, 0] }", 0.4, f2(d - 0.5), 0.8)}`));
+}
+
+// ================= POPCORN: a striped bowl of kernels on the bench in front of the radar set; waves; the kernels jiggle (c07) =================
+{
+  const p = "popcorn";
+  const [s, d] = S(p);
+  scenes.push(scene(p, "Gestreifte Schuessel mit Maiskoernern vor dem Radar-Geraet, Wellen", s, d, "",
+    `${box("popcorn-bn", "popcorn-stk", 110, 1262, 860, 166, BENCH(860), "50% 100%")}
+${box("popcorn-rd", "popcorn-stk", 586, 824, 374, 442, RADAR("popcorn-rd"), "50% 100%")}
+${box("popcorn-bw", "popcorn-stk", 140, 1060, 360, 220, BOWL("popcorn-bw"), "50% 100%")}
+${box("popcorn-wv", "popcorn-stk", 440, 960, 130, 195, WAVES("popcorn-wv"))}`,
+    `${radarSet("popcorn-rd")}
+${pop("#popcorn-bn", 0, 0.9, 0.3)}
+${pop("#popcorn-rd", 0, 0.85, 0.3, 0, 30)}
+${pop("#popcorn-bw", 0.05, 0.8, 0.3, 0, 30)}
+      tl.fromTo("#popcorn-wv", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: true }, 0.4);
+${radarIdle("popcorn-rd", 0.2, f2(d - 0.3), true)}
+${wavesIdle("popcorn-wv", 0.45, f2(d - 0.55))}
+${loopKF("#popcorn-bw-kn", "{ y: [0, -6, 0, -3, 0] }", 0.6, f2(d - 0.7), 0.3)}
+${loopKF("#popcorn-bw", "{ rotation: [0, -1.5, 0, 1.5, 0] }", 0.9, f2(d - 1.0), 0.3)}`));
+}
+
+// ================= UEBERALL: popcorn bursts out of the bowl and flies everywhere; some pieces fall out of the picture (c08) =================
+{
+  const p = "ueberall";
+  const [s, d] = S(p);
+  const RP = mulberry32(8);
+  // landing spots: below the caption (y >= 640), away from Klotz's corner (x > 600 only above y 1300)
+  const SP = [[195, 720], [350, 680], [500, 730], [680, 690], [860, 720], [200, 930], [400, 890], [620, 900], [850, 920], [200, 1150],
+    [800, 1110], [880, 1300], [225, 1350], [340, 1110], [640, 1300]];
+  const pcs = SP.map(([x, y], i) => box(`ueberall-p${i}`, "ueberall-stk", x - 55, y - 50, 110, 99, PC()));
+  scenes.push(scene(p, "Popcorn platzt aus der Schuessel und fliegt durchs ganze Bild", s, d, "",
+    `${box("ueberall-bw", "ueberall-stk", 360, 1150, 360, 220, BOWL("ueberall-bw"), "50% 100%")}
+${pcs.join("\n")}`,
+    `${pop("#ueberall-bw", 0, 0.85, 0.25)}
+${SP.map(([x, y], i) => { const at = f2(0.05 + i * 0.07), dx = 540 - x, dy = 1190 - y;
+      return `      tl.fromTo("#ueberall-p${i}", { x: ${dx}, y: ${dy}, scale: 0.3, rotation: ${Math.round(RP() * 120 - 60)}, opacity: 0 }, { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1, duration: 0.32, ease: "power2.out", immediateRender: true }, ${at});`; }).join("\n")}
+${loopKF("#ueberall-bw", "{ y: [0, -10, 0], scaleX: [1, 1.04, 1] }", 0, f2(d - 0.1), 0.2)}
+${SP.map((_, i) => loopKF(`#ueberall-p${i}`, `{ y: [0, ${i % 2 ? -10 : 8}, 0], rotation: [0, ${i % 2 ? 10 : -10}, 0] }`, f2(0.45 + i * 0.07), f2(d - 0.5 - i * 0.07 - 0.45), 0.5)).join("\n")}
+      // three pieces on the left fall down out of the picture at the end
+${[0, 5, 9, 12].map((i, k) => `      tl.to("#ueberall-p${i}", { y: 1400, rotation: 200, duration: 0.55, ease: "power2.in" }, ${f2(d - 0.75 + k * 0.05)});`).join("\n")}`));
+}
+
+// ================= EI: an egg in an egg cup in front of the radar set; it wobbles; waves (c09) =================
+const eiBody = (p) => `${box(`${p}-bn`, `${p}-stk`, 110, 1262, 860, 166, BENCH(860), "50% 100%")}
+${box(`${p}-rd`, `${p}-stk`, 586, 824, 374, 442, RADAR(`${p}-rd`), "50% 100%")}
+${box(`${p}-cp`, `${p}-stk`, 230, 1150, 160, 120, CUP(), "50% 100%")}
+${box(`${p}-eg`, `${p}-stk`, 240, 1000, 140, 180, EGG(), "50% 100%")}
+${box(`${p}-wv`, `${p}-stk`, 440, 960, 130, 195, WAVES(`${p}-wv`))}`;
+{
+  const p = "ei";
+  const [s, d] = S(p);
+  scenes.push(scene(p, "Ei im Eierbecher vor dem Radar-Geraet, wackelt, Wellen", s, d, "", eiBody(p),
+    `${radarSet("ei-rd")}
+${pop("#ei-bn", 0, 0.9, 0.3)}
+${pop("#ei-rd", 0, 0.85, 0.3, 0, 30)}
+${pop("#ei-cp", 0.04, 0.8, 0.3)}
+${pop("#ei-eg", 0.1, 0.6, 0.3, 0, -40)}
+      tl.fromTo("#ei-wv", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: true }, 0.45);
+${radarIdle("ei-rd", 0.2, f2(d - 0.3), true)}
+${wavesIdle("ei-wv", 0.5, f2(d - 0.6))}
+      // the egg wobbles faster and faster
+${loopKF("#ei-eg", "{ rotation: [0, -5, 0, 5, 0] }", 0.5, 0.8, 0.4)}
+${loopKF("#ei-eg", "{ rotation: [0, -9, 0, 9, 0], y: [0, -6, 0, -6, 0] }", 1.3, f2(d - 1.4), 0.25)}`));
+}
+
+// ================= EXPLOD: the egg bursts: a comic cloud with yolk, shell halves fly and fall out; a jolt (c10) =================
+{
+  const p = "explod";
+  const [s, d] = S(p);
+  scenes.push(scene(p, "Ei platzt: Comic-Wolke mit Eigelb, Schalenhaelften fliegen weg", s, d, "",
+    eiBody(p) + `
+${box("explod-bs", "explod-stk", 130, 920, 360, 320, BURST())}
+${box("explod-h0", "explod-stk", 250, 1040, 120, 90, SHELLH(false))}
+${box("explod-h1", "explod-stk", 250, 1120, 120, 90, SHELLH(true))}`,
+    `${radarSet("explod-rd")}
+      gsap.set(["#explod-bs", "#explod-h0", "#explod-h1"], { opacity: 0 });
+${radarIdle("explod-rd", 0, f2(d - 0.1), true)}
+${wavesIdle("explod-wv", 0, f2(d - 0.1))}
+${loopKF("#explod-eg", "{ rotation: [0, -9, 0, 9, 0] }", 0, 0.25, 0.25)}
+      // (0.3) the egg swells and bursts
+      tl.to("#explod-eg", { scaleX: 1.2, scaleY: 1.1, duration: 0.08, ease: "power2.in" }, 0.25);
+      tl.set("#explod-eg", { opacity: 0 }, 0.33);
+      tl.fromTo("#explod-bs", { scale: 0.3, opacity: 1, rotation: -10 }, { scale: 1, rotation: 0, opacity: 1, duration: 0.25, ease: "power3.out", immediateRender: false }, 0.33);
+      tl.to("#explod-out", { keyframes: { x: [0, -14, 12, -8, 5, 0], rotation: [0, -1, 0.8, -0.5, 0.2, 0] }, duration: 0.4, ease: "none" }, 0.33);
+      tl.set("#explod-h0", { opacity: 1 }, 0.36);
+      tl.to("#explod-h0", { keyframes: { x: [0, -90, -150], y: [0, -180, 900], rotation: [0, -120, -260] }, duration: 1.1, ease: "none" }, 0.36);
+      tl.set("#explod-h1", { opacity: 1 }, 0.4);
+      tl.to("#explod-h1", { keyframes: { x: [0, 60, 90], y: [0, -120, 900], rotation: [0, 140, 300] }, duration: 1.1, ease: "none" }, 0.4);
+${loopKF("#explod-bs", "{ scale: [1, 1.05, 1], rotation: [0, 3, 0] }", 0.6, f2(d - 0.7), 0.5)}`));
+}
+
+// ================= PATENT: a generic patent certificate; a hand with a metal stamp comes down: "PATENT" in red (c11, date 1945) =================
+{
+  const p = "patent";
+  const [s, d] = S(p);
+  scenes.push(scene(p, "Patent-Urkunde, Hand mit Stempel kommt runter, roter Stempel PATENT", s, d, "",
+    `${box("patent-ct", "patent-stk", 150, 790, 768, 576, CERT())}
+${plate("patent-st", 500, 1122, 390, 116, "PATENT", 92, `background:rgba(255,248,236,.94);border-color:${STAMPR};`, STAMPR)}
+${box("patent-hd", "patent-stk", 600, 790, 200, 300, STAMPH(), "50% 100%")}
+${SPARKS(p, [[200, 800], [880, 1360]], 50)}`,
+    `${pop("#patent-ct", 0, 0.85, 0.3, -3, 30)}
+${loopKF("#patent-ct", "{ rotation: [0, -1, 0, 1, 0] }", 0.35, 0.9, 0.9)}
+      gsap.set("#patent-st", { opacity: 0, rotation: -9 });
+      // (0.7) the hand with the stamp appears above the certificate, (0.95) comes down, (1.1) the red stamp is there, a jolt; it lifts off
+      tl.fromTo("#patent-hd", { opacity: 0, scale: 0.7, y: 0 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power3.out", immediateRender: true }, 0.7);
+      tl.to("#patent-hd", { y: 150, duration: 0.15, ease: "power3.in" }, 0.95);
+      tl.to("#patent-hd", { scaleY: 0.92, duration: 0.06, ease: "none" }, 1.1);
+      tl.set("#patent-st", { opacity: 1, scale: 1.06 }, 1.12);
+      tl.to("#patent-st", { scale: 1, duration: 0.15, ease: "power2.out" }, 1.12);
+      tl.to("#patent-out", { keyframes: { x: [0, -10, 9, -6, 3, 0], rotation: [0, -0.8, 0.6, -0.4, 0.2, 0] }, duration: 0.4, ease: "none" }, 1.12);
+      tl.to("#patent-hd", { y: 0, scaleY: 1, duration: 0.25, ease: "power2.out" }, 1.25);
+      tl.to("#patent-hd", { opacity: 0, scale: 0.7, duration: 0.15, ease: "power2.in" }, 1.5);
+      tl.fromTo(["#patent-s0", "#patent-s1"], { opacity: 0 }, { opacity: 1, duration: 0.15, immediateRender: true }, 1.2);
+${twinkle(p, 2, 1.2, f2(d - 1.3))}
+${loopKF("#patent-st", "{ scale: [1, 1.04, 1] }", 1.65, f2(d - 2.1), 0.5)}
+${plateOut("#patent-st", d)}`));
+}
+
+// ================= OFEN: the giant cabinet oven rises up from below, sign "RADARANGE", lamps blink, steam (c12, date 1947) =================
+{
+  const p = "ofen";
+  const [s, d] = S(p);
+  scenes.push(scene(p, "Riesiger Schrank-Ofen faehrt hoch, Schild RADARANGE", s, d, "",
+    `${box("ofen-ov", "ofen-stk", 190, 960, 440, 810, OVEN("ofen-ov"), "50% 100%")}
+${plate("ofen-sg", 150, 854, 520, 116, "RADARANGE", 76, `background:${CREAM};`, K)}
+${box("ofen-d0", "ofen-stk", 116, 1500, 120, 80, DUST())}
+${box("ofen-d1", "ofen-stk", 130, 1380, 90, 60, DUST())}
+${SPARKS(p, [[740, 1000], [130, 1100]], 50)}`,
+    `      tl.fromTo("#ofen-ov", { y: 260 }, { y: 0, duration: 0.45, ease: "power3.out", immediateRender: true }, 0);
+      tl.fromTo(["#ofen-d0", "#ofen-d1"], { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.25, ease: "power2.out", immediateRender: true }, 0.3);
+      tl.to(["#ofen-d0", "#ofen-d1"], { opacity: 0, y: -30, scale: 1.3, duration: 0.4, ease: "power1.in" }, 0.7);
+${popWhole("#ofen-sg", 0.25, -6, -2)}
+      gsap.set("#ofen-ov-lp", { svgOrigin: "268 74" });
+${loopKF("#ofen-ov-lp", "{ opacity: [1, 0.2, 1] }", 0.5, f2(d - 0.6), 0.4)}
+      tl.to("#ofen-ov-in", { opacity: 1, duration: 0.3, ease: "power2.out" }, 0.7);
+${loopKF("#ofen-ov-in", "{ opacity: [1, 0.7, 1] }", 1.0, f2(d - 1.1), 0.5)}
+      tl.fromTo(["#ofen-s0", "#ofen-s1"], { opacity: 0 }, { opacity: 1, duration: 0.15, immediateRender: true }, 0.55);
+${twinkle(p, 2, 0.55, f2(d - 0.65))}
+${loopKF("#ofen-sg", "{ rotation: [-2, 1, -2] }", 0.75, f2(d - 1.15), 0.8)}
+${plateOut("#ofen-sg", d)}`));
+}
+
+// ================= HOCH: the oven next to a measuring tape that rolls up to "1,80 m"; a dashed line at the top (c13) =================
+{
+  const p = "hoch";
+  const [s, d] = S(p);
+  scenes.push(scene(p, "Ofen neben Massband bis 1,80 m", s, d, "",
+    `${box("hoch-ov", "hoch-stk", 130, 700, 400, 737, OVEN("hoch-ov"), "50% 100%")}
+${box("hoch-ln", "hoch-stk", 130, 692, 500, 16, SV(500, 16, `<path d="M8 8 H492" stroke="${RED}" stroke-width="7" stroke-dasharray="22 14" stroke-linecap="round"/>`), "100% 50%")}
+${box("hoch-tp", "hoch-stk", 578, 700, 70, 737, TAPE(), "50% 100%")}
+${plate("hoch-sg", 600, 618, 300, 130, "1,80 m", 76, `background:#fff;`, K)}`,
+    `${pop("#hoch-ov", 0, 0.9, 0.3)}
+      gsap.set("#hoch-ov-in", { opacity: 1 });
+      tl.fromTo("#hoch-tp", { scaleY: 0.05 }, { scaleY: 1, duration: 0.55, ease: "power2.out", immediateRender: true }, 0.1);
+      tl.fromTo("#hoch-ln", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: true }, 0.65);
+${popWhole("#hoch-sg", 0.7, 6, 0)}
+${loopKF("#hoch-ov-in", "{ opacity: [1, 0.7, 1] }", 0.3, f2(d - 0.4), 0.5)}
+${loopKF("#hoch-sg", "{ scale: [1, 1.04, 1] }", 1.0, f2(d - 1.4), 0.6)}
+${loopKF("#hoch-ov", "{ scaleY: [1, 1.015, 1] }", 0.35, f2(d - 0.45), 0.7)}
+${plateOut("#hoch-sg", d)}`));
+}
+
+// ================= KILO: the oven drops onto a floor scale, the needle slams into the red zone, the floor shakes, dust, cracks (c14) =================
+{
+  const p = "kilo";
+  const [s, d] = S(p);
+  scenes.push(scene(p, "Ofen auf Bodenwaage, Zeiger knallt an, Boden bebt", s, d, "",
+    `${box("kilo-pl", "kilo-stk", 100, 1288, 560, 140, PLAT())}
+${box("kilo-ov", "kilo-stk", 170, 710, 320, 590, OVEN("kilo-ov"), "50% 100%")}
+${box("kilo-dl", "kilo-stk", 690, 760, 270, 558, DIAL("kilo-dl"), "50% 100%")}
+${box("kilo-c0", "kilo-stk", 110, 1420, 200, 60, CRACK())}
+${box("kilo-c1", "kilo-stk", 430, 1430, 200, 60, CRACK())}
+${box("kilo-d0", "kilo-stk", 110, 1230, 120, 80, DUST())}
+${box("kilo-d1", "kilo-stk", 520, 1240, 120, 80, DUST())}`,
+    `      gsap.set("#kilo-dl-nd", { svgOrigin: "150 150", rotation: -120 });
+      gsap.set("#kilo-ov-in", { opacity: 1 });
+${pop("#kilo-pl", 0, 0.9, 0.25)}
+${pop("#kilo-dl", 0, 0.85, 0.25)}
+      // (0-0.3) the oven drops from above onto the platform
+      tl.fromTo("#kilo-ov", { y: -20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.in", immediateRender: true }, 0);
+      tl.to("#kilo-ov", { keyframes: { scaleY: [1, 0.94, 1.02, 1], scaleX: [1, 1.04, 0.99, 1] }, duration: 0.3, ease: "none" }, 0.3);
+      // (0.32) the needle slams into the red zone and quivers there
+      tl.to("#kilo-dl-nd", { rotation: 112, duration: 0.14, ease: "power3.in" }, 0.32);
+${loopKF("#kilo-dl-nd", "{ rotation: [112, 104, 112] }", 0.46, f2(d - 0.6), 0.12)}
+      tl.to("#kilo-out", { keyframes: { x: [0, -16, 14, -10, 7, -3, 0], y: [0, 6, -4, 3, -1, 0, 0] }, duration: 0.5, ease: "none" }, 0.32);
+      tl.fromTo(["#kilo-d0", "#kilo-d1"], { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power2.out", immediateRender: true }, 0.32);
+      tl.to(["#kilo-d0", "#kilo-d1"], { opacity: 0, y: -40, scale: 1.4, duration: 0.5, ease: "power1.in" }, 0.7);
+      tl.fromTo(["#kilo-c0", "#kilo-c1"], { opacity: 0, scaleX: 0.2 }, { opacity: 1, scaleX: 1, duration: 0.2, ease: "power2.out", immediateRender: true }, 0.34);
+${loopKF("#kilo-ov-in", "{ opacity: [1, 0.7, 1] }", 0.6, f2(d - 0.7), 0.5)}
+${loopKF("#kilo-pl", "{ y: [0, 3, 0] }", 0.85, f2(d - 0.95), 0.25)}`));
+}
+
+// ================= MIKRO + loop: a comment bubble with typing dots, a small generic microwave with a mug turning; "?"; then the hook
+// picture again (c15 + c16) =================
+{
+  const p = "mikro";
+  const [s, d] = S(p);
+  const LOOP = f2(C.c16[0] - s);
+  const hp = "mikroh";
+  const hookIds = [`#${hp}-rd`, `#${hp}-wv`, `#${hp}-mb`, `#${hp}-s0`, `#${hp}-s1`, `#${hp}-s2`];
+  scenes.push(scene(p, "Kommentarblase, kleine generische Mikrowelle mit Tasse, Fragezeichen; Loop zum Hook-Bild", s, d, "",
+    `${hookBody(hp).replace(new RegExp(`${hp}-stk`, "g"), `${p}-stk`)}
+${box("mikro-cb", "mikro-stk", 120, 700, 360, 240, COMM("mikro-cb"), "20% 100%")}
+${box("mikro-mw", "mikro-stk", 400, 980, 560, 347, MICRO("mikro-mw"))}
+${box("mikro-q0", "mikro-stk", 200, 1040, 90, 126, QM(), "50% 100%")}
+${box("mikro-q1", "mikro-stk", 290, 1210, 64, 90, QM("#fff"), "50% 100%")}`,
+    `      gsap.set([${hookIds.map((x) => `"${x}"`).join(", ")}], { opacity: 0 });
+${hookSet(hp)}
+      gsap.set("#${hp}-s0, #${hp}-s1, #${hp}-s2", { scale: 1, rotation: 0 });
+${popWhole("#mikro-cb", 0, -8, 0)}
+${pop("#mikro-mw", 0.05, 0.8, 0.3, 0, 30)}
+${popWhole("#mikro-q0", 0.35, -15, 0)}
+${popWhole("#mikro-q1", 0.5, 15, 0)}
+${[0, 1, 2].map((i) => loopKF(`#mikro-cb-dt${i}`, "{ y: [0, -14, 0, 0] }", f2(0.3 + i * 0.12), f2(LOOP - 0.5 - i * 0.12), 0.6)).join("\n")}
+      gsap.set("#mikro-mw-mg", { svgOrigin: "170 155" });
+${loopKF("#mikro-mw-mg", "{ x: [0, 18, 0, -18, 0], scaleX: [1, 0.9, 1, 0.9, 1] }", 0.4, f2(LOOP - 0.5), 1.0)}
+${loopKF("#mikro-mw-gw", "{ opacity: [1, 0.6, 1] }", 0.4, f2(LOOP - 0.5), 0.5)}
+${loopKF("#mikro-q0", "{ y: [0, -12, 0] }", 0.6, f2(LOOP - 0.7), 0.7)}
+${loopKF("#mikro-q1", "{ y: [0, -10, 0] }", 0.7, f2(LOOP - 0.8), 0.6)}
+${loopKF("#mikro-cb", "{ rotation: [0, -3, 0, 3, 0] }", 0.3, f2(LOOP - 0.4), 0.9)}
+      // loop (${LOOP}): hard switch in one frame - bubble, microwave and "?" gone, the hook picture in its frame-0 state (held still)
+      tl.set(["#mikro-cb", "#mikro-mw", "#mikro-q0", "#mikro-q1"], { opacity: 0 }, ${LOOP});
+      tl.set([${hookIds.map((x) => `"${x}"`).join(", ")}], { opacity: 1 }, ${LOOP});`,
+    { exit: false, kb: false }));
+}

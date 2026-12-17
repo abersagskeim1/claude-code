@@ -1,0 +1,32 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0E1530; }
+    #bg-wall { position: absolute; inset: 0; background: linear-gradient(180deg, #0C1A22 0%, #0F2A2C 40%, #123632 70%, #143C35 100%); }
+    #bg-dec { position: absolute; left: 0; top: 0; }
+  </style>
+  <div id="root" data-composition-id="bg" data-width="1080" data-height="1920" data-layout-allow-overflow>
+    <div id="bg-wall"></div>
+    <svg id="bg-dec" width="1080" height="1920" viewBox="0 0 1080 1920">
+      <path d="M0 1040 H1080 V1600 H0 Z" fill="#17463D" opacity=".55"/>
+      <path d="M0 1060 H1080 M0 1150 H1080 M0 1240 H1080 M0 1330 H1080 M0 1420 H1080 M0 1510 H1080 M0 1060 V1150 M120 1060 V1150 M240 1060 V1150 M360 1060 V1150 M480 1060 V1150 M600 1060 V1150 M720 1060 V1150 M840 1060 V1150 M960 1060 V1150 M1080 1060 V1150 M60 1150 V1240 M180 1150 V1240 M300 1150 V1240 M420 1150 V1240 M540 1150 V1240 M660 1150 V1240 M780 1150 V1240 M900 1150 V1240 M1020 1150 V1240 M0 1240 V1330 M120 1240 V1330 M240 1240 V1330 M360 1240 V1330 M480 1240 V1330 M600 1240 V1330 M720 1240 V1330 M840 1240 V1330 M960 1240 V1330 M1080 1240 V1330 M60 1330 V1420 M180 1330 V1420 M300 1330 V1420 M420 1330 V1420 M540 1330 V1420 M660 1330 V1420 M780 1330 V1420 M900 1330 V1420 M1020 1330 V1420 M0 1420 V1510 M120 1420 V1510 M240 1420 V1510 M360 1420 V1510 M480 1420 V1510 M600 1420 V1510 M720 1420 V1510 M840 1420 V1510 M960 1420 V1510 M1080 1420 V1510 M60 1510 V1600 M180 1510 V1600 M300 1510 V1600 M420 1510 V1600 M540 1510 V1600 M660 1510 V1600 M780 1510 V1600 M900 1510 V1600 M1020 1510 V1600" fill="none" stroke="#0E2E29" stroke-width="5" opacity=".8"/>
+      <path d="M0 1040 H1080" stroke="#2A6A5A" stroke-width="10"/>
+      <path d="M0 1600 H1080 V1920 H0 Z" fill="#1A2233"/><path d="M0 1600 H1080" stroke="#2E3A55" stroke-width="8"/>
+      <path d="M-200 1920 L300 1600 M300 1920 L480 1600 M780 1920 L600 1600 M1280 1920 L780 1600" stroke="#232D44" stroke-width="5"/>
+      <path d="M0 118 H1080" stroke="#0A0F22" stroke-width="30"/><path d="M0 118 H1080" stroke="#3E5A66" stroke-width="18"/>
+      <path d="M140 104 V132 M460 104 V132 M780 104 V132" stroke="#0A0F22" stroke-width="24"/><path d="M140 104 V132 M460 104 V132 M780 104 V132" stroke="#58747F" stroke-width="12"/>
+      <path d="M250 126 V144" stroke="#3E5A66" stroke-width="6"/><circle cx="250" cy="160" r="16" fill="#0A0F22"/><circle id="bg-l0" cx="250" cy="160" r="10" fill="#3FD17A"/>
+      <path d="M560 126 V144" stroke="#3E5A66" stroke-width="6"/><circle cx="560" cy="160" r="16" fill="#0A0F22"/><circle id="bg-l1" cx="560" cy="160" r="10" fill="#FF9A3C"/>
+      <path d="M870 126 V144" stroke="#3E5A66" stroke-width="6"/><circle cx="870" cy="160" r="16" fill="#0A0F22"/><circle id="bg-l2" cx="870" cy="160" r="10" fill="#3FD17A"/>
+    </svg>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // three lamps blink; whole cycles over the film, so the last frame leads straight back into frame 0
+      tl.fromTo("#bg-l0", { opacity: 1 }, { opacity: 0.25, duration: 1.51668, ease: "sine.inOut", yoyo: true, repeat: 23 }, 0);
+      tl.fromTo("#bg-l1", { opacity: 1 }, { opacity: 0.25, duration: 1.21334, ease: "sine.inOut", yoyo: true, repeat: 29 }, 0);
+      tl.fromTo("#bg-l2", { opacity: 1 }, { opacity: 0.25, duration: 1.01112, ease: "sine.inOut", yoyo: true, repeat: 35 }, 0);
+      window.__timelines["bg"] = tl;
+    })();
+  </script>
+</template>
