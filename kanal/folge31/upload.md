@@ -12,7 +12,7 @@ Ein SCHOKORIEGEL erfand die Mikrowelle?! 🤯🍫 #Shorts
 
 ## Beschreibung
 ```
-1945: Ein Ingenieur steht neben einem Radar-Gerät – und der Schokoriegel in seiner Tasche schmilzt. Danach testet er Popcorn und ein Ei … 💥 Und die erste Mikrowelle? Die war riesig! 🍫
+Ein Ingenieur steht neben einem Radar-Gerät – und der Schokoriegel in seiner Tasche schmilzt. Danach testet er Popcorn und ein Ei … 💥 Und die erste Mikrowelle? Die war riesig! 🍫
 Was machst du in der Mikrowelle? Schreib's in die Kommentare!
 
 WIRKLICH PASSIERT?! #31 – Staffel 4. Absurde Geschichten, die wirklich passiert sind.
