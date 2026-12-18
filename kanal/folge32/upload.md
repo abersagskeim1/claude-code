@@ -7,7 +7,7 @@ Reihenfolge wie in YouTube Studio:
 
 ## Titel
 ```
-Diese ZETTEL waren ein Fehler?! 🤯📝 #Shorts
+Die gelben ZETTEL waren ein Zufall?! 🤯📝 #Shorts
 ```
 
 ## Beschreibung
