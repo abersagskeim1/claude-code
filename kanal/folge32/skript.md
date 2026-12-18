@@ -41,3 +41,23 @@ Quellen für die Beschreibung:
 - https://en.wikipedia.org/wiki/Post-it_note
 - https://www.mnopedia.org/thing/post-it-notes
 - https://www.npr.org/2014/07/26/335402996/an-idea-that-stuck-how-a-hymnal-bookmark-helped-inspire-the-post-it-note
+
+## Endwortlaut im Video (Stand Render, 39,5 s)
+| Zeit | Text im Bild („/“ = Zeilenumbruch, **fett** = gelb) | Abweichung vom Skript |
+|---|---|---|
+| 0,0 | [Badge 1968] / Dieser **KLEBER** / war ein Flop?! | KLEBER 130 px statt 140 px (Zeile „Dieser KLEBER“ sonst > 920 px) |
+| 2,6 | Ein Chemiker will / Kleber, der / **HÄLT.** | Umbruch dreizeilig („Kleber, der HÄLT.“ ≈ 950 px) |
+| 5,3 | Doch sein Kleber / hält nur / **SCHWACH.** | „seiner klebt“ → „sein Kleber hält“ (eindeutiger Bezug: Nomen statt „seiner“); dreizeilig |
+| 8,0 | Zettel lassen / sich einfach / **ABZIEHEN.** | „Man kann ihn“ → „Zettel lassen sich“ („ihn“ war mehrdeutig: Kleber/Chemiker; abgezogen wird das Papier) |
+| 10,3 | Wofür soll das / **GUT** sein? | – |
+| 12,6 | Jahrelang hat / keiner eine / **IDEE.** | Umbruch dreizeilig („Jahrelang hat keiner“ 929 px) |
+| 14,9 | [Badge 1974] / Ein Kollege singt / im **CHOR.** | – |
+| 17,6 | Seine Zettel fallen / aus dem / **GESANGBUCH.** | dreizeilig; GESANGBUCH. 118 px (bei 140 px 1007 px) |
+| 20,3 | Mit dem Kleber / **BLEIBEN** / sie drin! | Umbruch dreizeilig („BLEIBEN sie drin!“ ≈ 1060 px); „sie“ = die Zettel (einziges Plural-Nomen davor) |
+| 23,0 | Erste Tests / laufen **MAU.** | – |
+| 25,1 | [Badge 1978] / Gratis-Proben / in einer **STADT.** | „Dann:“ gestrichen („Dann: Gratis-Proben“ 931 px) |
+| 27,8 | 90 % der Tester / wollen / **KAUFEN!** | dreizeilig („wollen KAUFEN!“ ≈ 980 px); „90 %“ mit schmalem geschütztem Leerzeichen (U+202F) |
+| 30,3 | [Badge 1980] / Die Zettel kommen / in die **LÄDEN.** | – |
+| 33,4 | Und das Gelb? Nur / **REST-** / **PAPIER!** | „Nur“ in Zeile 1; Pointe an der Trennfuge umbrochen, damit sie 200 px groß sein kann (RESTPAPIER! passt am Stück nur in 140 px = so groß wie die Schlagworte) |
+| 36,1 | Welche Farbe / klebt bei **DIR?** | – |
+| 38,9 | Loop: Hook-Bild wie 0,0 | – |
