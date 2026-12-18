@@ -28,6 +28,6 @@
 3. Kalenderblätter: nur das oberste Blatt sichtbar, das nächste erscheint erst, wenn das alte weg ist (vorher zwei Jahreszahlen übereinander).
 4. Hand beim Abziehen: Silhouette war unlesbar → flache Cartoon-Hand mit Ärmel, größer.
 5. Schild „REST“ war von einem flatternden Blatt verdeckt und zu nah an der Pointe → Schild nach links über den Stapel, Blätter umgesetzt.
-6. Stadt-Silhouette und Ladenregal kleiner (zu nah an Klotz), Fallschirm-Päckchen größer, Daumen auf der Tafel 1,5× größer, Haft-Zettel an Klotz größer (64 Einheiten, „fast bedeckt“).
+6. Stadt-Silhouette und Ladenregal kleiner (zu nah an Klotz), Päckchen größer (Fallschirme in Nachbesserung 1 entfernt), Daumen auf der Tafel 1,5× größer, Haft-Zettel an Klotz größer (64 Einheiten, „fast bedeckt“).
 7. Stirn-Zettel fällt nach dem Abziehen rechts am Körper herab statt vor dem Auge vorbei.
 8. Textabweichungen vom Skript stehen in `../skript.md` (Abschnitt „Endwortlaut im Video“).
