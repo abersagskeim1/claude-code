@@ -47,7 +47,7 @@ const BOOK = "#7A2E3C", BOOKD = "#511C27", BOOKL = "#A24557";
 const CITY = "#2C3A66", CITYD = "#1E2850", CITYL = "#3E4F86", WIN = "#FFD86B";
 
 // ================= timing: one row per caption; cuts on whole tenths =================
-const CD = [["c01", 2.6], ["c02", 2.7], ["c03", 2.7], ["c04", 2.3], ["c05", 2.3], ["c06", 2.3], ["c07", 2.7], ["c08", 2.7], ["c09", 2.7],
+const CD = [["c01", 2.6], ["c02", 2.7], ["c03", 2.7], ["c04", 2.7], ["c05", 2.3], ["c06", 2.3], ["c07", 2.7], ["c08", 2.7], ["c09", 2.7],
   ["c10", 2.1], ["c11", 2.7], ["c12", 2.5], ["c13", 3.1], ["c14", 2.7], ["c15", 2.8], ["c16", 0.6]];
 const C = {};
 { let t = 0; for (const [id, d] of CD) { C[id] = [f2(t), f2(t + d)]; t += d; } }
@@ -423,7 +423,8 @@ ${YRS.slice(0, -1).map((y, i) => `      tl.to("#jahre-y${y}", { y: -100, x: -24,
       tl.fromTo("#jahre-y${YRS[i + 1]}", { opacity: 1, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.08, ease: "power2.out", immediateRender: false }, ${f2(0.4 + i * 0.19)});`).join("\n")}
 ${[0, 1, 2].map((i) => loopKF(`#jahre-sh-m${i}`, "{ y: [0, -18, 0], x: [0, 8, 0], opacity: [0.9, 0.3, 0.9] }", f2(0.2 + i * 0.1), f2(d - 0.4 - i * 0.1), 0.9)).join("\n")}
       tl.to("#jahre-y1974", { keyframes: { scale: [1, 1.06, 1] }, duration: 0.3, ease: "none" }, ${f2(0.3 + 6 * 0.19)});
-${plateOut("#jahre-y1974", d)}`));
+      // the calendar (board + the 1974 sheet) leaves as a whole with the cut: opacity + scale over 6 frames, gone at the cut
+      tl.to(["#jahre-cb", "#jahre-y1974"], { opacity: 0, scale: 0.85, duration: 0.2, ease: "power1.in" }, ${f2(d - 0.2)});`));
 }
 
 // ================= CHOR: a music stand with a sheet; singing note glyphs bob and open their mouths (c07, date 1974). No people =================
@@ -485,18 +486,41 @@ ${loopKF("#mau-bd-t0", "{ rotation: [0, -12, 0, 12, 0] }", 0.5, f2(d - 0.6), 0.7
 ${loopKF("#mau-bd-t1", "{ y: [0, 10, 0] }", 0.7, f2(d - 0.8), 0.5)}`));
 }
 
-// ================= STADT: a city skyline; sample parcels on parachutes drift down (c11, date 1978) =================
+// ================= STADT: a city skyline; a hand from the left hands out sample parcels (no parachutes): each pops onto the palm,
+// the hand tosses it, it falls in an arc onto a roof and stays there (c11, date 1978) =================
+// a palm-up giving hand (viewBox 260 x 170): blue sleeve, flat hand (no person); the palm top is at ~ 150 86
+const HANDG = () => SV(260, 170, `<path d="${rr(4, 78, 96, 74, 16)}" fill="#7CA6E0" stroke="${K}" stroke-width="7"/>
+  <path d="M90 92 Q160 74 232 94 Q252 104 236 118 Q176 136 92 142 Z" fill="${SKIN}" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M160 112 H222 M150 126 H210" stroke="#C98E62" stroke-width="5" stroke-linecap="round"/>${outl("M112 96 Q118 64 142 58", SKIN, 22, 10)}`);
+// a sample parcel (viewBox 90 x 76): cardboard box, tape, a yellow note sticker (no brand)
+const BOXP = () => SV(90, 76, `<path d="${rr(6, 10, 78, 60, 7)}" fill="#C98A4E" stroke="${K}" stroke-width="6"/><path d="M6 24 H84" stroke="#8E5A2C" stroke-width="5"/><path d="M45 10 V70" stroke="#E7C08A" stroke-width="8"/><path d="${rr(54, 34, 22, 20, 2)}" fill="${NOTE}" stroke="${K}" stroke-width="3"/>`);
 {
   const p = "stadt";
   const [s, d] = S(p);
-  const P = [[120, 750], [350, 790], [580, 750], [800, 780]];
-  scenes.push(scene(p, "Stadt-Silhouette, Probe-Paeckchen an Fallschirmen schweben herab", s, d, "",
+  const HL = 130, HT = 790, PX = HL + 150, PY = HT + 86;            // palm top centre on screen
+  // roof targets (box centre x, roof y) on the skyline (svg 840 x 420 drawn at 820 x 410 from x 110, y 1000)
+  const R = [[271, 1082], [489, 1043], [600, 1150], [847, 1189]];
+  const BW = 90, BH = 76, T0 = [0.25, 0.75, 1.25, 1.75];
+  scenes.push(scene(p, "Stadt-Silhouette, eine Hand verteilt Probe-Paeckchen, sie fallen auf die Daecher", s, d, "",
     `${box("stadt-ct", "stadt-stk", 110, 1000, 820, 410, CITYS(), "50% 100%")}
-${P.map(([l, t], i) => box(`stadt-p${i}`, "stadt-stk", l, t, 150, 212, PARCEL(), "50% 0%")).join("\n")}`,
+${R.map(([x, y], i) => box(`stadt-p${i}`, "stadt-stk", f1(x - BW / 2), y - BH, BW, BH, BOXP(), "50% 100%")).join("\n")}
+${box("stadt-hd", "stadt-stk", HL, HT, 260, 170, HANDG(), "8% 70%")}`,
     `${pop("#stadt-ct", 0, 0.9, 0.3)}
-${P.map((_, i) => `      tl.fromTo("#stadt-p${i}", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out", immediateRender: true }, ${f2(0.05 + i * 0.12)});
-${loopKF(`#stadt-p${i}`, `{ y: [0, 110, 220], rotation: [${i % 2 ? 6 : -6}, ${i % 2 ? -6 : 6}, ${i % 2 ? 6 : -6}] }`, f2(0.25 + i * 0.12), f2(d - 0.65 - i * 0.12), 4)}`).join("\n")}
-${P.map((_, i) => `      tl.to("#stadt-p${i}", { opacity: 0, scale: 0.7, duration: 0.15, ease: "power2.in" }, ${f2(d - 0.5)});`).join("\n")}`));
+      tl.fromTo("#stadt-hd", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, ease: "power3.out", immediateRender: true }, 0);
+${R.map(([x, y], i) => { const dx = f1(PX - x), dy = f1(PY - y), t0 = T0[i];
+  return `      // parcel ${i}: on the palm at ${t0}, tossed at ${f2(t0 + 0.2)}, lands on the roof at ${f2(t0 + 0.75)}
+      gsap.set("#stadt-p${i}", { opacity: 0 });
+      tl.set("#stadt-p${i}", { x: ${dx}, y: ${dy}, rotation: 0 }, ${t0});
+      tl.fromTo("#stadt-p${i}", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.15, ease: "power3.out", immediateRender: false }, ${t0});
+      tl.fromTo("#stadt-hd", { rotation: 0 }, { rotation: -10, duration: 0.1, ease: "power2.out", immediateRender: false }, ${f2(t0 + 0.2)});
+      tl.fromTo("#stadt-hd", { rotation: -10 }, { rotation: 0, duration: 0.15, ease: "power2.in", immediateRender: false }, ${f2(t0 + 0.3)});
+      tl.fromTo("#stadt-p${i}", { x: ${dx} }, { x: 0, duration: 0.55, ease: "none", immediateRender: false }, ${f2(t0 + 0.2)});
+      tl.fromTo("#stadt-p${i}", { y: ${dy} }, { y: ${f1(765 + BH - y)}, duration: 0.2, ease: "power1.out", immediateRender: false }, ${f2(t0 + 0.2)});
+      tl.fromTo("#stadt-p${i}", { y: ${f1(765 + BH - y)} }, { y: 0, duration: 0.35, ease: "power2.in", immediateRender: false }, ${f2(t0 + 0.4)});
+      tl.fromTo("#stadt-p${i}", { rotation: 0 }, { rotation: ${i % 2 ? 25 : -25}, duration: 0.5, ease: "none", immediateRender: false }, ${f2(t0 + 0.2)});
+      tl.fromTo("#stadt-p${i}", { rotation: ${i % 2 ? 25 : -25} }, { rotation: 0, duration: 0.08, ease: "power2.out", immediateRender: false }, ${f2(t0 + 0.75)});
+      tl.fromTo("#stadt-p${i}", { scaleY: 0.82, scaleX: 1.1 }, { scaleY: 1, scaleX: 1, duration: 0.15, ease: "power2.out", immediateRender: false }, ${f2(t0 + 0.75)});`; }).join("\n")}
+      tl.to("#stadt-hd", { opacity: 0, scale: 0.7, duration: 0.2, ease: "power2.in" }, ${f2(d - 0.45)});`));
 }
 
 // ================= PROZENT: a bar fills to 90 %; ten tester notes: nine turn yellow with a check, one stays grey; plate "90 %" (c12) =================
@@ -526,11 +550,17 @@ ${plateOut("#prozent-pc", d)}`));
   const p = "laden";
   const [s, d] = S(p);
   scenes.push(scene(p, "Ladenregal mit Markise, gelbe Zettelbloecke fuellen die Boeden (ohne Marke)", s, d, "",
-    `${box("laden-sh", "laden-stk", 140, 760, 800, 629, SHOP("laden-sh"), "50% 100%")}
+    `${box("laden-sh", "laden-stk", 160, 776, 760, 597, SHOP("laden-sh"), "50% 100%")}
 ${SPARKS(p, [[130, 800], [130, 1440]], 50)}`,
     `${pop("#laden-sh", 0, 0.9, 0.3, 0, 30)}
 ${Array.from({ length: 10 }, (_, i) => `      gsap.set("#laden-sh-k${i}", { svgOrigin: "${84 + (i % 5) * 136 + 65} ${i < 5 ? 330 : 590}" });
-      tl.fromTo("#laden-sh-k${i}", { opacity: 0, scale: 0.4, y: -40 }, { opacity: 1, scale: 1, y: 0, duration: 0.22, ease: "power3.out", immediateRender: true }, ${f2(0.25 + i * 0.12)});`).join("\n")}
+      ${i < 9 ? `tl.fromTo("#laden-sh-k${i}", { opacity: 0, scale: 0.4, y: -40 }, { opacity: 1, scale: 1, y: 0, duration: 0.22, ease: "power3.out", immediateRender: true }, ${f2(0.25 + i * 0.15)});` : ""}`).join("\n")}
+      // the last block slides in from the right late (2.1 s) and nudges its neighbour; meanwhile a slow zoom keeps the shelf moving
+      tl.fromTo("#laden-sh-k9", { opacity: 0, x: 170 }, { opacity: 1, x: 0, duration: 0.35, ease: "power2.out", immediateRender: true }, 2.1);
+      tl.fromTo("#laden-sh-k8", { x: 0 }, { x: -12, duration: 0.08, ease: "power2.out", immediateRender: false }, 2.42);
+      tl.fromTo("#laden-sh-k8", { x: -12 }, { x: 0, duration: 0.18, ease: "power2.inOut", immediateRender: false }, 2.5);
+      tl.set("#laden-sh", { transformOrigin: "50% 0%" }, 0.4);
+      tl.fromTo("#laden-sh", { scale: 1 }, { scale: 1.03, duration: ${f2(d - 0.5)}, ease: "sine.inOut", immediateRender: false }, 0.4);
       tl.fromTo(["#laden-s0", "#laden-s1"], { opacity: 0 }, { opacity: 1, duration: 0.15, immediateRender: true }, 1.5);
 ${twinkle(p, 2, 1.5, f2(d - 1.6))}`));
 }
@@ -600,17 +630,17 @@ const caps = [
   { id: "c01", words: HOOKW, still: true },
   { id: "c02", words: ["Ein", "Chemiker", "will", "/", "Kleber,", "der", "/", "*HÄLT."] },
   { id: "c03", words: ["Doch", "sein", "Kleber", "/", "hält", "nur", "/", "*SCHWACH."] },
-  { id: "c04", words: ["Zettel", "lassen", "/", "sich", "einfach", "/", "*ABZIEHEN."] },
+  { id: "c04", words: ["Papier", "lässt", "sich", "/", "einfach", "wieder", "/", "*ABZIEHEN."] },
   { id: "c05", words: ["Wofür", "soll", "das", "/", "*GUT", "sein?"] },
   { id: "c06", words: ["Jahrelang", "hat", "/", "keiner", "eine", "/", "*IDEE."] },
-  { id: "c07", words: ["#1974", "/", "Ein", "Kollege", "singt", "/", "im", "*CHOR."] },
-  { id: "c08", words: ["Seine", "Zettel", "fallen", "/", "aus", "dem", "/", "*{118}GESANGBUCH."] },
+  { id: "c07", words: ["#1974", "/", "Sein", "Kollege", "singt", "/", "im", "*CHOR."] },
+  { id: "c08", words: ["Ihm", "fallen", "Zettel", "/", "aus", "dem", "/", "*{118}GESANGBUCH."] },
   { id: "c09", words: ["Mit", "dem", "Kleber", "/", "*BLEIBEN", "/", "sie", "drin!"] },
   { id: "c10", words: ["Erste", "Tests", "/", "laufen", "*MAU."] },
   { id: "c11", words: ["#1978", "/", "Gratis-Proben", "/", "in", "einer", "*STADT."] },
   { id: "c12", words: ["90\u202F%", "der", "Tester", "/", "wollen", "/", "*KAUFEN!"] },
   { id: "c13", words: ["#1980", "/", "Die", "Zettel", "kommen", "/", "in", "die", "*LÄDEN."] },
-  { id: "c14", words: ["Und", "das", "Gelb?", "Nur", "/", "!REST-", "/", "!PAPIER!"], shake: "y" },
+  { id: "c14", words: ["Und", "warum", "*{100}GELB?", "/", "!REST-", "/", "!PAPIER!"], shake: "y" },
   { id: "c15", words: ["Welche", "Farbe", "/", "klebt", "bei", "*DIR?"], hard: true },
   { id: "c16", words: HOOKW, loop: true },
 ].map((c) => ({ ...c, s: C[c.id][0], e: C[c.id][1] }));

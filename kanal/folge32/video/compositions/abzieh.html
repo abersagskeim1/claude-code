@@ -24,7 +24,7 @@
     (function () {
       const tl = gsap.timeline({ paused: true });
       // visible from the cut frame on (no delayed fade-in), so no cut shows an empty picture
-      tl.fromTo("#abzieh-kb", { scale: 1 }, { scale: 1.03, duration: 2.3, ease: "none" }, 0);
+      tl.fromTo("#abzieh-kb", { scale: 1 }, { scale: 1.03, duration: 2.7, ease: "none" }, 0);
       tl.fromTo("#abzieh-nt", { scale: 0.88, rotation: 0 }, { scale: 1, rotation: 0, duration: 0.25, ease: "power3.out", immediateRender: true }, 0);
       tl.fromTo("#abzieh-hd", { opacity: 0, x: 120, y: 80 }, { opacity: 1, x: 0, y: 0, duration: 0.25, ease: "power3.out", immediateRender: true }, 0);
       tl.fromTo("#abzieh-pn", { opacity: 0 }, { opacity: 1, duration: 0.1, immediateRender: true }, 0.0);
@@ -40,11 +40,11 @@
       tl.to("#abzieh-nt", { keyframes: { scaleX: [1, 1.04, 1] }, duration: 0.15, ease: "none" }, 1.95);
       tl.fromTo(["#abzieh-s0", "#abzieh-s1"], { opacity: 0 }, { opacity: 1, duration: 0.15, immediateRender: true }, 0.7);
       gsap.set("#abzieh-s0", { transformOrigin: "50% 50%" });
-      tl.to("#abzieh-s0", { keyframes: { scale: [1, 0.6, 1], rotation: [0, 45, 90] }, duration: 0.75, ease: "sine.inOut", repeat: 1 }, 0.7);
+      tl.to("#abzieh-s0", { keyframes: { scale: [1, 0.6, 1], rotation: [0, 45, 90] }, duration: 0.633, ease: "sine.inOut", repeat: 2 }, 0.7);
       gsap.set("#abzieh-s1", { transformOrigin: "50% 50%" });
-      tl.to("#abzieh-s1", { keyframes: { scale: [1, 0.6, 1], rotation: [0, 45, 90] }, duration: 0.75, ease: "sine.inOut", repeat: 1 }, 0.7);
+      tl.to("#abzieh-s1", { keyframes: { scale: [1, 0.6, 1], rotation: [0, 45, 90] }, duration: 0.95, ease: "sine.inOut", repeat: 1 }, 0.7);
       // exit: the old picture is gone exactly at the cut, the next one is there in the same frame
-      tl.to("#abzieh-out", { keyframes: { scale: [1, 0.95, 0.88] }, duration: 0.1, ease: "none" }, 2.2);
+      tl.to("#abzieh-out", { keyframes: { scale: [1, 0.95, 0.88] }, duration: 0.1, ease: "none" }, 2.6);
       window.__timelines["abzieh"] = tl;
     })();
   </script>

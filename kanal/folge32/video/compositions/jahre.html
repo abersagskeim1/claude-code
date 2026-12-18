@@ -61,7 +61,8 @@
       tl.to("#jahre-sh-m1", { keyframes: { y: [0, -18, 0], x: [0, 8, 0], opacity: [0.9, 0.3, 0.9] }, duration: 0.9, ease: "sine.inOut", repeat: 1 }, 0.3);
       tl.to("#jahre-sh-m2", { keyframes: { y: [0, -18, 0], x: [0, 8, 0], opacity: [0.9, 0.3, 0.9] }, duration: 0.85, ease: "sine.inOut", repeat: 1 }, 0.4);
       tl.to("#jahre-y1974", { keyframes: { scale: [1, 1.06, 1] }, duration: 0.3, ease: "none" }, 1.44);
-      tl.to("#jahre-y1974", { scale: 0.6, opacity: 0, duration: 0.08, ease: "power2.in" }, 1.95);
+      // the calendar (board + the 1974 sheet) leaves as a whole with the cut: opacity + scale over 6 frames, gone at the cut
+      tl.to(["#jahre-cb", "#jahre-y1974"], { opacity: 0, scale: 0.85, duration: 0.2, ease: "power1.in" }, 2.1);
       // exit: the old picture is gone exactly at the cut, the next one is there in the same frame
       tl.to("#jahre-out", { keyframes: { scale: [1, 0.95, 0.88] }, duration: 0.1, ease: "none" }, 2.2);
       window.__timelines["jahre"] = tl;

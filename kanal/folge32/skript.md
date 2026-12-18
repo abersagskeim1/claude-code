@@ -42,22 +42,22 @@ Quellen für die Beschreibung:
 - https://www.mnopedia.org/thing/post-it-notes
 - https://www.npr.org/2014/07/26/335402996/an-idea-that-stuck-how-a-hymnal-bookmark-helped-inspire-the-post-it-note
 
-## Endwortlaut im Video (Stand Render, 39,5 s)
+## Endwortlaut im Video (Stand Render, 39,9 s, nach Nachbesserung 1)
 | Zeit | Text im Bild („/“ = Zeilenumbruch, **fett** = gelb) | Abweichung vom Skript |
 |---|---|---|
 | 0,0 | [Badge 1968] / Dieser **KLEBER** / war ein Flop?! | KLEBER 130 px statt 140 px (Zeile „Dieser KLEBER“ sonst > 920 px) |
 | 2,6 | Ein Chemiker will / Kleber, der / **HÄLT.** | Umbruch dreizeilig („Kleber, der HÄLT.“ ≈ 950 px) |
 | 5,3 | Doch sein Kleber / hält nur / **SCHWACH.** | „seiner klebt“ → „sein Kleber hält“ (eindeutiger Bezug: Nomen statt „seiner“); dreizeilig |
-| 8,0 | Zettel lassen / sich einfach / **ABZIEHEN.** | „Man kann ihn“ → „Zettel lassen sich“ („ihn“ war mehrdeutig: Kleber/Chemiker; abgezogen wird das Papier) |
-| 10,3 | Wofür soll das / **GUT** sein? | – |
-| 12,6 | Jahrelang hat / keiner eine / **IDEE.** | Umbruch dreizeilig („Jahrelang hat keiner“ 929 px) |
-| 14,9 | [Badge 1974] / Ein Kollege singt / im **CHOR.** | – |
-| 17,6 | Seine Zettel fallen / aus dem / **GESANGBUCH.** | dreizeilig; GESANGBUCH. 118 px (bei 140 px 1007 px) |
-| 20,3 | Mit dem Kleber / **BLEIBEN** / sie drin! | Umbruch dreizeilig („BLEIBEN sie drin!“ ≈ 1060 px); „sie“ = die Zettel (einziges Plural-Nomen davor) |
-| 23,0 | Erste Tests / laufen **MAU.** | – |
-| 25,1 | [Badge 1978] / Gratis-Proben / in einer **STADT.** | „Dann:“ gestrichen („Dann: Gratis-Proben“ 931 px) |
-| 27,8 | 90 % der Tester / wollen / **KAUFEN!** | dreizeilig („wollen KAUFEN!“ ≈ 980 px); „90 %“ mit schmalem geschütztem Leerzeichen (U+202F) |
-| 30,3 | [Badge 1980] / Die Zettel kommen / in die **LÄDEN.** | – |
-| 33,4 | Und das Gelb? Nur / **REST-** / **PAPIER!** | „Nur“ in Zeile 1; Pointe an der Trennfuge umbrochen, damit sie 200 px groß sein kann (RESTPAPIER! passt am Stück nur in 140 px = so groß wie die Schlagworte) |
-| 36,1 | Welche Farbe / klebt bei **DIR?** | – |
-| 38,9 | Loop: Hook-Bild wie 0,0 | – |
+| 8,0 | Papier lässt sich / einfach wieder / **ABZIEHEN.** | „Man kann ihn“ → „Papier lässt sich … wieder“ („ihn“ war mehrdeutig; abgezogen wird das Papier); Tafel dafür 2,7 s |
+| 10,7 | Wofür soll das / **GUT** sein? | – |
+| 13,0 | Jahrelang hat / keiner eine / **IDEE.** | Umbruch dreizeilig („Jahrelang hat keiner“ 929 px) |
+| 15,3 | [Badge 1974] / Sein Kollege singt / im **CHOR.** | „Ein Kollege“ → „Sein Kollege“ |
+| 18,0 | Ihm fallen Zettel / aus dem / **GESANGBUCH.** | statt „Seine Zettel fallen“; dreizeilig; GESANGBUCH. 118 px (bei 140 px 1007 px) |
+| 20,7 | Mit dem Kleber / **BLEIBEN** / sie drin! | Umbruch dreizeilig („BLEIBEN sie drin!“ ≈ 1060 px); „sie“ = die Zettel |
+| 23,4 | Erste Tests / laufen **MAU.** | – |
+| 25,5 | [Badge 1978] / Gratis-Proben / in einer **STADT.** | „Dann:“ gestrichen („Dann: Gratis-Proben“ 931 px) |
+| 28,2 | 90 % der Tester / wollen / **KAUFEN!** | dreizeilig („wollen KAUFEN!“ ≈ 980 px); „90 %“ mit schmalem geschütztem Leerzeichen (U+202F) |
+| 30,7 | [Badge 1980] / Die Zettel kommen / in die **LÄDEN.** | – |
+| 33,8 | Und warum **GELB?** / **REST-** / **PAPIER!** | statt „Und das Gelb? / Nur RESTPAPIER!“; GELB gelb in der Fließtextzeile (100 px); Pointe an der Trennfuge umbrochen, 200 px = größte Schrift (RESTPAPIER! am Stück nur 140 px) |
+| 36,5 | Welche Farbe / klebt bei **DIR?** | – |
+| 39,3 | Loop: Hook-Bild wie 0,0 | – |
