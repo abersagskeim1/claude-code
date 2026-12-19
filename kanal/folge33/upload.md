@@ -7,7 +7,7 @@ Reihenfolge wie in YouTube Studio:
 
 ## Titel
 ```
-Dieses Tier macht WÜRFEL?! 🤯🎲 #Shorts
+Der WOMBAT macht Würfel?! 🤯🎲 #Shorts
 ```
 
 ## Beschreibung
