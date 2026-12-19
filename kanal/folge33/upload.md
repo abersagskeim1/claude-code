@@ -37,7 +37,7 @@ Nein, nicht speziell für Kinder.
 ## Mehr anzeigen
 | Feld | Wert |
 |---|---|
-| Veränderte oder synthetische Inhalte | **Nein**: flache Comic-Grafik, keine Fotos, eigene Wombat-Figur, keine Fotos, keine Logos, nichts wirkt realistisch |
+| Veränderte oder synthetische Inhalte | **Nein**: flache Comic-Grafik, eigene Wombat-Figur, keine Fotos, keine Logos, nichts wirkt realistisch |
 | Tags | siehe unten |
 | Sprache | Deutsch |
 | Kategorie | Bildung |
