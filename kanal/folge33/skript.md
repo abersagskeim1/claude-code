@@ -40,3 +40,17 @@ Quellen für die Beschreibung:
 - https://en.wikipedia.org/wiki/Wombat
 - https://www.smithsonianmag.com/smart-news/scientists-have-solved-mystery-how-wombats-poop-cubes-180976898/
 - https://www.nationalgeographic.com/animals/article/wombat-poop-cube-why-is-it-square-shaped
+
+## Endwortlaut im Video
+Abweichungen vom Skript (Zeiten = Schnitt im fertigen Video, 37,9 s):
+| Zeit | Skript | Im Video | Grund |
+|---|---|---|---|
+| 0,0 | [AUSTRALIEN] / Dieses Tier / macht **WÜRFEL?!** | [AUSTRALIEN] / Dieses Tier macht / **WÜRFEL?!** | Zeilenfall: keine Waise „macht“ |
+| 9,5 | Jeder etwa / **2 cm** groß. | Jeder Würfel / etwa **2 cm** groß. | Fürwort eindeutig („Jeder“ → „Jeder Würfel“) |
+| 18,0 | Die Wand dehnt / sich **UNGLEICH.** | Die Darmwand / dehnt sich / **UNGLEICH.** | eindeutig, welche Wand gemeint ist |
+| 22,5 | Und wozu? Vermutlich / als **REVIER**-Zeichen. | Und wozu? / Vermutlich als / **REVIER**-Zeichen. | Zeilenbreite ≤ 920 px |
+| 27,0 | [2019] / Die Forscher bekommen / einen **PREIS.** | [2019] / Die Forscher / bekommen einen / **PREIS.** | Zeilenbreite |
+| 29,7 | Den Ig-Nobelpreis / für lustige **FORSCHUNG.** | Den Ig-Nobelpreis / für lustige / **FORSCHUNG.** | Zeilenbreite |
+| 34,7 | Welches Tier ist / noch **VERRÜCKTER?** | Welches Tier / ist noch / **VERRÜCKTER?** | Zeilenbreite |
+Alle anderen Tafeln wie im Skript. Zeitraster leicht verschoben (Schnitte 2,6 · 4,7 · 6,8 · 9,5 · 11,9 · 13,9 · 16,0 · 18,0 · 20,4 · 22,5 · 24,9 · 27,0 · 29,7 · 32,1 · 34,7; Loop 37,3).
+Thumbnail-Text: „ECKIGER / KOT?!“ (2 gelbe Wörter, nicht der Titel, Pointe PHYSIK nicht verraten).
