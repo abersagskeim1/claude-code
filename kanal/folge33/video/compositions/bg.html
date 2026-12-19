@@ -27,10 +27,10 @@
     (function () {
       const tl = gsap.timeline({ paused: true });
       // twinkling stars and a gently swaying moon: whole cycles over the film, so the last frame leads straight back into frame 0
-      tl.fromTo("#bg-tw0", { scale: 1, opacity: 1 }, { scale: 0.5, opacity: 0.4, duration: 1.35358, ease: "sine.inOut", yoyo: true, repeat: 27 }, 0);
-      tl.fromTo("#bg-tw1", { scale: 1, opacity: 1 }, { scale: 0.5, opacity: 0.4, duration: 1.05279, ease: "sine.inOut", yoyo: true, repeat: 35 }, 0);
-      tl.fromTo("#bg-tw2", { scale: 1, opacity: 1 }, { scale: 0.5, opacity: 0.4, duration: 1.72274, ease: "sine.inOut", yoyo: true, repeat: 21 }, 0);
-      tl.fromTo("#bg-moon", { rotation: -4 }, { rotation: 4, duration: 4.73754, ease: "sine.inOut", yoyo: true, repeat: 7 }, 0);
+      tl.fromTo("#bg-tw0", { scale: 1, opacity: 1 }, { scale: 0.5, opacity: 0.4, duration: 1.38930, ease: "sine.inOut", yoyo: true, repeat: 27 }, 0);
+      tl.fromTo("#bg-tw1", { scale: 1, opacity: 1 }, { scale: 0.5, opacity: 0.4, duration: 1.08056, ease: "sine.inOut", yoyo: true, repeat: 35 }, 0);
+      tl.fromTo("#bg-tw2", { scale: 1, opacity: 1 }, { scale: 0.5, opacity: 0.4, duration: 1.76820, ease: "sine.inOut", yoyo: true, repeat: 21 }, 0);
+      tl.fromTo("#bg-moon", { rotation: -4 }, { rotation: 4, duration: 4.86254, ease: "sine.inOut", yoyo: true, repeat: 7 }, 0);
       window.__timelines["bg"] = tl;
     })();
   </script>

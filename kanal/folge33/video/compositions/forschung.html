@@ -28,16 +28,16 @@
     (function () {
       const tl = gsap.timeline({ paused: true });
       // visible from the cut frame on (no delayed fade-in), so no cut shows an empty picture
-      tl.fromTo("#forschung-kb", { scale: 1 }, { scale: 1.03, duration: 2.4, ease: "none" }, 0);
+      tl.fromTo("#forschung-kb", { scale: 1 }, { scale: 1.03, duration: 2.7, ease: "none" }, 0);
       tl.fromTo("#forschung-tr", { scale: 0.85, rotation: 0 }, { scale: 1, rotation: 0, duration: 0.3, ease: "power3.out", immediateRender: true }, 0);
       gsap.set("#forschung-l0", { scaleX: -1 });
       tl.fromTo(["#forschung-l0", "#forschung-l1"], { opacity: 0 }, { opacity: 1, duration: 0.12, immediateRender: true }, 0.3);
-      tl.to("#forschung-tr", { keyframes: { rotation: [0, -5, 0, 5, 0], y: [0, -10, 0, -10, 0] }, duration: 0.4, ease: "sine.inOut", repeat: 4 }, 0.3);
-      tl.to("#forschung-l1", { keyframes: { scale: [1, 0.7, 1] }, duration: 0.39, ease: "sine.inOut", repeat: 4 }, 0.35);
+      tl.to("#forschung-tr", { keyframes: { rotation: [0, -5, 0, 5, 0], y: [0, -10, 0, -10, 0] }, duration: 0.46, ease: "sine.inOut", repeat: 4 }, 0.3);
+      tl.to("#forschung-l1", { keyframes: { scale: [1, 0.7, 1] }, duration: 0.45, ease: "sine.inOut", repeat: 4 }, 0.35);
       gsap.set("#forschung-tr-fc", { svgOrigin: "200 180" });
-      tl.to("#forschung-tr-fc", { keyframes: { scaleY: [1, 0.9, 1] }, duration: 0.2, ease: "sine.inOut", repeat: 9 }, 0.3);
+      tl.to("#forschung-tr-fc", { keyframes: { scaleY: [1, 0.9, 1] }, duration: 0.209, ease: "sine.inOut", repeat: 10 }, 0.3);
       // exit: the old picture is gone exactly at the cut, the next one is there in the same frame
-      tl.to("#forschung-out", { keyframes: { scale: [1, 0.95, 0.88] }, duration: 0.1, ease: "none" }, 2.3);
+      tl.to("#forschung-out", { keyframes: { scale: [1, 0.95, 0.88] }, duration: 0.1, ease: "none" }, 2.6);
       window.__timelines["forschung"] = tl;
     })();
   </script>

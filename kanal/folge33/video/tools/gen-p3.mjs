@@ -5,7 +5,7 @@
 // Fixed word gap: ONE source - every word box has GAPW/2 margins (each word is an inline-block, no text spaces between word boxes;
 // "~" is a box of exactly GAPW). No negative letter spacing anywhere. Body 88 px + 1.5 % letter spacing.
 // "[X]" inside a word: only X is a yellow keyword (Lilita 140 px), the rest of the word stays body text ("[RADAR]-Geräte.").
-const HOOKW = ["#AUSTRALIEN", "/", "Dieses", "Tier", "macht", "/", "*WÜRFEL?!"];
+const HOOKW = ["#AUSTRALIEN", "/", "Dieses", "Tier", "macht", "/", "*100~WÜRFEL?!"];
 const caps = [
   { id: "c01", words: HOOKW, still: true },
   { id: "c02", words: ["Das", "ist", "ein", "/", "*WOMBAT."] },
@@ -14,13 +14,13 @@ const caps = [
   { id: "c05", words: ["Jeder", "Würfel", "/", "etwa", "*2\u202Fcm", "groß."] },
   { id: "c06", words: ["Aber", "*WIE", "/", "geht", "das?!"] },
   { id: "c07", words: ["Forscher", "prüfen", "/", "den", "*DARM."] },
-  { id: "c08", words: ["Mit", "langen", "/", "*LUFTBALLONS!"] },
-  { id: "c09", words: ["Die", "Darmwand", "/", "dehnt", "sich", "/", "*UNGLEICH."] },
+  { id: "c08", words: ["Sie", "blasen", "darin", "/", "*{112}LUFTBALLONS", "auf!"] },
+  { id: "c09", words: ["Die", "Darmwand:", "/", "mal", "steif,", "/", "mal", "*WEICH!"] },
   { id: "c10", words: ["So", "entstehen", "die", "/", "*ECKEN!"] },
   { id: "c11", words: ["Und", "wozu?", "/", "Vermutlich", "als", "/", "[REVIER]-Zeichen."] },
-  { id: "c12", words: ["Würfel", "rollen", "/", "nicht", "*WEG!"] },
+  { id: "c12", words: ["Würfel", "rollen", "/", "kaum", "*WEG!"] },
   { id: "c13", words: ["#2019", "/", "Die", "Forscher", "/", "bekommen", "einen", "/", "*PREIS."] },
-  { id: "c14", words: ["Den", "Ig-Nobelpreis", "/", "für", "lustige", "/", "*FORSCHUNG."] },
+  { id: "c14", words: ["Den", "Ig-Nobelpreis", "/", "für", "Forschung", "zum", "/", "*LACHEN."] },
   { id: "c15", words: ["Kategorie:", "/", "!PHYSIK!"], shake: "y" },
   { id: "c16", words: ["Welches", "Tier", "/", "ist", "noch", "/", "*VERRÜCKTER?"], hard: true },
   { id: "c17", words: HOOKW, loop: true },

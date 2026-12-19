@@ -45,12 +45,12 @@ const BALL = "#4FA8FF", BALLD = "#2C76C9";                                      
 const WOOD = "#9A5E2E", WOODD = "#6A3C18", WOODL = "#C98A4E";
 const RULER = "#F6D36B", RULERD = "#C99A2A";
 const GREEN = "#3FD17A", GREEND = "#239A55";
-const SIL = "#2A3866", SILD = "#1C2750";
+const SIL = "#34407A", SILD = "#283466";
 const CREAMD = "#E9D9B8";
 
 // ================= timing: one row per caption; cuts on whole tenths =================
-const CD = [["c01", 2.6], ["c02", 2.1], ["c03", 2.1], ["c04", 2.7], ["c05", 2.4], ["c06", 2.0], ["c07", 2.1], ["c08", 2.0], ["c09", 2.4],
-  ["c10", 2.1], ["c11", 2.4], ["c12", 2.1], ["c13", 2.7], ["c14", 2.4], ["c15", 2.6], ["c16", 2.6], ["c17", 0.6]];
+const CD = [["c01", 2.6], ["c02", 2.1], ["c03", 2.1], ["c04", 2.7], ["c05", 2.4], ["c06", 2.0], ["c07", 2.1], ["c08", 2.4], ["c09", 2.7],
+  ["c10", 2.1], ["c11", 2.4], ["c12", 2.1], ["c13", 2.7], ["c14", 2.7], ["c15", 2.6], ["c16", 2.6], ["c17", 0.6]];
 const C = {};
 { let t = 0; for (const [id, d] of CD) { C[id] = [f2(t), f2(t + d)]; t += d; } }
 export const DUR = C.c17[1];

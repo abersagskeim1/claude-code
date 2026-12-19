@@ -107,7 +107,7 @@ const PIV = { R: [252, 190], L: [48, 190] };
 const CMP_T = f2(C.c03[0] + 0.3);     // a cube pops into his raised left hand; he compares it with himself
 const LOOKD_T = f2(CMP_T + 0.75);     // he looks down at himself in shock and sweats
 const DROP_T = f2(CMP_T + 1.4);       // he lets the cube fall out of the picture, the arm goes back
-const MED_T = f2(C.c15[0] + 0.5);     // the punchline: a mini medal comes down from above and hangs around him
+const MED_T = f2(C.c15[0] + 0.36);    // the punchline: a mini medal comes down from above and hangs around him
 const MOFF_T = f2(LOOPK - 1.4);       // the medal slips off and falls out of the picture
 const SOFT_T = f2(LOOPK - 0.5);       // his face eases into the frame-0 amazed look
 const ARMLOCK = [[CMP_T, f2(DROP_T + 0.35)]];
@@ -115,7 +115,7 @@ const moods = [
   [C.c02[0], "happy"], [C.c03[0], "surprised"], [f2(CMP_T + 0.3), "lookL"], [LOOKD_T, "lookdown"], [f2(DROP_T + 0.1), "worried"],
   [C.c04[0], "wow"], [C.c05[0], "impressed"], [C.c06[0], "curious"], [C.c07[0], "look"], [C.c08[0], "surprised"], [C.c09[0], "curious"],
   [C.c10[0], "wow"], [C.c11[0], "look"], [C.c12[0], "happy"], [C.c13[0], "surprised"], [C.c14[0], "happy"], [C.c15[0], "shock"],
-  [f2(MED_T + 0.3), "proud"], [C.c16[0], "curious"], [f2(MOFF_T + 0.1), "surprised"], [SOFT_T, "shock"], [LOOPK, "shock"],
+  [MED_T, "proud"], [C.c16[0], "curious"], [f2(MOFF_T + 0.1), "surprised"], [SOFT_T, "shock"], [LOOPK, "shock"],
 ];
 const moodAt = (t) => { let m = "shock"; for (const [mt, mm] of moods) if (mt <= t) m = mm; return M[m]; };
 const dirOf = (a) => { const r = (a * Math.PI) / 180; return [-Math.sin(r), Math.cos(r)]; };
@@ -160,22 +160,26 @@ ${segs("#k-afL", pb, f2(DROP_T + 0.05), 0.24)}      tl.set("#k-afL", { opacity: 
 `;
 }
 {
-  EXEMPT["k-md"] = [[f2(MED_T - 0.6), f2(MOFF_T + 1.0)]];
+  EXEMPT["k-md"] = [[f2(MED_T - 0.5), f2(MOFF_T + 1.0)]]; EXEMPT["k-mdb"] = EXEMPT["k-md"];
   gag += `      // (${MED_T}) the punchline: a mini medal on a ribbon comes down from above and hangs around him
-      tl.set("#k-md", { opacity: 1 }, ${f2(MED_T - 0.5)});
-${segs("#k-md", [{ x: 0, y: -200, rotation: 0 }, { x: 0, y: -134, rotation: 0 }, { x: 0, y: -66, rotation: 0 }, { x: 0, y: 0, rotation: 0 }], f2(MED_T - 0.5), 0.5)}      tl.to("#k-sq", { keyframes: { scaleY: [1, 0.92, 1.03, 1], y: [0, 6, 0, 0] }, duration: 0.3, ease: "none" }, ${MED_T});
-      gsap.set("#k-mdd", { svgOrigin: "150 292" });
+      // the whole medal comes down in the back layer (disc included), slips behind his head; the moment it lands, the front layer
+      // (short V + disc below his mouth) appears in front of him
+      tl.set("#k-mdb", { opacity: 1 }, ${f2(MED_T - 0.36)}); tl.set("#k-mdbd", { opacity: 1 }, ${f2(MED_T - 0.36)});
+      tl.set("#k-mdbd", { opacity: 0 }, ${MED_T}); tl.set("#k-md", { opacity: 1 }, ${MED_T});
+${segs("#k-md, #k-mdb", [{ x: 0, y: -340, rotation: 0 }, { x: 0, y: -226, rotation: 0 }, { x: 0, y: -112, rotation: 0 }, { x: 0, y: 0, rotation: 0 }], f2(MED_T - 0.36), 0.36)}      tl.to("#k-sq", { keyframes: { scaleY: [1, 0.92, 1.03, 1], y: [0, 6, 0, 0] }, duration: 0.3, ease: "none" }, ${MED_T});
+      gsap.set("#k-mdd", { svgOrigin: "150 318" });
       tl.to("#k-mdd", { keyframes: { rotation: [0, 14, -10, 6, 0] }, duration: 0.8, ease: "none" }, ${f2(MED_T + 0.05)});
       tl.to("#k-mdd", { keyframes: { scale: [1, 1.15, 1] }, duration: 0.4, ease: "none" }, ${f2(MED_T + 1.0)});
       // (${MOFF_T}) the medal slips off and falls out of the picture
-      tl.to("#k-md", { y: 640, rotation: 30, duration: 0.65, ease: "power2.in" }, ${MOFF_T});
-      tl.to("#k-md", { opacity: 0, duration: 0.05, ease: "none" }, ${f2(MOFF_T + 0.61)});
+      tl.to(["#k-md", "#k-mdb"], { y: 640, rotation: 30, duration: 0.65, ease: "power2.in" }, ${MOFF_T});
+      tl.to(["#k-md", "#k-mdb"], { opacity: 0, duration: 0.05, ease: "none" }, ${f2(MOFF_T + 0.61)});
 `;
 }
 export const KLOTZ_INFO = { CMP_T, LOOKD_T, DROP_T, MED_T, MOFF_T, SOFT_T, LOOPK, PLATE_TIMES: [], EXEMPT };
 
 const p0 = M.shock;
-const PROPIDS = `"#k-cb", "#k-md"`;
+const PROPIDS = `"#k-cb", "#k-md", "#k-mdb"`;
+const MDBD0 = `      gsap.set("#k-mdbd", { opacity: 0 });\n`;
 let kJs = `      gsap.set("#k-armL", { svgOrigin: "48 190" }); gsap.set("#k-armR", { svgOrigin: "252 190" });
       gsap.set("#k-afL", { svgOrigin: "48 190", opacity: 0, rotation: 0, scaleY: 1 }); gsap.set("#k-afR", { svgOrigin: "252 190", opacity: 0, rotation: 0, scaleY: 1 });
       gsap.set(["#k-eyeL"], { svgOrigin: "108 140" }); gsap.set(["#k-eyeR"], { svgOrigin: "192 140" });
@@ -194,7 +198,7 @@ let kJs = `      gsap.set("#k-armL", { svgOrigin: "48 190" }); gsap.set("#k-armR
       gsap.set("#k-armL", { rotation: ${p0.aL}, opacity: 1 }); gsap.set("#k-armR", { rotation: ${p0.aR}, opacity: 1 });
       gsap.set("#k-wrap", { x: 0, y: 0, rotation: 0, scale: 1 }); gsap.set("#k-sq", { scaleX: 1, scaleY: 1, rotation: 0, x: 0, y: 0 }); gsap.set("#k-body", { scale: 1 });
       gsap.set([${PROPIDS}], { opacity: 0, x: 0, y: 0, rotation: 0, scale: 1 });
-      // idle bob: an even number of half-cycles over the whole film, so the last frame runs straight into frame 0 (y 0)
+${MDBD0}      // idle bob: an even number of half-cycles over the whole film, so the last frame runs straight into frame 0 (y 0)
       tl.fromTo("#k-bob", { y: 0 }, { y: -8, duration: ${f2(DUR / 68)}, ease: "sine.inOut", yoyo: true, repeat: 67 }, 0);
       // hook: amazed jump, a sweat drop
       tl.to("#k-sq", { keyframes: { y: [0, -22, 0, -10, 0] }, duration: 0.6, ease: "none" }, 0.3);
@@ -208,7 +212,7 @@ for (const [t, m] of moods) {
   kJs += t >= LOOPK ? setMoodNow(m, LOOPK) : setMood(m, f2(t + 0.03), m === "shock" && t === SOFT_T ? 0.3 : 0.22);
 }
 kJs += gag + `      // loop (${LOOPK}): no props, frame-0 amazed pose (the face already eased there from ${SOFT_T}); this frame only pins it
-      tl.set([${PROPIDS}], { opacity: 0, x: 0, y: 0, rotation: 0, scale: 1 }, ${LOOPK});
+      tl.set([${PROPIDS}], { opacity: 0, x: 0, y: 0, rotation: 0, scale: 1 }, ${LOOPK}); tl.set("#k-mdbd", { opacity: 0 }, ${LOOPK});
       tl.set(["#k-afL", "#k-afR"], { opacity: 0, rotation: 0, scaleY: 1 }, ${LOOPK}); tl.set(["#k-armR", "#k-armL"], { opacity: 1 }, ${LOOPK});
       tl.set(["#k-chkL", "#k-chkR"], { opacity: 0.4, scale: 1 }, ${LOOPK});
       tl.set("#k-sweat", { opacity: 0, scale: 0, y: 0 }, ${LOOPK});
@@ -222,13 +226,17 @@ const ARMS = `<svg id="k-arms" viewBox="0 0 300 330" width="100%" height="100%" 
 // the cube in his hand (a k-prop sitting on the hand point) and the medal (ribbon over the top of his head, down his sides, a gold disc
 // below his mouth; viewBox in body units, box only as wide as the ribbon)
 const cubeDiv = `      <div id="k-cb" class="k-prop" style="left:${f1((CB0[0] - CS / 2) * U)}px;top:${f1((CB0[1] - CS) * U)}px;width:${f1(CS * U)}px;height:${f1(CS * U)}px;">${CUBE()}</div>`;
-const MEDAL = `<svg viewBox="40 0 220 330" width="100%" height="100%" overflow="visible">
-  <path d="M54 44 Q150 -6 246 44" fill="none" stroke="${K}" stroke-width="17" stroke-linecap="round"/><path d="M54 44 Q150 -6 246 44" fill="none" stroke="${RED}" stroke-width="8" stroke-linecap="round"/>
-  <path d="M54 44 V196 Q60 262 136 288 M246 44 V196 Q240 262 164 288" fill="none" stroke="${K}" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M54 44 V196 Q60 262 136 288 M246 44 V196 Q240 262 164 288" fill="none" stroke="${RED}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M54 50 V196 M246 50 V196" stroke="#fff" stroke-width="3" opacity=".7"/>
-  <g id="k-mdd"><path d="${circ(150, 292, 30)}" fill="${GOLD}" stroke="${K}" stroke-width="6"/><path d="${star(150, 292, 18, 8)}" fill="${GOLDL}" stroke="${GOLDD}" stroke-width="3" stroke-linejoin="round"/></g></svg>`;
-const medalDiv = `      <div id="k-md" class="k-prop" style="left:${f1(40 * U)}px;top:0px;width:${f1(220 * U)}px;height:${f1(330 * U)}px;transform-origin:50% 0%;">${MEDAL}</div>`;
+// the medal in two layers that move together: the back layer (behind his body) holds the lanyard loop and the strands - on him only the
+// short loop over his head shows, as if the band ran behind his head; the front layer holds a short V of the band and the gold disc,
+// which hangs well below his mouth. Both boxes only as wide as the band (body units x 96-204, y 16-350).
+const MV = `viewBox="96 16 108 334" width="100%" height="100%" overflow="visible"`;
+const MEDALB = `<svg ${MV}><path d="M112 66 Q112 24 150 24 Q188 24 188 66 M112 66 L120 276 M188 66 L180 276" fill="none" stroke="${K}" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M112 66 Q112 24 150 24 Q188 24 188 66 M112 66 L120 276 M188 66 L180 276" fill="none" stroke="${RED}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <g id="k-mdbd"><path d="M120 266 L144 302 M180 266 L156 302" fill="none" stroke="${K}" stroke-width="15" stroke-linecap="round"/><path d="M120 266 L144 302 M180 266 L156 302" fill="none" stroke="${RED}" stroke-width="8" stroke-linecap="round"/>
+  <path d="${circ(150, 318, 23)}" fill="${GOLD}" stroke="${K}" stroke-width="6"/><path d="${star(150, 318, 14, 6)}" fill="${GOLDL}" stroke="${GOLDD}" stroke-width="3" stroke-linejoin="round"/></g></svg>`;
+const MEDALF = `<svg ${MV}><path d="M120 266 L144 302 M180 266 L156 302" fill="none" stroke="${K}" stroke-width="15" stroke-linecap="round"/><path d="M120 266 L144 302 M180 266 L156 302" fill="none" stroke="${RED}" stroke-width="8" stroke-linecap="round"/>
+  <g id="k-mdd"><path d="${circ(150, 318, 23)}" fill="${GOLD}" stroke="${K}" stroke-width="6"/><path d="${star(150, 318, 14, 6)}" fill="${GOLDL}" stroke="${GOLDD}" stroke-width="3" stroke-linejoin="round"/></g></svg>`;
+const mdBox = (id, svg) => `      <div id="${id}" class="k-prop" style="left:${f1(96 * U)}px;top:${f1(16 * U)}px;width:${f1(108 * U)}px;height:${f1(334 * U)}px;transform-origin:50% 0%;">${svg}</div>`;
 fs.writeFileSync(path.join(OUT, "compositions", "klotz.html"), `<template>
   <style>
     #root { position: absolute; inset: 0; pointer-events: none; }
@@ -242,10 +250,11 @@ fs.writeFileSync(path.join(OUT, "compositions", "klotz.html"), `<template>
   <div id="root" data-composition-id="klotz" data-width="1080" data-height="1920" data-layout-allow-overflow>
     <div id="k-shadow"></div>
     <div id="k-wrap"><div id="k-bob"><div id="k-sq">
+${mdBox("k-mdb", MEDALB)}
       <div id="k-body">
 ${klotzSvg}
       </div>
-${medalDiv}
+${mdBox("k-md", MEDALF)}
 ${cubeDiv}
       ${ARMS}
     </div></div></div>

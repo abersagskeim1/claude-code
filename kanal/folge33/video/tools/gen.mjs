@@ -45,12 +45,12 @@ const BALL = "#4FA8FF", BALLD = "#2C76C9";                                      
 const WOOD = "#9A5E2E", WOODD = "#6A3C18", WOODL = "#C98A4E";
 const RULER = "#F6D36B", RULERD = "#C99A2A";
 const GREEN = "#3FD17A", GREEND = "#239A55";
-const SIL = "#2A3866", SILD = "#1C2750";
+const SIL = "#34407A", SILD = "#283466";
 const CREAMD = "#E9D9B8";
 
 // ================= timing: one row per caption; cuts on whole tenths =================
-const CD = [["c01", 2.6], ["c02", 2.1], ["c03", 2.1], ["c04", 2.7], ["c05", 2.4], ["c06", 2.0], ["c07", 2.1], ["c08", 2.0], ["c09", 2.4],
-  ["c10", 2.1], ["c11", 2.4], ["c12", 2.1], ["c13", 2.7], ["c14", 2.4], ["c15", 2.6], ["c16", 2.6], ["c17", 0.6]];
+const CD = [["c01", 2.6], ["c02", 2.1], ["c03", 2.1], ["c04", 2.7], ["c05", 2.4], ["c06", 2.0], ["c07", 2.1], ["c08", 2.4], ["c09", 2.7],
+  ["c10", 2.1], ["c11", 2.4], ["c12", 2.1], ["c13", 2.7], ["c14", 2.7], ["c15", 2.6], ["c16", 2.6], ["c17", 0.6]];
 const C = {};
 { let t = 0; for (const [id, d] of CD) { C[id] = [f2(t), f2(t + d)]; t += d; } }
 export const DUR = C.c17[1];
@@ -144,25 +144,26 @@ const seq = (sel, P, t0, d, ease = "none") => { const n = P.length - 1, sd = d /
   for (let k = 0; k < n; k++) o += `      tl.fromTo("${sel}", ${js(P[k])}, { ...${js(P[k + 1])}, duration: ${f2(sd)}, ease: "${ease}", immediateRender: false }, ${f2(t0 + k * sd)});\n`;
   return o; };
 
-// --- the wombat (viewBox 420 x 300), side view facing right: round loaf body, stubby legs, big head with small round ears, a broad
-// button nose, one shiny eye, a blush. <p>-hd head group (sniff tilt), <p>-ns nose, <p>-pw a raised front paw (only when wave) ---
-const WOMBAT = (p, wave = false) => SV(420, 300, `<path d="${rr(64, 214, 56, 70, 24)}" fill="${WBD}" stroke="${K}" stroke-width="7"/><path d="${rr(214, 214, 56, 70, 24)}" fill="${WBD}" stroke="${K}" stroke-width="7"/>
-<path d="M38 190 C34 104 118 70 206 72 C292 74 336 112 334 172 C332 238 282 262 192 262 C92 262 40 252 38 190 Z" fill="${WB}" stroke="${K}" stroke-width="8"/>
-<path d="M86 238 C140 256 236 256 298 232" fill="none" stroke="${WBL}" stroke-width="14" stroke-linecap="round" opacity=".8"/>
-<path d="M112 112 q12 -10 24 0 M166 100 q12 -10 24 0 M104 160 q12 -10 24 0 M216 128 q12 -10 24 0" fill="none" stroke="${WBD}" stroke-width="5" stroke-linecap="round"/>
-<path d="${rr(102, 226, 60, 64, 24)}" fill="${WB}" stroke="${K}" stroke-width="7"/><path d="M114 284 v-10 M128 286 v-12 M142 284 v-10" stroke="${WBL}" stroke-width="4" stroke-linecap="round"/>
-${wave ? "" : `<path d="${rr(252, 226, 60, 64, 24)}" fill="${WB}" stroke="${K}" stroke-width="7"/><path d="M264 284 v-10 M278 286 v-12 M292 284 v-10" stroke="${WBL}" stroke-width="4" stroke-linecap="round"/>`}
+// --- the wombat (viewBox 420 x 300), side view facing right: a low, squat barrel body, a broad flat almost square head sitting
+// right on the body (no neck), NO light muzzle, a big wide dark nose straight on the head, small ears set far back at the sides of the
+// head, small button eyes, short stubby legs. <p>-hd head group (sniff tilt), <p>-ns nose, <p>-pw a raised front paw (only when wave) ---
+const WOMBAT = (p, wave = false) => SV(420, 300, `<path d="${rr(58, 232, 60, 52, 22)}" fill="${WBD}" stroke="${K}" stroke-width="7"/><path d="${rr(208, 236, 58, 48, 22)}" fill="${WBD}" stroke="${K}" stroke-width="7"/>
+<path d="M24 206 C20 138 86 104 180 100 C246 98 292 112 316 140 L318 246 C262 262 132 264 70 256 C38 250 26 232 24 206 Z" fill="${WB}" stroke="${K}" stroke-width="8" stroke-linejoin="round"/>
+<path d="M70 244 C130 256 220 256 290 246" fill="none" stroke="${WBD}" stroke-width="10" stroke-linecap="round" opacity=".55"/>
+<path d="M92 136 q12 -10 24 0 M150 122 q12 -10 24 0 M84 182 q12 -10 24 0 M200 150 q12 -10 24 0 M140 190 q12 -10 24 0" fill="none" stroke="${WBD}" stroke-width="5" stroke-linecap="round"/>
+<path d="${rr(96, 238, 62, 50, 22)}" fill="${WB}" stroke="${K}" stroke-width="7"/><path d="M110 284 v-9 M126 286 v-10 M142 284 v-9" stroke="${WBL}" stroke-width="4" stroke-linecap="round"/>
+${wave ? "" : `<path d="${rr(252, 240, 62, 48, 22)}" fill="${WB}" stroke="${K}" stroke-width="7"/><path d="M266 284 v-9 M282 286 v-10 M298 284 v-9" stroke="${WBL}" stroke-width="4" stroke-linecap="round"/>`}
 <g id="${p}-hd">
-<path d="${circ(268, 84, 21)}" fill="${WB}" stroke="${K}" stroke-width="7"/><path d="${circ(268, 86, 9)}" fill="${WBP}"/>
-<path d="${circ(318, 78, 20)}" fill="${WB}" stroke="${K}" stroke-width="7"/><path d="${circ(318, 80, 8.5)}" fill="${WBP}"/>
-<path d="${ell(318, 150, 80, 72)}" fill="${WB}" stroke="${K}" stroke-width="8"/>
-<path d="${ell(356, 174, 42, 32)}" fill="${WBL}"/>
-<path d="${circ(328, 128, 14)}" fill="#1A1410"/><path d="${circ(333, 122, 5)}" fill="#fff"/>
-<path d="${ell(332, 184, 14, 9)}" fill="#F08A8A" opacity=".6"/>
-<path d="M350 196 q11 10 22 0" fill="none" stroke="${K}" stroke-width="5" stroke-linecap="round"/>
-<g id="${p}-ns"><path d="${ell(380, 152, 30, 24)}" fill="${NOSE}" stroke="${K}" stroke-width="6"/><path d="${ell(372, 144, 9, 6)}" fill="#fff" opacity=".55"/></g>
+<path d="M262 124 Q262 98 280 100 Q292 104 290 126 Z M288 120 Q290 94 308 98 Q318 104 312 126 Z" fill="${WB}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>
+<path d="M248 150 C248 124 270 112 318 112 C364 112 396 120 404 150 L406 206 C404 236 380 248 336 248 C284 248 252 238 248 214 Z" fill="${WB}" stroke="${K}" stroke-width="8" stroke-linejoin="round"/>
+<path d="M300 136 q10 -8 20 0" fill="none" stroke="${WBD}" stroke-width="5" stroke-linecap="round"/>
+<path d="${circ(346, 156, 8)}" fill="#1A1410"/><path d="${circ(349, 153, 2.8)}" fill="#fff"/>
+<path d="${ell(352, 196, 13, 8)}" fill="#F08A8A" opacity=".5"/>
+<g id="${p}-ns"><path d="M372 150 C372 136 384 130 400 130 C414 130 420 140 420 156 L420 176 C420 190 412 196 398 196 C382 196 372 188 372 176 Z" fill="${NOSE}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>
+<path d="M384 146 Q394 138 408 142" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".45"/><path d="${ell(402, 182, 6, 4)}" fill="#120C08"/></g>
+<path d="M378 214 q10 8 22 0" fill="none" stroke="${K}" stroke-width="5" stroke-linecap="round"/>
 </g>
-${wave ? `<g id="${p}-pw"><path d="${rr(270, 204, 140, 46, 23)}" fill="${WB}" stroke="${K}" stroke-width="7"/><path d="M396 214 h-12 M400 227 h-14 M396 240 h-12" stroke="${WBL}" stroke-width="4" stroke-linecap="round"/></g>` : ""}`);
+${wave ? `<g id="${p}-pw"><path d="${rr(280, 226, 124, 42, 21)}" fill="${WB}" stroke="${K}" stroke-width="7"/><path d="M390 236 h-11 M394 247 h-13 M390 258 h-11" stroke="${WBL}" stroke-width="4" stroke-linecap="round"/></g>` : ""}`);
 
 // --- a clean cartoon cube (viewBox 100 x 100): soft rounded outline, three brown faces, a highlight, a few tiny specks. No pips. ---
 const CUBE = () => SV(100, 100, `<path d="M10 34 L34 11 H90 V70 L67 93 H10 Z" fill="${PO_F}" stroke="${K}" stroke-width="13" stroke-linejoin="round"/>
@@ -195,8 +196,10 @@ const MAG = () => SV(220, 220, `${outl("M150 150 L204 204", WOODD, 24, 10)}<path
 <path d="M54 74 Q66 46 96 40" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".8"/>`);
 // --- the S-shaped stylised tube (viewBox 860 x 580): a soft peach hose with rings and a highlight (no organ, nothing anatomical) ---
 const SPATH = "M70 110 C330 110 300 290 430 290 C560 290 530 470 790 470";
-const STUBE = () => SV(860, 580, `<path d="${SPATH}" fill="none" stroke="${K}" stroke-width="134" stroke-linecap="round"/><path d="${SPATH}" fill="none" stroke="${TB}" stroke-width="118" stroke-linecap="round"/>
-<path d="${SPATH}" fill="none" stroke="${TBD}" stroke-width="118" stroke-linecap="round" stroke-dasharray="6 64" opacity=".55"/>
+const STUBE = () => SV(860, 580, `<path d="${SPATH}" fill="none" stroke="${K}" stroke-width="134"/><path d="${SPATH}" fill="none" stroke="${TB}" stroke-width="118"/>
+<path d="${SPATH}" fill="none" stroke="${TBD}" stroke-width="118" stroke-dasharray="9 36" stroke-dashoffset="-20" opacity=".9"/>
+<path d="${ell(70, 110, 20, 60)}" fill="${TBD}" stroke="${K}" stroke-width="7"/><path d="${ell(70, 110, 9, 36)}" fill="#5A2E22"/>
+<path d="${ell(790, 470, 20, 60)}" fill="${TB}" stroke="${K}" stroke-width="7"/><path d="${ell(790, 470, 9, 36)}" fill="#5A2E22"/>
 <path d="M70 82 C320 82 292 262 430 262 C566 262 540 442 790 442" fill="none" stroke="${TBL}" stroke-width="16" stroke-linecap="round" opacity=".9"/>`);
 // --- a hand pump (viewBox 160 x 360): red cylinder; the handle <p>-ph moves down and up ---
 const PUMP = (p) => SV(160, 360, `<g id="${p}-ph"><path d="${rr(70, 26, 20, 110, 6)}" fill="#B9C2D2" stroke="${K}" stroke-width="6"/><path d="${rr(16, 8, 128, 28, 13)}" fill="#E04848" stroke="${K}" stroke-width="7"/></g>
@@ -206,9 +209,9 @@ const PUMP = (p) => SV(160, 360, `<g id="${p}-ph"><path d="${rr(70, 26, 20, 110,
 const BALLOON = () => SV(640, 120, `<path d="M34 60 L8 40 L8 80 Z" fill="${BALLD}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/><path d="${rr(30, 12, 600, 96, 48)}" fill="${BALL}" stroke="${K}" stroke-width="7"/>
 <path d="M86 38 H560" stroke="#fff" stroke-width="11" stroke-linecap="round" opacity=".5"/>`);
 // --- a straight piece of the tube (viewBox 700 x 200): back (darker inside) and a translucent front with rings ---
-const TUBEB = () => SV(700, 200, `<path d="${rr(6, 6, 688, 188, 90)}" fill="${TBD}" opacity=".55"/>`);
-const TUBEF = () => SV(700, 200, `<path d="${rr(6, 6, 688, 188, 90)}" fill="none" stroke="#fff" stroke-width="20"/><path d="${rr(6, 6, 688, 188, 90)}" fill="${TBL}" fill-opacity=".22" stroke="${K}" stroke-width="10"/>
-<path d="M150 12 V188 M290 12 V188 M430 12 V188 M570 12 V188" stroke="${TBD}" stroke-width="5" opacity=".5"/><path d="M80 34 H620" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".45"/>`);
+const TUBEB = () => SV(700, 200, `<path d="${rr(6, 6, 688, 188, 90)}" fill="${TB}"/><path d="M30 150 H670" stroke="${TBD}" stroke-width="30" stroke-linecap="round" opacity=".35"/>`);
+const TUBEF = () => SV(700, 200, `<path d="${rr(6, 6, 688, 188, 90)}" fill="none" stroke="#fff" stroke-width="20"/><path d="${rr(6, 6, 688, 188, 90)}" fill="none" stroke="${K}" stroke-width="10"/>
+<path d="${Array.from({ length: 14 }, (_, i) => `M${f1(70 + i * 43)} 9 V191`).join(" ")}" stroke="${TBD}" stroke-width="6" opacity=".45"/><path d="M80 34 H620" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".45"/>`);
 // --- one zone of the tube wall (viewBox 140 x 180): stiff (dark, ribbed) or soft (light); end pieces rounded ---
 const ZONE = (stiff, end = "", alpha = 1) => { const col = stiff ? TBD : TBL;
   const body = end === "L" ? `M70 6 H140 V174 H70 A84 84 0 0 1 70 6 Z` : end === "R" ? `M0 6 H70 A84 84 0 0 1 70 174 H0 Z` : `M0 6 H140 V174 H0 Z`;
@@ -235,17 +238,17 @@ const LAUGH = () => SV(90, 120, `${outl("M14 26 L60 10", YEL, 9, 8)}${outl("M10 
 const PODIUM = () => SV(360, 220, `<path d="${rr(10, 20, 340, 192, 16)}" fill="#3E4F86" stroke="${K}" stroke-width="8"/><path d="M18 62 H342" stroke="#5A6CA8" stroke-width="12"/>
 <path d="${star(180, 132, 50, 22)}" fill="${GOLD}" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>`);
 // --- animal silhouettes (flat navy with an outline and a small eye): koala (260 x 300), platypus (340 x 180), kangaroo (300 x 380) ---
-const KOALA = () => SV(260, 300, `<path d="${ell(130, 236, 92, 62)}" fill="${SIL}" stroke="${K}" stroke-width="8"/>
-<path d="${circ(48, 72, 44)} ${circ(212, 72, 44)}" fill="${SIL}" stroke="${K}" stroke-width="8"/><path d="${circ(48, 74, 22)} ${circ(212, 74, 22)}" fill="${SILD}"/>
-<path d="${ell(130, 118, 92, 80)}" fill="${SIL}" stroke="${K}" stroke-width="8"/><path d="${ell(130, 132, 22, 30)}" fill="${SILD}" stroke="${K}" stroke-width="5"/>
+const KOALA = () => SV(260, 300, `<path d="${ell(130, 236, 92, 62)}" fill="${SIL}" stroke="${K}" stroke-width="4.5"/>
+<path d="${circ(48, 72, 44)} ${circ(212, 72, 44)}" fill="${SIL}" stroke="${K}" stroke-width="4.5"/><path d="${circ(48, 74, 22)} ${circ(212, 74, 22)}" fill="${SILD}"/>
+<path d="${ell(130, 118, 92, 80)}" fill="${SIL}" stroke="${K}" stroke-width="4.5"/><path d="${ell(130, 132, 22, 30)}" fill="${SILD}" stroke="${K}" stroke-width="4"/>
 <path d="${circ(96, 104, 8)} ${circ(164, 104, 8)}" fill="#fff"/>`);
-const PLATY = () => SV(340, 180, `<path d="${rr(6, 96, 86, 44, 20)}" fill="${SILD}" stroke="${K}" stroke-width="7"/>
-<path d="${ell(170, 110, 108, 56)}" fill="${SIL}" stroke="${K}" stroke-width="8"/>
-<path d="${rr(250, 88, 84, 40, 20)}" fill="${SILD}" stroke="${K}" stroke-width="7"/><path d="${rr(110, 150, 40, 22, 10)} ${rr(200, 150, 40, 22, 10)}" fill="${SILD}" stroke="${K}" stroke-width="6"/>
+const PLATY = () => SV(340, 180, `<path d="${rr(6, 96, 86, 44, 20)}" fill="${SILD}" stroke="${K}" stroke-width="4.5"/>
+<path d="${ell(170, 110, 108, 56)}" fill="${SIL}" stroke="${K}" stroke-width="4.5"/>
+<path d="${rr(250, 88, 84, 40, 20)}" fill="${SILD}" stroke="${K}" stroke-width="4.5"/><path d="${rr(110, 150, 40, 22, 10)} ${rr(200, 150, 40, 22, 10)}" fill="${SILD}" stroke="${K}" stroke-width="4"/>
 <path d="${circ(236, 92, 7)}" fill="#fff"/>`);
-const ROO = () => SV(300, 380, `${outl("M110 330 C60 352 26 362 8 362", SIL, 26, 14)}
-<path d="M120 360 C70 356 60 300 72 250 C84 196 118 168 150 160 C146 120 156 86 186 66 L176 18 L204 52 L216 14 L226 60 C258 70 272 92 258 106 C242 118 218 112 206 120 C206 160 222 196 222 246 C222 300 206 330 248 354 Z" fill="${SIL}" stroke="${K}" stroke-width="8" stroke-linejoin="round"/>
-<path d="M232 356 H274" stroke="${K}" stroke-width="22" stroke-linecap="round"/><path d="M232 356 H274" stroke="${SILD}" stroke-width="10" stroke-linecap="round"/>
+const ROO = () => SV(300, 380, `${outl("M110 330 C60 352 26 362 8 362", SIL, 26, 9)}
+<path d="M120 360 C70 356 60 300 72 250 C84 196 118 168 150 160 C146 120 156 86 186 66 L176 18 L204 52 L216 14 L226 60 C258 70 272 92 258 106 C242 118 218 112 206 120 C206 160 222 196 222 246 C222 300 206 330 248 354 Z" fill="${SIL}" stroke="${K}" stroke-width="4.5" stroke-linejoin="round"/>
+<path d="M232 356 H274" stroke="${K}" stroke-width="19" stroke-linecap="round"/><path d="M232 356 H274" stroke="${SILD}" stroke-width="10" stroke-linecap="round"/>
 <path d="${circ(222, 84, 7)}" fill="#fff"/>`);
 
 // ================= HOOK picture (frame 0 = thumbnail motif): the wombat big, a big yellow "?", three small cubes in front =================
@@ -278,7 +281,7 @@ ${hookAnim(p, d)}`, { kb: false }));
 ${box("wombat-hl", "wombat-stk", 850, 1040, 90, 120, LAUGH(), "50% 50%")}
 ${SPARKS(p, [[150, 900], [900, 1180]], 56)}`,
     `${pop("#wombat-wb", 0, 0.85, 0.3, 0, 30)}
-      gsap.set("#wombat-wb-pw", { svgOrigin: "290 227" }); gsap.set("#wombat-hl", { rotation: -10, opacity: 0 }); gsap.set("#wombat-wb-pw", { rotation: -10 });
+      gsap.set("#wombat-wb-pw", { svgOrigin: "296 247" }); gsap.set("#wombat-hl", { rotation: -10, opacity: 0 }); gsap.set("#wombat-wb-pw", { rotation: -10 });
 ${loopKF("#wombat-wb-pw", "{ rotation: [-10, -38, -6, -38, -10] }", 0.25, f2(d - 0.4), 0.9)}
       tl.fromTo("#wombat-hl", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power3.out", immediateRender: true }, 0.3);
 ${loopKF("#wombat-hl", "{ scale: [1, 0.8, 1] }", 0.5, f2(d - 0.75), 0.45)}
@@ -594,7 +597,7 @@ ${loopKF(`#frage-q${i}`, "{ rotation: [0, -12, 0, 12, 0] }", f2(0.5 + i * 0.15),
 // Fixed word gap: ONE source - every word box has GAPW/2 margins (each word is an inline-block, no text spaces between word boxes;
 // "~" is a box of exactly GAPW). No negative letter spacing anywhere. Body 88 px + 1.5 % letter spacing.
 // "[X]" inside a word: only X is a yellow keyword (Lilita 140 px), the rest of the word stays body text ("[RADAR]-Geräte.").
-const HOOKW = ["#AUSTRALIEN", "/", "Dieses", "Tier", "macht", "/", "*WÜRFEL?!"];
+const HOOKW = ["#AUSTRALIEN", "/", "Dieses", "Tier", "macht", "/", "*100~WÜRFEL?!"];
 const caps = [
   { id: "c01", words: HOOKW, still: true },
   { id: "c02", words: ["Das", "ist", "ein", "/", "*WOMBAT."] },
@@ -603,13 +606,13 @@ const caps = [
   { id: "c05", words: ["Jeder", "Würfel", "/", "etwa", "*2\u202Fcm", "groß."] },
   { id: "c06", words: ["Aber", "*WIE", "/", "geht", "das?!"] },
   { id: "c07", words: ["Forscher", "prüfen", "/", "den", "*DARM."] },
-  { id: "c08", words: ["Mit", "langen", "/", "*LUFTBALLONS!"] },
-  { id: "c09", words: ["Die", "Darmwand", "/", "dehnt", "sich", "/", "*UNGLEICH."] },
+  { id: "c08", words: ["Sie", "blasen", "darin", "/", "*{112}LUFTBALLONS", "auf!"] },
+  { id: "c09", words: ["Die", "Darmwand:", "/", "mal", "steif,", "/", "mal", "*WEICH!"] },
   { id: "c10", words: ["So", "entstehen", "die", "/", "*ECKEN!"] },
   { id: "c11", words: ["Und", "wozu?", "/", "Vermutlich", "als", "/", "[REVIER]-Zeichen."] },
-  { id: "c12", words: ["Würfel", "rollen", "/", "nicht", "*WEG!"] },
+  { id: "c12", words: ["Würfel", "rollen", "/", "kaum", "*WEG!"] },
   { id: "c13", words: ["#2019", "/", "Die", "Forscher", "/", "bekommen", "einen", "/", "*PREIS."] },
-  { id: "c14", words: ["Den", "Ig-Nobelpreis", "/", "für", "lustige", "/", "*FORSCHUNG."] },
+  { id: "c14", words: ["Den", "Ig-Nobelpreis", "/", "für", "Forschung", "zum", "/", "*LACHEN."] },
   { id: "c15", words: ["Kategorie:", "/", "!PHYSIK!"], shake: "y" },
   { id: "c16", words: ["Welches", "Tier", "/", "ist", "noch", "/", "*VERRÜCKTER?"], hard: true },
   { id: "c17", words: HOOKW, loop: true },
@@ -815,7 +818,7 @@ const PIV = { R: [252, 190], L: [48, 190] };
 const CMP_T = f2(C.c03[0] + 0.3);     // a cube pops into his raised left hand; he compares it with himself
 const LOOKD_T = f2(CMP_T + 0.75);     // he looks down at himself in shock and sweats
 const DROP_T = f2(CMP_T + 1.4);       // he lets the cube fall out of the picture, the arm goes back
-const MED_T = f2(C.c15[0] + 0.5);     // the punchline: a mini medal comes down from above and hangs around him
+const MED_T = f2(C.c15[0] + 0.36);    // the punchline: a mini medal comes down from above and hangs around him
 const MOFF_T = f2(LOOPK - 1.4);       // the medal slips off and falls out of the picture
 const SOFT_T = f2(LOOPK - 0.5);       // his face eases into the frame-0 amazed look
 const ARMLOCK = [[CMP_T, f2(DROP_T + 0.35)]];
@@ -823,7 +826,7 @@ const moods = [
   [C.c02[0], "happy"], [C.c03[0], "surprised"], [f2(CMP_T + 0.3), "lookL"], [LOOKD_T, "lookdown"], [f2(DROP_T + 0.1), "worried"],
   [C.c04[0], "wow"], [C.c05[0], "impressed"], [C.c06[0], "curious"], [C.c07[0], "look"], [C.c08[0], "surprised"], [C.c09[0], "curious"],
   [C.c10[0], "wow"], [C.c11[0], "look"], [C.c12[0], "happy"], [C.c13[0], "surprised"], [C.c14[0], "happy"], [C.c15[0], "shock"],
-  [f2(MED_T + 0.3), "proud"], [C.c16[0], "curious"], [f2(MOFF_T + 0.1), "surprised"], [SOFT_T, "shock"], [LOOPK, "shock"],
+  [MED_T, "proud"], [C.c16[0], "curious"], [f2(MOFF_T + 0.1), "surprised"], [SOFT_T, "shock"], [LOOPK, "shock"],
 ];
 const moodAt = (t) => { let m = "shock"; for (const [mt, mm] of moods) if (mt <= t) m = mm; return M[m]; };
 const dirOf = (a) => { const r = (a * Math.PI) / 180; return [-Math.sin(r), Math.cos(r)]; };
@@ -868,22 +871,26 @@ ${segs("#k-afL", pb, f2(DROP_T + 0.05), 0.24)}      tl.set("#k-afL", { opacity: 
 `;
 }
 {
-  EXEMPT["k-md"] = [[f2(MED_T - 0.6), f2(MOFF_T + 1.0)]];
+  EXEMPT["k-md"] = [[f2(MED_T - 0.5), f2(MOFF_T + 1.0)]]; EXEMPT["k-mdb"] = EXEMPT["k-md"];
   gag += `      // (${MED_T}) the punchline: a mini medal on a ribbon comes down from above and hangs around him
-      tl.set("#k-md", { opacity: 1 }, ${f2(MED_T - 0.5)});
-${segs("#k-md", [{ x: 0, y: -200, rotation: 0 }, { x: 0, y: -134, rotation: 0 }, { x: 0, y: -66, rotation: 0 }, { x: 0, y: 0, rotation: 0 }], f2(MED_T - 0.5), 0.5)}      tl.to("#k-sq", { keyframes: { scaleY: [1, 0.92, 1.03, 1], y: [0, 6, 0, 0] }, duration: 0.3, ease: "none" }, ${MED_T});
-      gsap.set("#k-mdd", { svgOrigin: "150 292" });
+      // the whole medal comes down in the back layer (disc included), slips behind his head; the moment it lands, the front layer
+      // (short V + disc below his mouth) appears in front of him
+      tl.set("#k-mdb", { opacity: 1 }, ${f2(MED_T - 0.36)}); tl.set("#k-mdbd", { opacity: 1 }, ${f2(MED_T - 0.36)});
+      tl.set("#k-mdbd", { opacity: 0 }, ${MED_T}); tl.set("#k-md", { opacity: 1 }, ${MED_T});
+${segs("#k-md, #k-mdb", [{ x: 0, y: -340, rotation: 0 }, { x: 0, y: -226, rotation: 0 }, { x: 0, y: -112, rotation: 0 }, { x: 0, y: 0, rotation: 0 }], f2(MED_T - 0.36), 0.36)}      tl.to("#k-sq", { keyframes: { scaleY: [1, 0.92, 1.03, 1], y: [0, 6, 0, 0] }, duration: 0.3, ease: "none" }, ${MED_T});
+      gsap.set("#k-mdd", { svgOrigin: "150 318" });
       tl.to("#k-mdd", { keyframes: { rotation: [0, 14, -10, 6, 0] }, duration: 0.8, ease: "none" }, ${f2(MED_T + 0.05)});
       tl.to("#k-mdd", { keyframes: { scale: [1, 1.15, 1] }, duration: 0.4, ease: "none" }, ${f2(MED_T + 1.0)});
       // (${MOFF_T}) the medal slips off and falls out of the picture
-      tl.to("#k-md", { y: 640, rotation: 30, duration: 0.65, ease: "power2.in" }, ${MOFF_T});
-      tl.to("#k-md", { opacity: 0, duration: 0.05, ease: "none" }, ${f2(MOFF_T + 0.61)});
+      tl.to(["#k-md", "#k-mdb"], { y: 640, rotation: 30, duration: 0.65, ease: "power2.in" }, ${MOFF_T});
+      tl.to(["#k-md", "#k-mdb"], { opacity: 0, duration: 0.05, ease: "none" }, ${f2(MOFF_T + 0.61)});
 `;
 }
 export const KLOTZ_INFO = { CMP_T, LOOKD_T, DROP_T, MED_T, MOFF_T, SOFT_T, LOOPK, PLATE_TIMES: [], EXEMPT };
 
 const p0 = M.shock;
-const PROPIDS = `"#k-cb", "#k-md"`;
+const PROPIDS = `"#k-cb", "#k-md", "#k-mdb"`;
+const MDBD0 = `      gsap.set("#k-mdbd", { opacity: 0 });\n`;
 let kJs = `      gsap.set("#k-armL", { svgOrigin: "48 190" }); gsap.set("#k-armR", { svgOrigin: "252 190" });
       gsap.set("#k-afL", { svgOrigin: "48 190", opacity: 0, rotation: 0, scaleY: 1 }); gsap.set("#k-afR", { svgOrigin: "252 190", opacity: 0, rotation: 0, scaleY: 1 });
       gsap.set(["#k-eyeL"], { svgOrigin: "108 140" }); gsap.set(["#k-eyeR"], { svgOrigin: "192 140" });
@@ -902,7 +909,7 @@ let kJs = `      gsap.set("#k-armL", { svgOrigin: "48 190" }); gsap.set("#k-armR
       gsap.set("#k-armL", { rotation: ${p0.aL}, opacity: 1 }); gsap.set("#k-armR", { rotation: ${p0.aR}, opacity: 1 });
       gsap.set("#k-wrap", { x: 0, y: 0, rotation: 0, scale: 1 }); gsap.set("#k-sq", { scaleX: 1, scaleY: 1, rotation: 0, x: 0, y: 0 }); gsap.set("#k-body", { scale: 1 });
       gsap.set([${PROPIDS}], { opacity: 0, x: 0, y: 0, rotation: 0, scale: 1 });
-      // idle bob: an even number of half-cycles over the whole film, so the last frame runs straight into frame 0 (y 0)
+${MDBD0}      // idle bob: an even number of half-cycles over the whole film, so the last frame runs straight into frame 0 (y 0)
       tl.fromTo("#k-bob", { y: 0 }, { y: -8, duration: ${f2(DUR / 68)}, ease: "sine.inOut", yoyo: true, repeat: 67 }, 0);
       // hook: amazed jump, a sweat drop
       tl.to("#k-sq", { keyframes: { y: [0, -22, 0, -10, 0] }, duration: 0.6, ease: "none" }, 0.3);
@@ -916,7 +923,7 @@ for (const [t, m] of moods) {
   kJs += t >= LOOPK ? setMoodNow(m, LOOPK) : setMood(m, f2(t + 0.03), m === "shock" && t === SOFT_T ? 0.3 : 0.22);
 }
 kJs += gag + `      // loop (${LOOPK}): no props, frame-0 amazed pose (the face already eased there from ${SOFT_T}); this frame only pins it
-      tl.set([${PROPIDS}], { opacity: 0, x: 0, y: 0, rotation: 0, scale: 1 }, ${LOOPK});
+      tl.set([${PROPIDS}], { opacity: 0, x: 0, y: 0, rotation: 0, scale: 1 }, ${LOOPK}); tl.set("#k-mdbd", { opacity: 0 }, ${LOOPK});
       tl.set(["#k-afL", "#k-afR"], { opacity: 0, rotation: 0, scaleY: 1 }, ${LOOPK}); tl.set(["#k-armR", "#k-armL"], { opacity: 1 }, ${LOOPK});
       tl.set(["#k-chkL", "#k-chkR"], { opacity: 0.4, scale: 1 }, ${LOOPK});
       tl.set("#k-sweat", { opacity: 0, scale: 0, y: 0 }, ${LOOPK});
@@ -930,13 +937,17 @@ const ARMS = `<svg id="k-arms" viewBox="0 0 300 330" width="100%" height="100%" 
 // the cube in his hand (a k-prop sitting on the hand point) and the medal (ribbon over the top of his head, down his sides, a gold disc
 // below his mouth; viewBox in body units, box only as wide as the ribbon)
 const cubeDiv = `      <div id="k-cb" class="k-prop" style="left:${f1((CB0[0] - CS / 2) * U)}px;top:${f1((CB0[1] - CS) * U)}px;width:${f1(CS * U)}px;height:${f1(CS * U)}px;">${CUBE()}</div>`;
-const MEDAL = `<svg viewBox="40 0 220 330" width="100%" height="100%" overflow="visible">
-  <path d="M54 44 Q150 -6 246 44" fill="none" stroke="${K}" stroke-width="17" stroke-linecap="round"/><path d="M54 44 Q150 -6 246 44" fill="none" stroke="${RED}" stroke-width="8" stroke-linecap="round"/>
-  <path d="M54 44 V196 Q60 262 136 288 M246 44 V196 Q240 262 164 288" fill="none" stroke="${K}" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M54 44 V196 Q60 262 136 288 M246 44 V196 Q240 262 164 288" fill="none" stroke="${RED}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M54 50 V196 M246 50 V196" stroke="#fff" stroke-width="3" opacity=".7"/>
-  <g id="k-mdd"><path d="${circ(150, 292, 30)}" fill="${GOLD}" stroke="${K}" stroke-width="6"/><path d="${star(150, 292, 18, 8)}" fill="${GOLDL}" stroke="${GOLDD}" stroke-width="3" stroke-linejoin="round"/></g></svg>`;
-const medalDiv = `      <div id="k-md" class="k-prop" style="left:${f1(40 * U)}px;top:0px;width:${f1(220 * U)}px;height:${f1(330 * U)}px;transform-origin:50% 0%;">${MEDAL}</div>`;
+// the medal in two layers that move together: the back layer (behind his body) holds the lanyard loop and the strands - on him only the
+// short loop over his head shows, as if the band ran behind his head; the front layer holds a short V of the band and the gold disc,
+// which hangs well below his mouth. Both boxes only as wide as the band (body units x 96-204, y 16-350).
+const MV = `viewBox="96 16 108 334" width="100%" height="100%" overflow="visible"`;
+const MEDALB = `<svg ${MV}><path d="M112 66 Q112 24 150 24 Q188 24 188 66 M112 66 L120 276 M188 66 L180 276" fill="none" stroke="${K}" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M112 66 Q112 24 150 24 Q188 24 188 66 M112 66 L120 276 M188 66 L180 276" fill="none" stroke="${RED}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <g id="k-mdbd"><path d="M120 266 L144 302 M180 266 L156 302" fill="none" stroke="${K}" stroke-width="15" stroke-linecap="round"/><path d="M120 266 L144 302 M180 266 L156 302" fill="none" stroke="${RED}" stroke-width="8" stroke-linecap="round"/>
+  <path d="${circ(150, 318, 23)}" fill="${GOLD}" stroke="${K}" stroke-width="6"/><path d="${star(150, 318, 14, 6)}" fill="${GOLDL}" stroke="${GOLDD}" stroke-width="3" stroke-linejoin="round"/></g></svg>`;
+const MEDALF = `<svg ${MV}><path d="M120 266 L144 302 M180 266 L156 302" fill="none" stroke="${K}" stroke-width="15" stroke-linecap="round"/><path d="M120 266 L144 302 M180 266 L156 302" fill="none" stroke="${RED}" stroke-width="8" stroke-linecap="round"/>
+  <g id="k-mdd"><path d="${circ(150, 318, 23)}" fill="${GOLD}" stroke="${K}" stroke-width="6"/><path d="${star(150, 318, 14, 6)}" fill="${GOLDL}" stroke="${GOLDD}" stroke-width="3" stroke-linejoin="round"/></g></svg>`;
+const mdBox = (id, svg) => `      <div id="${id}" class="k-prop" style="left:${f1(96 * U)}px;top:${f1(16 * U)}px;width:${f1(108 * U)}px;height:${f1(334 * U)}px;transform-origin:50% 0%;">${svg}</div>`;
 fs.writeFileSync(path.join(OUT, "compositions", "klotz.html"), `<template>
   <style>
     #root { position: absolute; inset: 0; pointer-events: none; }
@@ -950,10 +961,11 @@ fs.writeFileSync(path.join(OUT, "compositions", "klotz.html"), `<template>
   <div id="root" data-composition-id="klotz" data-width="1080" data-height="1920" data-layout-allow-overflow>
     <div id="k-shadow"></div>
     <div id="k-wrap"><div id="k-bob"><div id="k-sq">
+${mdBox("k-mdb", MEDALB)}
       <div id="k-body">
 ${klotzSvg}
       </div>
-${medalDiv}
+${mdBox("k-md", MEDALF)}
 ${cubeDiv}
       ${ARMS}
     </div></div></div>

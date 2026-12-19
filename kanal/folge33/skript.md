@@ -42,15 +42,17 @@ Quellen für die Beschreibung:
 - https://www.nationalgeographic.com/animals/article/wombat-poop-cube-why-is-it-square-shaped
 
 ## Endwortlaut im Video
-Abweichungen vom Skript (Zeiten = Schnitt im fertigen Video, 37,9 s):
+Stand Nachbesserung 1 (Koordinator), Video 38,9 s. Zeiten = Schnitt im fertigen Video.
 | Zeit | Skript | Im Video | Grund |
 |---|---|---|---|
-| 0,0 | [AUSTRALIEN] / Dieses Tier / macht **WÜRFEL?!** | [AUSTRALIEN] / Dieses Tier macht / **WÜRFEL?!** | Zeilenfall: keine Waise „macht“ |
-| 9,5 | Jeder etwa / **2 cm** groß. | Jeder Würfel / etwa **2 cm** groß. | Fürwort eindeutig („Jeder“ → „Jeder Würfel“) |
-| 18,0 | Die Wand dehnt / sich **UNGLEICH.** | Die Darmwand / dehnt sich / **UNGLEICH.** | eindeutig, welche Wand gemeint ist |
-| 22,5 | Und wozu? Vermutlich / als **REVIER**-Zeichen. | Und wozu? / Vermutlich als / **REVIER**-Zeichen. | Zeilenbreite ≤ 920 px |
-| 27,0 | [2019] / Die Forscher bekommen / einen **PREIS.** | [2019] / Die Forscher / bekommen einen / **PREIS.** | Zeilenbreite |
-| 29,7 | Den Ig-Nobelpreis / für lustige **FORSCHUNG.** | Den Ig-Nobelpreis / für lustige / **FORSCHUNG.** | Zeilenbreite |
-| 34,7 | Welches Tier ist / noch **VERRÜCKTER?** | Welches Tier / ist noch / **VERRÜCKTER?** | Zeilenbreite |
-Alle anderen Tafeln wie im Skript. Zeitraster leicht verschoben (Schnitte 2,6 · 4,7 · 6,8 · 9,5 · 11,9 · 13,9 · 16,0 · 18,0 · 20,4 · 22,5 · 24,9 · 27,0 · 29,7 · 32,1 · 34,7; Loop 37,3).
+| 0,0 | [AUSTRALIEN] / Dieses Tier / macht **WÜRFEL?!** | [AUSTRALIEN] / Dieses Tier macht / **100 WÜRFEL?!** | Nachbesserung 1 (Zahl im Hook); Zeilenfall ohne Waise |
+| 9,5 | Jeder etwa / **2 cm** groß. | Jeder Würfel / etwa **2 cm** groß. | Fürwort eindeutig |
+| 16,0 | Mit langen / **LUFTBALLONS!** | Sie blasen darin / **LUFTBALLONS** auf! | Nachbesserung 1 (Schlagwort 112 px, Zeile ≤ 920 px) |
+| 18,4 | Die Wand dehnt / sich **UNGLEICH.** | Die Darmwand: / mal steif, / mal **WEICH!** | Nachbesserung 1 |
+| 23,2 | Und wozu? Vermutlich / als **REVIER**-Zeichen. | Und wozu? / Vermutlich als / **REVIER**-Zeichen. | Zeilenbreite ≤ 920 px |
+| 25,6 | Würfel rollen / nicht **WEG!** | Würfel rollen / kaum **WEG!** | Nachbesserung 1 (Vermutung, nicht absolut) |
+| 27,7 | [2019] / Die Forscher bekommen / einen **PREIS.** | [2019] / Die Forscher / bekommen einen / **PREIS.** | Zeilenbreite |
+| 30,4 | Den Ig-Nobelpreis / für lustige **FORSCHUNG.** | Den Ig-Nobelpreis / für Forschung zum / **LACHEN.** | Nachbesserung 1 |
+| 35,7 | Welches Tier ist / noch **VERRÜCKTER?** | Welches Tier / ist noch / **VERRÜCKTER?** | Zeilenbreite |
+Alle anderen Tafeln wie im Skript. Schnitte: 2,6 · 4,7 · 6,8 · 9,5 · 11,9 · 13,9 · 16,0 · 18,4 · 21,1 · 23,2 · 25,6 · 27,7 · 30,4 · 33,1 (Pointe „PHYSIK!“) · 35,7; Loop 38,3.
 Thumbnail-Text: „ECKIGER / KOT?!“ (2 gelbe Wörter, nicht der Titel, Pointe PHYSIK nicht verraten).

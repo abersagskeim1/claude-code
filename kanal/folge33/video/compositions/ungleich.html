@@ -34,7 +34,7 @@
     (function () {
       const tl = gsap.timeline({ paused: true });
       // visible from the cut frame on (no delayed fade-in), so no cut shows an empty picture
-      tl.fromTo("#ungleich-kb", { scale: 1 }, { scale: 1.03, duration: 2.4, ease: "none" }, 0);
+      tl.fromTo("#ungleich-kb", { scale: 1 }, { scale: 1.03, duration: 2.7, ease: "none" }, 0);
       tl.fromTo("#ungleich-z0", { scale: 0.85, rotation: 0 }, { scale: 1, rotation: 0, duration: 0.22, ease: "power3.out", immediateRender: true }, 0);
       tl.fromTo("#ungleich-z1", { scale: 0.85, rotation: 0 }, { scale: 1, rotation: 0, duration: 0.22, ease: "power3.out", immediateRender: true }, 0.03);
       tl.fromTo("#ungleich-z2", { scale: 0.85, rotation: 0 }, { scale: 1, rotation: 0, duration: 0.22, ease: "power3.out", immediateRender: true }, 0.06);
@@ -42,22 +42,22 @@
       tl.fromTo("#ungleich-z4", { scale: 0.85, rotation: 0 }, { scale: 1, rotation: 0, duration: 0.22, ease: "power3.out", immediateRender: true }, 0.12);
       tl.fromTo("#ungleich-z5", { scale: 0.85, rotation: 0 }, { scale: 1, rotation: 0, duration: 0.22, ease: "power3.out", immediateRender: true }, 0.15);
       tl.fromTo(["#ungleich-a0", "#ungleich-b0"], { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power3.out", immediateRender: true }, 0.45);
-      tl.to("#ungleich-z0", { keyframes: { scaleY: [1, 1.32, 1] }, duration: 0.925, ease: "sine.inOut", repeat: 1 }, 0.35);
-      tl.to("#ungleich-a0", { keyframes: { y: [0, -24, 0] }, duration: 0.775, ease: "sine.inOut", repeat: 1 }, 0.65);
-      tl.to("#ungleich-b0", { keyframes: { y: [0, 24, 0] }, duration: 0.775, ease: "sine.inOut", repeat: 1 }, 0.65);
+      tl.to("#ungleich-z0", { keyframes: { scaleY: [1, 1.32, 1] }, duration: 0.717, ease: "sine.inOut", repeat: 2 }, 0.35);
+      tl.to("#ungleich-a0", { keyframes: { y: [0, -24, 0] }, duration: 0.925, ease: "sine.inOut", repeat: 1 }, 0.65);
+      tl.to("#ungleich-b0", { keyframes: { y: [0, 24, 0] }, duration: 0.925, ease: "sine.inOut", repeat: 1 }, 0.65);
       tl.fromTo(["#ungleich-a2", "#ungleich-b2"], { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power3.out", immediateRender: true }, 0.55);
-      tl.to("#ungleich-z2", { keyframes: { scaleY: [1, 1.32, 1] }, duration: 0.875, ease: "sine.inOut", repeat: 1 }, 0.45);
-      tl.to("#ungleich-a2", { keyframes: { y: [0, -24, 0] }, duration: 0.725, ease: "sine.inOut", repeat: 1 }, 0.75);
-      tl.to("#ungleich-b2", { keyframes: { y: [0, 24, 0] }, duration: 0.725, ease: "sine.inOut", repeat: 1 }, 0.75);
+      tl.to("#ungleich-z2", { keyframes: { scaleY: [1, 1.32, 1] }, duration: 0.683, ease: "sine.inOut", repeat: 2 }, 0.45);
+      tl.to("#ungleich-a2", { keyframes: { y: [0, -24, 0] }, duration: 0.875, ease: "sine.inOut", repeat: 1 }, 0.75);
+      tl.to("#ungleich-b2", { keyframes: { y: [0, 24, 0] }, duration: 0.875, ease: "sine.inOut", repeat: 1 }, 0.75);
       tl.fromTo(["#ungleich-a4", "#ungleich-b4"], { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power3.out", immediateRender: true }, 0.65);
-      tl.to("#ungleich-z4", { keyframes: { scaleY: [1, 1.32, 1] }, duration: 0.825, ease: "sine.inOut", repeat: 1 }, 0.55);
-      tl.to("#ungleich-a4", { keyframes: { y: [0, -24, 0] }, duration: 0.675, ease: "sine.inOut", repeat: 1 }, 0.85);
-      tl.to("#ungleich-b4", { keyframes: { y: [0, 24, 0] }, duration: 0.675, ease: "sine.inOut", repeat: 1 }, 0.85);
-      tl.to("#ungleich-z1", { keyframes: { scaleY: [1, 1.02, 1] }, duration: 0.39, ease: "sine.inOut", repeat: 4 }, 0.35);
-      tl.to("#ungleich-z3", { keyframes: { scaleY: [1, 1.02, 1] }, duration: 0.39, ease: "sine.inOut", repeat: 4 }, 0.35);
-      tl.to("#ungleich-z5", { keyframes: { scaleY: [1, 1.02, 1] }, duration: 0.39, ease: "sine.inOut", repeat: 4 }, 0.35);
+      tl.to("#ungleich-z4", { keyframes: { scaleY: [1, 1.32, 1] }, duration: 0.975, ease: "sine.inOut", repeat: 1 }, 0.55);
+      tl.to("#ungleich-a4", { keyframes: { y: [0, -24, 0] }, duration: 0.825, ease: "sine.inOut", repeat: 1 }, 0.85);
+      tl.to("#ungleich-b4", { keyframes: { y: [0, 24, 0] }, duration: 0.825, ease: "sine.inOut", repeat: 1 }, 0.85);
+      tl.to("#ungleich-z1", { keyframes: { scaleY: [1, 1.02, 1] }, duration: 0.375, ease: "sine.inOut", repeat: 5 }, 0.35);
+      tl.to("#ungleich-z3", { keyframes: { scaleY: [1, 1.02, 1] }, duration: 0.375, ease: "sine.inOut", repeat: 5 }, 0.35);
+      tl.to("#ungleich-z5", { keyframes: { scaleY: [1, 1.02, 1] }, duration: 0.375, ease: "sine.inOut", repeat: 5 }, 0.35);
       // exit: the old picture is gone exactly at the cut, the next one is there in the same frame
-      tl.to("#ungleich-out", { keyframes: { scale: [1, 0.95, 0.88] }, duration: 0.1, ease: "none" }, 2.3);
+      tl.to("#ungleich-out", { keyframes: { scale: [1, 0.95, 0.88] }, duration: 0.1, ease: "none" }, 2.6);
       window.__timelines["ungleich"] = tl;
     })();
   </script>
