@@ -7,7 +7,7 @@ Reihenfolge wie in YouTube Studio:
 
 ## Titel
 ```
-Der TEDDY ist nach einem Präsidenten benannt?! 🤯🧸 #Shorts
+Diese BÄRENJAGD gab dem Teddy seinen Namen?! 🤯🧸 #Shorts
 ```
 
 ## Beschreibung
@@ -45,7 +45,7 @@ Nein, nicht speziell für Kinder.
 
 ## Tags
 ```
-Teddybär, Teddy, Theodore Roosevelt, Präsident, USA, Plüschbär, Kuscheltier, Spielzeug, Geschichte, Erfindung, kurioses Wissen, lustige Fakten, wahre Geschichte, unnützes Wissen, Wirklich passiert, Shorts deutsch
+Teddybär, Teddy, Theodore Roosevelt, Präsident, USA, 1902, Mississippi, Brooklyn, Plüschbär, Kuscheltier, Spielzeug, Geschichte, Erfindung, kurioses Wissen, lustige Fakten, wahre Geschichte, unnützes Wissen, Wirklich passiert, Shorts deutsch
 ```
 
 ## Sichtbarkeit
