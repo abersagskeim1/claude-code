@@ -50,7 +50,6 @@
       tl.to("#schild-s0", { keyframes: { scale: [1, 0.6, 1], rotation: [0, 45, 90] }, duration: 0.667, ease: "sine.inOut", repeat: 2 }, 0.2);
       gsap.set("#schild-s1", { transformOrigin: "50% 50%" });
       tl.to("#schild-s1", { keyframes: { scale: [1, 0.6, 1], rotation: [0, 45, 90] }, duration: 1, ease: "sine.inOut", repeat: 1 }, 0.2);
-      tl.to("#schild-pl", { scale: 0.6, opacity: 0, duration: 0.2, ease: "power2.in" }, 1.83);
       // exit: the old picture is gone exactly at the cut, the next one is there in the same frame
       tl.to("#schild-out", { keyframes: { scale: [1, 0.95, 0.88] }, duration: 0.1, ease: "none" }, 2.2);
       window.__timelines["schild"] = tl;

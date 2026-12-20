@@ -296,7 +296,6 @@ const SHOP = (p, toys = true) => { let stripes = "", scal = "M30 150 ";
   <path d="M60 210 H600 V560 H60 Z" fill="${GLASS}" fill-opacity=".55" stroke="${K}" stroke-width="8"/>
   <path d="M640 230 H770 V604 H640 Z" fill="#7A4A26" stroke="${K}" stroke-width="7"/><path d="M660 250 H750 V380 H660 Z" fill="${GLASS}" fill-opacity=".6" stroke="${K}" stroke-width="5"/><path d="${circ(746, 440, 9)}" fill="${YEL}" stroke="${K}" stroke-width="4"/>
   ${toys ? `<path d="M76 470 H584" stroke="${WOODD}" stroke-width="16"/>
-  <path d="${circ(140, 420, 44)}" fill="#4FA8FF" stroke="${K}" stroke-width="6"/><path d="M98 410 Q140 390 182 410 M110 446 Q140 462 172 446" fill="none" stroke="#fff" stroke-width="8"/>
   <path d="${rr(220, 392, 62, 70, 8)}" fill="${YEL}" stroke="${K}" stroke-width="6"/><path d="${rr(288, 392, 62, 70, 8)}" fill="${GREEN}" stroke="${K}" stroke-width="6"/><path d="${rr(254, 322, 62, 70, 8)}" fill="${RED}" stroke="${K}" stroke-width="6"/>
   <path d="${rr(390, 386, 92, 76, 10)}" fill="#E04848" stroke="${K}" stroke-width="6"/><path d="M390 400 L482 448 M482 400 L390 448" stroke="${CREAM}" stroke-width="6"/><path d="${ell(436, 386, 46, 12)}" fill="${CREAM}" stroke="${K}" stroke-width="6"/>
   <path d="M500 450 H574 L562 470 H512 Z" fill="${WOOD}" stroke="${K}" stroke-width="5" stroke-linejoin="round"/><path d="M536 450 V350 L570 430 H536" fill="${CREAM}" stroke="${K}" stroke-width="5" stroke-linejoin="round"/>` : `<path d="M76 540 H584" stroke="${WOODD}" stroke-width="16"/>`}
@@ -509,22 +508,27 @@ ${loopKF("#nein-st", "{ rotation: [0, -4, 0, 4, 0] }", 0.65, f2(d - 0.75), 1.0)}
 ${bearIdle("nein-br", 1.1, f2(d - 1.2))}`));
 }
 
-// ================= UNFAIR: a balance tips (hat heavy, small bear light), a thumbs-down (c07) =================
+// ================= UNFAIR: the tied bear (loose rope) looks sad, a big thumbs-down shakes next to it (c07) =================
 {
   const p = "unfair";
   const [s, d] = S(p);
-  const A = 12, L = 242, dy = f1(L * Math.sin((A * Math.PI) / 180));
-  scenes.push(scene(p, "Waage kippt (Hut schwer, kleiner Baer leicht), Daumen runter", s, d, "",
-    `${box("unfair-sc", "unfair-stk", 140, 860, 600, 500, SCALE("unfair-sc"))}
-${box("unfair-th", "unfair-stk", 750, 820, 190, 228, THUMBD(), "50% 0%")}`,
-    `${pop("#unfair-sc", 0, 0.85, 0.3)}
-      gsap.set("#unfair-sc-bm", { svgOrigin: "300 112" });
-      // the beam tips to the heavy hat; the pans stay level and move with the beam ends
-      tl.fromTo("#unfair-sc-bm", { rotation: 0 }, { rotation: ${A}, duration: 0.5, ease: "back.out(2)", immediateRender: true }, 0.25);
-      tl.fromTo("#unfair-sc-pL", { y: 0 }, { y: ${-dy}, duration: 0.5, ease: "back.out(2)", immediateRender: true }, 0.25);
-      tl.fromTo("#unfair-sc-pR", { y: 0 }, { y: ${dy}, duration: 0.5, ease: "back.out(2)", immediateRender: true }, 0.25);
-      tl.fromTo("#unfair-th", { opacity: 0, scale: 0.4, rotation: 20 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.25, ease: "power3.out", immediateRender: true }, 0.55);
-${loopKF("#unfair-th", "{ y: [0, 18, 0] }", 0.85, f2(d - 0.95), 0.45)}`));
+  scenes.push(scene(p, "Gefesselter Baer (lockeres Seil) traurig, grosses Daumen runter", s, d, "",
+    `${box("unfair-tr", "unfair-stk", 120, 725, 150, 675, TRUNK("unfair-tr"), "50% 100%")}
+${box("unfair-br", "unfair-stk", 260, 1080, 360, 340, BEAR("unfair-br"), "50% 100%")}
+${box("unfair-rp", "unfair-stk", 110, 1228, 460, 180, ROPEG(), "50% 50%")}
+${box("unfair-th", "unfair-stk", 660, 790, 270, 324, THUMBD(), "50% 0%")}
+${box("unfair-td", "unfair-stk", 560, 1150, 40, 60, SV(40, 60, `<path d="M20 4 Q36 30 32 44 Q26 56 14 50 Q4 40 20 4 Z" fill="#9FD3FF" stroke="#2A4A7A" stroke-width="4"/>`))}`,
+    `${pop("#unfair-tr", 0, 0.9, 0.25)}
+${pop("#unfair-br", 0, 0.85, 0.25)}
+      tl.fromTo("#unfair-rp", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power3.out", immediateRender: true }, 0.05);
+      tl.fromTo("#unfair-th", { opacity: 0, scale: 0.4, rotation: 20 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.25, ease: "power3.out", immediateRender: true }, 0.2);
+      tl.to("#unfair-th", { keyframes: { scale: [1, 1.12, 1] }, duration: 0.3, ease: "none" }, 0.5);
+${loopKF("#unfair-th", "{ y: [0, 22, 0], rotation: [0, -4, 0] }", 0.85, f2(d - 0.95), 0.45)}
+${bearIdle("unfair-br", 0.3, f2(d - 0.4))}
+      gsap.set("#unfair-tr-ms", { svgOrigin: "100 100" });
+${loopKF("#unfair-tr-ms", "{ skewX: [0, 4, 0, -4, 0] }", 0, f2(d - 0.1), 1.8)}
+      tl.fromTo("#unfair-td", { opacity: 0, y: 0 }, { opacity: 1, duration: 0.15, immediateRender: true }, 0.6);
+      tl.to("#unfair-td", { y: 30, opacity: 0, duration: 0.5, ease: "power1.in" }, 0.9);`));
 }
 
 // ================= KARIKATUR: the sepia newspaper page, a pen draws the own line drawing (c08) =================
@@ -613,8 +617,7 @@ ${pop("#schild-pb", 0.06, 0.7, 0.3, 0, 30)}
 ${loopKF("#schild-pb-aR", "{ rotation: [0, -40, 0] }", 0.4, f2(d - 0.9), 0.5)}
 ${loopKF("#schild-pb-hd", "{ rotation: [0, 6, 0] }", 0.4, f2(d - 0.5), 1.0)}
 ${loopKF("#schild-pl", "{ rotation: [-2, 2, -2] }", 0.3, f2(d - 0.8), 1.0)}
-${twinkle(p, 2, 0.2, f2(d - 0.3))}
-${plateOut("#schild-pl", d)}`));
+${twinkle(p, 2, 0.2, f2(d - 0.3))}`));
 }
 
 // ================= NAME: a name tag THEODORE, an arrow, then TEDDY (c12) =================
@@ -692,13 +695,13 @@ ${CR.slice(0, 3).map(([l, t], i) => box(`bestellt-c${i}`, "bestellt-stk", l, t, 
     `      gsap.set("#bestellt-sl", { rotation: -4 });
 ${pop("#bestellt-sl", 0, 0.85, 0.25)}
       // the stamp comes down and hits (the mark appears), then lifts away
-      tl.fromTo("#bestellt-sp", { y: -120, opacity: 1 }, { y: 70, duration: 0.25, ease: "power2.in", immediateRender: true }, 0.05);
+      tl.fromTo("#bestellt-sp", { y: -50, opacity: 1 }, { y: 70, duration: 0.25, ease: "power2.in", immediateRender: true }, 0.05);
       tl.set("#bestellt-sl-mk", { opacity: 1 }, 0.3);
       tl.to("#bestellt-sp", { keyframes: { scaleY: [1, 0.85, 1] }, duration: 0.15, ease: "none" }, 0.3);
       tl.to("#bestellt-sp", { y: -40, rotation: 14, x: 40, duration: 0.3, ease: "power2.out" }, 0.48);
       // the punchline hit: a jolt
       tl.to("#bestellt-out", { keyframes: { x: [0, -14, 12, -8, 5, 0], rotation: [0, -0.8, 0.6, -0.4, 0.2, 0] }, duration: 0.4, ease: "none" }, 0.32);
-${CR.slice(0, 3).map((_, i) => `      tl.fromTo("#bestellt-c${i}", { y: -160, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, ease: "power2.in", immediateRender: true }, ${f2(0.45 + i * 0.25)});
+${CR.slice(0, 3).map((_, i) => `      tl.fromTo("#bestellt-c${i}", { y: ${i === 2 ? -40 : -90}, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, ease: "power2.in", immediateRender: true }, ${f2(0.45 + i * 0.25)});
       tl.to("#bestellt-c${i}", { keyframes: { scaleY: [1, 0.86, 1.04, 1] }, duration: 0.25, ease: "none" }, ${f2(0.7 + i * 0.25)});`).join("\n")}
 ${loopKF("#bestellt-sl", "{ rotation: [-4, -1, -4] }", 0.8, f2(d - 0.9), 1.0)}
 ${loopKF("#bestellt-sp", "{ y: [-40, -56, -40] }", 0.8, f2(d - 0.9), 0.7)}`));
@@ -751,13 +754,13 @@ const caps = [
   { id: "c06", words: ["Doch", "er", "sagt:", "/", "*NEIN!"] },
   { id: "c07", words: ["Das", "wäre", "/", "*UNFAIR!"] },
   { id: "c08", words: ["Ein", "Zeichner", "macht", "/", "eine", "*{122}KARIKATUR."] },
-  { id: "c09", words: ["Ein", "Ladenbesitzer", "/", "sieht", "das", "*BILD."] },
+  { id: "c09", words: ["Ein", "Ladenbesitzer", "/", "sieht", "die", "*ZEICHNUNG."] },
   { id: "c10", words: ["Seine", "Frau", "/", "näht", "einen", "/", "*{132}PLÜSCHBÄREN."] },
   { id: "c11", words: ["Im", "Schaufenster:", "/", "„[TEDDY’S]", "Bear“!"] },
   { id: "c12", words: ["„Teddy“", "ist", "der", "/", "Spitzname", "von", "/", "*THEODORE."] },
-  { id: "c13", words: ["#1903", "/", "Gleichzeitig", "in", "/", "*{132}DEUTSCHLAND:"] },
-  { id: "c14", words: ["Auch", "hier", "gibt", "es", "/", "*{132}PLÜSCHBÄREN!"] },
-  { id: "c15", words: ["Ein", "Amerikaner", "/", "bestellt", "!3.000", "/", "!STÜCK!"], shake: "y" },
+  { id: "c13", words: ["Gleichzeitig", "in", "/", "*{132}DEUTSCHLAND:"] },
+  { id: "c14", words: ["Dort", "gibt", "es", "auch", "/", "*{132}PLÜSCHBÄREN!"] },
+  { id: "c15", words: ["#1903", "/", "Ein", "Amerikaner", "/", "bestellt", "!3.000", "/", "!STÜCK!"], shake: "y" },
   { id: "c16", words: ["Wie", "heißt", "/", "*DEIN", "Teddy?"], hard: true },
   { id: "c17", words: HOOKW, loop: true },
 ].map((c) => ({ ...c, s: C[c.id][0], e: C[c.id][1] }));

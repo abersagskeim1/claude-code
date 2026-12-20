@@ -56,11 +56,11 @@ Schnitte (s): 0 · 2,7 · 5,0 · 7,1 · 9,4 · 11,5 · 13,6 · 15,7 · 18,0 · 2
 | 6 | Doch er sagt: / NEIN! | – |
 | 7 | Das wäre / UNFAIR! | – |
 | 8 | Ein Zeichner macht / eine KARIKATUR. | Schlagwort 122 px (Zeile sonst > 920 px) |
-| 9 | Ein Ladenbesitzer / sieht das BILD. | – |
+| 9 | Ein Ladenbesitzer / sieht die / ZEICHNUNG. | „die ZEICHNUNG“ statt „das BILD“ (Nachbesserung: BILD las sich als Zeitungsmarke); Schlagwort allein in der Zeile, 140 px |
 | 10 | Seine Frau / näht einen / PLÜSCHBÄREN. | nur Umbruch, Schlagwort 132 px |
 | 11 | Im Schaufenster: / „TEDDY’S Bear“! | typografischer Apostroph |
 | 12 | „Teddy“ ist der / Spitzname von / THEODORE. | nur Umbruch |
-| 13 | [1903] / Gleichzeitig in / DEUTSCHLAND: | Schlagwort 132 px |
-| 14 | Auch hier gibt es / PLÜSCHBÄREN! | statt „einen PLÜSCHBÄREN.“ („einen“ wäre allein in der Zeile gestanden) |
-| 15 | Ein Amerikaner / bestellt 3.000 / STÜCK! | Umbruch statt „… bestellt / 3.000 STÜCK!“ (sonst „bestellt“ als Waise und Pointen-Zeile > 920 px); Pointe 190 px (größte Schrift) |
+| 13 | Gleichzeitig in / DEUTSCHLAND: | ohne Badge (Badge „1903“ jetzt auf Tafel 15); Schlagwort 132 px |
+| 14 | Dort gibt es auch / PLÜSCHBÄREN! | statt „Auch hier gibt es / einen PLÜSCHBÄREN.“ (Nachbesserung) |
+| 15 | [1903] / Ein Amerikaner / bestellt 3.000 / STÜCK! | Badge „1903“ hierher verschoben (Nachbesserung); Umbruch statt „… bestellt / 3.000 STÜCK!“ (sonst „bestellt“ als Waise und Pointen-Zeile > 920 px); Pointe 190 px (größte Schrift) |
 | 16 | Wie heißt / DEIN Teddy? | – |
