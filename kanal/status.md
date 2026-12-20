@@ -35,8 +35,9 @@
 | 31 | Ein Schokoriegel erfindet die Mikrowelle (Staffel 4) | fertig (36,4 s), Prüfung bestanden, Upload manuell durch Nutzer | 2026-12-17 |
 | 32 | Post-its waren ein Fehlschlag (Staffel 4) | fertig (39,9 s), Prüfung bestanden, Upload manuell durch Nutzer | 2026-12-18 |
 | 33 | Wombats machen Würfel (Staffel 4, Mythos-Check) | fertig (38,9 s), Prüfung bestanden, Upload manuell durch Nutzer | 2026-12-19 |
+| 34 | Der Teddybär und der Präsident (Staffel 4) | fertig (38,2 s), Prüfung bestanden, Upload manuell durch Nutzer | 2026-12-20 |
 
-Nächste Folge: **34** (Staffel 4, siehe serienplan.md)
+Nächste Folge: **35** (Staffel 4, siehe serienplan.md)
 
 Offene KANN-Punkte Folge 2 (nicht behoben): 3 Frames nur Hintergrund+Klotz bei 38,07–38,13 s; Zeilenumbrüche „echt.“ / „Land.“ allein in der Zeile.
 
