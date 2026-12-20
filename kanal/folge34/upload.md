@@ -12,7 +12,7 @@ Der TEDDY ist nach einem Präsidenten benannt?! 🤯🧸 #Shorts
 
 ## Beschreibung
 ```
-1902: Ein US-Präsident geht auf Bärenjagd – und sagt plötzlich NEIN. Daraus wird eine Zeitungs-Karikatur, ein genähter Plüschbär … und ein Name, den heute jedes Kind kennt. 🧸 Und was hat Deutschland damit zu tun? 🇩🇪
+1902: Ein US-Präsident geht auf Bärenjagd – und sagt plötzlich NEIN. Daraus wird eine Zeitungs-Karikatur, ein genähter Plüschbär … und ein Name, der bis heute geblieben ist. 🧸 Und was hat Deutschland damit zu tun? 🇩🇪
 Wie heißt dein Teddy? Schreib's in die Kommentare!
 
 WIRKLICH PASSIERT?! #34 – Staffel 4. Absurde Geschichten, die wirklich passiert sind.
