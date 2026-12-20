@@ -42,3 +42,25 @@ Quellen für die Beschreibung:
 - https://www.nps.gov/thrb/learn/historyculture/storyofteddybear.htm
 - https://en.wikipedia.org/wiki/Teddy_bear
 - https://en.wikipedia.org/wiki/Margarete_Steiff
+
+## Endwortlaut im Video
+Schnitte (s): 0 · 2,7 · 5,0 · 7,1 · 9,4 · 11,5 · 13,6 · 15,7 · 18,0 · 20,3 · 22,6 · 24,9 · 27,6 · 29,8 · 32,1 · 34,9 · Loop 37,6 · Ende 38,2.
+
+| Tafel | Im Video („/“ = Zeilenumbruch) | Abweichung vom Skript |
+|---|---|---|
+| 1 | [1902] / Der TEDDY heißt / wie ein Präsident?! | – |
+| 2 | US-Präsident / Roosevelt geht / auf BÄRENJAGD. | nur Umbruch (Zeile sonst > 920 px), Schlagwort 126 px |
+| 3 | Er findet / KEINEN Bären. | – |
+| 4 | Helfer binden einen / Bären FEST. | – |
+| 5 | Roosevelt soll ihn / SCHIESSEN. | – („ihn“ = Bär: Bild zeigt die zögernde Silhouette direkt vor dem Bären, kein Gewehr) |
+| 6 | Doch er sagt: / NEIN! | – |
+| 7 | Das wäre / UNFAIR! | – |
+| 8 | Ein Zeichner macht / eine KARIKATUR. | Schlagwort 122 px (Zeile sonst > 920 px) |
+| 9 | Ein Ladenbesitzer / sieht das BILD. | – |
+| 10 | Seine Frau / näht einen / PLÜSCHBÄREN. | nur Umbruch, Schlagwort 132 px |
+| 11 | Im Schaufenster: / „TEDDY’S Bear“! | typografischer Apostroph |
+| 12 | „Teddy“ ist der / Spitzname von / THEODORE. | nur Umbruch |
+| 13 | [1903] / Gleichzeitig in / DEUTSCHLAND: | Schlagwort 132 px |
+| 14 | Auch hier gibt es / PLÜSCHBÄREN! | statt „einen PLÜSCHBÄREN.“ („einen“ wäre allein in der Zeile gestanden) |
+| 15 | Ein Amerikaner / bestellt 3.000 / STÜCK! | Umbruch statt „… bestellt / 3.000 STÜCK!“ (sonst „bestellt“ als Waise und Pointen-Zeile > 920 px); Pointe 190 px (größte Schrift) |
+| 16 | Wie heißt / DEIN Teddy? | – |
