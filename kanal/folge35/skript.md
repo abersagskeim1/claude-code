@@ -41,22 +41,23 @@ Quellen für die Beschreibung:
 - https://www.atlasobscura.com/articles/tomato-pill
 
 ## Endwortlaut im Video
-Schnitte (s): 0 · 2,6 · 4,9 · 7,0 · 9,3 · 11,5 · 13,8 · 16,5 · 18,8 · 21,1 · 23,4 · 26,1 · 28,8 · 31,1 · 33,4 · Loop 36,2 · Ende 36,8.
+Schnitte (s): 0 · 2,6 · 5,3 · 7,4 · 9,7 · 11,9 · 14,2 · 16,9 · 19,2 · 21,5 · 23,8 · 26,1 · 28,8 · 31,1 · 33,4 · Loop 36,2 · Ende 36,8.
+Stand: Nachbesserung 1 (Koordinator).
 
 | Tafel | Im Video („/“ = Zeilenumbruch) | Abweichung vom Skript |
 |---|---|---|
-| 1 | [1834] / KETCHUP / als Medizin?! | – |
-| 2 | Ein Ohio-Arzt / hat eine IDEE. | „Ein Ohio-Arzt“ statt „Ein Arzt aus Ohio“ (sonst 7 Wörter, max. 6) |
+| 1 | [1834] / KETCHUP / als Medizin?! | – (Löffel trägt jetzt Tomaten-Pillen, wie im Thumbnail) |
+| 2 | Ein Arzt aus Ohio / glaubt FEST: | statt „… hat eine IDEE.“ (Nachbesserung) |
 | 3 | Tomaten sind / GESUND! | – |
 | 4 | Ketchup soll / helfen gegen / DURCHFALL. | nur Umbruch („gegen“ stand sonst allein in der Zeile) |
 | 5 | Und bei schlechter / VERDAUUNG! | Rechtschreibung: „VERDAUUNG“ (Skript: „VERDAUNG“) |
 | 6 | Bald gibt es / TOMATEN- / PILLEN! | Trennung am Bindestrich (Zeile sonst > 920 px) |
-| 7 | Ein Händler macht / daraus ein / GESCHÄFT. | nur Umbruch (Zeile sonst > 920 px) |
+| 7 | Ein Händler wittert / großes GELD. | statt „… macht daraus ein GESCHÄFT.“ (ungewollte Klo-Anspielung, Nachbesserung) |
 | 8 | Es folgen viele / NACHAHMER. | statt „Bald gibt es / viele NACHAHMER.“ („Bald gibt es“ stand schon auf Tafel 6; „viele“ wäre sonst allein in der Zeile) |
 | 9 | Dann prüft man / die PILLEN. | – |
 | 10 | In manchen: / KEINE Tomate! | – |
-| 11 | Und manche waren / sogar das / GEGENTEIL … | nur Umbruch |
-| 12 | … nämlich ein / ABFÜHR- / MITTEL! | „nämlich“ ergänzt (sonst „… ein“ als Waise); Pointe getrennt am Bindestrich, 200 px (größte Schrift) |
+| 11 | Gegen Durchfall? / Im GEGENTEIL … | Nachbesserung statt „Und manche waren sogar das GEGENTEIL …“; „Durchfall?“ in Weiß statt Versal-Gelb (als Schlagwort wäre „Gegen DURCHFALL?“ selbst bei ~100 px > 920 px breit), GEGENTEIL 122 px; im Bild wieder das Bauch-Symbol |
+| 12 | Manche enthalten / ABFÜHR- / MITTEL! | Nachbesserung statt „… ein ABFÜHRMITTEL!“; ohne „… “ am Anfang (mit Auslassungspunkten wäre die Zeile > 920 px); Pointe am Bindestrich getrennt, 200 px (größte Schrift) |
 | 13 | Danach ist der / Hype VORBEI. | – |
 | 14 | Ketchup bleibt – / als SOSSE! | – |
 | 15 | Ketchup oder / MAYO? | – |

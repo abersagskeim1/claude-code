@@ -9,7 +9,7 @@
 // New in Folge 35 (all own flat drawings): three backgrounds (a 19th-century pharmacy with wooden shelves, glass jars with blank labels
 // and a counter; a tiled test laboratory; a snack bar with a checkered floor); an old ketchup bottle WITHOUT a brand (round shoulders,
 // a long neck, a cork, a cream label with a green pharmacy cross); a medicine spoon; a doctor silhouette with a top hat; a light bulb;
-// a faceless tomato; a stylised belly and stomach with gears; a pill box with the label TOMATE; red tomato pills; own sepia ads
+// a faceless tomato; a stylised belly (again at "Gegen DURCHFALL?") and stomach with gears; a pill box with the label TOMATE; red tomato pills; own sepia ads
 // (no names); coins; a magnifying glass; a test tube; a cut pill; a red X; turning arrows; a pill box with a clock and a lightning
 // arrow (the stylised laxative symbol, nothing gross); a fries tray; ketchup and mayo bowls.
 // Klotz gag: he gets a tomato pill on his hand and is about to swallow it; at "KEINE Tomate!" he stops; at the punchline he throws it
@@ -47,8 +47,8 @@ const STEEL = "#D7DEEA", STEELD = "#8D98AE", TIN = "#C9B37A", TIND = "#8E7840";
 const FRY = "#FFC94A", FRYD = "#D99A1E", MAYO = "#FFF6D2", MAYOD = "#E4D49A", GOLD = "#F5C542", GOLDD = "#B8861A";
 
 // ================= timing: one row per caption; cuts on whole tenths =================
-const CD = [["c01", 2.6], ["c02", 2.3], ["c03", 2.1], ["c04", 2.3], ["c05", 2.2], ["c06", 2.3], ["c07", 2.7], ["c08", 2.3], ["c09", 2.3],
-  ["c10", 2.3], ["c11", 2.7], ["c12", 2.7], ["c13", 2.3], ["c14", 2.3], ["c15", 2.8], ["c16", 0.6]];
+const CD = [["c01", 2.6], ["c02", 2.7], ["c03", 2.1], ["c04", 2.3], ["c05", 2.2], ["c06", 2.3], ["c07", 2.7], ["c08", 2.3], ["c09", 2.3],
+  ["c10", 2.3], ["c11", 2.3], ["c12", 2.7], ["c13", 2.3], ["c14", 2.3], ["c15", 2.8], ["c16", 0.6]];
 const C = {};
 { let t = 0; for (const [id, d] of CD) { C[id] = [f2(t), f2(t + d)]; t += d; } }
 export const DUR = C.c16[1];
@@ -161,9 +161,10 @@ const BOTTLE = (p) => SV(240, 560, `<path d="M96 46 H144 V150 C144 200 220 212 2
   <g transform="translate(84 350) scale(0.72)">${inner(PLUS())}</g>
   <path d="M110 70 V140" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".45"/>
   <g id="${p}-ck"><path d="${rr(88, 6, 64, 54, 12)}" fill="${WOODL}" stroke="${K}" stroke-width="7"/><path d="M100 20 H140 M100 36 H132" stroke="${WOODD}" stroke-width="5" stroke-linecap="round" opacity=".6"/></g>`);
-// --- a medicine spoon with ketchup (viewBox 360 x 140), bowl at the right ---
+// --- a medicine spoon with ketchup and four tomato pills on it (viewBox 360 x 140), bowl at the right ---
 const SPOON = () => SV(360, 140, `${outl("M18 92 Q120 84 214 72", STEEL, 22, 14)}<path d="${ell(282, 68, 72, 46)}" fill="${STEEL}" stroke="${K}" stroke-width="7"/>
-  <path d="${ell(286, 66, 54, 30)}" fill="${KET}"/><path d="M262 54 Q280 46 300 50" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".55"/><path d="M40 86 H150" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/>`);
+  <path d="${ell(286, 66, 54, 30)}" fill="${KET}"/><path d="M40 86 H150" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+  ${[[252, 50], [300, 40], [322, 70], [276, 78]].map(([x, y]) => `<g transform="translate(${x - 22} ${y - 23}) scale(0.44)">${inner(PILL())}</g>`).join("")}`);
 
 // --- the doctor silhouette (viewBox 400 x 560), profile to the right: a tall top hat with a band, a coat with lapels, a bow tie
 // hint, a high collar; flat navy with outline (no portrait). <p>-hd head group ---
@@ -493,25 +494,31 @@ ${[0, 1].map((i) => `      tl.fromTo(["#keine-x-o${i}", "#keine-x-x${i}"], { str
 ${loopKF("#keine-x", "{ rotation: [0, -3, 0, 3, 0] }", 1.1, f2(d - 1.2), 0.6)}`));
 }
 
-// ================= GEGENTEIL: two green arrows (up) turn round and become red (down); a pill tin between them (c11) =================
+// ================= GEGENTEIL: the belly symbol again with a green plus between two green arrows; the arrows turn round and become
+// red, the plus pops off, the belly rumbles (c11, "Gegen DURCHFALL? Im GEGENTEIL ...") =================
 {
   const p = "gegenteil";
   const [s, d] = S(p);
-  scenes.push(scene(p, "Gruene Pfeile drehen sich um und werden rot, Pillendose dazwischen", s, d, "",
+  scenes.push(scene(p, "Bauch-Symbol mit gruenem Plus zwischen Pfeilen; Pfeile drehen sich um und werden rot, Plus faellt ab, Bauch grummelt", s, d, "",
     `${box("gegenteil-aL", "gegenteil-stk", 175, 890, 140, 280, ARROWUP("gegenteil-aL"))}
 ${box("gegenteil-aR", "gegenteil-stk", 765, 890, 140, 280, ARROWUP("gegenteil-aR"))}
-${box("gegenteil-tn", "gegenteil-stk", 360, 960, 360, 262, PBOX("gegenteil-tn", { label: "tomato" }), "50% 100%")}`,
+${box("gegenteil-by", "gegenteil-stk", 390, 890, 300, 338, BELLY("gegenteil-by"), "50% 100%")}
+${box("gegenteil-pl", "gegenteil-stk", 490, 960, 100, 100, PLUS())}`,
     `${pop("#gegenteil-aL", 0, 0.7, 0.25)}
 ${pop("#gegenteil-aR", 0.05, 0.7, 0.25)}
-${pop("#gegenteil-tn", 0, 0.85, 0.25)}
+${pop("#gegenteil-by", 0, 0.85, 0.25)}
+      // the green plus sits on the belly (it should help) ... then it pops off and the belly rumbles again
+      gsap.set("#gegenteil-by-zz", { opacity: 0 });
+      tl.fromTo("#gegenteil-pl", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power3.out", immediateRender: true }, 0.1);
+      tl.to("#gegenteil-pl", { opacity: 0, scale: 0.3, rotation: 40, duration: 0.2, ease: "power2.in" }, 0.85);
+      tl.to("#gegenteil-by-zz", { opacity: 1, duration: 0.1, ease: "none" }, 1.0);
 ${loopKF("#gegenteil-aL", "{ y: [0, -14, 0] }", 0.25, 0.5, 0.5)}
 ${loopKF("#gegenteil-aR", "{ y: [0, -14, 0] }", 0.25, 0.5, 0.5)}
       // the arrows turn round (180 degrees) and change colour half-way
 ${["aL", "aR"].map((a, i) => `      tl.fromTo("#gegenteil-${a}", { rotation: 0 }, { rotation: ${i ? -180 : 180}, duration: 0.45, ease: "back.inOut(1.4)", immediateRender: false }, ${f2(0.8 + i * 0.1)});
       tl.set("#gegenteil-${a}-rd", { opacity: 1 }, ${f2(1.02 + i * 0.1)}); tl.set("#gegenteil-${a}-gn", { opacity: 0 }, ${f2(1.02 + i * 0.1)});
 ${loopKF(`#gegenteil-${a}`, "{ y: [0, 14, 0] }", f2(1.35 + i * 0.1), f2(d - 1.45 - i * 0.1), 0.5)}`).join("\n")}
-      tl.to("#gegenteil-tn", { keyframes: { x: [0, -8, 8, -6, 6, 0] }, duration: 0.4, ease: "none" }, 1.3);
-${loopKF("#gegenteil-tn", "{ rotation: [0, -2, 0, 2, 0] }", 1.75, f2(d - 1.85), 0.7)}`));
+${loopKF("#gegenteil-by", "{ x: [0, -5, 5, 0] }", 1.0, f2(d - 1.1), 0.2)}`));
 }
 
 // ================= ABFUEHR (punchline): the pill tin with the clock + lightning arrow symbol shakes, speed lines, bolts (c12) =================
@@ -612,17 +619,17 @@ const HOOKW = ["#1834", "/", "*KETCHUP", "/", "als", "Medizin?!"];
 const NB = "\u00A0"; // a no-break space inside ONE word box (punctuation that belongs to the word)
 const caps = [
   { id: "c01", words: HOOKW, still: true },
-  { id: "c02", words: ["Ein", "Ohio-Arzt", "/", "hat", "eine", "*IDEE."] },
+  { id: "c02", words: ["Ein", "Arzt", "aus", "Ohio", "/", "glaubt", "*FEST:"] },
   { id: "c03", words: ["Tomaten", "sind", "/", "*GESUND!"] },
   { id: "c04", words: ["Ketchup", "soll", "/", "helfen", "gegen", "/", "*DURCHFALL."] },
   { id: "c05", words: ["Und", "bei", "schlechter", "/", "*VERDAUUNG!"] },
   { id: "c06", words: ["Bald", "gibt", "es", "/", "*TOMATEN-", "/", "*PILLEN!"] },
-  { id: "c07", words: ["Ein", "Händler", "macht", "/", "daraus", "ein", "/", "*GESCHÄFT."] },
+  { id: "c07", words: ["Ein", "Händler", "wittert", "/", "großes", "*GELD."] },
   { id: "c08", words: ["Es", "folgen", "viele", "/", "*NACHAHMER."] },
   { id: "c09", words: ["Dann", "prüft", "man", "/", "die", "*PILLEN."] },
   { id: "c10", words: ["In", "manchen:", "/", "*KEINE", "Tomate!"] },
-  { id: "c11", words: ["Und", "manche", "waren", "/", "sogar", "das", "/", "*GEGENTEIL" + NB + "…"] },
-  { id: "c12", words: ["…" + NB + "nämlich", "ein", "/", "!ABFÜHR-", "/", "!MITTEL!"], shake: "y" },
+  { id: "c11", words: ["Gegen", "Durchfall?", "/", "Im", "*{122}GEGENTEIL" + NB + "…"] },
+  { id: "c12", words: ["Manche", "enthalten", "/", "!ABFÜHR-", "/", "!MITTEL!"], shake: "y" },
   { id: "c13", words: ["Danach", "ist", "der", "/", "Hype", "*VORBEI."] },
   { id: "c14", words: ["Ketchup", "bleibt" + NB + "–", "/", "als", "*SOSSE!"] },
   { id: "c15", words: ["Ketchup", "oder", "/", "*MAYO?"], hard: true },
@@ -721,7 +728,7 @@ ${capJs}      window.__timelines["captions"] = tl;
 </template>
 `);
 // ================= backgrounds (three looks, switched at the cuts; the upper part behind the caption block, y 280-1000, stays plain):
-// A a 19th-century pharmacy (wooden side shelves with glass jars with BLANK labels, a cornice at the top, a faint drawer cabinet low,
+// A a 19th-century pharmacy (narrow wooden side shelves, kept >= 40 px away from every caption line, with glass jars with BLANK labels, a cornice at the top, a faint drawer cabinet low,
 // a wooden counter at the bottom with a mortar and pestle) for the story and the loop; B a tiled test laboratory (a flask shelf at the
 // very top, tiled side walls, a lab bench); C a snack bar (a striped awning at the top, panelled sides, a checkered floor) =================
 {
@@ -731,10 +738,10 @@ ${capJs}      window.__timelines["captions"] = tl;
   let shelvesA = "", drawers = "";
   const JC = ["#7FB8D8", "#9FD08A", "#E8B86A", "#C99ADB", "#E89090"];
   const jar = (x, y, w, h, c) => `<path d="${rr(x, y - h, w, h, 10)}" fill="${c}" fill-opacity=".55" stroke="#0A0F22" stroke-width="5"/><path d="${rr(x + 4, y - h - 14, w - 8, 16, 5)}" fill="#3A2214" stroke="#0A0F22" stroke-width="4"/><path d="${rr(x + 8, y - h * 0.62, w - 16, h * 0.32, 4)}" fill="#F3E6C8" stroke="#0A0F22" stroke-width="3"/>`;
-  for (const [x0, x1, side] of [[0, 96, 0], [984, 1080, 1]]) {
+  for (const [x0, x1, side] of [[0, 52, 0], [1028, 1080, 1]]) {
     shelvesA += `<path d="M${x0} 0 H${x1} V1480 H${x0} Z" fill="#3A2214"/>`;
     for (let y = 230; y < 1480; y += 210) {
-      shelvesA += jar(side ? x0 + 14 : x0 + 8, y, 58, 84 + R() * 40, JC[Math.floor(R() * 5)]) + jar(side ? x0 + 60 : x0 - 30, y, 50, 70 + R() * 30, JC[Math.floor(R() * 5)]);
+      shelvesA += jar(side ? x0 + 8 : x0 - 14, y, 54, 84 + R() * 40, JC[Math.floor(R() * 5)]);
       shelvesA += `<path d="M${x0} ${y} H${x1}" stroke="#6A3C18" stroke-width="16"/><path d="M${x0} ${y + 8} H${x1}" stroke="#0A0F22" stroke-width="4" opacity=".6"/>`;
     }
     shelvesA += `<path d="M${side ? x0 : x1} 0 V1480" stroke="#6A3C18" stroke-width="12"/>`;
@@ -743,8 +750,8 @@ ${capJs}      window.__timelines["captions"] = tl;
   const dent = Array.from({ length: 27 }, (_, i) => `M${i * 40 + 8} 64 h24 v18 h-24 Z`).join(" ");
   // B: tiles, flasks, bench
   let tiles = "", flasks = "";
-  for (const [x0, x1] of [[0, 100], [980, 1080]]) for (let y = 0; y < 1480; y += 60) for (let x = x0; x < x1; x += 60) tiles += `M${x + 3} ${y + 3} H${Math.min(x1, x + 57)} V${y + 57} H${x + 3} Z `;
-  let tilesLow = ""; for (let y = 1120; y < 1480; y += 60) tilesLow += `M100 ${y} H980 `; for (let x = 100; x < 980; x += 60) tilesLow += `M${x} 1120 V1480 `;
+  for (const [x0, x1] of [[0, 52], [1028, 1080]]) for (let y = 0; y < 1480; y += 60) for (let x = x0; x < x1; x += 60) tiles += `M${x + 3} ${y + 3} H${Math.min(x1, x + 57)} V${y + 57} H${x + 3} Z `;
+  let tilesLow = ""; for (let y = 1120; y < 1480; y += 60) tilesLow += `M52 ${y} H1028 `; for (let x = 112; x < 1028; x += 60) tilesLow += `M${x} 1120 V1480 `;
   for (const [x, c] of [[150, "#FF7A5C"], [300, "#7FD39A"], [450, "#8FB6F2"], [630, "#FFD23F"], [780, "#C79CF0"], [930, "#FF7A5C"]]) flasks += `<path d="M${x - 14} 70 H${x + 14} V120 L${x + 46} 196 H${x - 46} L${x - 14} 120 Z" fill="#CFE6F2" fill-opacity=".35" stroke="#0A0F22" stroke-width="5" stroke-linejoin="round"/><path d="M${x - 30} 160 H${x + 30} L${x + 44} 194 H${x - 44} Z" fill="${c}" opacity=".85"/>`;
   // C: awning, checkered floor, side panels
   let awn = "", chk = "";
@@ -777,7 +784,7 @@ ${MOTE.map(([x, y], i) => `      <div id="bg-mt${i}" class="bg-mt" style="left:$
     <div id="bg-b" class="bgl">
       <svg class="bgs" width="1080" height="1920" viewBox="0 0 1080 1920">
         <path d="M0 0 H1080 V40 H0 Z" fill="#0C2028"/>${flasks}<path d="M0 200 H1080" stroke="#8D98AE" stroke-width="14"/>
-        <path d="M0 0 H100 V1480 H0 Z M980 0 H1080 V1480 H980 Z" fill="#7FA8B8"/><path d="${tiles}" fill="#CFE2EA" opacity=".55"/>
+        <path d="M0 0 H52 V1480 H0 Z M1028 0 H1080 V1480 H1028 Z" fill="#7FA8B8"/><path d="${tiles}" fill="#CFE2EA" opacity=".55"/>
         <path d="${tilesLow}" stroke="#2E5A66" stroke-width="3" opacity=".6"/>
         <path d="M0 1480 H1080 V1920 H0 Z" fill="#33424E"/><path d="M0 1480 H1080 V1520 H0 Z" fill="#C9D3E6"/><path d="M0 1520 H1080" stroke="#0A0F22" stroke-width="6"/>
         ${[0, 1, 2, 3].map((i) => `<path d="${rr(40 + i * 260, 1570, 220, 300, 10)}" fill="none" stroke="#25323C" stroke-width="10"/><path d="${rr(130 + i * 260, 1600, 40, 12, 6)}" fill="#8D98AE"/>`).join("")}
@@ -785,8 +792,8 @@ ${MOTE.map(([x, y], i) => `      <div id="bg-mt${i}" class="bg-mt" style="left:$
     </div>
     <div id="bg-c" class="bgl">
       <svg class="bgs" width="1080" height="1920" viewBox="0 0 1080 1920">
-        <path d="M0 0 H96 V1480 H0 Z M984 0 H1080 V1480 H984 Z" fill="#6A2A3A"/>
-        ${[0, 1, 2].map((i) => `<path d="${rr(14, 1030 + i * 150, 68, 120, 10)} ${rr(998, 1030 + i * 150, 68, 120, 10)}" fill="none" stroke="#8A3A4E" stroke-width="8"/>`).join("")}
+        <path d="M0 0 H52 V1480 H0 Z M1028 0 H1080 V1480 H1028 Z" fill="#6A2A3A"/>
+        ${[0, 1, 2].map((i) => `<path d="${rr(8, 1030 + i * 150, 36, 120, 10)} ${rr(1036, 1030 + i * 150, 36, 120, 10)}" fill="none" stroke="#8A3A4E" stroke-width="8"/>`).join("")}
         ${awn}
         <path d="M0 1480 H1080 V1920 H0 Z" fill="#E8E0D0"/><path d="${chk}" fill="#2A2A3A"/><path d="M0 1480 H1080" stroke="#C9D3E6" stroke-width="16"/><path d="M0 1490 H1080" stroke="#0A0F22" stroke-width="5"/>
       </svg>

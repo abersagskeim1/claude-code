@@ -1,5 +1,5 @@
 // ================= backgrounds (three looks, switched at the cuts; the upper part behind the caption block, y 280-1000, stays plain):
-// A a 19th-century pharmacy (wooden side shelves with glass jars with BLANK labels, a cornice at the top, a faint drawer cabinet low,
+// A a 19th-century pharmacy (narrow wooden side shelves, kept >= 40 px away from every caption line, with glass jars with BLANK labels, a cornice at the top, a faint drawer cabinet low,
 // a wooden counter at the bottom with a mortar and pestle) for the story and the loop; B a tiled test laboratory (a flask shelf at the
 // very top, tiled side walls, a lab bench); C a snack bar (a striped awning at the top, panelled sides, a checkered floor) =================
 {
@@ -9,10 +9,10 @@
   let shelvesA = "", drawers = "";
   const JC = ["#7FB8D8", "#9FD08A", "#E8B86A", "#C99ADB", "#E89090"];
   const jar = (x, y, w, h, c) => `<path d="${rr(x, y - h, w, h, 10)}" fill="${c}" fill-opacity=".55" stroke="#0A0F22" stroke-width="5"/><path d="${rr(x + 4, y - h - 14, w - 8, 16, 5)}" fill="#3A2214" stroke="#0A0F22" stroke-width="4"/><path d="${rr(x + 8, y - h * 0.62, w - 16, h * 0.32, 4)}" fill="#F3E6C8" stroke="#0A0F22" stroke-width="3"/>`;
-  for (const [x0, x1, side] of [[0, 96, 0], [984, 1080, 1]]) {
+  for (const [x0, x1, side] of [[0, 52, 0], [1028, 1080, 1]]) {
     shelvesA += `<path d="M${x0} 0 H${x1} V1480 H${x0} Z" fill="#3A2214"/>`;
     for (let y = 230; y < 1480; y += 210) {
-      shelvesA += jar(side ? x0 + 14 : x0 + 8, y, 58, 84 + R() * 40, JC[Math.floor(R() * 5)]) + jar(side ? x0 + 60 : x0 - 30, y, 50, 70 + R() * 30, JC[Math.floor(R() * 5)]);
+      shelvesA += jar(side ? x0 + 8 : x0 - 14, y, 54, 84 + R() * 40, JC[Math.floor(R() * 5)]);
       shelvesA += `<path d="M${x0} ${y} H${x1}" stroke="#6A3C18" stroke-width="16"/><path d="M${x0} ${y + 8} H${x1}" stroke="#0A0F22" stroke-width="4" opacity=".6"/>`;
     }
     shelvesA += `<path d="M${side ? x0 : x1} 0 V1480" stroke="#6A3C18" stroke-width="12"/>`;
@@ -21,8 +21,8 @@
   const dent = Array.from({ length: 27 }, (_, i) => `M${i * 40 + 8} 64 h24 v18 h-24 Z`).join(" ");
   // B: tiles, flasks, bench
   let tiles = "", flasks = "";
-  for (const [x0, x1] of [[0, 100], [980, 1080]]) for (let y = 0; y < 1480; y += 60) for (let x = x0; x < x1; x += 60) tiles += `M${x + 3} ${y + 3} H${Math.min(x1, x + 57)} V${y + 57} H${x + 3} Z `;
-  let tilesLow = ""; for (let y = 1120; y < 1480; y += 60) tilesLow += `M100 ${y} H980 `; for (let x = 100; x < 980; x += 60) tilesLow += `M${x} 1120 V1480 `;
+  for (const [x0, x1] of [[0, 52], [1028, 1080]]) for (let y = 0; y < 1480; y += 60) for (let x = x0; x < x1; x += 60) tiles += `M${x + 3} ${y + 3} H${Math.min(x1, x + 57)} V${y + 57} H${x + 3} Z `;
+  let tilesLow = ""; for (let y = 1120; y < 1480; y += 60) tilesLow += `M52 ${y} H1028 `; for (let x = 112; x < 1028; x += 60) tilesLow += `M${x} 1120 V1480 `;
   for (const [x, c] of [[150, "#FF7A5C"], [300, "#7FD39A"], [450, "#8FB6F2"], [630, "#FFD23F"], [780, "#C79CF0"], [930, "#FF7A5C"]]) flasks += `<path d="M${x - 14} 70 H${x + 14} V120 L${x + 46} 196 H${x - 46} L${x - 14} 120 Z" fill="#CFE6F2" fill-opacity=".35" stroke="#0A0F22" stroke-width="5" stroke-linejoin="round"/><path d="M${x - 30} 160 H${x + 30} L${x + 44} 194 H${x - 44} Z" fill="${c}" opacity=".85"/>`;
   // C: awning, checkered floor, side panels
   let awn = "", chk = "";
@@ -55,7 +55,7 @@ ${MOTE.map(([x, y], i) => `      <div id="bg-mt${i}" class="bg-mt" style="left:$
     <div id="bg-b" class="bgl">
       <svg class="bgs" width="1080" height="1920" viewBox="0 0 1080 1920">
         <path d="M0 0 H1080 V40 H0 Z" fill="#0C2028"/>${flasks}<path d="M0 200 H1080" stroke="#8D98AE" stroke-width="14"/>
-        <path d="M0 0 H100 V1480 H0 Z M980 0 H1080 V1480 H980 Z" fill="#7FA8B8"/><path d="${tiles}" fill="#CFE2EA" opacity=".55"/>
+        <path d="M0 0 H52 V1480 H0 Z M1028 0 H1080 V1480 H1028 Z" fill="#7FA8B8"/><path d="${tiles}" fill="#CFE2EA" opacity=".55"/>
         <path d="${tilesLow}" stroke="#2E5A66" stroke-width="3" opacity=".6"/>
         <path d="M0 1480 H1080 V1920 H0 Z" fill="#33424E"/><path d="M0 1480 H1080 V1520 H0 Z" fill="#C9D3E6"/><path d="M0 1520 H1080" stroke="#0A0F22" stroke-width="6"/>
         ${[0, 1, 2, 3].map((i) => `<path d="${rr(40 + i * 260, 1570, 220, 300, 10)}" fill="none" stroke="#25323C" stroke-width="10"/><path d="${rr(130 + i * 260, 1600, 40, 12, 6)}" fill="#8D98AE"/>`).join("")}
@@ -63,8 +63,8 @@ ${MOTE.map(([x, y], i) => `      <div id="bg-mt${i}" class="bg-mt" style="left:$
     </div>
     <div id="bg-c" class="bgl">
       <svg class="bgs" width="1080" height="1920" viewBox="0 0 1080 1920">
-        <path d="M0 0 H96 V1480 H0 Z M984 0 H1080 V1480 H984 Z" fill="#6A2A3A"/>
-        ${[0, 1, 2].map((i) => `<path d="${rr(14, 1030 + i * 150, 68, 120, 10)} ${rr(998, 1030 + i * 150, 68, 120, 10)}" fill="none" stroke="#8A3A4E" stroke-width="8"/>`).join("")}
+        <path d="M0 0 H52 V1480 H0 Z M1028 0 H1080 V1480 H1028 Z" fill="#6A2A3A"/>
+        ${[0, 1, 2].map((i) => `<path d="${rr(8, 1030 + i * 150, 36, 120, 10)} ${rr(1036, 1030 + i * 150, 36, 120, 10)}" fill="none" stroke="#8A3A4E" stroke-width="8"/>`).join("")}
         ${awn}
         <path d="M0 1480 H1080 V1920 H0 Z" fill="#E8E0D0"/><path d="${chk}" fill="#2A2A3A"/><path d="M0 1480 H1080" stroke="#C9D3E6" stroke-width="16"/><path d="M0 1490 H1080" stroke="#0A0F22" stroke-width="5"/>
       </svg>

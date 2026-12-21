@@ -9,7 +9,7 @@
 // New in Folge 35 (all own flat drawings): three backgrounds (a 19th-century pharmacy with wooden shelves, glass jars with blank labels
 // and a counter; a tiled test laboratory; a snack bar with a checkered floor); an old ketchup bottle WITHOUT a brand (round shoulders,
 // a long neck, a cork, a cream label with a green pharmacy cross); a medicine spoon; a doctor silhouette with a top hat; a light bulb;
-// a faceless tomato; a stylised belly and stomach with gears; a pill box with the label TOMATE; red tomato pills; own sepia ads
+// a faceless tomato; a stylised belly (again at "Gegen DURCHFALL?") and stomach with gears; a pill box with the label TOMATE; red tomato pills; own sepia ads
 // (no names); coins; a magnifying glass; a test tube; a cut pill; a red X; turning arrows; a pill box with a clock and a lightning
 // arrow (the stylised laxative symbol, nothing gross); a fries tray; ketchup and mayo bowls.
 // Klotz gag: he gets a tomato pill on his hand and is about to swallow it; at "KEINE Tomate!" he stops; at the punchline he throws it
@@ -47,8 +47,8 @@ const STEEL = "#D7DEEA", STEELD = "#8D98AE", TIN = "#C9B37A", TIND = "#8E7840";
 const FRY = "#FFC94A", FRYD = "#D99A1E", MAYO = "#FFF6D2", MAYOD = "#E4D49A", GOLD = "#F5C542", GOLDD = "#B8861A";
 
 // ================= timing: one row per caption; cuts on whole tenths =================
-const CD = [["c01", 2.6], ["c02", 2.3], ["c03", 2.1], ["c04", 2.3], ["c05", 2.2], ["c06", 2.3], ["c07", 2.7], ["c08", 2.3], ["c09", 2.3],
-  ["c10", 2.3], ["c11", 2.7], ["c12", 2.7], ["c13", 2.3], ["c14", 2.3], ["c15", 2.8], ["c16", 0.6]];
+const CD = [["c01", 2.6], ["c02", 2.7], ["c03", 2.1], ["c04", 2.3], ["c05", 2.2], ["c06", 2.3], ["c07", 2.7], ["c08", 2.3], ["c09", 2.3],
+  ["c10", 2.3], ["c11", 2.3], ["c12", 2.7], ["c13", 2.3], ["c14", 2.3], ["c15", 2.8], ["c16", 0.6]];
 const C = {};
 { let t = 0; for (const [id, d] of CD) { C[id] = [f2(t), f2(t + d)]; t += d; } }
 export const DUR = C.c16[1];

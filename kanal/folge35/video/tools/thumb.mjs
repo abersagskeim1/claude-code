@@ -1,5 +1,5 @@
-// Upload thumbnail (Folge 35): the frame-0 motif (the old ketchup bottle without a brand, a spoon with ketchup, a yellow "?";
-// Klotz amazed bottom right), rendered from the real composition at t = 0, captions hidden, "KETCHUP- / PILLEN?!" (two yellow words
+// Upload thumbnail (Folge 35): the frame-0 motif (the old ketchup bottle without a brand, a spoon with ketchup and tomato pills, a yellow "?";
+// Klotz amazed bottom right), rendered from the real composition at t = 0, captions hidden, "TOMATEN- / PILLEN?!" (two yellow words
 // with a thick outline) in two lines, one size fitted so each line is <= 900 px wide. It does not repeat the title
 // ("War KETCHUP früher Medizin?!") and does not reveal the punchline (laxative). No negative letter spacing.
 // Usage: PUPPETEER_CORE=<path> node tools/thumb.mjs <preview_url> <out_png>
@@ -22,7 +22,7 @@ await p.evaluate(() => {
     .thumb-gap { display: inline-block; width: 40px; }`;
   document.head.appendChild(st);
   const d = document.createElement("div"); d.id = "thumb-txt";
-  d.innerHTML = '<span id="thumb-a" class="thumb-l">KETCHUP-</span><br/><span id="thumb-b" class="thumb-l">PILLEN?!</span>';
+  d.innerHTML = '<span id="thumb-a" class="thumb-l">TOMATEN-</span><br/><span id="thumb-b" class="thumb-l">PILLEN?!</span>';
   document.querySelector("#root").appendChild(d);
 });
 await p.evaluate(() => document.fonts.ready);

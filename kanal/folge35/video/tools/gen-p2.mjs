@@ -26,9 +26,10 @@ const BOTTLE = (p) => SV(240, 560, `<path d="M96 46 H144 V150 C144 200 220 212 2
   <g transform="translate(84 350) scale(0.72)">${inner(PLUS())}</g>
   <path d="M110 70 V140" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".45"/>
   <g id="${p}-ck"><path d="${rr(88, 6, 64, 54, 12)}" fill="${WOODL}" stroke="${K}" stroke-width="7"/><path d="M100 20 H140 M100 36 H132" stroke="${WOODD}" stroke-width="5" stroke-linecap="round" opacity=".6"/></g>`);
-// --- a medicine spoon with ketchup (viewBox 360 x 140), bowl at the right ---
+// --- a medicine spoon with ketchup and four tomato pills on it (viewBox 360 x 140), bowl at the right ---
 const SPOON = () => SV(360, 140, `${outl("M18 92 Q120 84 214 72", STEEL, 22, 14)}<path d="${ell(282, 68, 72, 46)}" fill="${STEEL}" stroke="${K}" stroke-width="7"/>
-  <path d="${ell(286, 66, 54, 30)}" fill="${KET}"/><path d="M262 54 Q280 46 300 50" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".55"/><path d="M40 86 H150" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/>`);
+  <path d="${ell(286, 66, 54, 30)}" fill="${KET}"/><path d="M40 86 H150" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+  ${[[252, 50], [300, 40], [322, 70], [276, 78]].map(([x, y]) => `<g transform="translate(${x - 22} ${y - 23}) scale(0.44)">${inner(PILL())}</g>`).join("")}`);
 
 // --- the doctor silhouette (viewBox 400 x 560), profile to the right: a tall top hat with a band, a coat with lapels, a bow tie
 // hint, a high collar; flat navy with outline (no portrait). <p>-hd head group ---
@@ -358,25 +359,31 @@ ${[0, 1].map((i) => `      tl.fromTo(["#keine-x-o${i}", "#keine-x-x${i}"], { str
 ${loopKF("#keine-x", "{ rotation: [0, -3, 0, 3, 0] }", 1.1, f2(d - 1.2), 0.6)}`));
 }
 
-// ================= GEGENTEIL: two green arrows (up) turn round and become red (down); a pill tin between them (c11) =================
+// ================= GEGENTEIL: the belly symbol again with a green plus between two green arrows; the arrows turn round and become
+// red, the plus pops off, the belly rumbles (c11, "Gegen DURCHFALL? Im GEGENTEIL ...") =================
 {
   const p = "gegenteil";
   const [s, d] = S(p);
-  scenes.push(scene(p, "Gruene Pfeile drehen sich um und werden rot, Pillendose dazwischen", s, d, "",
+  scenes.push(scene(p, "Bauch-Symbol mit gruenem Plus zwischen Pfeilen; Pfeile drehen sich um und werden rot, Plus faellt ab, Bauch grummelt", s, d, "",
     `${box("gegenteil-aL", "gegenteil-stk", 175, 890, 140, 280, ARROWUP("gegenteil-aL"))}
 ${box("gegenteil-aR", "gegenteil-stk", 765, 890, 140, 280, ARROWUP("gegenteil-aR"))}
-${box("gegenteil-tn", "gegenteil-stk", 360, 960, 360, 262, PBOX("gegenteil-tn", { label: "tomato" }), "50% 100%")}`,
+${box("gegenteil-by", "gegenteil-stk", 390, 890, 300, 338, BELLY("gegenteil-by"), "50% 100%")}
+${box("gegenteil-pl", "gegenteil-stk", 490, 960, 100, 100, PLUS())}`,
     `${pop("#gegenteil-aL", 0, 0.7, 0.25)}
 ${pop("#gegenteil-aR", 0.05, 0.7, 0.25)}
-${pop("#gegenteil-tn", 0, 0.85, 0.25)}
+${pop("#gegenteil-by", 0, 0.85, 0.25)}
+      // the green plus sits on the belly (it should help) ... then it pops off and the belly rumbles again
+      gsap.set("#gegenteil-by-zz", { opacity: 0 });
+      tl.fromTo("#gegenteil-pl", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power3.out", immediateRender: true }, 0.1);
+      tl.to("#gegenteil-pl", { opacity: 0, scale: 0.3, rotation: 40, duration: 0.2, ease: "power2.in" }, 0.85);
+      tl.to("#gegenteil-by-zz", { opacity: 1, duration: 0.1, ease: "none" }, 1.0);
 ${loopKF("#gegenteil-aL", "{ y: [0, -14, 0] }", 0.25, 0.5, 0.5)}
 ${loopKF("#gegenteil-aR", "{ y: [0, -14, 0] }", 0.25, 0.5, 0.5)}
       // the arrows turn round (180 degrees) and change colour half-way
 ${["aL", "aR"].map((a, i) => `      tl.fromTo("#gegenteil-${a}", { rotation: 0 }, { rotation: ${i ? -180 : 180}, duration: 0.45, ease: "back.inOut(1.4)", immediateRender: false }, ${f2(0.8 + i * 0.1)});
       tl.set("#gegenteil-${a}-rd", { opacity: 1 }, ${f2(1.02 + i * 0.1)}); tl.set("#gegenteil-${a}-gn", { opacity: 0 }, ${f2(1.02 + i * 0.1)});
 ${loopKF(`#gegenteil-${a}`, "{ y: [0, 14, 0] }", f2(1.35 + i * 0.1), f2(d - 1.45 - i * 0.1), 0.5)}`).join("\n")}
-      tl.to("#gegenteil-tn", { keyframes: { x: [0, -8, 8, -6, 6, 0] }, duration: 0.4, ease: "none" }, 1.3);
-${loopKF("#gegenteil-tn", "{ rotation: [0, -2, 0, 2, 0] }", 1.75, f2(d - 1.85), 0.7)}`));
+${loopKF("#gegenteil-by", "{ x: [0, -5, 5, 0] }", 1.0, f2(d - 1.1), 0.2)}`));
 }
 
 // ================= ABFUEHR (punchline): the pill tin with the clock + lightning arrow symbol shakes, speed lines, bolts (c12) =================
