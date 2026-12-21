@@ -12,8 +12,8 @@ War KETCHUP früher Medizin?! 🤯🍅 #Shorts
 
 ## Beschreibung
 ```
-1834: Ein Arzt aus Ohio behauptet, Ketchup hilft gegen Durchfall und Verdauungsprobleme. Bald gibt es sogar Tomaten-Pillen … 💊 Doch als man die Pillen prüft, kommt die große Überraschung! 🍅
-(Kein Gesundheitstipp – die Behauptungen von damals waren falsch.)
+1834: Ein Arzt aus Ohio behauptet, Ketchup helfe gegen Durchfall und Verdauungsprobleme. Bald gibt es sogar Tomaten-Pillen … 💊 Doch als man die Pillen prüft, kommt die große Überraschung! 🍅
+(Kein Gesundheitstipp – nur Geschichte!)
 Ketchup oder Mayo? Schreib's in die Kommentare!
 
 WIRKLICH PASSIERT?! #35 – Staffel 4. Absurde Geschichten, die wirklich passiert sind.
