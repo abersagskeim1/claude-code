@@ -39,3 +39,24 @@ Quellen für die Beschreibung:
 - https://www.popsci.com/science/ketchup-history-medicine/
 - https://www.mentalfloss.com/food/when-tomatoes-were-marketed-medicine
 - https://www.atlasobscura.com/articles/tomato-pill
+
+## Endwortlaut im Video
+Schnitte (s): 0 · 2,6 · 4,9 · 7,0 · 9,3 · 11,5 · 13,8 · 16,5 · 18,8 · 21,1 · 23,4 · 26,1 · 28,8 · 31,1 · 33,4 · Loop 36,2 · Ende 36,8.
+
+| Tafel | Im Video („/“ = Zeilenumbruch) | Abweichung vom Skript |
+|---|---|---|
+| 1 | [1834] / KETCHUP / als Medizin?! | – |
+| 2 | Ein Ohio-Arzt / hat eine IDEE. | „Ein Ohio-Arzt“ statt „Ein Arzt aus Ohio“ (sonst 7 Wörter, max. 6) |
+| 3 | Tomaten sind / GESUND! | – |
+| 4 | Ketchup soll / helfen gegen / DURCHFALL. | nur Umbruch („gegen“ stand sonst allein in der Zeile) |
+| 5 | Und bei schlechter / VERDAUUNG! | Rechtschreibung: „VERDAUUNG“ (Skript: „VERDAUNG“) |
+| 6 | Bald gibt es / TOMATEN- / PILLEN! | Trennung am Bindestrich (Zeile sonst > 920 px) |
+| 7 | Ein Händler macht / daraus ein / GESCHÄFT. | nur Umbruch (Zeile sonst > 920 px) |
+| 8 | Es folgen viele / NACHAHMER. | statt „Bald gibt es / viele NACHAHMER.“ („Bald gibt es“ stand schon auf Tafel 6; „viele“ wäre sonst allein in der Zeile) |
+| 9 | Dann prüft man / die PILLEN. | – |
+| 10 | In manchen: / KEINE Tomate! | – |
+| 11 | Und manche waren / sogar das / GEGENTEIL … | nur Umbruch |
+| 12 | … nämlich ein / ABFÜHR- / MITTEL! | „nämlich“ ergänzt (sonst „… ein“ als Waise); Pointe getrennt am Bindestrich, 200 px (größte Schrift) |
+| 13 | Danach ist der / Hype VORBEI. | – |
+| 14 | Ketchup bleibt – / als SOSSE! | – |
+| 15 | Ketchup oder / MAYO? | – |
