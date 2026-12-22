@@ -13,7 +13,7 @@ Eltern schickten ihr KIND per Post?! 🤯📦 #Shorts
 ## Beschreibung
 ```
 1913 startet in den USA der Paketdienst der Post – und Eltern in Ohio schicken ihr Baby für 15 Cent zur Oma! 📦 Ein Jahr später reist ein Mädchen in Idaho mit der Post über 110 Kilometer weit … Und wo kleben die Briefmarken? 😅
-Wohin würdest du dich schicken? Schreib's in die Kommentare!
+Wen würdest du gern besuchen? Schreib's in die Kommentare!
 
 WIRKLICH PASSIERT?! #36 – Staffel 4. Absurde Geschichten, die wirklich passiert sind.
 
