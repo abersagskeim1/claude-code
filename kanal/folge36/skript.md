@@ -41,3 +41,24 @@ Quellen für die Beschreibung:
 - https://www.smithsonianmag.com/smart-news/brief-history-children-sent-through-mail-180959372/
 - https://postalmuseum.si.edu/object/npm_A.2006-22
 - https://www.history.com/articles/mailing-children-post-office
+
+## Endwortlaut im Video
+Zeiten nach dem Bau (Gesamtlänge 36,3 s, Loop-Bild ab 35,7 s). Gelb = Schlagwort.
+
+| Zeit | Text im Bild | Abweichung vom Skript |
+|---|---|---|
+| 0,0 | [1913] / Ein **BABY** / per Post?! | – |
+| 2,5 | Die US-Post / startet den / **PAKETDIENST.** | nur Zeilenumbruch (Zeile sonst > 920 px) |
+| 4,8 | Eltern in Ohio / haben eine **IDEE.** | Tafel 2,7 s (6 Wörter) |
+| 7,5 | Ihr Baby soll / zur **OMA.** | – |
+| 9,8 | Porto: nur / **15 CENT!** | – (schmales geschütztes Leerzeichen) |
+| 11,9 | Ein Postbote / bringt es **HIN.** | – |
+| 14,2 | [1914] / Dann in Idaho: / ein **MÄDCHEN.** | Tafel 2,7 s |
+| 16,9 | Die Zugfahrt ist / zu **TEUER.** | – |
+| 19,2 | Also: per / **PAKETPOST!** | – |
+| 21,3 | Eine Reise über / **110 KILOMETER!** | statt „Über **110 KILOMETER** / weit!“: „weit!“ stünde sonst allein in der Zeile (Waise), „Über 110 KILOMETER“ in einer Zeile > 920 px; Schlagwort 122 px |
+| 23,6 | Sie fährt im / **POSTWAGEN** mit. | – (Schlagwort 116 px, damit „POSTWAGEN mit.“ in eine Zeile passt) |
+| 25,9 | Und wo kleben die / **BRIEFMARKEN?** | nur Zeilenumbruch; Schlagwort 120 px |
+| 28,2 | Direkt auf ihrem / **MANTEL!** | Pointe 200 px (größte Schrift) |
+| 30,7 | Kurz darauf: / **VERBOTEN!** | – |
+| 32,9 | Wohin würdest / **DU** dich schicken? | nur Zeilenumbruch (Zeile sonst zu nah an den Seitenregalen); „DU“ 118 px |
