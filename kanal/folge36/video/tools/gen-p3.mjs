@@ -19,11 +19,11 @@ const caps = [
   { id: "c08", words: ["Die", "Zugfahrt", "ist", "/", "zu", "*TEUER."] },
   { id: "c09", words: ["Also:", "per", "/", "*PAKETPOST!"] },
   { id: "c10", words: ["Eine", "Reise", "über", "/", "*{122}110" + NN + "KILOMETER!"] },
-  { id: "c11", words: ["Sie", "fährt", "im", "/", "*{116}POSTWAGEN", "mit."] },
+  { id: "c11", words: ["Das", "Mädchen", "/", "fährt", "im", "/", "*{116}POSTWAGEN", "mit."] },
   { id: "c12", words: ["Und", "wo", "kleben", "die", "/", "*{120}BRIEFMARKEN?"] },
   { id: "c13", words: ["Direkt", "auf", "ihrem", "/", "!MANTEL!"], shake: "y" },
-  { id: "c14", words: ["Kurz", "darauf:", "/", "*VERBOTEN!"] },
-  { id: "c15", words: ["Wohin", "würdest", "/", "*{118}DU", "dich", "schicken?"], hard: true },
+  { id: "c14", words: ["Kurz", "darauf:", "/", "Kinder-Post", "wird", "/", "*VERBOTEN!"] },
+  { id: "c15", words: ["Wen", "würdest", "*DU", "/", "gern", "besuchen?"], fadeEnd: true },
   { id: "c16", words: HOOKW, loop: true },
 ].map((c) => ({ ...c, s: C[c.id][0], e: C[c.id][1] }));
 const GAPW = 28; // the one fixed word gap (px) between word boxes
@@ -82,8 +82,8 @@ for (const c of caps) {
   });
   if (wc > 6) throw new Error(c.id + " has more than 6 words");
   if (c.loop) { report.push(`${c.id} loop copy of c01, complete @${full.toFixed(2)} (end ${c.e})`); if (full > DUR - 0.1) throw new Error("loop caption not complete before the end"); continue; }
-  const ex = c.hard ? c.e : f2(c.e - EXIT - 0.07);
-  if (!c.hard) capJs += `      tl.to("#${c.id}-in", { opacity: 0, scale: 0.85, duration: ${EXIT}, ease: "power2.in" }, ${ex});\n`;
+  const ex = c.hard ? c.e : c.fadeEnd ? f2(c.e - 0.1) : f2(c.e - EXIT - 0.07);
+  if (!c.hard) capJs += `      tl.to("#${c.id}-in", { opacity: 0, scale: 0.85, duration: ${c.fadeEnd ? 0.1 : EXIT}, ease: "${c.fadeEnd ? "none" : "power2.in"}" }, ${ex});\n`; // fadeEnd: the last panel fades together with its graphics, gone at the loop
   const readable = f2(ex - full), need = Math.max(1.1, 0.35 * (wc + bw));
   report.push(`${c.id} ${wc}w${bw ? "+" + bw + " badge" : ""} ${c.s}-${c.e} full@${full.toFixed(2)} readable ${readable}s need ${need.toFixed(2)}s ${readable >= need - 1e-6 ? "ok" : "TOO SHORT"}`);
   if (readable < need - 1e-6) throw new Error(c.id + " too short");

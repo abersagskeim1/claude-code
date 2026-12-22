@@ -43,7 +43,7 @@ Quellen für die Beschreibung:
 - https://www.history.com/articles/mailing-children-post-office
 
 ## Endwortlaut im Video
-Zeiten nach dem Bau (Gesamtlänge 36,3 s, Loop-Bild ab 35,7 s). Gelb = Schlagwort.
+Zeiten nach dem Bau inkl. Nachbesserung 1 (Gesamtlänge 36,8 s, Loop-Bild ab 36,2 s). Gelb = Schlagwort.
 
 | Zeit | Text im Bild | Abweichung vom Skript |
 |---|---|---|
@@ -57,8 +57,8 @@ Zeiten nach dem Bau (Gesamtlänge 36,3 s, Loop-Bild ab 35,7 s). Gelb = Schlagwor
 | 16,9 | Die Zugfahrt ist / zu **TEUER.** | – |
 | 19,2 | Also: per / **PAKETPOST!** | – |
 | 21,3 | Eine Reise über / **110 KILOMETER!** | statt „Über **110 KILOMETER** / weit!“: „weit!“ stünde sonst allein in der Zeile (Waise), „Über 110 KILOMETER“ in einer Zeile > 920 px; Schlagwort 122 px |
-| 23,6 | Sie fährt im / **POSTWAGEN** mit. | – (Schlagwort 116 px, damit „POSTWAGEN mit.“ in eine Zeile passt) |
-| 25,9 | Und wo kleben die / **BRIEFMARKEN?** | nur Zeilenumbruch; Schlagwort 120 px |
-| 28,2 | Direkt auf ihrem / **MANTEL!** | Pointe 200 px (größte Schrift) |
-| 30,7 | Kurz darauf: / **VERBOTEN!** | – |
-| 32,9 | Wohin würdest / **DU** dich schicken? | nur Zeilenumbruch (Zeile sonst zu nah an den Seitenregalen); „DU“ 118 px |
+| 23,6 | Das Mädchen / fährt im / **POSTWAGEN** mit. | statt „Sie fährt im …“ (Nachbesserung 1: eindeutiges Subjekt); drei Zeilen, sonst stünde „im“ allein; Schlagwort 116 px; Tafel 2,7 s |
+| 26,3 | Und wo kleben die / **BRIEFMARKEN?** | nur Zeilenumbruch; Schlagwort 120 px |
+| 28,6 | Direkt auf ihrem / **MANTEL!** | Pointe 200 px (größte Schrift) |
+| 31,1 | Kurz darauf: / Kinder-Post wird / **VERBOTEN!** | statt „Kurz darauf: / VERBOTEN!“ (Nachbesserung 1: klar, dass das Verschicken von Kindern verboten wurde); „Kinder-Post wird“ als eigene Zeile, weil „Kinder-Post VERBOTEN!“ in einer Zeile > 920 px wäre und „Kinder-Post“ allein eine Waise; Tafel 2,3 s |
+| 33,4 | Wen würdest **DU** / gern besuchen? | statt „Wohin würdest DU / dich schicken?“ (Nachbesserung 1); Bild: Brief mit Herz-Siegel statt Paket; Text und Grafik blenden 36,1–36,2 s gemeinsam aus |

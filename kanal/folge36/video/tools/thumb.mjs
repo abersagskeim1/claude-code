@@ -1,5 +1,5 @@
 // Upload thumbnail (Folge 36): the frame-0 motif (a parcel scale with a pram silhouette and an own stamp, a yellow "?";
-// Klotz amazed bottom right), rendered from the real composition at t = 0, captions hidden, "BABY PER / POST?!" (three yellow words
+// Klotz amazed bottom right), rendered from the real composition at t = 0, captions hidden, "BABY ALS / PAKET?!" (three yellow words
 // with a thick outline) in two lines, one size fitted so each line is <= 860 px wide (>= 40 px from the side shelves). It does not repeat the title
 // ("Eltern schickten ihr KIND per Post?!") and does not reveal the punchline (the stamps on the coat). No negative letter spacing.
 // Usage: PUPPETEER_CORE=<path> node tools/thumb.mjs <preview_url> <out_png>
@@ -22,7 +22,7 @@ await p.evaluate(() => {
     .thumb-gap { display: inline-block; width: 40px; }`;
   document.head.appendChild(st);
   const d = document.createElement("div"); d.id = "thumb-txt";
-  d.innerHTML = '<span id="thumb-a" class="thumb-l">BABY<span class="thumb-gap"></span>PER</span><br/><span id="thumb-b" class="thumb-l">POST?!</span>';
+  d.innerHTML = '<span id="thumb-a" class="thumb-l">BABY<span class="thumb-gap"></span>ALS</span><br/><span id="thumb-b" class="thumb-l">PAKET?!</span>';
   document.querySelector("#root").appendChild(d);
 });
 await p.evaluate(() => document.fonts.ready);

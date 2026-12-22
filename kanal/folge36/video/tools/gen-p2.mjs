@@ -137,9 +137,9 @@ const GIRL = (p) => SV(300, 520, `<path d="M110 430 V490 M190 430 V490" stroke="
   <path d="M150 196 V450" stroke="${COATD}" stroke-width="6"/><path d="${rr(104, 322, 92, 22, 8)}" fill="${COATD}" stroke="${K}" stroke-width="5"/><path d="${circ(116, 333, 6)} ${circ(184, 333, 6)}" fill="${BRASS}"/>
   <path d="M74 300 Q70 380 64 430" fill="none" stroke="${COATL}" stroke-width="8" stroke-linecap="round" opacity=".7"/>
   <path d="M100 196 Q150 220 200 196 Q190 178 150 178 Q110 178 100 196 Z" fill="${COATD}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>
-  <path d="M100 150 Q86 196 92 238 M200 150 Q214 196 208 238" fill="none" stroke="${K}" stroke-width="26" stroke-linecap="round"/><path d="M100 150 Q86 196 92 238 M200 150 Q214 196 208 238" fill="none" stroke="${HAIR}" stroke-width="15" stroke-linecap="round" stroke-dasharray="14 4"/>
-  ${heartAt(92, 246, 0.24, CAP, 4)}${heartAt(208, 246, 0.24, CAP, 4)}
-  <path d="${circ(150, 128, 60)}" fill="${HAIR}" stroke="${K}" stroke-width="7"/><path d="M110 150 Q150 172 190 150" fill="none" stroke="${HAIRD}" stroke-width="6" stroke-linecap="round"/>
+  <path d="M130 170 Q122 226 128 282 M170 170 Q178 226 172 282" fill="none" stroke="${K}" stroke-width="26" stroke-linecap="round"/><path d="M130 170 Q122 226 128 282 M170 170 Q178 226 172 282" fill="none" stroke="${HAIR}" stroke-width="15" stroke-linecap="round" stroke-dasharray="14 4"/>
+  ${heartAt(128, 292, 0.24, CAP, 4)}${heartAt(172, 292, 0.24, CAP, 4)}
+  <path d="${circ(150, 128, 60)}" fill="${HAIR}" stroke="${K}" stroke-width="7"/><path d="M150 112 V180 M150 118 Q124 142 112 172 M150 118 Q176 142 188 172 M136 114 Q116 132 98 148 M164 114 Q184 132 202 148" fill="none" stroke="${HAIRD}" stroke-width="5" stroke-linecap="round"/>
   <path d="M86 122 Q88 52 150 50 Q212 52 214 122 Q150 104 86 122 Z" fill="${CAP}" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>
   <path d="M88 116 Q150 96 212 116" fill="none" stroke="${CAPD}" stroke-width="10"/><path d="M118 62 V108 M150 54 V102 M182 62 V108" stroke="${CAPD}" stroke-width="5" opacity=".6"/>
   <path d="${circ(150, 42, 22)}" fill="#FFF6E6" stroke="${K}" stroke-width="6"/>`);
@@ -231,18 +231,34 @@ const COATBACK = (p) => SV(760, 580, `<path d="M220 236 Q380 196 540 236 Q640 26
   <path d="M380 236 V580" stroke="${COATD}" stroke-width="8"/><path d="${rr(270, 468, 220, 44, 14)}" fill="${COATD}" stroke="${K}" stroke-width="7"/><path d="${circ(296, 490, 11)} ${circ(464, 490, 11)}" fill="${BRASS}" stroke="${K}" stroke-width="4"/>
   <path d="M130 380 Q114 470 100 560 M630 380 Q646 470 660 560" fill="none" stroke="${COATL}" stroke-width="12" stroke-linecap="round" opacity=".6"/>
   <path d="M250 236 Q380 290 510 236 Q490 196 380 196 Q270 196 250 236 Z" fill="${COATD}" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>
-  <path d="M300 150 Q270 230 286 330 M460 150 Q490 230 474 330" fill="none" stroke="${K}" stroke-width="40" stroke-linecap="round"/><path d="M300 150 Q270 230 286 330 M460 150 Q490 230 474 330" fill="none" stroke="${HAIR}" stroke-width="26" stroke-linecap="round" stroke-dasharray="20 6"/>
-  ${heartAt(288, 344, 0.36, CAP, 5)}${heartAt(472, 344, 0.36, CAP, 5)}
-  <path d="${circ(380, 136, 104)}" fill="${HAIR}" stroke="${K}" stroke-width="8"/><path d="M314 180 Q380 214 446 180" fill="none" stroke="${HAIRD}" stroke-width="8" stroke-linecap="round"/>
+  <path d="M348 210 Q336 300 342 382 M412 210 Q424 300 418 382" fill="none" stroke="${K}" stroke-width="40" stroke-linecap="round"/><path d="M348 210 Q336 300 342 382 M412 210 Q424 300 418 382" fill="none" stroke="${HAIR}" stroke-width="26" stroke-linecap="round" stroke-dasharray="20 6"/>
+  ${heartAt(342, 396, 0.36, CAP, 5)}${heartAt(418, 396, 0.36, CAP, 5)}
+  <path d="${circ(380, 136, 104)}" fill="${HAIR}" stroke="${K}" stroke-width="8"/><path d="M380 120 V236 M380 128 Q338 164 318 214 M380 128 Q422 164 442 214 M356 122 Q324 150 294 176 M404 122 Q436 150 466 176" fill="none" stroke="${HAIRD}" stroke-width="8" stroke-linecap="round"/>
   <path d="M272 126 Q276 28 380 26 Q484 28 488 126 Q380 98 272 126 Z" fill="${CAP}" stroke="${K}" stroke-width="8" stroke-linejoin="round"/>
   <path d="M276 118 Q380 88 484 118" fill="none" stroke="${CAPD}" stroke-width="14"/><path d="M330 40 V104 M380 30 V96 M430 40 V104" stroke="${CAPD}" stroke-width="6" opacity=".6"/>
   <path d="${circ(380, 26, 26)}" fill="#FFF6E6" stroke="${K}" stroke-width="7"/>`);
 // --- the prohibition sign (viewBox 420 x 420): white disc, red ring and slash; behind the slash a parcel with a pram icon ---
+// --- a child silhouette from the side (viewBox 160 x 260): knit cap with pompom, braid, coat, waving arm; drawn twice (white halo, then navy) ---
+const KIDSIL = () => { const sh = `<path d="${rr(54, 190, 22, 58, 9)} ${rr(84, 190, 22, 58, 9)}"/><path d="M50 98 Q80 84 112 98 L132 204 H28 Z"/><path d="${circ(80, 62, 34)}"/>
+  <path d="M44 60 Q48 20 82 20 Q116 22 118 60 Z"/><path d="${circ(82, 16, 12)}"/>`;
+  const lines = `<path d="M50 70 Q34 98 44 122"/><path d="M104 106 L136 66"/>`;
+  return SV(160, 260, `<g fill="#fff" stroke="#fff" stroke-width="22" stroke-linejoin="round" stroke-linecap="round">${sh}</g><g fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round">${lines}</g>
+  <g fill="none" stroke="${K}" stroke-width="22" stroke-linecap="round">${lines}</g><g fill="none" stroke="${SIL}" stroke-width="12" stroke-linecap="round">${lines}</g>
+  <g fill="${SIL}" stroke="${K}" stroke-width="6" stroke-linejoin="round">${sh}</g><path d="M60 120 Q56 160 50 196" fill="none" stroke="${SILL}" stroke-width="6" stroke-linecap="round" opacity=".7"/>`); };
+// --- the prohibition sign (viewBox 420 x 420): white disc, red ring and a THIN slash behind the symbol; a parcel at the back, a big child
+// silhouette in the middle, the parcel low at its side; the slash runs BEHIND the child, both of its ends stay visible ---
 const VERBOT = () => SV(420, 420, `<path d="${circ(210, 210, 200)}" fill="#fff" stroke="${K}" stroke-width="10"/>
-  ${nest(100, 120, 220, 180, 220, 180, PARCEL(220, 180, { label: false }))}<g transform="translate(150 140) scale(0.6)">${MOTIF.pram}</g>
-  <path d="${circ(210, 210, 200)} ${circ(210, 210, 150)}" fill="${RED}" fill-rule="evenodd" stroke="${K}" stroke-width="8"/>
-  <path d="M104 140 L280 316 L316 280 L140 104 Z" fill="${RED}" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M112 112 L308 308" stroke="${K}" stroke-width="36" stroke-linecap="round"/><path d="M112 112 L308 308" stroke="${RED}" stroke-width="24" stroke-linecap="round"/>
+  ${nest(88, 220, 104, 85, 220, 180, PARCEL(220, 180, { label: false }))}
+  ${nest(146, 84, 156, 254, 160, 260, KIDSIL())}
+  <path d="${circ(210, 210, 200)} ${circ(210, 210, 156)}" fill="${RED}" fill-rule="evenodd" stroke="${K}" stroke-width="8"/>
   <path d="M86 120 Q110 70 160 50" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".5"/>`);
+// --- a letter with a heart seal and an own stamp (viewBox 380 x 260): cream envelope, flap lines, address lines ---
+const LETTER = () => SV(380, 260, `<path d="${rr(6, 6, 368, 248, 14)}" fill="#FFF8E8" stroke="${K}" stroke-width="8"/>
+  <path d="M12 14 L190 136 L368 14" fill="none" stroke="${K}" stroke-width="7" stroke-linejoin="round"/><path d="M12 248 L150 124 M368 248 L230 124" stroke="${PAPERD}" stroke-width="6" stroke-linecap="round"/>
+  <path d="M70 196 H170 M70 222 H140" stroke="${PAPERD}" stroke-width="9" stroke-linecap="round"/>
+  <g transform="translate(286 150) rotate(6) scale(0.34)">${inner(STAMP(STAMPC[3], "flower"))}</g>
+  <path d="${circ(190, 136, 40)}" fill="${RED}" stroke="${K}" stroke-width="7"/>${heartAt(190, 138, 0.5, "#fff", 5)}`);
 // --- a speech bubble with a question mark (viewBox 220 x 200) ---
 const BUBBLE = () => SV(220, 200, `<path d="M30 10 H190 Q210 10 210 30 V130 Q210 150 190 150 H96 L50 192 L60 150 H30 Q10 150 10 130 V30 Q10 10 30 10 Z" fill="#fff" stroke="${K}" stroke-width="8" stroke-linejoin="round"/>
   <g transform="translate(78 20) scale(0.62 0.8)">${inner(QM(RED))}</g>`);
@@ -513,11 +529,11 @@ ${loopKF(`#mantel-s${i}`, `{ rotation: [${r}, ${r + 4}, ${r}] }`, f2(0.4 + i * 0
 ${loopKF("#mantel-cb", "{ rotation: [0, -1, 0, 1, 0] }", 1.45, f2(d - 1.55), 0.8)}`));
 }
 
-// ================= VERBOT: a red prohibition sign over a parcel with a pram icon; exclamation marks (c14) =================
+// ================= VERBOT: a prohibition sign: a big child silhouette in front of a parcel, a thin slash behind it; exclamation marks (c14) =================
 {
   const p = "verbot";
   const [s, d] = S(p);
-  scenes.push(scene(p, "Rotes Verbotsschild ueber Paket mit Kinderwagen-Symbol", s, d, "",
+  scenes.push(scene(p, "Verbotsschild: grosse Kind-Silhouette vor einem Paket, duenner Balken dahinter", s, d, "",
     `${box("verbot-vs", "verbot-stk", 230, 890, 420, 420, VERBOT())}
 ${box("verbot-e0", "verbot-stk", 120, 900, 60, 140, EXM(RED))}
 ${box("verbot-e1", "verbot-stk", 120, 1170, 50, 116, EXM(RED))}`,
@@ -528,16 +544,16 @@ ${[0, 1].map((i) => `      tl.fromTo("#verbot-e${i}", { opacity: 0, scale: 0.3 }
 ${loopKF(`#verbot-e${i}`, "{ y: [0, -10, 0] }", f2(0.4 + i * 0.2), f2(d - 0.5 - i * 0.2), 0.45)}`).join("\n")}`));
 }
 
-// ================= FRAGE: a parcel with a heart, a speech bubble with "?"; at the end the hook picture comes back (loop) =================
+// ================= FRAGE: a letter with a heart seal, a speech bubble with "?"; at the end the hook picture comes back (loop) =================
 {
   const p = "frage";
   const [s, d] = S(p);
   const LOOP = f2(C.c16[0] - s);
   const hp = "frageh";
   const hookIds = [`#${hp}-sc`, `#${hp}-pr`, `#${hp}-qm`, `#${hp}-s0`, `#${hp}-s1`, `#${hp}-s2`];
-  scenes.push(scene(p, "Paket mit Herz, Sprechblase mit Fragezeichen; Loop zum Hook-Bild", s, d, "",
+  scenes.push(scene(p, "Brief mit Herz-Siegel, Sprechblase mit Fragezeichen; Loop zum Hook-Bild", s, d, "",
     `${hookBody(hp, `${p}-stk`)}
-${box("frage-pc", "frage-stk", 250, 960, 360, 300, PARCEL(360, 300, { heart: true }), "50% 100%")}
+${box("frage-pc", "frage-stk", 220, 990, 400, 274, LETTER(), "50% 100%")}
 ${box("frage-hz", "frage-stk", 380, 840, 110, 99, HEART())}
 ${box("frage-bb", "frage-stk", 700, 870, 220, 200, BUBBLE(), "20% 100%")}`,
     `      gsap.set([${hookIds.map((x) => `"${x}"`).join(", ")}], { opacity: 0 });
@@ -548,9 +564,9 @@ ${pop("#frage-pc", 0, 0.7, 0.3, 0, 30)}
 ${loopKF("#frage-hz", "{ scale: [1, 1.18, 1], y: [0, -10, 0] }", 0.45, f2(LOOP - 0.75), 0.5)}
       tl.fromTo("#frage-bb", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.22, ease: "power3.out", immediateRender: true }, 0.35);
 ${loopKF("#frage-bb", "{ rotation: [0, -6, 0, 6, 0] }", 0.6, f2(LOOP - 0.9), 0.8)}
-${loopKF("#frage-pc", "{ y: [0, -18, 0], scaleY: [1, 1.03, 0.97] }", 0.35, f2(LOOP - 0.65), 0.6)}
-      // everything leaves in the last 6 frames before the loop (opacity + scale), the hook picture replaces it in the loop frame
-      tl.to(["#frage-pc", "#frage-hz", "#frage-bb"], { opacity: 0, scale: 0.7, duration: 0.2, ease: "power2.in" }, ${f2(LOOP - 0.2)});
+${loopKF("#frage-pc", "{ y: [0, -18, 0], rotation: [0, -3, 0] }", 0.35, f2(LOOP - 0.65), 0.6)}
+      // text and graphics of the last panel fade out TOGETHER in the last 3 frames before the loop (opacity + scale), the hook picture replaces it in the loop frame
+      tl.to(["#frage-pc", "#frage-hz", "#frage-bb"], { opacity: 0, scale: 0.85, duration: 0.1, ease: "none" }, ${f2(LOOP - 0.1)});
       // loop (${LOOP}): one-frame switch to the hook picture in its frame-0 state
       tl.set([${hookIds.map((x) => `"${x}"`).join(", ")}], { opacity: 1 }, ${LOOP});`,
     { exit: false, kb: false }));

@@ -41,36 +41,36 @@
     (function () {
       const tl = gsap.timeline({ paused: true });
       // visible from the cut frame on (no delayed fade-in), so no cut shows an empty picture
-      tl.fromTo("#zug-kb", { scale: 1 }, { scale: 1.03, duration: 2.3, ease: "none" }, 0);
+      tl.fromTo("#zug-kb", { scale: 1 }, { scale: 1.03, duration: 2.7, ease: "none" }, 0);
       tl.fromTo("#zug-tn", { scale: 0.9, rotation: 0 }, { scale: 1, rotation: 0, duration: 0.25, ease: "power3.out", immediateRender: true }, 0);
       gsap.set("#zug-tn-w0", { svgOrigin: "100 316" });
-      tl.fromTo("#zug-tn-w0", { rotation: 0 }, { rotation: -720, duration: 2.2, ease: "none", immediateRender: true }, 0);
+      tl.fromTo("#zug-tn-w0", { rotation: 0 }, { rotation: -720, duration: 2.6, ease: "none", immediateRender: true }, 0);
       gsap.set("#zug-tn-w1", { svgOrigin: "210 316" });
-      tl.fromTo("#zug-tn-w1", { rotation: 0 }, { rotation: -720, duration: 2.2, ease: "none", immediateRender: true }, 0);
+      tl.fromTo("#zug-tn-w1", { rotation: 0 }, { rotation: -720, duration: 2.6, ease: "none", immediateRender: true }, 0);
       gsap.set("#zug-tn-w2", { svgOrigin: "320 326" });
-      tl.fromTo("#zug-tn-w2", { rotation: 0 }, { rotation: -720, duration: 2.2, ease: "none", immediateRender: true }, 0);
+      tl.fromTo("#zug-tn-w2", { rotation: 0 }, { rotation: -720, duration: 2.6, ease: "none", immediateRender: true }, 0);
       gsap.set("#zug-tn-w3", { svgOrigin: "480 330" });
-      tl.fromTo("#zug-tn-w3", { rotation: 0 }, { rotation: -720, duration: 2.2, ease: "none", immediateRender: true }, 0);
+      tl.fromTo("#zug-tn-w3", { rotation: 0 }, { rotation: -720, duration: 2.6, ease: "none", immediateRender: true }, 0);
       gsap.set("#zug-tn-w4", { svgOrigin: "560 330" });
-      tl.fromTo("#zug-tn-w4", { rotation: 0 }, { rotation: -720, duration: 2.2, ease: "none", immediateRender: true }, 0);
+      tl.fromTo("#zug-tn-w4", { rotation: 0 }, { rotation: -720, duration: 2.6, ease: "none", immediateRender: true }, 0);
       gsap.set("#zug-tn-w5", { svgOrigin: "700 330" });
-      tl.fromTo("#zug-tn-w5", { rotation: 0 }, { rotation: -720, duration: 2.2, ease: "none", immediateRender: true }, 0);
+      tl.fromTo("#zug-tn-w5", { rotation: 0 }, { rotation: -720, duration: 2.6, ease: "none", immediateRender: true }, 0);
       gsap.set("#zug-tn-w6", { svgOrigin: "780 330" });
-      tl.fromTo("#zug-tn-w6", { rotation: 0 }, { rotation: -720, duration: 2.2, ease: "none", immediateRender: true }, 0);
-      tl.fromTo("#zug-rl-sl", { x: 0 }, { x: 504, duration: 2.2, ease: "none", immediateRender: true }, 0);
-      tl.to("#zug-tn", { keyframes: { y: [0, -4, 0] }, duration: 0.244, ease: "sine.inOut", repeat: 7 }, 0.25);
+      tl.fromTo("#zug-tn-w6", { rotation: 0 }, { rotation: -720, duration: 2.6, ease: "none", immediateRender: true }, 0);
+      tl.fromTo("#zug-rl-sl", { x: 0 }, { x: 560, duration: 2.6, ease: "none", immediateRender: true }, 0);
+      tl.to("#zug-tn", { keyframes: { y: [0, -4, 0] }, duration: 0.261, ease: "sine.inOut", repeat: 8 }, 0.25);
       gsap.set("#zug-tn-gh", { svgOrigin: "532 232" });
-      tl.to("#zug-tn-gh", { keyframes: { rotation: [0, 24, 0, -12, 0] }, duration: 0.667, ease: "sine.inOut", repeat: 2 }, 0.2);
+      tl.to("#zug-tn-gh", { keyframes: { rotation: [0, 24, 0, -12, 0] }, duration: 0.6, ease: "sine.inOut", repeat: 3 }, 0.2);
       tl.fromTo("#zug-pf0", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power3.out", immediateRender: true }, 0.1);
-      tl.to("#zug-pf0", { keyframes: { scale: [1, 1.12, 1], x: [0, 10, 0] }, duration: 0.475, ease: "sine.inOut", repeat: 3 }, 0.3);
+      tl.to("#zug-pf0", { keyframes: { scale: [1, 1.12, 1], x: [0, 10, 0] }, duration: 0.46, ease: "sine.inOut", repeat: 4 }, 0.3);
       tl.fromTo("#zug-pf1", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power3.out", immediateRender: true }, 0.25);
-      tl.to("#zug-pf1", { keyframes: { scale: [1, 1.12, 1], x: [0, 10, 0] }, duration: 0.583, ease: "sine.inOut", repeat: 2 }, 0.45);
+      tl.to("#zug-pf1", { keyframes: { scale: [1, 1.12, 1], x: [0, 10, 0] }, duration: 0.537, ease: "sine.inOut", repeat: 3 }, 0.45);
       tl.fromTo("#zug-pf2", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power3.out", immediateRender: true }, 0.4);
-      tl.to("#zug-pf2", { keyframes: { scale: [1, 1.12, 1], x: [0, 10, 0] }, duration: 0.8, ease: "sine.inOut", repeat: 1 }, 0.6);
+      tl.to("#zug-pf2", { keyframes: { scale: [1, 1.12, 1], x: [0, 10, 0] }, duration: 0.667, ease: "sine.inOut", repeat: 2 }, 0.6);
       tl.fromTo("#zug-h0", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.22, ease: "power3.out", immediateRender: true }, 0.5);
-      tl.to("#zug-h0", { keyframes: { y: [0, -12, 0], scale: [1, 1.15, 1] }, duration: 0.483, ease: "sine.inOut", repeat: 2 }, 0.75);
+      tl.to("#zug-h0", { keyframes: { y: [0, -12, 0], scale: [1, 1.15, 1] }, duration: 0.617, ease: "sine.inOut", repeat: 2 }, 0.75);
       // exit: the old picture is gone exactly at the cut, the next one is there in the same frame
-      tl.to("#zug-out", { keyframes: { scale: [1, 0.95, 0.88] }, duration: 0.1, ease: "none" }, 2.2);
+      tl.to("#zug-out", { keyframes: { scale: [1, 0.95, 0.88] }, duration: 0.1, ease: "none" }, 2.6);
       window.__timelines["zug"] = tl;
     })();
   </script>
