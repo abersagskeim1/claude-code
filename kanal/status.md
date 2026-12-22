@@ -37,8 +37,9 @@
 | 33 | Wombats machen Würfel (Staffel 4, Mythos-Check) | fertig (38,9 s), Prüfung bestanden, Upload manuell durch Nutzer | 2026-12-19 |
 | 34 | Der Teddybär und der Präsident (Staffel 4) | fertig (38,2 s), Prüfung bestanden, Upload manuell durch Nutzer | 2026-12-20 |
 | 35 | Ketchup war Medizin (Staffel 4, Mythos-Check) | fertig (36,8 s), Prüfung bestanden, Upload manuell durch Nutzer | 2026-12-21 |
+| 36 | Kinder per Post verschickt (Staffel 4) | fertig (36,8 s), Prüfung bestanden, Upload manuell durch Nutzer | 2026-12-22 |
 
-Nächste Folge: **36** (Staffel 4, siehe serienplan.md)
+Nächste Folge: **37** (Staffel 4, siehe serienplan.md)
 
 Offene KANN-Punkte Folge 2 (nicht behoben): 3 Frames nur Hintergrund+Klotz bei 38,07–38,13 s; Zeilenumbrüche „echt.“ / „Land.“ allein in der Zeile.
 
