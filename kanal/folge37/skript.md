@@ -30,6 +30,7 @@ Klotz-Gag (neu): Klotz würfelt (Würfel in sichtbarer Hand), sammelt Spielgeld-
 | Ziel: zeigen, wie schädlich Land-Monopole sind (Lehre von Henry George) | belegt | Wikipedia, Public Domain Review |
 | Wer Grundstücke besitzt, kassiert Miete; einer häuft alles an, die anderen gehen pleite | belegt (Monopolisten-Regeln) | Wikipedia, History.com |
 | zwei Regelsätze: Monopolisten-Regeln und gemeinsame Regeln, bei denen alle profitieren | belegt | Wikipedia, Public Domain Review, Women's History Museum |
+| The Landlord's Game = Vorläufer von Monopoly | belegt | Wikipedia ‚History of Monopoly‘ (https://en.wikipedia.org/wiki/History_of_Monopoly) |
 | heutiges Monopoly folgt dem Monopolisten-Prinzip | belegt („became Monopoly's sole objective“) | Wikipedia (History of Monopoly) |
 | ~~Darrow/Parker Brothers 1935, 500 Dollar~~ | belegt, aber für 35 s weggelassen | – |
 
@@ -38,21 +39,21 @@ Quellen für die Beschreibung:
 - https://publicdomainreview.org/collection/the-landlords-game
 - https://www.history.com/articles/monopoly-game-inventor-elizabeth-magie
 
-## Endwortlaut im Video
+## Endwortlaut im Video (Stand Nachbesserung 1)
 | Zeit | Text im Bild | Abweichung vom Skript |
 |---|---|---|
 | 0,0 | [MYTHOS-CHECK] / Monopoly war eine / **WARNUNG?!** | – |
-| 2,5 | [1904] / Eine Frau / erfindet ein / **BRETTSPIEL.** | nur Umbruch (sonst stand „ein“ allein in einer Zeile) |
-| 5,2 | Ihr Name: / **LIZZIE MAGIE.** | – (Schlagwort 124 px, sonst > 920 px) |
-| 7,2 | Sie bekommt ein / **PATENT** dafür. | – |
+| 2,5 | Eine Frau / erfindet ein / **BRETTSPIEL.** | kein Badge (das Badge „1904“ steht jetzt bei der Patent-Tafel); neu umbrochen (sonst stand „ein“ allein) |
+| 4,8 | Ihr Name: / **LIZZIE MAGIE.** | – (Schlagwort 124 px, sonst > 920 px) |
+| 6,8 | [1904] / Sie bekommt ein / **PATENT** dafür. | Badge „1904“ hierher verschoben (Patent vom 5.1.1904) |
 | 9,5 | Das Spiel soll / etwas **ZEIGEN.** | – |
 | 11,8 | Wer Land besitzt, / kassiert **MIETE.** | – |
 | 14,1 | Am Ende hat / einer **ALLES …** | – |
 | 16,4 | … und alle anderen / sind **PLEITE.** | – |
 | 18,7 | Genau das ist / die **WARNUNG!** | – |
-| 21,0 | Es gibt sogar / **ZWEI REGELN.** | – |
-| 23,3 | Bei Regel 2 / gewinnen **ALLE!** | statt „Bei einer gewinnen / ALLE zusammen.“: „einer“ hätte nach „einer ALLES“ (= ein Spieler) zweideutig gewirkt; die Bretthälften tragen die Schilder 1 und 2; „ALLE zusammen“ passte nicht in 920 px |
-| 26,0 | Und was spielt / die Welt **HEUTE?** | – |
+| 21,0 | Es gibt sogar zwei / **VERSIONEN.** | statt „ZWEI REGELN.“: ein Begriff durchgehend („Version“); die Bretthälften tragen die Schilder 1 und 2 |
+| 23,3 | Bei Version 2 / gewinnen **ALLE!** | statt „Bei einer gewinnen / ALLE zusammen.“: „einer“ wäre nach „einer ALLES“ zweideutig gewesen; „ALLE zusammen“ passte nicht in 920 px |
+| 26,0 | Und welche wurde / **MONOPOLY?** | statt „Und was spielt / die Welt HEUTE?“ (Bild: geschlossene Spielschachtel mit „?“, Bretthälften 1 und 2) |
 | 28,7 | Die **GEMEINE** / Version natürlich! | „natürlich“ ergänzt (sonst stünde „Version!“ allein als Waise); GEMEINE 172 px statt ca. 200 px, damit „Die GEMEINE“ in eine Zeile ≤ 920 px passt (größte Schrift bleibt GEMEINE) |
 | 31,2 | Mythos? / **STIMMT!** | kein zusätzliches Bild-Badge „STIMMT“ (wäre derselbe Text doppelt), nur grüner Haken |
 | 33,2 | Welche Version / spielst **DU?** | statt „würdest DU spielen?“: drei Zeilen hätten „spielen?“ als Waise erzeugt |

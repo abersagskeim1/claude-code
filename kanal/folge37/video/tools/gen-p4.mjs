@@ -134,7 +134,7 @@ let gag = "";
 // hand points (body units): beside his face with the die, up-left for the throw, beside his body holding the money stack
 const HSHOW = [-34, 150], HTHROW = [-66, 72], HHOLD = [-50, 166];
 const DOFF = -36; // the die's centre sits above the hand point (body units)
-const DS = 58;    // die size (px)
+const DS = 64;    // die size (px)
 const dAt = (H, r = 0) => ({ x: f1(H[0] * U), y: f1((H[1] + DOFF) * U), rotation: r });
 // the money stack: NSL slabs (own bills seen from the side) in a wrapper whose bottom centre rests on the hand
 const NSL = 30, SLH = 15, SLW = 120;
@@ -179,7 +179,7 @@ ${segs("#k-afL", pu2, STACK_T, 0.3)}${Array.from({ length: NSL }, (_, k) => `   
       tl.to("#k-st", { keyframes: { scaleY: [1, 0.96, 1] }, duration: 0.15, ease: "none" }, ${f2(slabT(5) + 0.1)});
       // (${GROW_T}) ALLES: the tower grows absurdly and wobbles
 ${loopKF("#k-st", "{ rotation: [0, -3, 0, 3, 0] }", f2(GROW_T + 0.5), f2(TOPPLE_T - GROW_T - 0.5), 0.9)}
-      // (${TOPPLE_T}) PLEITE: it tips over to the right and falls out of the picture; the hand goes back down
+      // (${TOPPLE_T}) PLEITE: it tips over to the right (pivot at his hand) BEHIND him (the stack is drawn behind his body) and falls out of the picture; the hand goes back down
       tl.fromTo("#k-st", { rotation: 0, y: 0 }, { rotation: 20, y: 30, duration: 0.25, ease: "power2.in", immediateRender: false }, ${TOPPLE_T});
       tl.fromTo("#k-st", { rotation: 20, y: 30 }, { rotation: 28, y: 900, duration: 0.55, ease: "power2.in", immediateRender: false }, ${f2(TOPPLE_T + 0.25)});
       tl.to("#k-st", { opacity: 0, duration: 0.04, ease: "none" }, ${f2(TOPPLE_T + 0.8)});
@@ -243,7 +243,7 @@ fs.writeFileSync(path.join(OUT, "compositions", "klotz.html"), `<template>
   <style>
     ${FONTFACE}
     #root { position: absolute; inset: 0; pointer-events: none; }
-    /* Klotz at his usual place: x 700-960, y 1480-1766. The die and the money stack are inside his squash layer (they move with him);
+    /* Klotz at his usual place: x 700-960, y 1480-1766. The die and the money stack are inside his squash layer (they move with him); the stack lies BEHIND his body (it never covers his face);
        the front arm copies (#k-arms) are drawn over them, so the hand that holds the die or the stack stays visible. */
     #k-shadow { position: absolute; left: 715px; top: 1742px; width: 230px; height: 40px; border-radius: 50%; background: rgba(0,0,0,.3); }
     #k-wrap { position: absolute; left: 700px; top: 1480px; width: 260px; height: 286px; transform-origin: 50% 100%; }
@@ -255,10 +255,10 @@ fs.writeFileSync(path.join(OUT, "compositions", "klotz.html"), `<template>
   <div id="root" data-composition-id="klotz" data-width="1080" data-height="1920" data-layout-allow-overflow>
     <div id="k-shadow"></div>
     <div id="k-wrap"><div id="k-bob"><div id="k-sq">
+${stDiv}
       <div id="k-body">
 ${klotzSvg}
       </div>
-${stDiv}
 ${dcDiv}
       ${ARMS}
     </div></div></div>

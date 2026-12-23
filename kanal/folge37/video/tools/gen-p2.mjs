@@ -171,6 +171,11 @@ const GLOBE = () => SV(420, 420, `<path d="${circ(210, 210, 196)}" fill="${SEA}"
   <path d="M270 92 C296 80 330 98 320 124 C306 146 270 128 270 92 Z" fill="${LAND}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>
   <path d="M210 14 C130 80 130 340 210 406 M210 14 C290 80 290 340 210 406 M20 210 H400 M44 120 H376 M44 300 H376" fill="none" stroke="#fff" stroke-width="4" opacity=".35"/>
   <path d="M96 96 Q130 56 184 44" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".5"/>`);
+// --- a closed games box (own design: blue box, a lid with a yellow "?" medallion, two dice on the front; viewBox 420 x 300), lid id `${p}-ld` ---
+const GAMEBOX = (p) => SV(420, 300, `<path d="${rr(26, 130, 368, 160, 14)}" fill="#2F5CB8" stroke="${K}" stroke-width="9"/>${dieAt(120, 214, 64, 5, -10)}${dieAt(300, 218, 64, 3, 12)}
+  <g id="${p}-ld"><path d="M14 74 L46 26 H374 L406 74 Z" fill="#8FB2F6" stroke="${K}" stroke-width="8" stroke-linejoin="round"/><path d="${rr(8, 70, 404, 80, 12)}" fill="#5B8EF0" stroke="${K}" stroke-width="9"/>
+  <path d="${circ(210, 110, 50)}" fill="${YEL}" stroke="${K}" stroke-width="8"/><g transform="translate(182 66) scale(0.56 0.62)">${inner(QM(RED))}</g>
+  <path d="M40 92 H130 M290 92 H380" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".45"/></g>`);
 // --- the four friends hand in hand (viewBox 760 x 240): block figures with arms out, the hands overlap ---
 const FRIENDS = (p) => SV(760, 240, ["b", "g", "p", "o"].map((c, i) => `<g id="${p}-f${i}">${nest(40 + i * 170, 20, 120, 210, 120, 210, FIG(c, { arms: "out", mood: i % 2 ? "grin" : "happy" }))}</g>`).join(""));
 
@@ -236,9 +241,9 @@ ${twinkle(p, 3, 1.25, f2(d - 1.35))}`));
   const p = "patent";
   const [s, d] = S(p);
   scenes.push(scene(p, "Patent-Urkunde mit eigenem Rahmen, Nummer 748.626, rotes Wachssiegel", s, d, "",
-    `${box("patent-ct", "patent-stk", 170, 760, 600, 640, CERT(), "50% 100%")}
-${plate("patent-nr", 220, 1100, 500, 110, "Nr. 748.626", 76, `background:${CREAM};`)}
-${box("patent-sl", "patent-stk", 600, 1195, 170, 200, SEAL())}
+    `${box("patent-ct", "patent-stk", 180, 784, 580, 619, CERT(), "50% 100%")}
+${plate("patent-nr", 230, 1108, 480, 112, "Nr. 748.626", 76, `background:${CREAM};`)}
+${box("patent-sl", "patent-stk", 598, 1205, 164, 193, SEAL())}
 ${SPARKS(p, [[860, 900], [120, 1000], [880, 1180]], 50)}`,
     `${pop("#patent-ct", 0, 0.85, 0.28, 0, 30)}
 ${popWhole("#patent-nr", 0.3)}
@@ -400,17 +405,16 @@ ${twinkle(p, 3, 0.6, f2(d - 0.7))}`));
 {
   const p = "heute";
   const [s, d] = S(p);
-  scenes.push(scene(p, "Fantasie-Globus mit Fragezeichen, darunter die Brett-Haelften 1 und 2", s, d, "",
-    `${box("heute-gl", "heute-stk", 330, 760, 420, 420, GLOBE())}
-${box("heute-qm", "heute-stk", 790, 760, 120, 168, QM(), "50% 100%")}
+  scenes.push(scene(p, "Geschlossene Spielschachtel mit Fragezeichen, darunter die Brett-Haelften 1 und 2", s, d, "",
+    `${box("heute-gb", "heute-stk", 330, 790, 420, 300, GAMEBOX(p), "50% 100%")}
 ${box("heute-hl", "heute-stk", 130, 1080, 150, 300, HALF("L"))}
 ${box("heute-hr", "heute-stk", 790, 1060, 150, 300, HALF("R"))}
 ${plate("heute-p1", 290, 1180, 104, 104, "1", 80)}
 ${plate("heute-p2", 676, 1160, 104, 104, "2", 80)}`,
-    `${pop("#heute-gl", 0, 0.8, 0.25)}
-${loopKF("#heute-gl", "{ rotation: [0, -8, 0, 8, 0] }", 0.3, f2(d - 0.4), 1.2)}
-      tl.fromTo("#heute-qm", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2)", immediateRender: true }, 0.3);
-${loopKF("#heute-qm", "{ rotation: [0, -10, 0, 10, 0] }", 0.55, f2(d - 0.65), 0.8)}
+    `${pop("#heute-gb", 0, 0.8, 0.25, 0, 30)}
+      gsap.set("#heute-ld", { svgOrigin: "210 150" });
+${loopKF("#heute-ld", "{ y: [0, -26, 0], rotation: [0, -4, 0] }", 0.3, f2(d - 0.4), 0.6)}
+${loopKF("#heute-gb", "{ rotation: [0, -2, 0, 2, 0] }", 0.3, f2(d - 0.4), 1.2)}
 ${pop("#heute-hl", 0.2, 0.7, 0.25)}
 ${pop("#heute-hr", 0.3, 0.7, 0.25)}
 ${popWhole("#heute-p1", 0.5)}
@@ -428,14 +432,14 @@ ${plateOut("#heute-p2", d)}`));
 ${box("gemein-fg", "gemein-stk", 265, 800, 130, 228, FIG("g", { crown: true, mood: "smug", arms: "up" }), "50% 100%")}
 ${box("gemein-f0", "gemein-stk", 690, 1170, 110, 192, FIG("b", { pockets: true, mood: "sad" }), "50% 100%")}
 ${box("gemein-f1", "gemein-stk", 830, 1170, 110, 192, FIG("r", { pockets: true, mood: "sad" }), "50% 100%")}
-${plate("gemein-p1", 760, 800, 112, 112, "1", 80)}
-${plate("gemein-st", 220, 1090, 470, 140, "GEMEIN", 96, `background:rgba(255,241,214,.94);border-color:${RED};border-width:10px;`, RED).replace(/(id="gemein-st-t" style="position:absolute;left:0;top:)(\d+)px/, (m, a, b) => a + (+b + 20) + "px")}`,
+${plate("gemein-p1", 450, 950, 112, 112, "1", 80)}
+${plate("gemein-st", 200, 1090, 470, 140, "GEMEIN", 96, `background:rgba(255,241,214,.94);border-color:${RED};border-width:10px;`, RED).replace(/(id="gemein-st-t" style="position:absolute;left:0;top:)(\d+)px/, (m, a, b) => a + (+b + 20) + "px")}`,
     `${pop("#gemein-mt", 0, 0.8, 0.25, 0, 30)}
 ${pop("#gemein-fg", 0, 0.6, 0.3, 0, -40)}
 ${pop("#gemein-f0", 0.1, 0.8, 0.25)}
 ${pop("#gemein-f1", 0.15, 0.8, 0.25)}
 ${popWhole("#gemein-p1", 0.1)}
-      tl.fromTo("#gemein-st", { opacity: 0, scale: 1.25, rotation: -16 }, { opacity: 1, scale: 1, rotation: -10, duration: 0.2, ease: "power3.in", immediateRender: true }, 0.55);
+      tl.fromTo("#gemein-st", { opacity: 0, scale: 1.15, rotation: -14 }, { opacity: 1, scale: 1, rotation: -10, duration: 0.2, ease: "power3.in", immediateRender: true }, 0.55);
       tl.to("#gemein-st", { keyframes: { scale: [1, 1.06, 1] }, duration: 0.2, ease: "none" }, 0.75);
       tl.to("#gemein-out", { keyframes: { x: [0, -12, 10, -6, 0] }, duration: 0.3, ease: "none" }, 0.75);
 ${loopKF("#gemein-fg", "{ rotation: [0, -4, 0, 4, 0] }", 0.4, f2(d - 0.5), 0.8)}

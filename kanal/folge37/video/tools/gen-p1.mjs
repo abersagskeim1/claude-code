@@ -13,7 +13,7 @@
 // card with a quill writing an (unreadable) flourish, an inkwell; a patent certificate with an own border, the board sketch, the number
 // plate 748.626 and a red wax seal with ribbons; a magnifying glass over the board; block-figure game pieces (no original tokens) with
 // faces, turned-out pockets and a crown; own play money with a heart; a money mountain; a warning triangle; the board split in two halves
-// (plates 1 and 2); figures hand in hand with a heart; a fantasy globe; a red stamp GEMEIN; a green check mark.
+// (plates 1 and 2); figures hand in hand with a heart; a closed games box with a "?"; a red stamp GEMEIN; a green check mark.
 // People only as silhouettes (Lizzie Magie: hat, bun, high collar; no portrait).
 // Klotz gag: he rolls a die (the die in his visible hand, shaken, thrown, it tumbles out of the picture); he collects a stack of play money
 // in his hand; at "einer ALLES" bills keep raining onto it until it is an absurd wobbly tower; at "PLEITE" it topples out of the picture.
@@ -52,7 +52,7 @@ const WAX = "#D2322C", WAXD = "#8E1A16", WAXL = "#F06A5E";
 const SEA = "#5FA8E8", SEAD = "#2F6EB0";
 
 // ================= timing: one row per caption; cuts on whole tenths =================
-const CD = [["c01", 2.5], ["c02", 2.7], ["c03", 2.0], ["c04", 2.3], ["c05", 2.3], ["c06", 2.3], ["c07", 2.3], ["c08", 2.3], ["c09", 2.3],
+const CD = [["c01", 2.5], ["c02", 2.3], ["c03", 2.0], ["c04", 2.7], ["c05", 2.3], ["c06", 2.3], ["c07", 2.3], ["c08", 2.3], ["c09", 2.3],
   ["c10", 2.3], ["c11", 2.7], ["c12", 2.7], ["c13", 2.5], ["c14", 2.0], ["c15", 2.8], ["c16", 0.6]];
 const C = {};
 { let t = 0; for (const [id, d] of CD) { C[id] = [f2(t), f2(t + d)]; t += d; } }

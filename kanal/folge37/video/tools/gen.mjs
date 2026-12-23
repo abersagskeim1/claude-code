@@ -13,7 +13,7 @@
 // card with a quill writing an (unreadable) flourish, an inkwell; a patent certificate with an own border, the board sketch, the number
 // plate 748.626 and a red wax seal with ribbons; a magnifying glass over the board; block-figure game pieces (no original tokens) with
 // faces, turned-out pockets and a crown; own play money with a heart; a money mountain; a warning triangle; the board split in two halves
-// (plates 1 and 2); figures hand in hand with a heart; a fantasy globe; a red stamp GEMEIN; a green check mark.
+// (plates 1 and 2); figures hand in hand with a heart; a closed games box with a "?"; a red stamp GEMEIN; a green check mark.
 // People only as silhouettes (Lizzie Magie: hat, bun, high collar; no portrait).
 // Klotz gag: he rolls a die (the die in his visible hand, shaken, thrown, it tumbles out of the picture); he collects a stack of play money
 // in his hand; at "einer ALLES" bills keep raining onto it until it is an absurd wobbly tower; at "PLEITE" it topples out of the picture.
@@ -52,7 +52,7 @@ const WAX = "#D2322C", WAXD = "#8E1A16", WAXL = "#F06A5E";
 const SEA = "#5FA8E8", SEAD = "#2F6EB0";
 
 // ================= timing: one row per caption; cuts on whole tenths =================
-const CD = [["c01", 2.5], ["c02", 2.7], ["c03", 2.0], ["c04", 2.3], ["c05", 2.3], ["c06", 2.3], ["c07", 2.3], ["c08", 2.3], ["c09", 2.3],
+const CD = [["c01", 2.5], ["c02", 2.3], ["c03", 2.0], ["c04", 2.7], ["c05", 2.3], ["c06", 2.3], ["c07", 2.3], ["c08", 2.3], ["c09", 2.3],
   ["c10", 2.3], ["c11", 2.7], ["c12", 2.7], ["c13", 2.5], ["c14", 2.0], ["c15", 2.8], ["c16", 0.6]];
 const C = {};
 { let t = 0; for (const [id, d] of CD) { C[id] = [f2(t), f2(t + d)]; t += d; } }
@@ -311,6 +311,11 @@ const GLOBE = () => SV(420, 420, `<path d="${circ(210, 210, 196)}" fill="${SEA}"
   <path d="M270 92 C296 80 330 98 320 124 C306 146 270 128 270 92 Z" fill="${LAND}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>
   <path d="M210 14 C130 80 130 340 210 406 M210 14 C290 80 290 340 210 406 M20 210 H400 M44 120 H376 M44 300 H376" fill="none" stroke="#fff" stroke-width="4" opacity=".35"/>
   <path d="M96 96 Q130 56 184 44" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".5"/>`);
+// --- a closed games box (own design: blue box, a lid with a yellow "?" medallion, two dice on the front; viewBox 420 x 300), lid id `${p}-ld` ---
+const GAMEBOX = (p) => SV(420, 300, `<path d="${rr(26, 130, 368, 160, 14)}" fill="#2F5CB8" stroke="${K}" stroke-width="9"/>${dieAt(120, 214, 64, 5, -10)}${dieAt(300, 218, 64, 3, 12)}
+  <g id="${p}-ld"><path d="M14 74 L46 26 H374 L406 74 Z" fill="#8FB2F6" stroke="${K}" stroke-width="8" stroke-linejoin="round"/><path d="${rr(8, 70, 404, 80, 12)}" fill="#5B8EF0" stroke="${K}" stroke-width="9"/>
+  <path d="${circ(210, 110, 50)}" fill="${YEL}" stroke="${K}" stroke-width="8"/><g transform="translate(182 66) scale(0.56 0.62)">${inner(QM(RED))}</g>
+  <path d="M40 92 H130 M290 92 H380" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".45"/></g>`);
 // --- the four friends hand in hand (viewBox 760 x 240): block figures with arms out, the hands overlap ---
 const FRIENDS = (p) => SV(760, 240, ["b", "g", "p", "o"].map((c, i) => `<g id="${p}-f${i}">${nest(40 + i * 170, 20, 120, 210, 120, 210, FIG(c, { arms: "out", mood: i % 2 ? "grin" : "happy" }))}</g>`).join(""));
 
@@ -376,9 +381,9 @@ ${twinkle(p, 3, 1.25, f2(d - 1.35))}`));
   const p = "patent";
   const [s, d] = S(p);
   scenes.push(scene(p, "Patent-Urkunde mit eigenem Rahmen, Nummer 748.626, rotes Wachssiegel", s, d, "",
-    `${box("patent-ct", "patent-stk", 170, 760, 600, 640, CERT(), "50% 100%")}
-${plate("patent-nr", 220, 1100, 500, 110, "Nr. 748.626", 76, `background:${CREAM};`)}
-${box("patent-sl", "patent-stk", 600, 1195, 170, 200, SEAL())}
+    `${box("patent-ct", "patent-stk", 180, 784, 580, 619, CERT(), "50% 100%")}
+${plate("patent-nr", 230, 1108, 480, 112, "Nr. 748.626", 76, `background:${CREAM};`)}
+${box("patent-sl", "patent-stk", 598, 1205, 164, 193, SEAL())}
 ${SPARKS(p, [[860, 900], [120, 1000], [880, 1180]], 50)}`,
     `${pop("#patent-ct", 0, 0.85, 0.28, 0, 30)}
 ${popWhole("#patent-nr", 0.3)}
@@ -540,17 +545,16 @@ ${twinkle(p, 3, 0.6, f2(d - 0.7))}`));
 {
   const p = "heute";
   const [s, d] = S(p);
-  scenes.push(scene(p, "Fantasie-Globus mit Fragezeichen, darunter die Brett-Haelften 1 und 2", s, d, "",
-    `${box("heute-gl", "heute-stk", 330, 760, 420, 420, GLOBE())}
-${box("heute-qm", "heute-stk", 790, 760, 120, 168, QM(), "50% 100%")}
+  scenes.push(scene(p, "Geschlossene Spielschachtel mit Fragezeichen, darunter die Brett-Haelften 1 und 2", s, d, "",
+    `${box("heute-gb", "heute-stk", 330, 790, 420, 300, GAMEBOX(p), "50% 100%")}
 ${box("heute-hl", "heute-stk", 130, 1080, 150, 300, HALF("L"))}
 ${box("heute-hr", "heute-stk", 790, 1060, 150, 300, HALF("R"))}
 ${plate("heute-p1", 290, 1180, 104, 104, "1", 80)}
 ${plate("heute-p2", 676, 1160, 104, 104, "2", 80)}`,
-    `${pop("#heute-gl", 0, 0.8, 0.25)}
-${loopKF("#heute-gl", "{ rotation: [0, -8, 0, 8, 0] }", 0.3, f2(d - 0.4), 1.2)}
-      tl.fromTo("#heute-qm", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2)", immediateRender: true }, 0.3);
-${loopKF("#heute-qm", "{ rotation: [0, -10, 0, 10, 0] }", 0.55, f2(d - 0.65), 0.8)}
+    `${pop("#heute-gb", 0, 0.8, 0.25, 0, 30)}
+      gsap.set("#heute-ld", { svgOrigin: "210 150" });
+${loopKF("#heute-ld", "{ y: [0, -26, 0], rotation: [0, -4, 0] }", 0.3, f2(d - 0.4), 0.6)}
+${loopKF("#heute-gb", "{ rotation: [0, -2, 0, 2, 0] }", 0.3, f2(d - 0.4), 1.2)}
 ${pop("#heute-hl", 0.2, 0.7, 0.25)}
 ${pop("#heute-hr", 0.3, 0.7, 0.25)}
 ${popWhole("#heute-p1", 0.5)}
@@ -568,14 +572,14 @@ ${plateOut("#heute-p2", d)}`));
 ${box("gemein-fg", "gemein-stk", 265, 800, 130, 228, FIG("g", { crown: true, mood: "smug", arms: "up" }), "50% 100%")}
 ${box("gemein-f0", "gemein-stk", 690, 1170, 110, 192, FIG("b", { pockets: true, mood: "sad" }), "50% 100%")}
 ${box("gemein-f1", "gemein-stk", 830, 1170, 110, 192, FIG("r", { pockets: true, mood: "sad" }), "50% 100%")}
-${plate("gemein-p1", 760, 800, 112, 112, "1", 80)}
-${plate("gemein-st", 220, 1090, 470, 140, "GEMEIN", 96, `background:rgba(255,241,214,.94);border-color:${RED};border-width:10px;`, RED).replace(/(id="gemein-st-t" style="position:absolute;left:0;top:)(\d+)px/, (m, a, b) => a + (+b + 20) + "px")}`,
+${plate("gemein-p1", 450, 950, 112, 112, "1", 80)}
+${plate("gemein-st", 200, 1090, 470, 140, "GEMEIN", 96, `background:rgba(255,241,214,.94);border-color:${RED};border-width:10px;`, RED).replace(/(id="gemein-st-t" style="position:absolute;left:0;top:)(\d+)px/, (m, a, b) => a + (+b + 20) + "px")}`,
     `${pop("#gemein-mt", 0, 0.8, 0.25, 0, 30)}
 ${pop("#gemein-fg", 0, 0.6, 0.3, 0, -40)}
 ${pop("#gemein-f0", 0.1, 0.8, 0.25)}
 ${pop("#gemein-f1", 0.15, 0.8, 0.25)}
 ${popWhole("#gemein-p1", 0.1)}
-      tl.fromTo("#gemein-st", { opacity: 0, scale: 1.25, rotation: -16 }, { opacity: 1, scale: 1, rotation: -10, duration: 0.2, ease: "power3.in", immediateRender: true }, 0.55);
+      tl.fromTo("#gemein-st", { opacity: 0, scale: 1.15, rotation: -14 }, { opacity: 1, scale: 1, rotation: -10, duration: 0.2, ease: "power3.in", immediateRender: true }, 0.55);
       tl.to("#gemein-st", { keyframes: { scale: [1, 1.06, 1] }, duration: 0.2, ease: "none" }, 0.75);
       tl.to("#gemein-out", { keyframes: { x: [0, -12, 10, -6, 0] }, duration: 0.3, ease: "none" }, 0.75);
 ${loopKF("#gemein-fg", "{ rotation: [0, -4, 0, 4, 0] }", 0.4, f2(d - 0.5), 0.8)}
@@ -644,17 +648,17 @@ const NB = "\u00A0"; // a no-break space inside ONE word box (punctuation that b
 const NN = "\u202F"; // a narrow no-break space between a number and its unit (one word box)
 const caps = [
   { id: "c01", words: HOOKW, still: true },
-  { id: "c02", words: ["#1904", "/", "Eine", "Frau", "/", "erfindet", "ein", "/", "*BRETTSPIEL."] },
+  { id: "c02", words: ["Eine", "Frau", "/", "erfindet", "ein", "/", "*BRETTSPIEL."] },
   { id: "c03", words: ["Ihr", "Name:", "/", "*{124}LIZZIE", "*{124}MAGIE."] },
-  { id: "c04", words: ["Sie", "bekommt", "ein", "/", "*PATENT", "dafür."] },
+  { id: "c04", words: ["#1904", "/", "Sie", "bekommt", "ein", "/", "*PATENT", "dafür."] },
   { id: "c05", words: ["Das", "Spiel", "soll", "/", "etwas", "*ZEIGEN."] },
   { id: "c06", words: ["Wer", "Land", "besitzt,", "/", "kassiert", "*MIETE."] },
   { id: "c07", words: ["Am", "Ende", "hat", "/", "einer", "*ALLES" + NB + "…"] },
   { id: "c08", words: ["…" + NB + "und", "alle", "anderen", "/", "sind", "*PLEITE."] },
   { id: "c09", words: ["Genau", "das", "ist", "/", "die", "*WARNUNG!"] },
-  { id: "c10", words: ["Es", "gibt", "sogar", "/", "*ZWEI", "*REGELN."] },
-  { id: "c11", words: ["Bei", "Regel", "2", "/", "gewinnen", "*ALLE!"] },
-  { id: "c12", words: ["Und", "was", "spielt", "/", "die", "Welt", "*HEUTE?"] },
+  { id: "c10", words: ["Es", "gibt", "sogar", "zwei", "/", "*VERSIONEN."] },
+  { id: "c11", words: ["Bei", "Version", "2", "/", "gewinnen", "*ALLE!"] },
+  { id: "c12", words: ["Und", "welche", "wurde", "/", "*MONOPOLY?"] },
   { id: "c13", words: ["Die", "!GEMEINE", "/", "Version", "natürlich!"], shake: "y" },
   { id: "c14", words: ["Mythos?", "/", "*STIMMT!"] },
   { id: "c15", words: ["Welche", "Version", "/", "spielst", "*DU?"], fadeEnd: true },
@@ -887,7 +891,7 @@ let gag = "";
 // hand points (body units): beside his face with the die, up-left for the throw, beside his body holding the money stack
 const HSHOW = [-34, 150], HTHROW = [-66, 72], HHOLD = [-50, 166];
 const DOFF = -36; // the die's centre sits above the hand point (body units)
-const DS = 58;    // die size (px)
+const DS = 64;    // die size (px)
 const dAt = (H, r = 0) => ({ x: f1(H[0] * U), y: f1((H[1] + DOFF) * U), rotation: r });
 // the money stack: NSL slabs (own bills seen from the side) in a wrapper whose bottom centre rests on the hand
 const NSL = 30, SLH = 15, SLW = 120;
@@ -932,7 +936,7 @@ ${segs("#k-afL", pu2, STACK_T, 0.3)}${Array.from({ length: NSL }, (_, k) => `   
       tl.to("#k-st", { keyframes: { scaleY: [1, 0.96, 1] }, duration: 0.15, ease: "none" }, ${f2(slabT(5) + 0.1)});
       // (${GROW_T}) ALLES: the tower grows absurdly and wobbles
 ${loopKF("#k-st", "{ rotation: [0, -3, 0, 3, 0] }", f2(GROW_T + 0.5), f2(TOPPLE_T - GROW_T - 0.5), 0.9)}
-      // (${TOPPLE_T}) PLEITE: it tips over to the right and falls out of the picture; the hand goes back down
+      // (${TOPPLE_T}) PLEITE: it tips over to the right (pivot at his hand) BEHIND him (the stack is drawn behind his body) and falls out of the picture; the hand goes back down
       tl.fromTo("#k-st", { rotation: 0, y: 0 }, { rotation: 20, y: 30, duration: 0.25, ease: "power2.in", immediateRender: false }, ${TOPPLE_T});
       tl.fromTo("#k-st", { rotation: 20, y: 30 }, { rotation: 28, y: 900, duration: 0.55, ease: "power2.in", immediateRender: false }, ${f2(TOPPLE_T + 0.25)});
       tl.to("#k-st", { opacity: 0, duration: 0.04, ease: "none" }, ${f2(TOPPLE_T + 0.8)});
@@ -996,7 +1000,7 @@ fs.writeFileSync(path.join(OUT, "compositions", "klotz.html"), `<template>
   <style>
     ${FONTFACE}
     #root { position: absolute; inset: 0; pointer-events: none; }
-    /* Klotz at his usual place: x 700-960, y 1480-1766. The die and the money stack are inside his squash layer (they move with him);
+    /* Klotz at his usual place: x 700-960, y 1480-1766. The die and the money stack are inside his squash layer (they move with him); the stack lies BEHIND his body (it never covers his face);
        the front arm copies (#k-arms) are drawn over them, so the hand that holds the die or the stack stays visible. */
     #k-shadow { position: absolute; left: 715px; top: 1742px; width: 230px; height: 40px; border-radius: 50%; background: rgba(0,0,0,.3); }
     #k-wrap { position: absolute; left: 700px; top: 1480px; width: 260px; height: 286px; transform-origin: 50% 100%; }
@@ -1008,10 +1012,10 @@ fs.writeFileSync(path.join(OUT, "compositions", "klotz.html"), `<template>
   <div id="root" data-composition-id="klotz" data-width="1080" data-height="1920" data-layout-allow-overflow>
     <div id="k-shadow"></div>
     <div id="k-wrap"><div id="k-bob"><div id="k-sq">
+${stDiv}
       <div id="k-body">
 ${klotzSvg}
       </div>
-${stDiv}
 ${dcDiv}
       ${ARMS}
     </div></div></div>

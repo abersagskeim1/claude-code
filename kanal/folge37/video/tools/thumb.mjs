@@ -1,5 +1,5 @@
 // Upload thumbnail (Folge 37): the frame-0 motif (the round fantasy board with two dice, a warning triangle with "!"; Klotz amazed bottom right),
-// rendered from the real composition at t = 0, captions hidden, "ANTI- / MONOPOLY?!" (yellow, thick outline; <= 3 yellow words) in two lines,
+// rendered from the real composition at t = 0, captions hidden, "GEHEIME / BOTSCHAFT?!" (yellow, thick outline; <= 3 yellow words) in two lines,
 // one size fitted so each line is <= 860 px wide. It does not repeat the title ("Monopoly sollte eigentlich WARNEN?!") and does not reveal
 // the punchline (today's game is the mean version). No negative letter spacing.
 // Usage: PUPPETEER_CORE=<path> node tools/thumb.mjs <preview_url> <out_png>
@@ -22,7 +22,7 @@ await p.evaluate(() => {
     .thumb-gap { display: inline-block; width: 40px; }`;
   document.head.appendChild(st);
   const d = document.createElement("div"); d.id = "thumb-txt";
-  d.innerHTML = '<span id="thumb-a" class="thumb-l">ANTI-</span><br/><span id="thumb-b" class="thumb-l">MONOPOLY?!</span>';
+  d.innerHTML = '<span id="thumb-a" class="thumb-l">GEHEIME</span><br/><span id="thumb-b" class="thumb-l">BOTSCHAFT?!</span>';
   document.querySelector("#root").appendChild(d);
 });
 await p.evaluate(() => document.fonts.ready);
