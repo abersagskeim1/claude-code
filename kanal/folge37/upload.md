@@ -12,7 +12,7 @@ Monopoly sollte eigentlich WARNEN?! 🤯🎲 #Shorts
 
 ## Beschreibung
 ```
-Mythos-Check: War das berühmteste Brettspiel der Welt ursprünglich eine Warnung? 🎲 1904 bekommt Lizzie Magie ein Patent auf ihr Spiel – und es soll zeigen, was passiert, wenn einer alles besitzt … Und welche Version spielen wir heute? 😅
+Mythos-Check: War Monopoly ursprünglich eine Warnung? 🎲 1904 bekommt Lizzie Magie ein Patent auf ihr Spiel – und es soll zeigen, was passiert, wenn einer alles besitzt … Und welche Version wurde zu Monopoly? 😅
 Welche Version spielst du? Schreib's in die Kommentare!
 
 WIRKLICH PASSIERT?! #37 – Staffel 4. Absurde Geschichten, die wirklich passiert sind.
@@ -21,6 +21,7 @@ Quellen:
 https://en.wikipedia.org/wiki/The_Landlord%27s_Game
 https://publicdomainreview.org/collection/the-landlords-game
 https://www.history.com/articles/monopoly-game-inventor-elizabeth-magie
+https://en.wikipedia.org/wiki/History_of_Monopoly
 
 #Shorts #WirklichPassiert
 ```
