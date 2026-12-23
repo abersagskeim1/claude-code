@@ -13,7 +13,7 @@ Monopoly sollte eigentlich WARNEN?! 🤯🎲 #Shorts
 ## Beschreibung
 ```
 Mythos-Check: War das berühmteste Brettspiel der Welt ursprünglich eine Warnung? 🎲 1904 bekommt Lizzie Magie ein Patent auf ihr Spiel – und es soll zeigen, was passiert, wenn einer alles besitzt … Und welche Version spielen wir heute? 😅
-Welche Version würdest du spielen? Schreib's in die Kommentare!
+Welche Version spielst du? Schreib's in die Kommentare!
 
 WIRKLICH PASSIERT?! #37 – Staffel 4. Absurde Geschichten, die wirklich passiert sind.
 
