@@ -37,3 +37,23 @@ Quellen für die Beschreibung:
 - https://en.wikipedia.org/wiki/The_Landlord%27s_Game
 - https://publicdomainreview.org/collection/the-landlords-game
 - https://www.history.com/articles/monopoly-game-inventor-elizabeth-magie
+
+## Endwortlaut im Video
+| Zeit | Text im Bild | Abweichung vom Skript |
+|---|---|---|
+| 0,0 | [MYTHOS-CHECK] / Monopoly war eine / **WARNUNG?!** | – |
+| 2,5 | [1904] / Eine Frau / erfindet ein / **BRETTSPIEL.** | nur Umbruch (sonst stand „ein“ allein in einer Zeile) |
+| 5,2 | Ihr Name: / **LIZZIE MAGIE.** | – (Schlagwort 124 px, sonst > 920 px) |
+| 7,2 | Sie bekommt ein / **PATENT** dafür. | – |
+| 9,5 | Das Spiel soll / etwas **ZEIGEN.** | – |
+| 11,8 | Wer Land besitzt, / kassiert **MIETE.** | – |
+| 14,1 | Am Ende hat / einer **ALLES …** | – |
+| 16,4 | … und alle anderen / sind **PLEITE.** | – |
+| 18,7 | Genau das ist / die **WARNUNG!** | – |
+| 21,0 | Es gibt sogar / **ZWEI REGELN.** | – |
+| 23,3 | Bei Regel 2 / gewinnen **ALLE!** | statt „Bei einer gewinnen / ALLE zusammen.“: „einer“ hätte nach „einer ALLES“ (= ein Spieler) zweideutig gewirkt; die Bretthälften tragen die Schilder 1 und 2; „ALLE zusammen“ passte nicht in 920 px |
+| 26,0 | Und was spielt / die Welt **HEUTE?** | – |
+| 28,7 | Die **GEMEINE** / Version natürlich! | „natürlich“ ergänzt (sonst stünde „Version!“ allein als Waise); GEMEINE 172 px statt ca. 200 px, damit „Die GEMEINE“ in eine Zeile ≤ 920 px passt (größte Schrift bleibt GEMEINE) |
+| 31,2 | Mythos? / **STIMMT!** | kein zusätzliches Bild-Badge „STIMMT“ (wäre derselbe Text doppelt), nur grüner Haken |
+| 33,2 | Welche Version / spielst **DU?** | statt „würdest DU spielen?“: drei Zeilen hätten „spielen?“ als Waise erzeugt |
+| 36,0 | Loop: Hook-Bild wie Frame 0 | – |
