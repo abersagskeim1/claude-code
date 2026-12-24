@@ -39,3 +39,25 @@ Quellen für die Beschreibung:
 - https://www.history.com/articles/sandwich-inventor-john-montagu-earl-of-sandwich
 - https://www.historyhit.com/did-the-4t
 - https://www.wordorigins.org/big-list-entries/sandwich
+
+## Endwortlaut im Video
+| Zeit | Text im Bild | Abweichung vom Skript |
+|---|---|---|
+| 0,0 | [MYTHOS-CHECK] / Das Sandwich / hat einen / **BESITZER?!** | nur Umbruch (drei Zeilen: „einen BESITZER?!“ wäre > 920 px, „einen“ allein wäre eine Waise) |
+| 2,5 | [1700er] / Ein englischer / **GRAF:** / „Earl of Sandwich“. | nur Umbruch (Schlagwortzeile GRAF: allein, sonst > 920 px) |
+| 5,6 | Die Legende sagt: / er **SPIELT** / **KARTEN …** | „KARTEN“ zusätzlich gelb als eigene Schlagwortzeile („er SPIELT Karten …“ war selbst mit 116 px > 920 px, „Karten …“ allein wäre eine Waise) |
+| 8,3 | … stundenlang, / ohne **PAUSE.** | – |
+| 10,3 | Essen? Nur mit / **EINER HAND!** | – |
+| 12,6 | Also: Fleisch / zwischen **BROT.** | – |
+| 14,8 | Andere bestellen: / „Das wie / **SANDWICH!**“ | nur Umbruch (SANDWICH!“ als eigene Schlagwortzeile) |
+| 17,2 | Aber: Beweise? / **FEHLANZEIGE.** | – |
+| 19,1 | [1762] / Ein Tagebuch / nennt schon den / **NAMEN.** | nur Umbruch („Ein Tagebuch nennt“ war 916 px breit, die Kontur lief über x 1000) |
+| 22,2 | Von der / Spiel-Story: / **KEIN WORT.** | nur Umbruch (automatisch, „Von der Spiel-Story:“ > 920 px) |
+| 24,5 | Sein Biograf hat / eine **ANDERE** Idee. | – (ANDERE 120 px statt 140 px, sonst > 920 px) |
+| 27,2 | Er hatte einfach / zu viel … | – |
+| 29,5 | **ARBEIT!** | – (Pointe 200 px, größte Schrift, eigene Tafel) |
+| 31,8 | Mythos? / **HALB WAHR!** | – |
+| 33,8 | Was isst **DU** / beim Arbeiten? | – (Wortlaut bestätigt: „du isst“ ist korrekt) |
+| 36,8 | Loop: Hook-Bild wie Frame 0 | – |
+
+Bild-Abweichungen: Titelschild zeigt „John Montagu“ (sein Name, belegt), nicht noch einmal „Earl of Sandwich“. Klotz' Brille ist eine runde Nickelbrille, deren Ränder die Augen umschließen (eine „winzige“ Brille hätte seine Augen teilweise verdeckt); die Gläser sind leer, die Augen bleiben frei.
