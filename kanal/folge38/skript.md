@@ -37,7 +37,7 @@ Klotz-Gag (neu): Klotz baut sich ein absurd hohes Sandwich (Brot in sichtbarer H
 
 Quellen für die Beschreibung:
 - https://www.history.com/articles/sandwich-inventor-john-montagu-earl-of-sandwich
-- https://www.historyhit.com/did-the-4t
+- https://www.pbs.org/food/the-history-kitchen/history-sandwich/
 - https://www.wordorigins.org/big-list-entries/sandwich
 
 ## Endwortlaut im Video
