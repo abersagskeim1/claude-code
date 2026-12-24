@@ -51,12 +51,12 @@
       tl.fromTo("#frage-sw", { scale: 0.8, rotation: -4 }, { scale: 1, rotation: 0, duration: 0.25, ease: "power3.out", immediateRender: true }, 0);
       tl.fromTo("#frage-sw", { y: 20 }, { y: 0, duration: 0.25, ease: "back.out(2.2)", immediateRender: true }, 0);
       tl.fromTo("#frage-bb", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)", immediateRender: true }, 0.35);
-      tl.to("#frage-bb", { keyframes: { rotation: [0, -4, 0, 4, 0], y: [0, -10, 0, -10, 0] }, duration: 1.1, ease: "sine.inOut", repeat: 1 }, 0.6);
-      tl.to("#frage-sw", { keyframes: { rotation: [0, -2, 0, 2, 0] }, duration: 1.25, ease: "sine.inOut", repeat: 1 }, 0.3);
+      tl.to("#frage-bb", { keyframes: { rotation: [0, -4, 0, 4, 0], y: [0, -10, 0, -10, 0] }, duration: 0.9, ease: "sine.inOut", repeat: 1 }, 0.6);
+      tl.to("#frage-sw", { keyframes: { rotation: [0, -2, 0, 2, 0] }, duration: 1.05, ease: "sine.inOut", repeat: 1 }, 0.3);
       // text and graphics of the last panel fade out TOGETHER in the last 3 frames before the loop (opacity + scale), the hook picture replaces it in the loop frame
-      tl.to(["#frage-pl", "#frage-sw", "#frage-bb"], { opacity: 0, scale: 0.85, duration: 0.1, ease: "none" }, 2.9);
-      // loop (3): one-frame switch to the hook picture in its frame-0 state
-      tl.set(["#frageh-pl", "#frageh-sw", "#frageh-qm", "#frageh-s0", "#frageh-s1", "#frageh-s2"], { opacity: 1 }, 3);
+      tl.to(["#frage-pl", "#frage-sw", "#frage-bb"], { opacity: 0, scale: 0.85, duration: 0.1, ease: "none" }, 2.5);
+      // loop (2.6): one-frame switch to the hook picture in its frame-0 state
+      tl.set(["#frageh-pl", "#frageh-sw", "#frageh-qm", "#frageh-s0", "#frageh-s1", "#frageh-s2"], { opacity: 1 }, 2.6);
 
       window.__timelines["frage"] = tl;
     })();

@@ -51,7 +51,7 @@ const GLASS = "#E4F4FF", BULB = "#FFE873", BULBD = "#E0B020";
 
 // ================= timing: one row per caption; cuts on whole tenths =================
 const CD = [["c01", 2.5], ["c02", 3.1], ["c03", 2.7], ["c04", 2.0], ["c05", 2.3], ["c06", 2.2], ["c07", 2.4], ["c08", 1.9], ["c09", 3.1],
-  ["c10", 2.3], ["c11", 2.7], ["c12", 2.3], ["c13", 2.3], ["c14", 2.0], ["c15", 3.0], ["c16", 0.6]];
+  ["c10", 2.3], ["c11", 2.7], ["c12", 2.7], ["c13", 2.3], ["c14", 2.0], ["c15", 2.6], ["c16", 0.6]];
 const C = {};
 { let t = 0; for (const [id, d] of CD) { C[id] = [f2(t), f2(t + d)]; t += d; } }
 export const DUR = C.c16[1];
@@ -635,7 +635,7 @@ ${loopKF("#frage-sw", "{ rotation: [0, -2, 0, 2, 0] }", 0.3, f2(LOOP - 0.5), 1.1
 // Fixed word gap: ONE source - every word box has GAPW/2 margins (each word is an inline-block, no text spaces between word boxes;
 // "~" is a box of exactly GAPW). No negative letter spacing anywhere. Body 88 px + 1.5 % letter spacing.
 // "[X]" inside a word: only X is a yellow keyword (Lilita 140 px), the rest of the word stays body text ("[RADAR]-Geräte.").
-const HOOKW = ["#MYTHOS-CHECK", "/", "Das", "Sandwich", "/", "hat", "einen", "/", "*BESITZER?!"];
+const HOOKW = ["#MYTHOS-CHECK", "/", "Das", "Sandwich", "ist", "/", "ein", "*{120}ADELSTITEL?!"];
 const NB = "\u00A0"; // a no-break space inside ONE word box (punctuation that belongs to the word)
 const NN = "\u202F"; // a narrow no-break space between a number and its unit (one word box)
 const caps = [
@@ -645,12 +645,12 @@ const caps = [
   { id: "c04", words: ["…" + NB + "stundenlang,", "/", "ohne", "*PAUSE."] },
   { id: "c05", words: ["Essen?", "Nur", "mit", "/", "*EINER", "*HAND!"] },
   { id: "c06", words: ["Also:", "Fleisch", "/", "zwischen", "*BROT."] },
-  { id: "c07", words: ["Andere", "bestellen:", "/", "„Das", "wie", "/", "*SANDWICH!“"] },
+  { id: "c07", words: ["Andere", "bestellen:", "/", "„Dasselbe", "wie", "/", "*SANDWICH!“"] },
   { id: "c08", words: ["Aber:", "Beweise?", "/", "*FEHLANZEIGE."] },
   { id: "c09", words: ["#1762", "/", "Ein", "Tagebuch", "/", "nennt", "schon", "den", "/", "*NAMEN."] },
   { id: "c10", words: ["Von", "der", "Spiel-Story:", "/", "*KEIN", "*WORT."] },
   { id: "c11", words: ["Sein", "Biograf", "hat", "/", "eine", "*{120}ANDERE", "Idee."] },
-  { id: "c12", words: ["Er", "hatte", "einfach", "/", "zu", "viel" + NB + "…"] },
+  { id: "c12", words: ["Der", "Graf", "hatte", "/", "einfach", "zu", "viel" + NB + "…"] },
   { id: "c13", words: ["!ARBEIT!"], shake: "y" },
   { id: "c14", words: ["Mythos?", "/", "*HALB", "*WAHR!"] },
   { id: "c15", words: ["Was", "isst", "*DU", "/", "beim", "Arbeiten?"], fadeEnd: true },
@@ -870,13 +870,13 @@ const PIV = { R: [252, 190], L: [48, 190] };
 const STACK_T = f2(C.c06[0] + 0.35);  // "Fleisch zwischen BROT": his left hand goes up, a slice of bread appears in it, layers pile up
 const GROW_T = f2(C.c07[0] + 0.35);   // "Andere bestellen": layers keep raining onto it - an absurdly tall sandwich
 const GLASS_T = f2(C.c13[0] + 0.3);   // "ARBEIT!": his right hand puts small round glasses on, then holds a stack of papers
-const FALL_T = f2(C.c15[0] + 1.9);    // before the loop: sandwich, papers and glasses fall out of the picture (behind him / down)
+const FALL_T = f2(C.c15[0] + 1.4);    // before the loop: sandwich, papers and glasses fall out of the picture (behind him / down)
 const SOFT_T = f2(LOOPK - 0.5);       // his face eases into the frame-0 amazed look
 const ARMLOCK = { L: [[STACK_T, f2(FALL_T + 0.7)]], R: [[GLASS_T, f2(FALL_T + 0.7)]] };
 const moods = [
   [C.c02[0], "curious"], [C.c03[0], "look"], [C.c04[0], "worried"], [C.c05[0], "surprised"], [C.c06[0], "happy"],
   [C.c07[0], "wow"], [f2(GROW_T + 1.2), "happy"], [C.c08[0], "worried"], [C.c09[0], "impressed"], [C.c10[0], "surprised"],
-  [C.c11[0], "curious"], [C.c12[0], "look"], [C.c13[0], "shock"], [f2(GLASS_T + 0.55), "nerd"], [C.c14[0], "happy"],
+  [C.c11[0], "curious"], [C.c12[0], "look"], [C.c13[0], "shock"], [GLASS_T, "nerd"], [C.c14[0], "happy"],
   [C.c15[0], "curious"], [FALL_T, "shock"], [SOFT_T, "shock"], [LOOPK, "shock"],
 ];
 const moodAt = (t) => { let m = "shock"; for (const [mt, mm] of moods) if (mt <= t) m = mm; return M[m]; };
@@ -941,7 +941,8 @@ ${segs("#k-afL", pb2, f2(FALL_T + 0.1), 0.3)}      tl.set("#k-afL", { opacity: 0
   const GL_IN = f2(GLASS_T + 0.3), DOWN_T = f2(GLASS_T + 0.6), PP_T = f2(DOWN_T + 0.36);
   gag += `      // (${GLASS_T}) ARBEIT: his right hand goes up to his temple and unfolds small round glasses onto his face (rims only, the eyes stay free)
       tl.set("#k-armR", { opacity: 0 }, ${GLASS_T}); tl.set("#k-afR", { opacity: 1, rotation: ${pu[0].rotation}, scaleY: 1 }, ${GLASS_T});
-${segs("#k-afR", pu, GLASS_T, 0.28)}      tl.fromTo("#k-gl", { opacity: 0, scaleX: 0.15 }, { opacity: 1, scaleX: 1, duration: 0.22, ease: "power3.out", immediateRender: false }, ${GL_IN});
+${segs("#k-afR", pu, GLASS_T, 0.28)}      tl.set("#k-gl", { opacity: 1 }, ${GL_IN}); // fully opaque at once, centred on his eyes (no fade, no ghost)
+      tl.fromTo("#k-gl", { scale: 1.08 }, { scale: 1, duration: 0.15, ease: "power2.out", immediateRender: false }, ${GL_IN});
       // (${DOWN_T}) the hand goes down in front of his belly; a stack of papers appears in it
 ${segs("#k-afR", pd, DOWN_T, 0.33)}      tl.fromTo("#k-pp", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.16, ease: "back.out(2)", immediateRender: false }, ${PP_T});
 ${loopKF("#k-pp", "{ rotation: [0, -3, 0, 3, 0] }", f2(PP_T + 0.3), f2(FALL_T - PP_T - 0.3), 0.9)}
@@ -949,8 +950,9 @@ ${loopKF("#k-pp", "{ rotation: [0, -3, 0, 3, 0] }", f2(PP_T + 0.3), f2(FALL_T - 
       tl.fromTo("#k-pp", { y: 0, rotation: 0 }, { y: 520, rotation: 40, duration: 0.6, ease: "power2.in", immediateRender: false }, ${f2(FALL_T + 0.05)});
       tl.to("#k-pp", { opacity: 0, duration: 0.04, ease: "none" }, ${f2(FALL_T + 0.65)});
 ${segs("#k-afR", pb, f2(FALL_T + 0.1), 0.3)}      tl.set("#k-afR", { opacity: 0 }, ${f2(FALL_T + 0.41)}); tl.set("#k-armR", { opacity: 1, rotation: ${lastRot(pb)} }, ${f2(FALL_T + 0.41)});
-      tl.fromTo("#k-gl", { y: 0, rotation: 0 }, { y: -120, rotation: -16, duration: 0.2, ease: "power2.out", immediateRender: false }, ${f2(FALL_T + 0.15)});
-      tl.set("#k-gl", { opacity: 0 }, ${f2(FALL_T + 0.35)}); tl.set("#k-glb", { opacity: 1, y: -120, rotation: -16 }, ${f2(FALL_T + 0.35)});
+      // from the moment it lifts off, the glasses are the copy BEHIND his body (they never pass over his eyes)
+      tl.set("#k-gl", { opacity: 0 }, ${f2(FALL_T + 0.15)}); tl.set("#k-glb", { opacity: 1, y: 0, rotation: 0 }, ${f2(FALL_T + 0.15)});
+      tl.fromTo("#k-glb", { y: 0, rotation: 0 }, { y: -120, rotation: -16, duration: 0.2, ease: "power2.out", immediateRender: false }, ${f2(FALL_T + 0.15)});
       tl.fromTo("#k-glb", { y: -120, rotation: -16 }, { y: 760, rotation: -70, duration: 0.5, ease: "power2.in", immediateRender: false }, ${f2(FALL_T + 0.35)});
       tl.to("#k-glb", { opacity: 0, duration: 0.04, ease: "none" }, ${f2(FALL_T + 0.85)});
 `;
@@ -1016,9 +1018,9 @@ ${LAYK.map((k, i) => { cum += LH[k]; return `        <div id="k-sl${i}" class="k
       </div>`;
 // glasses: drawn in body units (viewBox 40 84 230 112 of his 300 x 330 body), placed over his eyes; round steel rims around the eyes, no lens fill
 const GLV = [40, 84, 230, 112];
-const GLSV = () => `<svg viewBox="${GLV.join(" ")}" width="100%" height="100%" overflow="visible"><path d="${ell(108, 140, 46, 53)} ${ell(192, 140, 46, 53)}" fill="none" stroke="${K}" stroke-width="11"/><path d="${ell(108, 140, 46, 53)} ${ell(192, 140, 46, 53)}" fill="none" stroke="#C9D3E8" stroke-width="5"/>
-  <path d="M62 122 L44 112 M238 122 L264 112" stroke="${K}" stroke-width="8" stroke-linecap="round"/><path d="M62 122 L44 112 M238 122 L264 112" stroke="#C9D3E8" stroke-width="3" stroke-linecap="round"/></svg>`;
-const glBox = `left:${f1(GLV[0] * U)}px;top:${f1(GLV[1] * U)}px;width:${f1(GLV[2] * U)}px;height:${f1(GLV[3] * U)}px;transform-origin:${f1(((264 - GLV[0]) / GLV[2]) * 100)}% 25%;`;
+const GLSV = () => `<svg viewBox="${GLV.join(" ")}" width="100%" height="100%" overflow="visible"><path d="${ell(108, 140, 48, 56)} ${ell(192, 140, 48, 56)}" fill="none" stroke="${K}" stroke-width="9"/><path d="${ell(108, 140, 48, 56)} ${ell(192, 140, 48, 56)}" fill="none" stroke="#C9D3E8" stroke-width="4"/><path d="M134 102 Q144 108 148 120 M218 102 Q228 108 232 120" fill="none" stroke="#F4F8FF" stroke-width="3" stroke-linecap="round"/>
+  <path d="M60 122 L44 112 M240 122 L264 112" stroke="${K}" stroke-width="8" stroke-linecap="round"/><path d="M60 122 L44 112 M240 122 L264 112" stroke="#C9D3E8" stroke-width="3" stroke-linecap="round"/></svg>`;
+const glBox = `left:${f1(GLV[0] * U)}px;top:${f1(GLV[1] * U)}px;width:${f1(GLV[2] * U)}px;height:${f1(GLV[3] * U)}px;transform-origin:50% 50%;`;
 const glDiv = `      <div id="k-gl" class="k-prop" style="${glBox}">${GLSV()}</div>`;
 const glbDiv = `      <div id="k-glb" class="k-prop" style="${glBox}">${GLSV()}</div>`;
 // papers in his right hand (in front of his belly, below his mouth and cheek)
@@ -1035,7 +1037,8 @@ fs.writeFileSync(path.join(OUT, "compositions", "klotz.html"), `<template>
     #k-bob, #k-sq, #k-body { position: absolute; inset: 0; transform-origin: 50% 100%; }
     .k-prop { position: absolute; transform-origin: 50% 50%; }
     .plate { border-radius: 18px; border: 7px solid ${K}; ${STK} }
-    #k-st, #k-pp, #k-gl, #k-glb { ${STK} }
+    #k-st, #k-pp, #k-glb { ${STK} }
+    #k-gl { filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff); } /* front glasses: no dark drop shadow, it would lie on his eyes like a lid */
   </style>
   <div id="root" data-composition-id="klotz" data-width="1080" data-height="1920" data-layout-allow-overflow>
     <div id="k-shadow"></div>

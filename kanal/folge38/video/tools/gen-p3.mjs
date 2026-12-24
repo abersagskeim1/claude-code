@@ -5,7 +5,7 @@
 // Fixed word gap: ONE source - every word box has GAPW/2 margins (each word is an inline-block, no text spaces between word boxes;
 // "~" is a box of exactly GAPW). No negative letter spacing anywhere. Body 88 px + 1.5 % letter spacing.
 // "[X]" inside a word: only X is a yellow keyword (Lilita 140 px), the rest of the word stays body text ("[RADAR]-Geräte.").
-const HOOKW = ["#MYTHOS-CHECK", "/", "Das", "Sandwich", "/", "hat", "einen", "/", "*BESITZER?!"];
+const HOOKW = ["#MYTHOS-CHECK", "/", "Das", "Sandwich", "ist", "/", "ein", "*{120}ADELSTITEL?!"];
 const NB = "\u00A0"; // a no-break space inside ONE word box (punctuation that belongs to the word)
 const NN = "\u202F"; // a narrow no-break space between a number and its unit (one word box)
 const caps = [
@@ -15,12 +15,12 @@ const caps = [
   { id: "c04", words: ["…" + NB + "stundenlang,", "/", "ohne", "*PAUSE."] },
   { id: "c05", words: ["Essen?", "Nur", "mit", "/", "*EINER", "*HAND!"] },
   { id: "c06", words: ["Also:", "Fleisch", "/", "zwischen", "*BROT."] },
-  { id: "c07", words: ["Andere", "bestellen:", "/", "„Das", "wie", "/", "*SANDWICH!“"] },
+  { id: "c07", words: ["Andere", "bestellen:", "/", "„Dasselbe", "wie", "/", "*SANDWICH!“"] },
   { id: "c08", words: ["Aber:", "Beweise?", "/", "*FEHLANZEIGE."] },
   { id: "c09", words: ["#1762", "/", "Ein", "Tagebuch", "/", "nennt", "schon", "den", "/", "*NAMEN."] },
   { id: "c10", words: ["Von", "der", "Spiel-Story:", "/", "*KEIN", "*WORT."] },
   { id: "c11", words: ["Sein", "Biograf", "hat", "/", "eine", "*{120}ANDERE", "Idee."] },
-  { id: "c12", words: ["Er", "hatte", "einfach", "/", "zu", "viel" + NB + "…"] },
+  { id: "c12", words: ["Der", "Graf", "hatte", "/", "einfach", "zu", "viel" + NB + "…"] },
   { id: "c13", words: ["!ARBEIT!"], shake: "y" },
   { id: "c14", words: ["Mythos?", "/", "*HALB", "*WAHR!"] },
   { id: "c15", words: ["Was", "isst", "*DU", "/", "beim", "Arbeiten?"], fadeEnd: true },

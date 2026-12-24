@@ -41,23 +41,23 @@
     (function () {
       const tl = gsap.timeline({ paused: true });
       // visible from the cut frame on (no delayed fade-in), so no cut shows an empty picture
-      tl.fromTo("#papier-kb", { scale: 1 }, { scale: 1.03, duration: 2.3, ease: "none" }, 0);
+      tl.fromTo("#papier-kb", { scale: 1 }, { scale: 1.03, duration: 2.7, ease: "none" }, 0);
       tl.fromTo("#papier-dk", { scale: 0.92, rotation: 0 }, { scale: 1, rotation: 0, duration: 0.22, ease: "power3.out", immediateRender: true }, 0);
       tl.fromTo("#papier-l0, #papier-l1", { scale: 0.92, rotation: 0 }, { scale: 1, rotation: 0, duration: 0.22, ease: "power3.out", immediateRender: true }, 0);
       tl.fromTo("#papier-er", { scale: 0.9, rotation: 0 }, { scale: 1, rotation: 0, duration: 0.25, ease: "power3.out", immediateRender: true }, 0);
       tl.fromTo("#papier-er", { y: 20 }, { y: 0, duration: 0.25, ease: "back.out(2.2)", immediateRender: true }, 0);
       tl.fromTo("#papier-ik", { scale: 0.8, rotation: 0 }, { scale: 1, rotation: 0, duration: 0.2, ease: "power3.out", immediateRender: true }, 0.05);
       tl.fromTo("#papier-p0", { scaleY: 0.15, opacity: 0 }, { scaleY: 1, opacity: 1, duration: 0.5, ease: "power2.out", immediateRender: true }, 0.15);
-      tl.to("#papier-p0", { keyframes: { rotation: [0, -1.5, 0, 1.5, 0] }, duration: 0.55, ease: "sine.inOut", repeat: 1 }, 1.1);
+      tl.to("#papier-p0", { keyframes: { rotation: [0, -1.5, 0, 1.5, 0] }, duration: 0.5, ease: "sine.inOut", repeat: 2 }, 1.1);
       tl.fromTo("#papier-p1", { scaleY: 0.15, opacity: 0 }, { scaleY: 1, opacity: 1, duration: 0.8, ease: "power2.out", immediateRender: true }, 0.3);
-      tl.to("#papier-p1", { keyframes: { rotation: [0, -1.5, 0, 1.5, 0] }, duration: 0.525, ease: "sine.inOut", repeat: 1 }, 1.15);
+      tl.to("#papier-p1", { keyframes: { rotation: [0, -1.5, 0, 1.5, 0] }, duration: 0.725, ease: "sine.inOut", repeat: 1 }, 1.15);
       tl.fromTo("#papier-p2", { scaleY: 0.15, opacity: 0 }, { scaleY: 1, opacity: 1, duration: 0.4, ease: "power2.out", immediateRender: true }, 0.6);
-      tl.to("#papier-p2", { keyframes: { rotation: [0, -1.5, 0, 1.5, 0] }, duration: 1, ease: "sine.inOut", repeat: 0 }, 1.2);
+      tl.to("#papier-p2", { keyframes: { rotation: [0, -1.5, 0, 1.5, 0] }, duration: 0.7, ease: "sine.inOut", repeat: 1 }, 1.2);
       gsap.set("#papier-arm", { svgOrigin: "118 214" }); gsap.set("#papier-hd", { svgOrigin: "100 160" });
-      tl.to("#papier-arm", { keyframes: { rotation: [0, -4, 1, -3, 0] }, duration: 0.4, ease: "sine.inOut", repeat: 4 }, 0.2);
+      tl.to("#papier-arm", { keyframes: { rotation: [0, -4, 1, -3, 0] }, duration: 0.4, ease: "sine.inOut", repeat: 5 }, 0.2);
       tl.to("#papier-hd", { keyframes: { rotation: [0, -6, 0] }, duration: 0.6, ease: "sine.inOut" }, 1.2);
       // exit: the old picture is gone exactly at the cut, the next one is there in the same frame
-      tl.to("#papier-out", { keyframes: { scale: [1, 0.95, 0.88] }, duration: 0.1, ease: "none" }, 2.2);
+      tl.to("#papier-out", { keyframes: { scale: [1, 0.95, 0.88] }, duration: 0.1, ease: "none" }, 2.6);
       window.__timelines["papier"] = tl;
     })();
   </script>
