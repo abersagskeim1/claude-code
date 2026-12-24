@@ -39,8 +39,9 @@
 | 35 | Ketchup war Medizin (Staffel 4, Mythos-Check) | fertig (36,8 s), Prüfung bestanden, Upload manuell durch Nutzer | 2026-12-21 |
 | 36 | Kinder per Post verschickt (Staffel 4) | fertig (36,8 s), Prüfung bestanden, Upload manuell durch Nutzer | 2026-12-22 |
 | 37 | Monopoly sollte warnen (Staffel 4, Mythos-Check) | fertig (36,6 s), Prüfung bestanden, Upload manuell durch Nutzer | 2026-12-23 |
+| 38 | Der Earl of Sandwich (Staffel 4, Mythos-Check) | fertig (37,4 s), Prüfung bestanden, Upload manuell durch Nutzer | 2026-12-24 |
 
-Nächste Folge: **38** (Staffel 4, siehe serienplan.md)
+Nächste Folge: **39** (Staffel 4, siehe serienplan.md)
 
 Offene KANN-Punkte Folge 2 (nicht behoben): 3 Frames nur Hintergrund+Klotz bei 38,07–38,13 s; Zeilenumbrüche „echt.“ / „Land.“ allein in der Zeile.
 
