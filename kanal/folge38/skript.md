@@ -7,12 +7,12 @@ Klotz-Gag (neu): Klotz baut sich ein absurd hohes Sandwich (Brot in sichtbarer H
 | Zeit | Text im Bild („/“ = Zeilenumbruch, **fett** = gelbes Schlagwort) | Bild |
 |---|---|---|
 | 0,0 | [Badge: MYTHOS-CHECK] / Das Sandwich hat / einen **BESITZER?!** | Frame 1 = Thumbnail-Motiv: Sandwich auf Teller mit Krönchen-Fähnchen, Fragezeichen; Klotz staunend |
-| 2,5 | [Badge: 1700er] / England: Ein **GRAF** / heißt „Earl of Sandwich“. | Grafen-Silhouette mit Perücke, Titelschild |
+| 2,5 | [Badge: 1700er] / Ein englischer **GRAF:** / „Earl of Sandwich“. | Grafen-Silhouette mit Perücke, Titelschild |
 | 4,8 | Die Legende sagt: / er **SPIELT** Karten … | Kartentisch, Kerzenleuchter |
 | 6,9 | … stundenlang, / ohne **PAUSE.** | Uhr dreht sich schnell, Kerze schmilzt |
 | 9,0 | Essen? Nur mit / **EINER HAND!** | Hand hält Karten, andere frei |
 | 11,1 | Also: Fleisch / zwischen **BROT.** | Brotscheiben klappen über Fleisch; Klotz beginnt zu stapeln |
-| 13,3 | Und alle bestellen: / „Wie **SANDWICH!**“ | Sprechblasen über Tisch |
+| 13,3 | Andere bestellen: / „Das wie **SANDWICH!**“ | Sprechblasen über Tisch |
 | 15,5 | Aber: Beweise? / **FEHLANZEIGE.** | Lupe über leerer Akte |
 | 17,7 | [Badge: 1762] / Ein Tagebuch nennt / schon den **NAMEN.** | Tagebuch-Seite mit „Sandwich“ unterstrichen |
 | 19,9 | Von der Spiel-Story: / **KEIN WORT.** | Spielkarten verblassen, rotes X |
