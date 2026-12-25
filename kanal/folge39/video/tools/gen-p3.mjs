@@ -15,7 +15,7 @@ const caps = [
   { id: "c03", words: ["Ja,", "wirklich:", "/", "*{118}FRUCHTFLIEGEN."] },
   { id: "c04", words: ["USA,", "eine", "Wüste", "/", "in", "*{120}NEW", "*{120}MEXICO."] },
   { id: "c05", words: ["Die", "Forscher", "wollen", "/", "etwas", "*WISSEN:"] },
-  { id: "c06", words: ["Was", "macht", "die", "/", "*STRAHLUNG", "/", "da", "oben?"] },
+  { id: "c06", words: ["Was", "macht", "die", "/", "*STRAHLUNG", "/", "mit", "Lebewesen?"] },
   { id: "c07", words: ["Die", "Gene", "der", "/", "Fliegen", "ähneln", "/", "*UNSEREN."] },
   { id: "c08", words: ["Also:", "Fliegen", "in", "/", "die", "*RAKETE!"] },
   { id: "c09", words: ["*{150}3" + NB + "…", "*{150}2" + NB + "…", "*{150}1" + NB + "…"], at: [0, 0.6, 1.2] },

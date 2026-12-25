@@ -459,7 +459,7 @@ ${loopKF(`#lebend-k${i}`, `{ y: [0, 18, 0], rotation: [${i % 2 ? 160 : -160}, ${
   const LOOP = f2(C.c16[0] - s);
   const hp = "frageh";
   const hookIds = [`#${hp}-mo`, `#${hp}-rk`, `#${hp}-s0`, `#${hp}-s1`, `#${hp}-s2`, `#${hp}-s3`];
-  const own = ["#frage-rk", "#frage-bb", "#frage-s0", "#frage-s1"];
+  const own = ["#frage-bb", "#frage-s0", "#frage-s1"];
   scenes.push(scene(p, "Rakete mit Fragezeichen im Fenster, Kommentar-Blase mit Fragezeichen; Loop zum Hook-Bild", s, d, "",
     `${hookBody(hp, `${p}-stk`)}
 ${box("frage-rk", "frage-stk", 190, 740, 190, 650, ROCKET(p, { win: WINQM }), "50% 50%")}
@@ -475,9 +475,9 @@ ${loopKF("#frage-bb", "{ rotation: [0, -4, 0, 4, 0], y: [0, -10, 0, -10, 0] }", 
 ${loopKF("#frage-rk", "{ rotation: [0, -3, 0, 3, 0], y: [0, -10, 0, -10, 0] }", 0.3, f2(LOOP - 0.5), 1.1)}
 ${loopKF("#frage-fl", "{ scaleY: [1, 1.2, 0.9, 1.1, 1] }", 0, f2(LOOP - 0.1), 0.4)}
 ${twinkle(p, 2, 0.2, f2(LOOP - 0.3))}
-      // the graphics of the last panel dim and shrink a little in the last 3 frames (opacity + scale; never an empty frame), the hook picture replaces them in the loop frame
-      tl.to([${own.map((x) => `"${x}"`).join(", ")}], { opacity: 0.45, scale: 0.9, duration: 0.1, ease: "none" }, ${f2(LOOP - 0.1)});
-      tl.set([${own.map((x) => `"${x}"`).join(", ")}], { opacity: 0 }, ${LOOP});
+      // only the comment bubble and the sparkles fade with the text in the last 3 frames; the rocket stays full, the hook picture replaces it in the loop frame
+      tl.to([${own.map((x) => `"${x}"`).join(", ")}], { opacity: 0, scale: 0.85, duration: 0.1, ease: "none" }, ${f2(LOOP - 0.1)});
+      tl.set("#frage-rk", { opacity: 0 }, ${LOOP}); // the rocket stays fully visible up to the loop frame (hard cut to the hook picture)
       // loop (${LOOP}): one-frame switch to the hook picture in its frame-0 state
       tl.set([${hookIds.map((x) => `"${x}"`).join(", ")}], { opacity: 1 }, ${LOOP});`,
     { exit: false, kb: false }));

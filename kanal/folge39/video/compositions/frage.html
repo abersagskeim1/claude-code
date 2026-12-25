@@ -68,9 +68,9 @@
       tl.to("#frage-s0", { keyframes: { scale: [1, 0.6, 1], rotation: [0, 45, 90] }, duration: 0.625, ease: "sine.inOut", repeat: 3 }, 0.2);
       gsap.set("#frage-s1", { transformOrigin: "50% 50%" });
       tl.to("#frage-s1", { keyframes: { scale: [1, 0.6, 1], rotation: [0, 45, 90] }, duration: 0.833, ease: "sine.inOut", repeat: 2 }, 0.2);
-      // the graphics of the last panel dim and shrink a little in the last 3 frames (opacity + scale; never an empty frame), the hook picture replaces them in the loop frame
-      tl.to(["#frage-rk", "#frage-bb", "#frage-s0", "#frage-s1"], { opacity: 0.45, scale: 0.9, duration: 0.1, ease: "none" }, 2.7);
-      tl.set(["#frage-rk", "#frage-bb", "#frage-s0", "#frage-s1"], { opacity: 0 }, 2.8);
+      // only the comment bubble and the sparkles fade with the text in the last 3 frames; the rocket stays full, the hook picture replaces it in the loop frame
+      tl.to(["#frage-bb", "#frage-s0", "#frage-s1"], { opacity: 0, scale: 0.85, duration: 0.1, ease: "none" }, 2.7);
+      tl.set("#frage-rk", { opacity: 0 }, 2.8); // the rocket stays fully visible up to the loop frame (hard cut to the hook picture)
       // loop (2.8): one-frame switch to the hook picture in its frame-0 state
       tl.set(["#frageh-mo", "#frageh-rk", "#frageh-s0", "#frageh-s1", "#frageh-s2", "#frageh-s3"], { opacity: 1 }, 2.8);
 

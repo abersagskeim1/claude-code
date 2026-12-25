@@ -132,7 +132,7 @@ const HELM_T = f2(C.c10[0] + 0.3);    // "Ab ins ALL!": his visible right hand p
 const CHEER_T = f2(C.c14[0] + 0.1);   // "LEBEND!": the fly cheers on his head
 const FALL_T = f2(C.c15[0] + 1.4);    // before the loop: the fly (with its helmet) takes off and flies down behind him out of the picture
 const SOFT_T = f2(LOOPK - 0.5);       // his face eases into the frame-0 amazed look
-const ARMLOCK = { L: [], R: [[HELM_T, f2(HELM_T + 1.25)]] };
+const ARMLOCK = { L: [], R: [[HELM_T, f2(HELM_T + 1.4)]] };
 const moods = [
   [C.c02[0], "wow"], [C.c03[0], "curious"], [C.c04[0], "look"], [C.c05[0], "curious"], [C.c06[0], "worried"], [C.c07[0], "surprised"],
   [C.c08[0], "happy"], [f2(FLY_T + 0.7), "up"], [C.c09[0], "worried"], [C.c10[0], "wow"], [HELM_T, "happy"], [C.c11[0], "impressed"],
@@ -151,32 +151,37 @@ const H1 = [300, 0], H2 = [290, 10];
 const HD1 = [f1((H1[0] - H2[0]) * U), f1((H1[1] - H2[1]) * U)];
 let gag = "";
 {
-  for (const id of ["k-fy", "k-hm"]) EXEMPT[id] = [[FLY_T, f2(FALL_T + 1.0)]];
+  for (const id of ["k-fy", "k-hm", "k-cf"]) EXEMPT[id] = [[FLY_T, f2(FALL_T + 1.0)]];
   const restR = moodAt(HELM_T - 0.01).aR, H0 = handAt("R", restR, 1);
-  const endR = moodAt(HELM_T + 1.3).aR, HE = handAt("R", endR, 1);
+  const endR = moodAt(HELM_T + 1.45).aR, HE = handAt("R", endR, 1);
   const at = (H) => `{ attr: { x2: ${f1(H[0])}, y2: ${f1(H[1])} } }`, atc = (H) => `{ attr: { cx: ${f1(H[0])}, cy: ${f1(H[1])} } }`;
   const mv = (A, B, t0, dd, ease = "power2.inOut") => `      tl.fromTo(["#k-l1", "#k-l2"], ${at(A)}, { ...${at(B)}, duration: ${dd}, ease: "${ease}", immediateRender: false }, ${t0});
       tl.fromTo("#k-h2", ${atc(A)}, { ...${atc(B)}, duration: ${dd}, ease: "${ease}", immediateRender: false }, ${t0});
 `;
-  gag += `      // (${FLY_T}) the fly rises from below the picture BEHIND his body and lands on top of his head (it never covers his face)
+  gag += `      // (${FLY_T}) the fly starts hidden BEHIND his body (at its middle), rises behind him and lands on top of his head (it never covers his face)
       tl.set("#k-fy", { opacity: 1 }, ${FLY_T});
-      tl.fromTo("#k-fg", { x: -30, y: 640 }, { keyframes: { x: [-30, 20, -24, 10, 0], y: [640, 420, 180, -50, 0] }, duration: 0.9, ease: "none", immediateRender: false }, ${FLY_T});
+      tl.fromTo("#k-fg", { x: -40, y: 150 }, { keyframes: { x: [-40, -10, 16, 6, 0], y: [150, 90, 10, -50, 0] }, duration: 0.9, ease: "none", immediateRender: false }, ${FLY_T});
       tl.to("#k-fg", { keyframes: { scaleY: [1, 0.86, 1.06, 1], scaleX: [1, 1.08, 0.97, 1] }, duration: 0.25, ease: "none" }, ${f2(FLY_T + 0.9)});
-      gsap.set("#k-fy-wg", { svgOrigin: "100 110" }); gsap.set("#k-fy-aL", { svgOrigin: "72 126" }); gsap.set("#k-fy-aR", { svgOrigin: "128 126" });
+      gsap.set("#k-fy-wg", { svgOrigin: "100 110" }); gsap.set("#k-fy-aL", { svgOrigin: "72 126", rotation: 0, scale: 1 }); gsap.set("#k-fy-aR", { svgOrigin: "128 126", rotation: 0, scale: 1 });
 ${loopKF("#k-fy-wg", "{ scaleX: [1, 0.7, 1], scaleY: [1, 1.08, 1] }", FLY_T, f2(FALL_T + 0.9 - FLY_T), 0.1)}
 ${loopKF("#k-fy-aR", "{ rotation: [0, 24, 0] }", f2(FLY_T + 1.2), f2(HELM_T - FLY_T - 1.3), 0.5)}
       // (${HELM_T}) his right hand comes up beside his head (front arm copy), a mini helmet appears in it, the hand sets it on the fly
       tl.set("#k-armR", { opacity: 0 }, ${HELM_T}); tl.set("#k-afR2", { opacity: 1 }, ${HELM_T});
 ${mv(H0, H1, HELM_T, 0.3)}      tl.set("#k-hm", { opacity: 1 }, ${f2(HELM_T + 0.3)});
       tl.fromTo("#k-hm", { x: ${HD1[0]}, y: ${HD1[1]}, scale: 0.3 }, { x: ${HD1[0]}, y: ${HD1[1]}, scale: 1, duration: 0.14, ease: "back.out(2)", immediateRender: false }, ${f2(HELM_T + 0.3)});
-${mv(H1, H2, f2(HELM_T + 0.48), 0.3)}      tl.fromTo("#k-hm", { x: ${HD1[0]}, y: ${HD1[1]} }, { x: 0, y: 0, duration: 0.3, ease: "power2.inOut", immediateRender: false }, ${f2(HELM_T + 0.48)});
-      tl.to("#k-fg", { keyframes: { scaleY: [1, 0.9, 1] }, duration: 0.18, ease: "none" }, ${f2(HELM_T + 0.78)});
-      tl.to("#k-hmh", { opacity: 0, duration: 0.15, ease: "none" }, ${f2(HELM_T + 0.9)}); // the hand lets go: the little handle folds away
-${mv(H2, HE, f2(HELM_T + 0.88), 0.32)}      tl.set("#k-afR2", { opacity: 0 }, ${f2(HELM_T + 1.21)}); tl.set("#k-armR", { opacity: 1, rotation: ${endR} }, ${f2(HELM_T + 1.21)});
+      // the hand holds the helmet still for 5 frames (${f2(HELM_T + 0.44)}-${f2(HELM_T + 0.61)}), then sets it on
+${mv(H1, H2, f2(HELM_T + 0.61), 0.3)}      tl.fromTo("#k-hm", { x: ${HD1[0]}, y: ${HD1[1]} }, { x: 0, y: 0, duration: 0.3, ease: "power2.inOut", immediateRender: false }, ${f2(HELM_T + 0.61)});
+      tl.to("#k-fg", { keyframes: { scaleY: [1, 0.9, 1] }, duration: 0.18, ease: "none" }, ${f2(HELM_T + 0.91)});
+      tl.to("#k-hmh", { opacity: 0, duration: 0.15, ease: "none" }, ${f2(HELM_T + 1.03)}); // the hand lets go: the little handle folds away
+${mv(H2, HE, f2(HELM_T + 1.01), 0.32)}      tl.set("#k-afR2", { opacity: 0 }, ${f2(HELM_T + 1.34)}); tl.set("#k-armR", { opacity: 1, rotation: ${endR} }, ${f2(HELM_T + 1.34)});
       // (${CHEER_T}) LEBEND: the fly cheers on his head (arms up, hops)
-      tl.to("#k-fy-aL", { rotation: 40, duration: 0.15, ease: "power2.out" }, ${CHEER_T}); tl.to("#k-fy-aR", { rotation: -40, duration: 0.15, ease: "power2.out" }, ${CHEER_T});
-${loopKF("#k-fg", "{ y: [0, -26, 0] }", f2(CHEER_T + 0.1), f2(C.c15[0] - CHEER_T - 0.2), 0.36)}
-      tl.to(["#k-fy-aL", "#k-fy-aR"], { rotation: 0, duration: 0.2, ease: "power2.inOut" }, ${f2(C.c15[0])});
+      tl.to("#k-fy-aL", { rotation: 25, scale: 1.4, duration: 0.15, ease: "power2.out" }, ${CHEER_T}); tl.to("#k-fy-aR", { rotation: -25, scale: 1.4, duration: 0.15, ease: "power2.out" }, ${CHEER_T});
+${loopKF("#k-fy-aL", "{ rotation: [25, 38, 25] }", f2(CHEER_T + 0.15), f2(C.c15[0] - CHEER_T - 0.25), 0.25)}
+${loopKF("#k-fy-aR", "{ rotation: [-25, -38, -25] }", f2(CHEER_T + 0.15), f2(C.c15[0] - CHEER_T - 0.25), 0.25)}
+${loopKF("#k-fg", "{ y: [0, -40, 0] }", f2(CHEER_T + 0.1), f2(C.c15[0] - CHEER_T - 0.2), 0.4)}
+      tl.to(["#k-fy-aL", "#k-fy-aR"], { rotation: 0, scale: 1, duration: 0.2, ease: "power2.inOut" }, ${f2(C.c15[0])});
+${[0, 1].map((k) => { const t0 = f2(CHEER_T + 0.15 + k * 0.85); return `      tl.fromTo("#k-cf", { opacity: 0, scale: 0.4, y: 24, rotation: ${k ? 20 : -20} }, { opacity: 1, scale: 1, y: 0, rotation: 0, duration: 0.18, ease: "back.out(2)", immediateRender: false }, ${t0});
+      tl.to("#k-cf", { y: -22, rotation: ${k ? -10 : 10}, duration: 0.5, ease: "none" }, ${f2(t0 + 0.18)}); tl.to("#k-cf", { opacity: 0, scale: 1.1, duration: 0.14, ease: "none" }, ${f2(t0 + 0.54)});`; }).join("\n")}
       // (${FALL_T}) it takes off, turns and dives BEHIND his body down out of the picture, helmet and all
       tl.fromTo("#k-fg", { x: 0, y: 0, rotation: 0 }, { x: 14, y: -60, rotation: 12, duration: 0.25, ease: "power2.out", immediateRender: false }, ${FALL_T});
       tl.fromTo("#k-fg", { x: 14, y: -60, rotation: 12 }, { x: -50, y: 700, rotation: -30, duration: 0.6, ease: "power2.in", immediateRender: false }, ${f2(FALL_T + 0.25)});
@@ -185,7 +190,7 @@ ${loopKF("#k-fg", "{ y: [0, -26, 0] }", f2(CHEER_T + 0.1), f2(C.c15[0] - CHEER_T
 }
 export const KLOTZ_INFO = { FLY_T, HELM_T, CHEER_T, FALL_T, SOFT_T, LOOPK, PLATE_TIMES: [], EXEMPT };
 const p0 = M.shock;
-const PROPIDS = `"#k-fy", "#k-hm"`;
+const PROPIDS = `"#k-fy", "#k-hm", "#k-cf"`;
 let kJs = `      gsap.set("#k-armL", { svgOrigin: "48 190" }); gsap.set("#k-armR", { svgOrigin: "252 190" }); gsap.set("#k-afR2", { opacity: 0 });
       gsap.set(["#k-eyeL"], { svgOrigin: "108 140" }); gsap.set(["#k-eyeR"], { svgOrigin: "192 140" });
       gsap.set("#k-pupL", { svgOrigin: "108 142" }); gsap.set("#k-pupR", { svgOrigin: "192 142" });
@@ -233,7 +238,8 @@ const fbox = `left:${FB.l}px;top:${FB.t}px;width:${FLYW}px;height:${FLYW}px;`;
 const fgDiv = `      <div id="k-fg" style="position:absolute;left:0;top:0;width:260px;height:286px;transform-origin:${FLYC[0]}px ${FLYC[1]}px;">
         <div id="k-fy" class="k-prop" style="${fbox}">${FLY("k-fy", { helmet: false })}</div>
         <div id="k-hm" class="k-prop" style="${fbox}">${SV(200, 200, HELMSV(true))}</div>
-      </div>`;
+      </div>
+      <div id="k-cf" class="k-prop" style="left:${f1(FLYC[0] - 50)}px;top:-125px;width:100px;height:60px;">${SV(100, 60, [[14, 40, YEL, 0], [30, 16, RED, 1], [50, 34, GREEN, 0], [68, 12, DNA2, 1], [86, 38, DNA1, 0], [42, 52, DNA2, 1], [76, 54, YEL, 1], [58, 6, YEL, 0]].map(([x, y, c, k]) => k ? `<path d="${rr(x - 7, y - 4, 14, 8, 2)}" fill="${c}" stroke="${K}" stroke-width="2.5" transform="rotate(${(x * 7) % 60 - 30} ${x} ${y})"/>` : `<path d="${circ(x, y, 5)}" fill="${c}" stroke="${K}" stroke-width="2.5"/>`).join(""))}</div>`;
 fs.writeFileSync(path.join(OUT, "compositions", "klotz.html"), `<template>
   <style>
     ${FONTFACE}
@@ -280,7 +286,7 @@ const sfx = [
   [FLY_T, "bzz", 0.12], [FLY_T + 0.9, "hop", 0.1], [FLY_T + 1.1, "giggle", 0.06],
   [c("c09") - 0.05, "whoosh2", 0.14], [c("c09") - 0.08, "beep", 0.16], [c("c09") + 0.52, "beep", 0.16], [c("c09") + 1.12, "beep2", 0.18], [c("c09") + 0.1, "steam", 0.12], [c("c09") + 1.3, "rumble", 0.12],
   [c("c10") - 0.05, "rocket", 0.24], [c("c10") + 0.3, "whoosh1", 0.12],
-  [HELM_T + 0.05, "slide", 0.08], [HELM_T + 0.3, "pop2", 0.12], [HELM_T + 0.78, "clink", 0.14], [HELM_T + 1.0, "giggle", 0.06],
+  [HELM_T + 0.05, "slide", 0.08], [HELM_T + 0.3, "pop2", 0.12], [HELM_T + 0.91, "clink", 0.14], [HELM_T + 1.1, "giggle", 0.06],
   [c("c11") - 0.05, "whoosh2", 0.18], [c("c11") + 0.45, "latch", 0.14], [c("c11") + 0.5, "steam", 0.12], [c("c11") + 0.6, "zoom", 0.08], [c("c11") + 0.8, "sparkle", 0.08],
   [c("c12") - 0.05, "whoosh1", 0.18], [c("c12"), "chute", 0.18], [c("c12") + 0.4, "wind", 0.1],
   [c("c13") - 0.05, "whoosh2", 0.16], [c("c13") + 0.25, "sandthud", 0.2], [c("c13") + 0.3, "impact", 0.06], [c("c13") + 1.05, "creak", 0.1], [c("c13") + 1.3, "hmm", 0.08],

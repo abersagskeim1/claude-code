@@ -42,7 +42,7 @@ Quellen für die Beschreibung:
 - https://www.history.com/news/what-was-the-first-animal-in-space
 
 ## Endwortlaut im Video
-Alle Tafeln wie oben, mit einer Abweichung (Zeilenumbrüche nach Layout-Prüfung):
+Alle Tafeln wie oben, mit zwei Abweichungen (Zeilenumbrüche nach Layout-Prüfung):
 
 | Zeit (Video) | Text im Bild | Abweichung |
 |---|---|---|
@@ -51,7 +51,7 @@ Alle Tafeln wie oben, mit einer Abweichung (Zeilenumbrüche nach Layout-Prüfung
 | 4,8 | Ja, wirklich: / **FRUCHTFLIEGEN.** | – |
 | 7,0 | USA, eine Wüste / in **NEW MEXICO.** | – |
 | 9,7 | Die Forscher wollen / etwas **WISSEN:** | – |
-| 12,0 | Was macht die / **STRAHLUNG** / da oben? | nur Umbruch |
+| 12,0 | Was macht die / **STRAHLUNG** / mit Lebewesen? | statt „da oben?“ (Nachbesserung 1, Koordinator) |
 | 14,7 | Die Gene der / Fliegen ähneln / **UNSEREN.** | nur Umbruch |
 | 17,4 | Also: Fliegen in / die **RAKETE!** | – |
 | 19,7 | **3 … 2 … 1 …** | – |
