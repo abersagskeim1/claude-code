@@ -38,3 +38,25 @@ Quellen für die Beschreibung:
 - https://en.wikipedia.org/wiki/Fruit_flies_in_space
 - https://science.howstuffworks.com/why-fruit-flies-were-first-animals-in-space.htm
 - https://www.history.com/news/what-was-the-first-animal-in-space
+
+## Endwortlaut im Video
+Alle Tafeln wie oben, mit einer Abweichung (Zeilenumbrüche nach Layout-Prüfung):
+
+| Zeit (Video) | Text im Bild | Abweichung |
+|---|---|---|
+| 0,0 | [Badge 1947] / Die ersten Tiere / im **ALL** waren … | – |
+| 2,7 | **FLIEGEN!** | – |
+| 4,8 | Ja, wirklich: / **FRUCHTFLIEGEN.** | – |
+| 7,0 | USA, eine Wüste / in **NEW MEXICO.** | – |
+| 9,7 | Die Forscher wollen / etwas **WISSEN:** | – |
+| 12,0 | Was macht die / **STRAHLUNG** / da oben? | nur Umbruch |
+| 14,7 | Die Gene der / Fliegen ähneln / **UNSEREN.** | nur Umbruch |
+| 17,4 | Also: Fliegen in / die **RAKETE!** | – |
+| 19,7 | **3 … 2 … 1 …** | – |
+| 22,4 | Ab ins **ALL!** | – |
+| 24,4 | Oben trennt sich / die **KAPSEL.** | – |
+| 26,7 | Ein **FALLSCHIRM** / bremst sie ab. | – |
+| 29,0 | Und die Fliegen? | – |
+| 30,8 | **LEBEND!** | – |
+| 33,1 | Welches Tier / schickst **DU** / ins All? | statt „Welches Tier würdest DU ins All schicken?“ (7 Wörter, Regel max. 6) |
+| 35,9 | Loop: Hook-Tafel wie bei 0,0 | – |
