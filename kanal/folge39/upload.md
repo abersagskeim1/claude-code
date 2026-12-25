@@ -12,7 +12,7 @@ Die ersten Tiere im ALL waren … 🤯🚀 #Shorts
 
 ## Beschreibung
 ```
-1947, eine Wüste in New Mexico: Forscher schicken die ersten Tiere ins All 🚀 Sie wollen wissen, was die Strahlung da oben mit Lebewesen macht … Und wer sitzt in der Kapsel? Und kommen sie zurück? 😅
+1947, eine Wüste in New Mexico: Forscher schicken Tiere ins All, die bis heute als die ersten gelten 🚀 Sie wollen wissen, was die Strahlung da oben mit Lebewesen macht … Und wer sitzt in der Kapsel? Und kommen sie zurück? 😅
 Welches Tier schickst du ins All? Schreib's in die Kommentare!
 
 WIRKLICH PASSIERT?! #39 – Staffel 4. Absurde Geschichten, die wirklich passiert sind.

@@ -31,6 +31,8 @@ Klotz-Gag (neu): Eine Comic-Fliege landet auf Klotz' Kopf; Klotz setzt ihr mit s
 | Ziel: Wirkung der Strahlung in großer Höhe auf Lebewesen testen | belegt | HowStuffWorks, History.com, Wikipedia |
 | Fruchtfliegen genetisch dem Menschen in vielem ähnlich | belegt | HowStuffWorks |
 | Kapsel trennte sich, Fallschirm, Fliegen lebend geborgen | belegt | Wikipedia (Animals in space), HowStuffWorks |
+| Fruchtfliege = Gattung Drosophila (Schild im Bild) | belegt | Wikipedia (Fruit flies in space) |
+| Badge „1947“ bewusst: Flug 1946 mit Fliegen ohne Bergung → Beschreibung sagt „gelten als die ersten“ | belegt | Wikipedia (Fruit flies in space) |
 | ~~Höhe 109 km~~ | uneinheitlich (42–68 Meilen) → keine Zahl | – |
 | ~~Kapsel „Blossom“~~ | nur eine Quelle → weggelassen | – |
 
