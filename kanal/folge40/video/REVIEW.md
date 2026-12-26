@@ -22,3 +22,28 @@
 3. Overlap: Hammer am Namen VOIGT, Fragezeichen am Hook-Text, Hauptmann-Silhouette, drehende Strahlen (Pointe, Kaiser) zu nah an den Texten → tiefer gesetzt, Strahlen drehen innerhalb ihres Kastens.
 4. Bounds: Silhouetten und Requisiten am linken Rand liefen mit dem Ken-Burns-Zoom über x 80 → ab x ≥ 100; Zeitungen fliegen nicht mehr von außerhalb herein, sondern ploppen auf; Mütze kippt beim Herunterfallen nach links (blieb sonst rechts nicht unter x 1000).
 5. Salut: Hand näher an den Mützenschirm; Schild „Schuster“ breiter (Innenabstand).
+
+## Nachbesserung 1 (Koordinator)
+
+Umgesetzt (Text unverändert, daher kein neuer Endwortlaut; Frame 0 unverändert, daher kein neues Thumbnail):
+1. 21,7–24,0 s Bürgermeister: Arme unten, linke Hand an der Wange, die zwei „!“ und Schweißtropfen bleiben, nur leichtes Zittern statt Armwedeln. Er steht jetzt rechts, der Soldat in der Mitte. Voigt zeigt mit dem Arm schräg nach unten zum Soldaten (Finger zeigt nach unten rechts), nicht auf den Bürgermeister.
+2. 32,5–35,2 s Kaiser: Voigt steht ruhig, ohne Hut, Kopf leicht gesenkt, hält die Mütze in der rechten Hand. Kein Springen und keine Armschwünge mehr, nur ein ganz leichtes Atmen. Klotz staunt („wow“: runde Augen, offener Mund) statt zu grinsen.
+3. Ca. 24 s Kasse: Leuchtkranz, Funkelsterne, fliegende Münzen und Scheine entfernt, ebenso der Effekt „sparkle“. In der Truhe liegen matte Münzen (ohne Glanzring) und zwei Scheine. Der Deckel öffnet ruhig, Voigt greift zu.
+4. 28,55 s: Die Mütze rutscht sichtbar bis knapp über die Brauen und wackelt 0,6 s lang (y 0 → 14 → 9 → 13 → 11 → 12 u, Drehung −5/4/−3/2/0°). Mood „capup“ ohne gesenkte Brauen und mit voller Augengröße. Die Augen bleiben frei (lidcheck ok, Zoom-Snapshots 28,7 / 29,2 s).
+5. Ca. 37,1 s: Die hintere Mützenkopie fällt senkrecht hinter Klotz und schrumpft dabei auf 0,5, schmaler als sein Körper. Sie steckt in einem Clip-Kasten, der auf Körperhöhe y 250 u endet, also über dem Spalt zwischen den Füßen. So taucht sie nie unter oder vor den Füßen auf (Zoom-Snapshots 37,0–37,25 s alle 1–2 Frames).
+6. Ca. 10,55 s: Die Mütze wächst in 0,12 s (≈ 4 Frames, power2.out) aus der Hand nach oben, Skalierung 0,6 → 1, Ursprung an der Hand (transformOrigin 89 % 72 %), danach wieder 50 % 100 %.
+
+Prüfungen (ganze Folge, nacheinander):
+
+| Prüfung | Ergebnis |
+|---|---|
+| hyperframes check --no-cache | 0 Fehler (die bekannten Safe-Zone-Warnungen betreffen den Caption-Container) |
+| overlap (Abstand 40) | no problems |
+| layout | 17/17 captions ok |
+| platefit | 2/2 ok |
+| lidcheck | ok: kein Zwinkern, keine halb geschlossenen Lider |
+| bounds | DOM 82–986, Ink 80–991, Caption-Ink x 82–989 / y 300–825 |
+| cutcheck | 0 Löcher |
+| Loop Δ | 0,46/255 |
+| Master | −14,0 LUFS / −3,9 dBTP (AAC), Bild = Ton = 38,400 s |
+| SFX | 36 WAVs, alle benutzt |

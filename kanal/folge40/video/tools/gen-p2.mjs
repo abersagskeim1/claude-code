@@ -42,8 +42,10 @@ const PERSON = (p, o = {}) => {
       <path d="M78 98 Q120 112 162 98 L162 106 Q120 120 78 106 Z" fill="#10142A" stroke="${K}" stroke-width="5"/><path d="M92 70 Q100 60 112 58" fill="none" stroke="#4A5070" stroke-width="5" stroke-linecap="round"/>`,
     mayor: `<path d="M80 80 Q90 56 120 56 Q150 56 160 80 Q140 68 120 70 Q100 68 80 80 Z" fill="${dk}"/>`,
   }[kind];
+  const hatX = o.hatless ? `<path d="M80 84 Q86 58 120 58 Q154 58 160 84 Q140 72 120 74 Q100 72 80 84 Z" fill="${dk}"/>` : hat;
+  const headX = o.bow ? `<g transform="translate(0 10) rotate(0)">${head}${hatX}</g>` : head + hatX;
   const rifle = o.rifle ? outl("M184 344 L214 40", "#3A2E22", 9, 8) : "";
-  return SV(240, 620, `${leg("L", 100)}${leg("R", 140)}${body}${rifle}${head}${hat}
+  return SV(240, 620, `${leg("L", 100)}${leg("R", 140)}${body}${rifle}${headX}
     <g id="${p}-aL">${outl(o.aL || ARMD.L, col, 30, 12)}${o.handL || ""}</g>
     <g id="${p}-aR">${outl(o.aR || ARMD.R, col, 30, 12)}${o.handR || ""}</g>`);
 };
@@ -52,6 +54,7 @@ const armSet = (p) => `      gsap.set("#${p}-aR", { svgOrigin: "170 172" }); gsa
 const march = (p, t0, d, per = 0.5, ph = 0) => `${loopKF(`#${p}-lL`, `{ rotation: [0, ${ph ? -14 : 14}, 0, ${ph ? 14 : -14}, 0] }`, t0, d, per)}
 ${loopKF(`#${p}-lR`, `{ rotation: [0, ${ph ? 14 : -14}, 0, ${ph ? -14 : 14}, 0] }`, t0, d, per)}`;
 const FINGER = (x, y, a) => `<g transform="translate(${x} ${y}) rotate(${a})">${outl("M0 0 H34", SIL, 12, 10)}</g>`;
+const HANDCAP = (x, y) => `<g transform="translate(${x} ${y})"><path d="M-30 6 Q-32 -24 4 -26 Q36 -24 36 4 Z" fill="${SILD}" stroke="${K}" stroke-width="5" stroke-linejoin="round"/><path d="M-36 4 H44 Q54 10 42 14 H-36 Z" fill="${SILD}" stroke="${K}" stroke-width="5" stroke-linejoin="round"/></g>`;
 const HAMMER = (x, y, a) => `<g transform="translate(${x} ${y}) rotate(${a})">${outl("M0 0 V-70", WOODL, 12, 10)}<path d="${rr(-30, -96, 60, 30, 8)}" fill="#8A90A8" stroke="${K}" stroke-width="6"/></g>`;
 
 // ---------- the town hall: OWN generic red brick building with a tower (no real building copied, no flag) ----------
@@ -127,8 +130,9 @@ const DESK = () => SV(360, 200, `<path d="M0 30 H360 V60 H0 Z" fill="${WOOD}" st
 // the town cash box: own iron chest with rivets; lid <p>-lid (hinge at the back left 20 70); viewBox 420 x 330
 const COINSV = (r = 30) => SV(2 * r + 12, 2 * r + 12, `<path d="${circ(r + 6, r + 6, r)}" fill="${COIN}" stroke="${K}" stroke-width="6"/><path d="${circ(r + 6, r + 6, r * 0.62)}" fill="none" stroke="${COIND}" stroke-width="5"/>`);
 const NOTE = () => SV(150, 84, `<path d="${rr(4, 4, 142, 76, 8)}" fill="#8FD39A" stroke="${K}" stroke-width="6"/><path d="${ell(75, 42, 22, 22)}" fill="none" stroke="#3E8A4E" stroke-width="5"/><path d="M18 20 H44 M106 64 H132" stroke="#3E8A4E" stroke-width="5" stroke-linecap="round"/>`);
-const CHEST = (p) => SV(420, 330, `<path d="M40 120 H380 V100 Q380 90 370 90 H50 Q40 90 40 100 Z" fill="${COIND}"/>
-  ${[[110, 96], [170, 84], [230, 92], [290, 86], [340, 98]].map(([x, y]) => `<path d="${circ(x, y, 26)}" fill="${COIN}" stroke="${K}" stroke-width="5"/><path d="${circ(x, y, 15)}" fill="none" stroke="${COIND}" stroke-width="4"/>`).join("")}
+const CHEST = (p) => SV(420, 330, `<path d="M40 120 H380 V100 Q380 90 370 90 H50 Q40 90 40 100 Z" fill="#7A6A44"/>
+  <path d="M150 104 L190 66 L300 78 L262 116 Z" fill="#8FB89A" stroke="${K}" stroke-width="5" stroke-linejoin="round"/><path d="M70 110 L96 74 L190 86 L170 118 Z" fill="#8FB89A" stroke="${K}" stroke-width="5" stroke-linejoin="round"/>
+  ${[[110, 100], [220, 96], [300, 92], [350, 102]].map(([x, y]) => `<path d="${circ(x, y, 24)}" fill="#BFA25A" stroke="${K}" stroke-width="5"/>`).join("")}
   <path d="M20 110 H400 V310 Q400 324 386 324 H34 Q20 324 20 310 Z" fill="${IRON}" stroke="${K}" stroke-width="8" stroke-linejoin="round"/>
   <path d="M20 170 H400 M20 270 H400" stroke="${IROND}" stroke-width="10"/>${[40, 380].map((x) => [140, 200, 240, 300].map((y) => `<path d="${circ(x, y, 6)}" fill="#8A96B4" stroke="${K}" stroke-width="3"/>`).join("")).join("")}
   <path d="${rr(170, 180, 80, 80, 12)}" fill="${GOLD}" stroke="${K}" stroke-width="6"/><path d="${circ(210, 210, 11)} M206 216 H214 V242 H206 Z" fill="${K}"/>
@@ -354,57 +358,48 @@ ${[0, 1, 2, 3].map((i) => `      tl.fromTo("#koepenick-t${i}", { x: 0, y: 0, sca
 ${loopKF(`#koepenick-t${i}`, "{ rotation: [0, 5, 0, -5, 0] }", 0, f2(d - 0.1), 0.5)}`).join("\n")}`));
 }
 
-// ================= MEISTER: the mayor (silhouette, gold chain of office) is startled, Voigt (uniform) points at him, a soldier stands by (c10) =================
+// ================= MEISTER: the mayor (silhouette, gold chain of office) is startled (arms down, one hand at his cheek), Voigt (uniform)
+// points diagonally down to the soldier beside him: he gives the order, nobody is touched (c10) =================
 {
   const p = "meister";
   const [s, d] = S(p);
-  const v = PERSON("meister-v", { kind: "uni", aR: "M170 172 Q232 172 290 160", handR: FINGER(290, 160, -10) });
-  const m = PERSON("meister-m", { kind: "mayor", aR: "M170 172 Q222 130 214 76", aL: "M70 172 Q18 130 26 76" });
-  scenes.push(scene(p, "Buergermeister-Silhouette mit Amtskette erschrickt, Hauptmann-Silhouette zeigt auf ihn, ein Soldat steht daneben", s, d, "",
+  const v = PERSON("meister-v", { kind: "uni", aR: "M170 172 Q222 232 262 292", handR: FINGER(262, 292, 46) });
+  const m = PERSON("meister-m", { kind: "mayor", aR: "M170 172 Q198 260 186 340", aL: "M70 172 Q30 168 80 124" });
+  scenes.push(scene(p, "Hauptmann-Silhouette zeigt schraeg nach unten zum Soldaten neben ihm, Buergermeister-Silhouette mit Amtskette erschrickt (Arme unten, Hand an der Wange)", s, d, "",
     `${box("meister-v", "meister-stk", 102, 800, 228, 589, v, "50% 100%")}
-${box("meister-m", "meister-stk", 390, 790, 240, 620, m, "50% 100%")}
-${box("meister-so", "meister-stk", 700, 840, 173, 446, SOLD("meister-so"), "50% 100%")}
-${[0, 1].map((i) => box(`meister-x${i}`, "meister-stk", [420, 570][i], 690, 46, 108, EXM(), "50% 100%")).join("\n")}
-${[0, 1].map((i) => box(`meister-sw${i}`, "meister-stk", [400, 604][i], 840, 30, 44, SV(30, 44, `<path d="M15 2 Q28 24 24 34 Q15 44 6 34 Q2 24 15 2 Z" fill="${BLUE}" stroke="${K}" stroke-width="4"/>`))).join("\n")}`,
+${box("meister-so", "meister-stk", 400, 850, 173, 446, SOLD("meister-so"), "50% 100%")}
+${box("meister-m", "meister-stk", 690, 770, 204, 527, m, "50% 100%")}
+${[0, 1].map((i) => box(`meister-x${i}`, "meister-stk", [716, 842][i], 670, 46, 108, EXM(), "50% 100%")).join("\n")}
+${[0, 1].map((i) => box(`meister-sw${i}`, "meister-stk", [700, 878][i], 820, 30, 44, SV(30, 44, `<path d="M15 2 Q28 24 24 34 Q15 44 6 34 Q2 24 15 2 Z" fill="${BLUE}" stroke="${K}" stroke-width="4"/>`))).join("\n")}`,
     `${armSet("meister-v")}${armSet("meister-m")}${armSet("meister-so")}
 ${pop("#meister-v", 0, 0.9, 0.24, 0, 24)}
 ${pop("#meister-so", 0.05, 0.9, 0.24, 0, 24)}
-      tl.fromTo("#meister-m", { scaleY: 1, y: 0 }, { keyframes: { scaleY: [1, 0.9, 1.06, 1], y: [0, 0, -30, 0] }, duration: 0.45, ease: "none", immediateRender: true }, 0.12);
+      tl.fromTo("#meister-m", { scaleY: 1, y: 0 }, { keyframes: { scaleY: [1, 0.9, 1.05, 1], y: [0, 0, -20, 0] }, duration: 0.45, ease: "none", immediateRender: true }, 0.12);
 ${[0, 1].map((i) => `      tl.fromTo("#meister-x${i}", { opacity: 0, scale: 0.3, rotation: ${i ? 14 : -14} }, { opacity: 1, scale: 1, rotation: ${i ? 8 : -8}, duration: 0.2, ease: "back.out(2)", immediateRender: true }, ${f2(0.2 + i * 0.08)});
 ${loopKF(`#meister-x${i}`, `{ rotation: [${i ? 8 : -8}, ${i ? -2 : 2}, ${i ? 8 : -8}] }`, f2(0.45 + i * 0.08), f2(d - 0.6 - i * 0.08), 0.4)}`).join("\n")}
 ${[0, 1].map((i) => `      tl.fromTo("#meister-sw${i}", { opacity: 0, y: 0 }, { keyframes: { opacity: [0, 1, 1, 0], y: [0, 10, 30, 50] }, duration: 0.9, ease: "none", immediateRender: true }, ${f2(0.4 + i * 0.45)});`).join("\n")}
-${loopKF("#meister-m-aR", "{ rotation: [0, 8, 0] }", 0.5, f2(d - 0.6), 0.3)}
-${loopKF("#meister-m-aL", "{ rotation: [0, -8, 0] }", 0.5, f2(d - 0.6), 0.3)}
-${loopKF("#meister-v-aR", "{ rotation: [0, -5, 0] }", 0.3, f2(d - 0.4), 0.6)}`));
+${loopKF("#meister-m", "{ rotation: [0, -1.5, 0, 1.5, 0] }", 0.6, f2(d - 0.7), 0.5)}
+${loopKF("#meister-so", "{ y: [0, -5, 0] }", 0.4, f2(d - 0.5), 0.6)}
+${loopKF("#meister-v-aR", "{ rotation: [0, 5, 0] }", 0.3, f2(d - 0.4), 0.6)}`));
 }
 
-// ================= KASSE: the town cash box opens, coins shine and jump, notes flutter; Voigt (uniform) reaches for it (c11) =================
+// ================= KASSE: the iron town cash box opens, coins and notes lie inside (no glow, no sparkle, nothing flies);
+// Voigt (uniform) reaches for it - shown plainly, not glorified (c11) =================
 {
   const p = "kasse";
   const [s, d] = S(p);
   const v = PERSON("kasse-v", { kind: "uni", aR: "M170 172 Q226 228 268 246", aL: "M70 172 Q150 250 200 262" });
-  const CO = [[440, 880], [540, 800], [640, 860], [500, 940], [610, 950]];
-  scenes.push(scene(p, "Eiserne Stadtkasse oeffnet sich, Muenzen glaenzen und springen, Scheine flattern, Hauptmann-Silhouette greift zu", s, d, "",
-    `${box("kasse-gl", "kasse-stk", 360, 820, 360, 360, GLOWR(180, YEL, "kasse-gl-g"), "50% 50%")}
-${box("kasse-ch", "kasse-stk", 340, 960, 410, 322, CHEST(p), "50% 100%")}
-${CO.map(([x, y], i) => box(`kasse-c${i}`, "kasse-stk", x - 30, y - 30, 72, 72, COINSV(30))).join("\n")}
-${[0, 1].map((i) => box(`kasse-n${i}`, "kasse-stk", [380, 600][i], [830, 790][i], 150, 84, NOTE())).join("\n")}
-${box("kasse-v", "kasse-stk", 102, 800, 228, 589, v, "50% 100%")}
-${SPARKS(p, [[420, 1000], [700, 1010]], 48)}`,
+  scenes.push(scene(p, "Eiserne Stadtkasse oeffnet sich, darin Muenzen und Scheine (nuechtern, ohne Glanz), Hauptmann-Silhouette greift zu", s, d, "",
+    `${box("kasse-ch", "kasse-stk", 340, 960, 410, 322, CHEST(p), "50% 100%")}
+${box("kasse-v", "kasse-stk", 102, 800, 228, 589, v, "50% 100%")}`,
     `${armSet("kasse-v")}
 ${pop("#kasse-ch", 0, 0.9, 0.22)}
 ${pop("#kasse-v", 0, 0.9, 0.24, 0, 24)}
       gsap.set("#kasse-lid", { svgOrigin: "20 110" });
-      tl.fromTo("#kasse-lid", { rotation: 0, y: 0 }, { rotation: -24, y: -40, duration: 0.3, ease: "back.out(1.6)", immediateRender: true }, 0.3);
-      gsap.set("#kasse-gl-g", { svgOrigin: "180 180" }); tl.fromTo("#kasse-gl-g", { rotation: 0 }, { rotation: 15, duration: 0.35, ease: "power2.out", immediateRender: true }, 0.05);
-      tl.fromTo("#kasse-gl", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power2.out", immediateRender: true }, 0.35);
-      tl.to("#kasse-gl-g", { rotation: 50, duration: ${f2(d - 0.8)}, ease: "none" }, 0.7);
-${CO.map(([x, y], i) => `      tl.fromTo("#kasse-c${i}", { opacity: 0, x: ${540 - x}, y: ${1060 - y}, scale: 0.5 }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.35, ease: "power2.out", immediateRender: true }, ${f2(0.45 + i * 0.07)});
-${loopKF(`#kasse-c${i}`, "{ scaleX: [1, 0.2, 1], y: [0, -16, 0] }", f2(0.8 + i * 0.07), f2(d - 0.95 - i * 0.07), 0.5)}`).join("\n")}
-${[0, 1].map((i) => `      tl.fromTo("#kasse-n${i}", { opacity: 0, y: 200, rotation: 0 }, { opacity: 1, y: 0, rotation: ${i ? 14 : -14}, duration: 0.4, ease: "power2.out", immediateRender: true }, ${f2(0.55 + i * 0.1)});
-${loopKF(`#kasse-n${i}`, `{ rotation: [${i ? 14 : -14}, ${i ? -6 : 6}, ${i ? 14 : -14}], y: [0, 14, 0] }`, f2(0.95 + i * 0.1), f2(d - 1.1 - i * 0.1), 0.6)}`).join("\n")}
-      tl.fromTo(["#kasse-s0", "#kasse-s1"], { opacity: 0 }, { opacity: 1, duration: 0.12, immediateRender: true }, 0.5);
-${twinkle(p, 2, 0.5, f2(d - 0.6))}`));
+      tl.fromTo("#kasse-lid", { rotation: 0, y: 0 }, { rotation: -24, y: -40, duration: 0.35, ease: "power2.out", immediateRender: true }, 0.3);
+      tl.fromTo("#kasse-v", { x: 0 }, { x: 24, duration: 0.5, ease: "power2.inOut", immediateRender: true }, 0.6);
+${loopKF("#kasse-v-aR", "{ rotation: [0, -6, 0] }", 1.1, f2(d - 1.2), 0.5)}
+${loopKF("#kasse-ch", "{ rotation: [0, -0.8, 0, 0.8, 0] }", 0.6, f2(d - 0.7), 0.8)}`));
 }
 
 // ================= WARUM: a clerk, the mayor and two soldiers (silhouettes) stand in a row, a "?" pops up over each head (c12) =================
@@ -466,12 +461,12 @@ ${LF.map((_, i) => `      tl.fromTo("#lacht-f${i}", { opacity: 0, scale: 0.3 }, 
 ${loopKF(`#lacht-f${i}`, "{ y: [0, -26, 0], rotation: [0, 8, 0, -8, 0] }", f2(0.45 + i * 0.08), f2(d - 0.6 - i * 0.08), 0.36)}`).join("\n")}`));
 }
 
-// ================= KAISER: a crown over a document with a red wax seal; Voigt (silhouette, own clothes again) cheers (c15) =================
+// ================= KAISER: a crown over a document with a red wax seal; Voigt (silhouette, own clothes again) stands calmly, head a little lowered, his cap in his hand (c15) =================
 {
   const p = "kaiser";
   const [s, d] = S(p);
-  const v = PERSON("kaiser-v", { aR: "M170 172 Q220 120 214 66", aL: "M70 172 Q20 120 26 66" });
-  scenes.push(scene(p, "Krone ueber einer Urkunde mit rotem Siegel, Silhouette von Voigt jubelt", s, d, "",
+  const v = PERSON("kaiser-v", { hatless: true, bow: true, aR: "M170 172 Q196 252 180 316", handR: HANDCAP(184, 330) });
+  scenes.push(scene(p, "Krone ueber einer Urkunde mit rotem Siegel, Silhouette von Voigt steht ruhig mit leicht gesenktem Kopf, die Muetze in der Hand", s, d, "",
     `${box("kaiser-gl", "kaiser-stk", 390, 730, 300, 300, GLOWR(150, GOLD, "kaiser-gl-g"), "50% 50%")}
 ${box("kaiser-cr", "kaiser-stk", 410, 740, 260, 200, CROWN(), "50% 100%")}
 ${box("kaiser-sc", "kaiser-stk", 340, 935, 410, 351, SCROLL(p), "50% 0%")}
@@ -488,9 +483,7 @@ ${loopKF("#kaiser-cr", "{ y: [0, -12, 0], rotation: [0, 3, 0, -3, 0] }", 0.35, f
       gsap.set("#kaiser-sl", { svgOrigin: "330 286" });
       tl.fromTo("#kaiser-sl", { scale: 2.2, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, ease: "power3.in", immediateRender: true }, 0.7);
       tl.to("#kaiser-sc", { keyframes: { scaleY: [1, 0.96, 1] }, duration: 0.2, ease: "none" }, 0.9);
-${loopKF("#kaiser-v", "{ y: [0, -24, 0] }", 0.3, f2(d - 0.4), 0.45)}
-${loopKF("#kaiser-v-aR", "{ rotation: [0, -8, 0] }", 0.3, f2(d - 0.4), 0.45)}
-${loopKF("#kaiser-v-aL", "{ rotation: [0, 8, 0] }", 0.3, f2(d - 0.4), 0.45)}
+${loopKF("#kaiser-v", "{ scaleY: [1, 1.012, 1] }", 0.3, f2(d - 0.4), 1.1)}
       tl.fromTo(["#kaiser-s0", "#kaiser-s1", "#kaiser-s2"], { opacity: 0 }, { opacity: 1, duration: 0.12, immediateRender: true }, 0.8);
 ${twinkle(p, 3, 0.8, f2(d - 0.9))}`));
 }

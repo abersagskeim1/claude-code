@@ -90,7 +90,7 @@ const M = {
   // looks up at the fly on his head
   up:         { eye: 1.06, ps: 0.95, px: 8, py: -18, bL: -16, bR: -18, tL: -4, tR: -4, mx: 0.5, my: 0.5, g: 0, aR: -35, aL: 30 },
   attn:       { eye: 1.04, ps: 0.85, px: 0, py: -2, bL: -6, bR: -6, tL: 6, tR: 6, mx: 0.32, my: 0.14, g: 0, aR: 0, aL: 0 },
-  capup:      { eye: 1.08, ps: 0.8, px: 0, py: -16, bL: -14, bR: -14, tL: -4, tR: -4, mx: 0.5, my: 0.55, g: 0, aR: -45, aL: 40 },
+  capup:      { eye: 1.0, ps: 0.8, px: 0, py: -16, bL: 0, bR: 0, tL: -4, tR: -4, mx: 0.5, my: 0.55, g: 0, aR: -45, aL: 40 },
   stare:      { eye: 1.12, ps: 0.72, px: -16, py: -2, bL: -18, bR: -18, tL: -14, tR: -14, mx: 0.45, my: 0.5, g: 0, aR: -45, aL: 30 },
 };
 const setMood = (m, t, dur) => {
@@ -134,7 +134,7 @@ const ARMLOCK = { L: [], R: [[CAP_T, f2(CAP_T + 1.95)], [PUSH_T, f2(PUSH_T + 1.0
 const moods = [
   [C.c02[0], "look"], [C.c03[0], "worried"], [C.c04[0], "wow"], [C.c05[0], "impressed"], [f2(CAP_T + 0.95), "happy"], [C.c06[0], "surprised"],
   [C.c07[0], "look"], [ATTN_T, "attn"], [C.c09[0], "happy"], [C.c10[0], "wow"], [C.c11[0], "impressed"], [C.c12[0], "curious"],
-  [C.c13[0], "wow"], [SLIDE_T, "capup"], [C.c14[0], "happy"], [C.c15[0], "impressed"], [f2(PUSH_T + 0.7), "happy"], [C.c16[0], "curious"],
+  [C.c13[0], "wow"], [SLIDE_T, "capup"], [C.c14[0], "happy"], [C.c15[0], "impressed"], [f2(PUSH_T + 0.7), "wow"], [C.c16[0], "curious"],
   [FALL_T, "up"], [f2(FALL_T + 0.5), "surprised"], [SOFT_T, "shock"], [LOOPK, "shock"],
 ];
 const moodAt = (t) => { let m = "shock"; for (const [mt, mm] of moods) if (mt <= t) m = mm; return M[m]; };
@@ -159,7 +159,8 @@ let gag = "";
   gag += `      // (${CAP_T}) his right hand (front arm copy) comes up beside his head, the cap appears IN the hand, he sets it on, then salutes
       tl.set("#k-armR", { opacity: 0 }, ${CAP_T}); tl.set("#k-afR2", { opacity: 1 }, ${CAP_T});
 ${mv(H0, H1, CAP_T, 0.3)}      tl.set("#k-cap", { opacity: 1 }, ${f2(CAP_T + 0.3)});
-      tl.fromTo(${CAPS}, { ${OU(10, -56)}, scale: 0.3 }, { ${OU(10, -56)}, scale: 1, duration: 0.14, ease: "back.out(2)", immediateRender: false }, ${f2(CAP_T + 0.3)});
+      tl.fromTo(${CAPS}, { ${OU(10, -56)}, scale: 0.6, transformOrigin: "89% 72%" }, { ${OU(10, -56)}, scale: 1, transformOrigin: "89% 72%", duration: 0.12, ease: "power2.out", immediateRender: false }, ${f2(CAP_T + 0.3)});
+      tl.set(${CAPS}, { transformOrigin: "50% 100%" }, ${f2(CAP_T + 0.45)});
       // the hand holds the cap still for 5 frames (${f2(CAP_T + 0.44)}-${f2(CAP_T + 0.61)}), then puts it on
 ${mv(H1, H2, f2(CAP_T + 0.61), 0.3)}      tl.fromTo(${CAPS}, { ${OU(10, -56)} }, { x: 0, y: 0, duration: 0.3, ease: "power2.inOut", immediateRender: false }, ${f2(CAP_T + 0.61)});
       tl.to("#k-cap", { keyframes: { scaleY: [1, 0.92, 1.03, 1] }, duration: 0.2, ease: "none" }, ${f2(CAP_T + 0.91)});
@@ -168,8 +169,8 @@ ${mv(H3, HE, f2(CAP_T + 1.6), 0.32)}      tl.set("#k-afR2", { opacity: 0 }, ${f2
       // (${ATTN_T}) attention: the whole figure (cap included) stretches a little and stays so until the next cut
       tl.to("#k-att", { scaleY: 1.06, scaleX: 0.97, duration: 0.15, ease: "power2.out" }, ${ATTN_T});
       tl.to("#k-att", { scaleY: 1, scaleX: 1, duration: 0.15, ease: "power2.inOut" }, ${f2(C.c09[0] - 0.05)});
-      // (${SLIDE_T}) UNIFORM: the cap slides down to his brows (visor bottom at body y ~80, his eyes start at ~88)
-      tl.to(${CAPS}, { keyframes: { y: [0, ${f1(22 * U)}, ${f1(15 * U)}, ${f1(20 * U)}], rotation: [0, -3, 2, 0] }, duration: 0.4, ease: "none" }, ${SLIDE_T});
+      // (${SLIDE_T}) UNIFORM: the cap slides down to just above his brows (visor bottom at body y ~72, brows from 74, eyes from ~94) and wobbles
+      tl.to(${CAPS}, { keyframes: { y: [0, ${f1(14 * U)}, ${f1(9 * U)}, ${f1(13 * U)}, ${f1(11 * U)}, ${f1(12 * U)}], rotation: [0, -5, 4, -3, 2, 0] }, duration: 0.6, ease: "none" }, ${SLIDE_T});
       // (${PUSH_T}) his hand pushes it back up
       tl.set("#k-armR", { opacity: 0 }, ${PUSH_T}); tl.set("#k-afR2", { opacity: 1 }, ${PUSH_T});
 ${mv(P0, HP1, PUSH_T, 0.3)}${mv(HP1, HP2, f2(PUSH_T + 0.32), 0.22)}      tl.to(${CAPS}, { y: 0, duration: 0.22, ease: "power2.inOut" }, ${f2(PUSH_T + 0.32)});
@@ -177,7 +178,7 @@ ${mv(HP2, PE, f2(PUSH_T + 0.6), 0.32)}      tl.set("#k-afR2", { opacity: 0 }, ${
       // (${FALL_T}) the cap hops up off his head, then (fully above his head) the copy BEHIND his body takes over and falls down out of the picture
       tl.to(${CAPS}, { ${OU(-10, -50)}, rotation: -10, duration: 0.22, ease: "power2.out" }, ${FALL_T});
       tl.set("#k-cap", { opacity: 0 }, ${f2(FALL_T + 0.22)}); tl.set("#k-capB", { opacity: 1 }, ${f2(FALL_T + 0.22)});
-      tl.to(${CAPS}, { ${OU(-40, 800)}, rotation: -20, duration: 0.6, ease: "power2.in" }, ${f2(FALL_T + 0.22)});
+      tl.to(${CAPS}, { ${OU(0, 520)}, rotation: 0, scale: 0.5, duration: 0.6, ease: "power2.in" }, ${f2(FALL_T + 0.22)});
       tl.set("#k-capB", { opacity: 0 }, ${f2(FALL_T + 0.84)});
 `;
 }
@@ -229,7 +230,11 @@ const ARMS = `<svg id="k-arms" viewBox="0 0 300 330" width="100%" height="100%" 
 // the cap: a front copy (over his body, for wearing; it never reaches his eyes) and a back copy (BEHIND his body, only for the fall)
 const cbox = `left:${CAPB.l}px;top:${CAPB.t}px;width:${CAPB.w}px;height:${CAPB.h}px;transform-origin:50% 100%;`;
 const capFront = `      <div id="k-cap" class="k-prop" style="${cbox}">${CAPSV()}</div>`;
-const capBack = `      <div id="k-capB" class="k-prop" style="${cbox}">${CAPSV()}</div>`;
+// the back copy sits in a clip box that ends at his feet line (body y 250, above the gap between his feet): while it falls behind him it never shows below or in front of his feet
+const CLIPB = { l: -200, t: -400, w: 660, h: f1(400 + 250 * U) };
+const capBack = `      <div id="k-capclip" style="position:absolute;left:${CLIPB.l}px;top:${CLIPB.t}px;width:${CLIPB.w}px;height:${CLIPB.h}px;overflow:hidden;">
+        <div id="k-capB" class="k-prop" style="left:${f1(CAPB.l - CLIPB.l)}px;top:${f1(CAPB.t - CLIPB.t)}px;width:${CAPB.w}px;height:${CAPB.h}px;transform-origin:50% 100%;">${CAPSV()}</div>
+      </div>`;
 fs.writeFileSync(path.join(OUT, "compositions", "klotz.html"), `<template>
   <style>
     ${FONTFACE}
@@ -278,7 +283,7 @@ const sfx = [
   [c("c08") - 0.05, "whoosh1", 0.16], [c("c08"), "boots", 0.16], [ATTN_T + 0.05, "stomp", 0.18], [c("c08") + 1.0, "boots", 0.14], [c("c08") + 0.2, "drum", 0.09],
   [c("c09") - 0.05, "whoosh2", 0.18], [c("c09"), "pop1", 0.14], [c("c09") + 0.1, "boots", 0.1], [c("c09") + 1.1, "boots", 0.09], [c("c09") + 0.5, "gong", 0.06],
   [c("c10") - 0.05, "whoosh1", 0.2], [c("c10") + 0.12, "boing", 0.12], [c("c10") + 0.2, "impact", 0.08], [c("c10") + 0.25, "pop2", 0.12], [c("c10") + 0.6, "hmm", 0.08], [c("c10") + 1.2, "stomp", 0.1],
-  [c("c11") - 0.05, "whoosh2", 0.18], [c("c11") + 0.3, "creak", 0.1], [c("c11") + 0.4, "register", 0.16], [c("c11") + 0.5, "coins", 0.12], [c("c11") + 0.7, "sparkle", 0.08],
+  [c("c11") - 0.05, "whoosh2", 0.18], [c("c11") + 0.3, "creak", 0.1], [c("c11") + 0.4, "register", 0.16], [c("c11") + 0.5, "coins", 0.12],
   [c("c12") - 0.05, "whoosh1", 0.18], [c("c12") + 0.2, "blip", 0.1], [c("c12") + 0.32, "blip", 0.09], [c("c12") + 0.44, "blip", 0.09], [c("c12") + 0.56, "blip", 0.08], [c("c12") + 1.0, "hmm", 0.08],
   [c("c13") - 0.05, "whoosh2", 0.2], [c("c13") + 0.02, "impact", 0.18], [c("c13") + 0.05, "tada", 0.12], [c("c13") + 0.15, "drum", 0.12], [c("c13") + 0.3, "sparkle", 0.1], [SLIDE_T, "slide", 0.1], [SLIDE_T + 0.3, "boing", 0.08],
   [c("c14") - 0.05, "whoosh1", 0.18], [c("c14"), "news", 0.16], [c("c14") + 0.25, "chuckle", 0.14], [c("c14") + 0.5, "news", 0.12], [c("c14") + 0.9, "giggle", 0.08],
