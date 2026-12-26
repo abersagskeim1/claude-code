@@ -76,3 +76,20 @@ Entworfen am 17.12.2026 nach Bibel und Lehren aus Staffel 1–3 (Erfindungs-Zuf�
 | 38 | **Der Earl of Sandwich** (Mythos-Check) | „Das Sandwich hat einen BESITZER?!“ | Benannt nach einem Grafen – Grund umstritten. | Essen, Mythos |
 | 39 | **Die Ersten im All waren Fliegen** (1947) | „Die ersten im ALL waren … Fliegen.“ | Sie kamen lebend zurück. (prüfen) | Weltraum, harmlos |
 | 40 | **Der Hauptmann von Köpenick** (1906, Staffelfinale) | „Ein SCHUSTER erobert ein Rathaus.“ | Mit gebrauchter Uniform – und wurde berühmt. | Deutscher Bezug, Finale |
+
+# Serienplan: „WIRKLICH PASSIERT?!“ (Staffel 5)
+
+Entworfen am 26.12.2026 (kein Nutzer-Feedback zu Staffel 4, daher gleiche Mischung). Lehren aus Staffel 4: Mythos-Checks brauchen eine klare Auflösung im Bild; Hook-Wörter dürfen nicht irreführen („BESITZER“); Produktnamen nur als Text, nie Design oder Logo; Personen nur als Silhouette; Kinder nie in Gefahr. Alle Zahlen werden erst im Skript geprüft.
+
+| # | Geschichte | Hook-Idee (≤ 2 s) | Pointe / Wendung | Warum stark |
+|---|---|---|---|---|
+| 41 | **Alle Bananen sind Klone** (Mythos-Check) | „Alle BANANEN sind Klone?!“ | Die Supermarkt-Banane wird über Ableger vermehrt. (prüfen) | Essen, Wissen |
+| 42 | **Tiere vor Gericht** (Mittelalter) | „Ein SCHWEIN vor Gericht?!“ | Tiere bekamen sogar Anwälte. (prüfen, harmlos erzählen) | Absurd, belegt |
+| 43 | **Kartoffel-Trick des Alten Fritz** (Mythos-Check) | „Ein KÖNIG ließ Kartoffeln bewachen?!“ | Damit die Leute sie klauen – Legende? (prüfen) | Deutscher Bezug |
+| 44 | **Velcro/Klettverschluss aus Kletten** (1941) | „Ein HUND erfand den Klettverschluss?!“ | Kletten im Fell nach dem Spaziergang. (prüfen) | Erfindungs-Zufall |
+| 45 | **Ein Zahnarzt erfand die Zuckerwatte** (1897) | „Ein ZAHNARZT erfand Zuckerwatte?!“ | Mit einem Partner, verkauft auf der Weltausstellung. (prüfen) | Essen, Ironie |
+| 46 | **Der Kühlschrank von Einstein** (1930) | „EINSTEIN erfand einen Kühlschrank?!“ | Mit Leó Szilárd patentiert. (prüfen) | Berühmter Name, harmlos |
+| 47 | **Die Erfindung der Ampel vor dem Auto** (London 1868) | „Die erste AMPEL – für Kutschen?!“ | Gas-Ampel vor dem Parlament. (prüfen, Unfall weglassen) | Alltag, Wendung |
+| 48 | **Feuerwehr-Dalmatiner** (Mythos-Check) | „Warum DALMATINER bei der Feuerwehr?“ | Sie liefen neben Pferdekutschen. (prüfen) | Tiere, Mythos |
+| 49 | **Kartoffelchips aus Trotz** (Mythos-Check) | „CHIPS wurden aus Wut erfunden?!“ | Ein Koch ärgerte sich über einen Gast – Legende? (prüfen) | Essen, Mythos |
+| 50 | **Die Gummiente-Flotte im Pazifik** (1992, Jubiläumsfolge) | „29.000 ENTEN auf dem Meer?!“ | Sie halfen, Meeresströmungen zu verstehen. (prüfen) | Jubiläum, freundlich |
