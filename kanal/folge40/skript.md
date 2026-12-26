@@ -41,3 +41,25 @@ Quellen für die Beschreibung:
 - https://www.berlin.de/ba-treptow-koepenick/ueber-den-bezirk/historisches/hauptmanngeschichte-1695077.php
 - https://www.berlin.de/museum-treptow-koepenick/museen/hauptmannausstellung/
 - https://en.wikipedia.org/wiki/Wilhelm_Voigt
+
+## Endwortlaut im Video
+(„/“ = Zeilenumbruch, **fett** = gelbes Schlagwort; Abweichungen vom Skript wegen max. 6 Wörtern pro Tafel, Zeilen ≤ 920 px und keinen Waisen)
+
+| Zeit | Text im Video | Abweichung |
+|---|---|---|
+| 0,0 | [1906] / Ein **SCHUSTER** / erobert ein / **RATHAUS?!** | „Rathaus?!“ stand allein in der Zeile (Waise) → als zweites gelbes Schlagwort in eigener Zeile (120 px) |
+| 2,6 | Er heißt / **WILHELM** / **VOIGT.** | – (Umbruch) |
+| 4,6 | Er hat kein Geld, / keine **ARBEIT.** | „und“ gestrichen (7 → 6 Wörter) |
+| 7,3 | Beim Trödler / kauft er: / eine **UNIFORM!** | – (Umbruch) |
+| 10,0 | Er sieht aus / wie ein / **HAUPTMANN.** | „Damit sieht er aus“ → „Er sieht aus“ (7 → 6 Wörter) |
+| 12,7 | Auf der Straße / trifft er / **SOLDATEN.** | – (Umbruch) |
+| 15,4 | Er befiehlt: / „Mir **NACH!**“ | – |
+| 17,4 | Und die Soldaten / **GEHORCHEN!** | – |
+| 19,4 | Ab nach / **KÖPENICK** / ins Rathaus! | – (Umbruch) |
+| 21,7 | Er verhaftet den / **BÜRGERMEISTER!** | „Er lässt den BÜRGERMEISTER festnehmen!“ ließ „festnehmen!“ allein in der letzten Zeile (Waise); BÜRGERMEISTER 112 px |
+| 24,0 | Und nimmt die / **STADTKASSE** mit. | – (STADTKASSE 118 px) |
+| 26,3 | Keiner fragt nach. / **WARUM?** | „Niemand fragt nach.“ zu breit (> 920 px), „Warum?“ allein → „Keiner“, WARUM? als Schlagwort |
+| 28,3 | Wegen der / **UNIFORM!** (Pointe, 192 px, größte Schrift) | 192 statt 200 px, damit die Zeile ≤ 920 px bleibt |
+| 30,5 | Ganz Deutschland / **LACHT** darüber. | – |
+| 32,5 | Und später / begnadigt ihn / der **KAISER.** | – (Umbruch) |
+| 35,2 | Wem würdest / **DU** gehorchen? | – (Umbruch); Loop ab 37,8 s |
