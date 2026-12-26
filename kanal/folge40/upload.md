@@ -12,7 +12,7 @@ Dieser SCHUSTER verhaftete einen Bürgermeister?! 🤯🎖️ #Shorts
 
 ## Beschreibung
 ```
-Berlin, 1906: Ein arbeitsloser Schuster kauft beim Trödler eine Uniform – und kurz darauf besetzt er mit echten Soldaten das Rathaus von Köpenick! 🎖️ Wie konnte das klappen? Und was sagt am Ende der Kaiser? 😅
+Berlin, 1906: Ein arbeitsloser Schuster kauft beim Trödler eine Uniform – und besetzt damit mit echten Soldaten das Rathaus von Köpenick! 🎖️ Wie konnte das klappen? Und was sagt am Ende der Kaiser? 😅
 Wem würdest du gehorchen? Schreib's in die Kommentare!
 
 WIRKLICH PASSIERT?! #40 – Staffelfinale Staffel 4. Absurde Geschichten, die wirklich passiert sind.
