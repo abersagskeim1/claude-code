@@ -12,7 +12,7 @@ Ist jede BANANE ein Klon?! 🤯🍌 #Shorts
 
 ## Beschreibung
 ```
-Mythos-Check: Sind die Bananen im Supermarkt wirklich alle Kopien voneinander? 🍌 Warum haben sie keine richtigen Kerne – und was hat das mit Omas Obstkorb zu tun? 😅
+Mythos-Check: Sind die Bananen im Supermarkt wirklich alle Kopien voneinander? 🍌 Und was hat das mit Omas Obstkorb zu tun? 😅
 Würdest du eine neue Sorte probieren? Schreib's in die Kommentare!
 
 WIRKLICH PASSIERT?! #41 – Staffel 5. Absurde Geschichten, die wirklich passiert sind.
