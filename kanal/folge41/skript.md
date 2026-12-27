@@ -38,3 +38,26 @@ Quellen für die Beschreibung:
 - https://en.wikipedia.org/wiki/Cavendish_banana
 - https://www.weforum.org/stories/industries-in-depth/the-quest-to-save-the-banana-from-extinction/
 - https://www.nationalgeographic.com/culture/article/imagining-the-banana-of-the-future
+
+## Endwortlaut im Video
+(„/“ = Zeilenumbruch, **fett** = gelbes Schlagwort; Abweichungen wegen max. 6 Wörtern pro Tafel, Zeilen ≤ 920 px und keinen Waisen)
+
+| Zeit | Text im Video | Abweichung |
+|---|---|---|
+| 0,0 | [MYTHOS-CHECK] / Alle Bananen / sind **KLONE?!** | – |
+| 2,5 | Schau mal / in den / **SUPERMARKT.** | – (Umbruch: „den“ stand sonst allein in der Zeile) |
+| 4,8 | Fast alle sind / **EINE SORTE.** | – |
+| 7,1 | Ihr Name: / **CAVENDISH.** | – |
+| 9,1 | Und die Kerne? | – |
+| 10,9 | Nur winzige / **PÜNKTCHEN.** | – |
+| 12,9 | Daraus wächst / **NICHTS.** | – |
+| 14,9 | Also: neue / Pflanzen aus / **ABLEGERN.** | – (Umbruch, „Also: neue Pflanzen“ war zu breit) |
+| 17,2 | Jede ist eine / **KOPIE.** | – |
+| 19,3 | Das hat einen / **HAKEN.** | – |
+| 21,4 | Ein Pilz erwischt / **ALLE** gleich. | – |
+| 23,7 | So ging es / schon ihrer / **VORGÄNGERIN!** | – (Umbruch; VORGÄNGERIN! 122 px, sonst > 920 px) |
+| 26,4 | Die Banane / deiner Oma / war eine … | – (Umbruch) |
+| 29,1 | **ANDERE!** | – (200 px, größte Schrift) |
+| 31,3 | Mythos? / **STIMMT!** | – |
+| 33,3 | Würdest **DU** eine / neue Sorte / **PROBIEREN?** | „probieren?“ stand allein in der letzten Zeile (Waise) → als zweites gelbes Schlagwort in eigener Zeile |
+| 35,9 | Loop: Hook-Tafel wie bei 0,0 | – |
