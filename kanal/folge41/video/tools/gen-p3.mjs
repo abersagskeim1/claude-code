@@ -24,7 +24,7 @@ const caps = [
   { id: "c12", words: ["So", "ging", "es", "/", "schon", "ihrer", "/", "*{122}VORGÄNGERIN!"] },
   { id: "c13", words: ["Die", "Banane", "/", "deiner", "Oma", "/", "war", "eine\u00A0…"] },
   { id: "c14", words: ["!ANDERE!"], shake: "y" },
-  { id: "c15", words: ["Mythos?", "/", "*STIMMT!"] },
+  { id: "c15", words: ["Mythos?", "/", "*FAST", "*WAHR!"] },
   { id: "c16", words: ["Würdest", "*DU", "eine", "/", "neue", "Sorte", "/", "*PROBIEREN?"], fadeEnd: true },
   { id: "c17", words: HOOKW, loop: true },
 ].map((c) => ({ ...c, s: C[c.id][0], e: C[c.id][1] }));

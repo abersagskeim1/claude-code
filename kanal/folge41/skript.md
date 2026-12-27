@@ -58,6 +58,6 @@ Quellen für die Beschreibung:
 | 23,7 | So ging es / schon ihrer / **VORGÄNGERIN!** | – (Umbruch; VORGÄNGERIN! 122 px, sonst > 920 px) |
 | 26,4 | Die Banane / deiner Oma / war eine … | – (Umbruch) |
 | 29,1 | **ANDERE!** | – (200 px, größte Schrift) |
-| 31,3 | Mythos? / **STIMMT!** | – |
+| 31,3 | Mythos? / **FAST WAHR!** | Nachbesserung (Koordinator): „STIMMT!“ → „FAST WAHR!“ (gelbes Schlagwort); Bild: Waage, fast ganz auf der Haken-Seite |
 | 33,3 | Würdest **DU** eine / neue Sorte / **PROBIEREN?** | „probieren?“ stand allein in der letzten Zeile (Waise) → als zweites gelbes Schlagwort in eigener Zeile |
 | 35,9 | Loop: Hook-Tafel wie bei 0,0 | – |

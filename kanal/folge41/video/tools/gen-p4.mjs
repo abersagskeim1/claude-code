@@ -15,7 +15,7 @@
   const diamonds = Array.from({ length: 12 }, (_, i) => `<path d="M${i * 96 + 48} 150 L${i * 96 + 96} 200 L${i * 96 + 48} 250 L${i * 96} 200 Z" fill="${CREAM}" opacity=".3"/>`).join("");
   const looks = {
     h: [`radial-gradient(ellipse 70% 50% at 50% 50%, #2E3474 0%, #1A2150 60%, #0E1530 100%)`, `${rays(0.05)}${starsAt(14, 30, 240)}`],
-    m: [`linear-gradient(180deg, #1E4E54 0%, #24606A 60%, #2C6E76 100%)`, `${lamps}${checker(1420, "#C8D4D0", "#A8B8B4")}`],
+    m: [`linear-gradient(180deg, #1E4E54 0%, #24606A 60%, #2C6E76 100%)`, `${lamps}<path d="M0 1414 H1080 V1428 H0 Z" fill="#163C42"/>${checker(1428, "#EADFC4", "#2E8A8E")}`],
     l: [`linear-gradient(180deg, #23384E 0%, #2A4660 100%)`, `${tiles(1080, 1400, "#34587A")}<path d="M0 1400 H1080 V1440 H0 Z" fill="#C8A47A"/><path d="M0 1440 H1080 V1920 H0 Z" fill="#7A5A3E"/>`],
     g: [`linear-gradient(180deg, #4A3A30 0%, #5A463A 100%)`, `<path d="M120 0 V230 H960 V0" fill="#7FB2D8" opacity=".5"/><path d="M120 0 V230 H960 V0 M540 0 V230" fill="none" stroke="#E8DCC8" stroke-width="18" opacity=".7"/><path d="M0 1400 H1080 V1440 H0 Z" fill="${WOODL}"/><path d="M0 1440 H1080 V1920 H0 Z" fill="${WOOD}"/>`],
     p: [`linear-gradient(180deg, #2A6AAE 0%, #4A8ACA 55%, #8AC0E0 100%)`, `<path d="${circ(1000, 110, 90)}" fill="#FFE27A" opacity=".85"/>${hills(1200, "#3E8E4A", "#2E7A3C")}`],
@@ -258,10 +258,10 @@ const sfx = [
   [c("c09") - 0.05, "whoosh2", 0.18], [c("c09") + 0.1, "copier", 0.12], [c("c09") + 0.35, "pop2", 0.1], [c("c09") + 0.73, "pop2", 0.1], [c("c09") + 1.11, "pop2", 0.1], [MINI_T, "clone", 0.12], [MINI_T + 0.12, "boing", 0.08],
   [c("c10") - 0.05, "whoosh1", 0.18], [c("c10"), "reel", 0.12], [c("c10") + 0.45, "alarm", 0.06], [c("c10") + 0.6, "pop2", 0.1],
   [c("c11") - 0.05, "whoosh2", 0.18], [c("c11") + 0.05, "poof", 0.12], [c("c11") + 0.95, "wilt", 0.12], [c("c11") + 1.2, "sigh", 0.08],
-  [c("c12") - 0.05, "whoosh1", 0.18], [c("c12"), "pop1", 0.14], [c("c12") + 0.5, "shrink", 0.08], [c("c12") + 0.9, "pop2", 0.12], [c("c12") + 1.05, "sparkle", 0.07],
+  [c("c12") - 0.05, "whoosh1", 0.18], [c("c12"), "pop1", 0.14], [c("c12") + 0.1, "poof", 0.11], [c("c12") + 1.0, "wilt", 0.11], [c("c12") + 1.3, "sigh", 0.07],
   [c("c13") - 0.05, "whoosh2", 0.18], [c("c13"), "pop2", 0.14], [c("c13") + 0.3, "windchime", 0.08], [c("c13") + 1.4, "giggle", 0.06],
   [c("c14") - 0.05, "whoosh2", 0.2], [c("c14") + 0.02, "impact", 0.18], [c("c14") + 0.05, "tada", 0.12], [c("c14") + 0.3, "boing", 0.1], [c("c14") + 0.4, "sparkle", 0.08],
-  [c("c15") - 0.05, "whoosh1", 0.18], [c("c15"), "ding", 0.14], [c("c15") + 0.1, "chime", 0.07], [c("c15") + 0.4, "hop", 0.08], [c("c15") + 0.85, "hop", 0.07], [c("c15") + 1.3, "hop", 0.07],
+  [c("c15") - 0.05, "whoosh1", 0.18], [c("c15"), "ding", 0.14], [c("c15") + 0.1, "chime", 0.07], [c("c15") + 0.2, "slide", 0.1], [c("c15") + 0.45, "boing", 0.07], [c("c15") + 0.9, "tick", 0.06],
   [c("c16") - 0.05, "whoosh2", 0.18], [c("c16"), "pop2", 0.16], [c("c16") + 0.4, "blip", 0.1], [c("c16") + 0.9, "hmm", 0.07],
   [DROP_T, "fall", 0.08], [DROP_T + 0.2, "boing", 0.08],
   [LOOPK - 0.15, "whoosh2", 0.2], [LOOPK, "pop1", 0.18], [LOOPK + 0.3, "boing", 0.1],

@@ -146,21 +146,22 @@ const HALO = (r, col = YEL) => SV(2 * r, 2 * r, `<path d="${circ(r, r, r)}" fill
 const ARROW = (col = RED) => SV(200, 110, `${outl("M14 55 H150", col, 26, 14)}<path d="M136 14 L194 55 L136 96 Z" fill="${col}" stroke="${K}" stroke-width="8" stroke-linejoin="round"/>`);
 const EQ = () => SV(110, 90, `<path d="${rr(6, 8, 98, 26, 13)}" fill="#fff" stroke="${K}" stroke-width="7"/><path d="${rr(6, 56, 98, 26, 13)}" fill="#fff" stroke="${K}" stroke-width="7"/>`);
 
+const GOLDB = "#F2C14E", GOLDD = "#B8862A";
 // ---------- the banana: own flat shape, lying like a smile (stem left, dark tip right); viewBox 320 x 160 ----------
 // o.old: the old variety (Gros Michel): plumper, a little paler, a blunter tip. o.col: another peel colour (the "new variety" in the last scene)
 const BANANA = (o = {}) => {
   const col = o.col || (o.old ? OLDB : BAN), dk = o.dk || (o.old ? OLDD : BAND), lt = o.lt || (o.old ? OLDL : BANL);
-  const body = o.old ? "M38 40 Q160 104 294 44 Q314 40 314 58 Q168 238 34 62 Z" : "M40 44 Q160 120 300 46 L308 54 Q166 210 36 58 Z";
-  const ridge = o.old ? "M66 84 Q170 186 292 64" : "M66 80 Q170 170 288 60";
-  const hl = o.old ? "M72 64 Q165 128 276 60" : "M70 66 Q165 136 270 64";
-  return SV(320, 160, `<path d="M16 38 L38 28 L48 52 L26 62 Z" fill="${STEMD}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>
+  const body = o.old || o.fat ? "M38 40 Q160 104 294 44 Q314 40 314 58 Q168 238 34 62 Z" : "M40 44 Q160 120 300 46 L308 54 Q166 210 36 58 Z";
+  const ridge = o.old || o.fat ? "M66 84 Q170 186 292 64" : "M66 80 Q170 170 288 60";
+  const hl = o.old || o.fat ? "M72 64 Q165 128 276 60" : "M70 66 Q165 136 270 64";
+  return SV(320, 160, `${o.fat ? `<path d="M2 36 L36 16 L54 52 L20 72 Z" fill="#6E8A2E" stroke="${K}" stroke-width="7" stroke-linejoin="round"/><path d="M2 36 L12 30 L28 66 L20 72 Z" fill="${STEMD}"/>` : `<path d="M16 38 L38 28 L48 52 L26 62 Z" fill="${STEMD}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>`}
   <path d="${body}" fill="${col}" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>
   <path d="${ridge}" fill="none" stroke="${dk}" stroke-width="6" stroke-linecap="round" opacity=".55"/>
   <path d="${hl}" fill="none" stroke="${lt}" stroke-width="9" stroke-linecap="round" opacity=".85"/>
-  <path d="${o.old ? circ(309, 50, 8) : circ(304, 50, 7)}" fill="${BANT}"/>`);
+  <path d="${o.old || o.fat ? circ(309, 50, 9) : circ(304, 50, 7)}" fill="${BANT}"/>`);
 };
 // upright banana (stem at the bottom, tip at the top, bulge to the right): viewBox 160 x 320
-const BANUP = (o = {}) => SV(160, 320, `<g transform="translate(0 320) rotate(-90)">${inner(BANANA(o))}</g>`);
+const BANUP = (o = {}) => SV(160, 320, `<g transform="rotate(${o.tilt || 0} 80 160)"><g transform="translate(0 320) rotate(-90)">${inner(BANANA(o))}</g></g>`);
 // a hand ("Staude" on the shelf) of four bananas from one crown at the left; viewBox 300 x 200
 const BUNCH = (o = {}) => SV(300, 200, [0, 1, 2, 3].map((i) => `<g transform="translate(${14 + i * 6} ${8 + i * 30}) scale(0.84) rotate(${-10 + i * 7} 40 50)">${inner(BANANA(o))}</g>`).join("") +
   `<path d="M8 40 Q30 30 44 60 Q48 100 40 150 Q26 156 20 140 Q30 100 24 70 Q16 56 8 52 Z" fill="${o.old ? OLDD : "#9AA24A"}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>`);
@@ -254,7 +255,9 @@ const HOOK = () => SV(260, 480, `<path d="M130 0 V96" stroke="${K}" stroke-width
   ${outl("M130 112 V320 Q130 430 64 420 Q14 410 22 330", METAL, 26, 14)}
   <path d="M10 318 L22 330 L52 300 L44 352 Z" fill="${METAL}" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>
   <path d="${circ(130, 112, 20)}" fill="none" stroke="${K}" stroke-width="24"/><path d="${circ(130, 112, 20)}" fill="none" stroke="${METAL}" stroke-width="12"/>
-  <path d="M138 140 V300" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".7"/>`);
+  <path d="M138 140 V300" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".7"/>
+  <g transform="translate(-24 392) rotate(-6) scale(0.62)">${inner(BANANA())}</g>
+  ${outl("M40 414 Q14 400 22 330", METAL, 26, 14)}<path d="M10 318 L22 330 L52 300 L44 352 Z" fill="${METAL}" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>`);
 
 // ---------- the 1950s fruit stand (own design: red-cream striped awning with scallops, wooden posts and counter, crates); viewBox 460 x 700 ----------
 const STAND = () => SV(460, 700, `<path d="M28 110 H52 V690 H28 Z M408 110 H432 V690 H408 Z" fill="${WOOD}" stroke="${K}" stroke-width="7"/>
@@ -302,7 +305,7 @@ const HELDB = (p) => SV(100, 220, `<path d="M24 112 Q16 170 40 210 Q50 220 60 21
 
 // ================= HOOK picture (frame 0 = thumbnail motif): three identical bananas with "=" between them, a "?" =================
 const HOOKB = [[150, 930], [465, 930], [780, 930]];
-const hookBody = (p, cls = `${p}-stk`) => `${HOOKB.map(([x, y], i) => box(`${p}-b${i}`, cls, x, y, 160, 320, BANUP(), "50% 100%")).join("\n")}
+const hookBody = (p, cls = `${p}-stk`) => `${HOOKB.map(([x, y], i) => box(`${p}-b${i}`, cls, x, y, 160, 320, BANUP({ fat: true, col: BAN, dk: BAND, lt: BANL, tilt: 12 }), "50% 100%")).join("\n")}
 ${box(`${p}-e0`, cls, 333, 1060, 110, 90, EQ())}
 ${box(`${p}-e1`, cls, 648, 1060, 110, 90, EQ())}
 ${box(`${p}-qm`, cls, 860, 795, 100, 140, QM(), "50% 100%")}
@@ -512,30 +515,34 @@ ${PX.map((_, i) => wilt(`pilz-p${i}`, 0.95)).join("\n")}
       tl.to([${PX.map((_, i) => `"#pilz-p${i}"`).join(", ")}], { scaleY: 0.94, duration: 0.5, ease: "power2.inOut" }, 0.95);`));
 }
 
-// ================= VORG: the 1950s fruit stand with the old variety (sign "Gros Michel") that fades; next to it the new banana (sign "Cavendish") (c12) =================
+// ================= VORG: the 1950s fruit stand with the old variety (sign "Gros Michel"); the green fungus cloud over it, the old bunch and the
+// old plants next to the stand wilt (only symbolic). The new banana (Cavendish) appears only at the punchline (c12) =================
 {
   const p = "vorg";
   const [s, d] = S(p);
-  scenes.push(scene(p, "Retro-Obststand 1950er: alte Bananen mit Schild Gros Michel verblassen, daneben die neue Banane mit Schild Cavendish, Pfeil", s, d, "",
-    `${box("vorg-st", "vorg-stk", 105, 722, 450, 685, STAND(), "50% 100%")}
-${box("vorg-ob", "vorg-stk", 210, 858, 240, 160, BUNCH({ old: true }), "50% 0%")}
-${plate("vorg-gm", 105, 1267, 450, 120, "Gros Michel", 72)}
-${box("vorg-ar", "vorg-stk", 560, 1010, 110, 60, ARROW(RED), "0% 50%")}
-${box("vorg-nb", "vorg-stk", 680, 880, 280, 187, BUNCH(), "50% 100%")}
-${plate("vorg-cv", 592, 1110, 380, 120, "Cavendish", 72)}`,
+  scenes.push(scene(p, "Retro-Obststand 1950er mit alten Bananen (Schild Gros Michel), gruenes Pilz-Woelkchen darueber, die alten Stauden welken", s, d, "",
+    `${box("vorg-st", "vorg-stk", 105, 800, 450, 685, STAND(), "50% 100%")}
+${box("vorg-ob", "vorg-stk", 210, 936, 240, 160, BUNCH({ old: true }), "50% 0%")}
+${plate("vorg-gm", 105, 1345, 450, 120, "Gros Michel", 72)}
+${box("vorg-p0", "vorg-stk", 590, 900, 230, 383, PLANT("vorg-p0", { fruit: true }), "50% 100%")}
+${box("vorg-p1", "vorg-stk", 760, 960, 200, 333, PLANT("vorg-p1"), "50% 100%")}
+${box("vorg-cl", "vorg-stk", 190, 722, 720, 170, PUFF(720, 170, 43, SPORE, SPORED), "50% 50%")}
+${Array.from({ length: 6 }, (_, i) => box(`vorg-sp${i}`, "", 250 + i * 110, 872, 26, 26, SV(26, 26, `<path d="${circ(13, 13, 10)}" fill="${SPORE}" stroke="${K}" stroke-width="4"/>`))).join("\n")}`,
     `${pop("#vorg-st", 0, 0.92, 0.24)}
 ${pop("#vorg-ob", 0.05, 0.8, 0.24)}
+${pop("#vorg-p0", 0, 0.85, 0.24, 0, 20)}${pop("#vorg-p1", 0.04, 0.85, 0.24, 0, 20)}
 ${popWhole("#vorg-gm", 0.15, -4, -2)}
-      // the old variety fades (verblasst)
-      tl.to("#vorg-ob", { opacity: 0.4, duration: 1.0, ease: "power1.inOut" }, 0.5); tl.to("#vorg-gm", { opacity: 0.65, duration: 1.0, ease: "power1.inOut" }, 0.5);
-      tl.fromTo("#vorg-ar", { opacity: 0, scaleX: 0.2 }, { opacity: 1, scaleX: 1, duration: 0.25, ease: "power2.out", immediateRender: true }, 0.35);
-      tl.fromTo("#vorg-nb", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.28, ease: "power3.out", immediateRender: true }, 0.05);
-${popWhole("#vorg-cv", 0.2, 4, 2)}
-${loopKF("#vorg-nb", "{ rotation: [0, -3, 0, 3, 0] }", 0.4, f2(d - 0.5), 0.6)}
-${loopKF("#vorg-ob", "{ rotation: [0, 2, 0, -2, 0] }", 0.3, f2(d - 0.4), 1.2)}
-${loopKF("#vorg-ar", "{ x: [0, 8, 0] }", 0.6, f2(d - 0.7), 0.45)}
-      tl.to("#vorg-gm", { scale: 0.6, opacity: 0, duration: 0.2, ease: "power2.in" }, ${f2(d - 0.47)});
-${plateOut("#vorg-cv", d)}`));
+      ${plantSet("vorg-p0")} ${plantSet("vorg-p1")}
+      tl.fromTo("#vorg-cl", { opacity: 0, x: -100, scale: 0.75 }, { opacity: 1, x: 0, scale: 1, duration: 0.4, ease: "power2.out", immediateRender: true }, 0.1);
+${loopKF("#vorg-cl", "{ x: [0, 14, 0, -14, 0], y: [0, -8, 0, -8, 0] }", 0.5, f2(d - 0.6), 1.1)}
+${Array.from({ length: 6 }, (_, i) => `      tl.fromTo("#vorg-sp${i}", { opacity: 0, y: 0 }, { keyframes: { opacity: [0, 1, 1, 0], y: [0, 60, 120, 160] }, duration: 0.7, ease: "none", repeat: 2, immediateRender: true }, ${f2(0.5 + (i % 3) * 0.1)});`).join("\n")}
+      // the old bunch and the old plants wilt at the same moment: the bunch droops and pales, the leaves hang and turn olive
+${wilt("vorg-p0", 1.0)}
+${wilt("vorg-p1", 1.0)}
+      tl.to(["#vorg-p0", "#vorg-p1"], { scaleY: 0.94, duration: 0.5, ease: "power2.inOut" }, 1.0);
+      tl.to("#vorg-ob", { rotation: 14, scaleY: 0.92, opacity: 0.55, duration: 0.6, ease: "power2.inOut" }, 1.0);
+${loopKF("#vorg-st", "{ scaleY: [1, 0.99, 1] }", 0.3, f2(d - 0.4), 0.9)}
+${plateOut("#vorg-gm", d)}`));
 }
 
 // ================= OMA: a grandma silhouette with a fruit basket (old bananas) on her arm (c13) =================
@@ -578,22 +585,34 @@ ${loopKF("#pointe-ar", "{ x: [0, 10, 0] }", 0.45, f2(d - 0.55), 0.45)}
 ${plateOut("#pointe-gm", d)}${plateOut("#pointe-cv", d)}`));
 }
 
-// ================= STIMMT: a big green check mark, three identical small bananas hop in sync (c15) =================
+// ================= STIMMT ("FAST WAHR!"): a balance that tips almost fully to the check-mark side (c15) =================
+// viewBox 600 x 520: post and foot, beam <p>-bm (pivot 300 120), pans hang from the beam ends: <p>-pl (check side, left) and <p>-pr (red cross)
+const BALANCE = (p) => SV(600, 520, `<path d="M220 500 H380 V470 Q300 440 220 470 Z" fill="${GOLDB}" stroke="${K}" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M286 130 H314 V475 H286 Z" fill="${GOLDB}" stroke="${K}" stroke-width="8"/>
+  <g id="${p}-bm"><path d="${rr(50, 108, 500, 26, 13)}" fill="${GOLDB}" stroke="${K}" stroke-width="8"/></g>
+  <path d="${circ(300, 120, 20)}" fill="${GOLDD}" stroke="${K}" stroke-width="7"/>
+  <g id="${p}-pl"><path d="M70 122 L30 250 M70 122 L110 250" stroke="${K}" stroke-width="6"/><path d="M10 250 H130 Q120 290 70 290 Q20 290 10 250 Z" fill="${GOLDB}" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>
+    <g transform="translate(20 140) scale(0.27)">${inner(CHECK())}</g></g>
+  <g id="${p}-pr"><path d="M530 122 L490 250 M530 122 L570 250" stroke="${K}" stroke-width="6"/><path d="M470 250 H590 Q580 290 530 290 Q480 290 470 250 Z" fill="${GOLDB}" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>
+    <path d="${circ(530, 210, 34)}" fill="${RED}" stroke="${K}" stroke-width="7"/><path d="M514 194 L546 226 M546 194 L514 226" stroke="#fff" stroke-width="10" stroke-linecap="round"/></g>`);
 {
   const p = "stimmt";
   const [s, d] = S(p);
-  scenes.push(scene(p, "Grosser gruener Haken, darunter drei identische kleine Bananen", s, d, "",
-    `${box("stimmt-gl", "", 290, 650, 500, 500, GLOWR(250, "#fff", "stimmt-glg"))}
-${box("stimmt-ck", "stimmt-stk", 340, 700, 400, 400, CHECK(), "50% 50%")}
-${[0, 1, 2].map((i) => box(`stimmt-b${i}`, "stimmt-stk", 270 + i * 190, 1190, 160, 80, BANANA(), "50% 100%")).join("\n")}
-${SPARKS(p, [[270, 760], [820, 820], [860, 1120]], 50)}`,
-    `      tl.fromTo("#stimmt-ck", { scale: 0.75, rotation: -12 }, { scale: 1, rotation: 0, duration: 0.3, ease: "power3.out", immediateRender: true }, 0);
+  const TILT = 16, BL = 230, dy = f1(BL * Math.sin((TILT * Math.PI) / 180)), dx = f1(BL - BL * Math.cos((TILT * Math.PI) / 180));
+  scenes.push(scene(p, "Waage: fast ganz auf der Seite des gruenen Hakens, auf der anderen Seite ein kleines rotes Kreuz", s, d, "",
+    `${box("stimmt-gl", "", 290, 700, 500, 500, GLOWR(250, "#fff", "stimmt-glg"))}
+${box("stimmt-ba", "stimmt-stk", 240, 760, 600, 520, BALANCE("stimmt-ba"), "50% 100%")}
+${SPARKS(p, [[200, 820], [880, 830], [180, 1150]], 50)}`,
+    `      gsap.set("#stimmt-ba-bm", { svgOrigin: "300 121" });
+${pop("#stimmt-ba", 0, 0.8, 0.24)}
       gsap.set("#stimmt-glg", { svgOrigin: "250 250" });
       tl.fromTo("#stimmt-gl", { opacity: 0.4, scale: 0.8 }, { opacity: 0.7, scale: 1, duration: 0.3, ease: "power2.out", immediateRender: true }, 0.05);
       tl.fromTo("#stimmt-glg", { rotation: 0 }, { rotation: 40, duration: ${f2(d - 0.1)}, ease: "none", immediateRender: true }, 0.05);
-${[0, 1, 2].map((i) => pop(`#stimmt-b${i}`, 0, 0.7, 0.24)).join("\n")}
-${loopKF("#stimmt-b0, #stimmt-b1, #stimmt-b2", "{ y: [0, -24, 0] }", 0.4, f2(d - 0.5), 0.45)}
-${loopKF("#stimmt-ck", "{ scale: [1, 1.05, 1] }", 0.35, f2(d - 0.45), 0.55)}
+      // the beam tips ALMOST fully to the check side (left down), wobbles, stays a little short of the end
+      tl.fromTo("#stimmt-ba-bm", { rotation: 0 }, { keyframes: { rotation: [0, ${-TILT - 4}, ${-TILT + 3}, ${-TILT - 1}, ${-TILT}] }, duration: 0.8, ease: "none", immediateRender: true }, 0.2);
+      tl.fromTo("#stimmt-ba-pl", { x: 0, y: 0 }, { keyframes: { x: [0, ${dx}, ${dx}, ${dx}, ${dx}], y: [0, ${f1(dy * 1.25)}, ${f1(dy * 0.82)}, ${f1(dy * 1.06)}, ${dy}] }, duration: 0.8, ease: "none", immediateRender: true }, 0.2);
+      tl.fromTo("#stimmt-ba-pr", { x: 0, y: 0 }, { keyframes: { x: [0, ${-dx}, ${-dx}, ${-dx}, ${-dx}], y: [0, ${f1(-dy * 1.25)}, ${f1(-dy * 0.82)}, ${f1(-dy * 1.06)}, ${-dy}] }, duration: 0.8, ease: "none", immediateRender: true }, 0.2);
+${loopKF("#stimmt-ba-bm", `{ rotation: [${-TILT}, ${-TILT + 1.5}, ${-TILT}] }`, 1.0, f2(d - 1.1), 0.45)}
 ${twinkle(p, 3, 0.2, f2(d - 0.3))}`));
 }
 
@@ -608,7 +627,7 @@ ${twinkle(p, 3, 0.2, f2(d - 0.3))}`));
   scenes.push(scene(p, "Zwei Bananen (bekannte und neue Sorte) mit Fragezeichen, Kommentar-Blase; Loop zum Hook-Bild", s, d, "",
     `${hookBody(hp, `${p}-stk`)}
 ${box("frage-b0", "frage-stk", 170, 930, 170, 340, BANUP(), "50% 100%")}
-${box("frage-b1", "frage-stk", 420, 930, 170, 340, BANUP({ col: "#E8506A", dk: "#A82E44", lt: "#FF9AAE" }), "50% 100%")}
+${box("frage-b1", "frage-stk", 420, 930, 170, 340, BANUP({ tilt: 8 }), "50% 100%")}
 ${box("frage-q0", "frage-stk", 205, 785, 100, 140, QM(), "50% 100%")}
 ${box("frage-q1", "frage-stk", 455, 785, 100, 140, QM(), "50% 100%")}
 ${box("frage-bb", "frage-stk", 680, 900, 260, 208, BUBBLE(), "20% 100%")}
@@ -656,7 +675,7 @@ const caps = [
   { id: "c12", words: ["So", "ging", "es", "/", "schon", "ihrer", "/", "*{122}VORGÄNGERIN!"] },
   { id: "c13", words: ["Die", "Banane", "/", "deiner", "Oma", "/", "war", "eine\u00A0…"] },
   { id: "c14", words: ["!ANDERE!"], shake: "y" },
-  { id: "c15", words: ["Mythos?", "/", "*STIMMT!"] },
+  { id: "c15", words: ["Mythos?", "/", "*FAST", "*WAHR!"] },
   { id: "c16", words: ["Würdest", "*DU", "eine", "/", "neue", "Sorte", "/", "*PROBIEREN?"], fadeEnd: true },
   { id: "c17", words: HOOKW, loop: true },
 ].map((c) => ({ ...c, s: C[c.id][0], e: C[c.id][1] }));
@@ -768,7 +787,7 @@ ${capJs}      window.__timelines["captions"] = tl;
   const diamonds = Array.from({ length: 12 }, (_, i) => `<path d="M${i * 96 + 48} 150 L${i * 96 + 96} 200 L${i * 96 + 48} 250 L${i * 96} 200 Z" fill="${CREAM}" opacity=".3"/>`).join("");
   const looks = {
     h: [`radial-gradient(ellipse 70% 50% at 50% 50%, #2E3474 0%, #1A2150 60%, #0E1530 100%)`, `${rays(0.05)}${starsAt(14, 30, 240)}`],
-    m: [`linear-gradient(180deg, #1E4E54 0%, #24606A 60%, #2C6E76 100%)`, `${lamps}${checker(1420, "#C8D4D0", "#A8B8B4")}`],
+    m: [`linear-gradient(180deg, #1E4E54 0%, #24606A 60%, #2C6E76 100%)`, `${lamps}<path d="M0 1414 H1080 V1428 H0 Z" fill="#163C42"/>${checker(1428, "#EADFC4", "#2E8A8E")}`],
     l: [`linear-gradient(180deg, #23384E 0%, #2A4660 100%)`, `${tiles(1080, 1400, "#34587A")}<path d="M0 1400 H1080 V1440 H0 Z" fill="#C8A47A"/><path d="M0 1440 H1080 V1920 H0 Z" fill="#7A5A3E"/>`],
     g: [`linear-gradient(180deg, #4A3A30 0%, #5A463A 100%)`, `<path d="M120 0 V230 H960 V0" fill="#7FB2D8" opacity=".5"/><path d="M120 0 V230 H960 V0 M540 0 V230" fill="none" stroke="#E8DCC8" stroke-width="18" opacity=".7"/><path d="M0 1400 H1080 V1440 H0 Z" fill="${WOODL}"/><path d="M0 1440 H1080 V1920 H0 Z" fill="${WOOD}"/>`],
     p: [`linear-gradient(180deg, #2A6AAE 0%, #4A8ACA 55%, #8AC0E0 100%)`, `<path d="${circ(1000, 110, 90)}" fill="#FFE27A" opacity=".85"/>${hills(1200, "#3E8E4A", "#2E7A3C")}`],
@@ -1011,10 +1030,10 @@ const sfx = [
   [c("c09") - 0.05, "whoosh2", 0.18], [c("c09") + 0.1, "copier", 0.12], [c("c09") + 0.35, "pop2", 0.1], [c("c09") + 0.73, "pop2", 0.1], [c("c09") + 1.11, "pop2", 0.1], [MINI_T, "clone", 0.12], [MINI_T + 0.12, "boing", 0.08],
   [c("c10") - 0.05, "whoosh1", 0.18], [c("c10"), "reel", 0.12], [c("c10") + 0.45, "alarm", 0.06], [c("c10") + 0.6, "pop2", 0.1],
   [c("c11") - 0.05, "whoosh2", 0.18], [c("c11") + 0.05, "poof", 0.12], [c("c11") + 0.95, "wilt", 0.12], [c("c11") + 1.2, "sigh", 0.08],
-  [c("c12") - 0.05, "whoosh1", 0.18], [c("c12"), "pop1", 0.14], [c("c12") + 0.5, "shrink", 0.08], [c("c12") + 0.9, "pop2", 0.12], [c("c12") + 1.05, "sparkle", 0.07],
+  [c("c12") - 0.05, "whoosh1", 0.18], [c("c12"), "pop1", 0.14], [c("c12") + 0.1, "poof", 0.11], [c("c12") + 1.0, "wilt", 0.11], [c("c12") + 1.3, "sigh", 0.07],
   [c("c13") - 0.05, "whoosh2", 0.18], [c("c13"), "pop2", 0.14], [c("c13") + 0.3, "windchime", 0.08], [c("c13") + 1.4, "giggle", 0.06],
   [c("c14") - 0.05, "whoosh2", 0.2], [c("c14") + 0.02, "impact", 0.18], [c("c14") + 0.05, "tada", 0.12], [c("c14") + 0.3, "boing", 0.1], [c("c14") + 0.4, "sparkle", 0.08],
-  [c("c15") - 0.05, "whoosh1", 0.18], [c("c15"), "ding", 0.14], [c("c15") + 0.1, "chime", 0.07], [c("c15") + 0.4, "hop", 0.08], [c("c15") + 0.85, "hop", 0.07], [c("c15") + 1.3, "hop", 0.07],
+  [c("c15") - 0.05, "whoosh1", 0.18], [c("c15"), "ding", 0.14], [c("c15") + 0.1, "chime", 0.07], [c("c15") + 0.2, "slide", 0.1], [c("c15") + 0.45, "boing", 0.07], [c("c15") + 0.9, "tick", 0.06],
   [c("c16") - 0.05, "whoosh2", 0.18], [c("c16"), "pop2", 0.16], [c("c16") + 0.4, "blip", 0.1], [c("c16") + 0.9, "hmm", 0.07],
   [DROP_T, "fall", 0.08], [DROP_T + 0.2, "boing", 0.08],
   [LOOPK - 0.15, "whoosh2", 0.2], [LOOPK, "pop1", 0.18], [LOOPK + 0.3, "boing", 0.1],
