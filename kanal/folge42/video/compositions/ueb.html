@@ -49,27 +49,27 @@
     (function () {
       const tl = gsap.timeline({ paused: true });
       // visible from the cut frame on (no delayed fade-in), so no cut shows an empty picture
-      tl.fromTo("#ueb-kb", { scale: 1 }, { scale: 1.03, duration: 2.3, ease: "none" }, 0);
+      tl.fromTo("#ueb-kb", { scale: 1 }, { scale: 1.03, duration: 2.7, ease: "none" }, 0);
       gsap.set("#ueb-ch-bell", { svgOrigin: "100 256" });
       tl.fromTo("#ueb-ch", { scale: 0.85, rotation: 0 }, { scale: 1, rotation: 0, duration: 0.24, ease: "power3.out", immediateRender: true }, 0);
       tl.fromTo("#ueb-ch", { y: 24 }, { y: 0, duration: 0.24, ease: "back.out(2.2)", immediateRender: true }, 0);      tl.fromTo("#ueb-cr", { scale: 0.85, rotation: 0 }, { scale: 1, rotation: 0, duration: 0.24, ease: "power3.out", immediateRender: true }, 0.03);
       tl.fromTo("#ueb-cr", { y: 20 }, { y: 0, duration: 0.24, ease: "back.out(2.2)", immediateRender: true }, 0.03);      tl.fromTo("#ueb-bl", { scale: 0.7, rotation: 0 }, { scale: 1, rotation: 0, duration: 0.2, ease: "power3.out", immediateRender: true }, 0.06);      tl.fromTo("#ueb-pa", { scale: 0.6, rotation: -10 }, { scale: 1, rotation: 0, duration: 0.26, ease: "power3.out", immediateRender: true }, 0.08);
-      tl.to("#ueb-bl", { keyframes: { rotation: [0, 26, 0, -26, 0] }, duration: 0.487, ease: "sine.inOut", repeat: 3 }, 0.25);
-      tl.to("#ueb-ch-bell", { keyframes: { rotation: [0, -18, 0, 18, 0] }, duration: 0.975, ease: "sine.inOut", repeat: 1 }, 0.25);
-      tl.to("#ueb-pa", { keyframes: { rotation: [0, 2, 0, -2, 0], y: [0, -6, 0, -6, 0] }, duration: 0.925, ease: "sine.inOut", repeat: 1 }, 0.35);
-      tl.to("#ueb-cr", { keyframes: { y: [0, -6, 0] }, duration: 0.475, ease: "sine.inOut", repeat: 3 }, 0.3);
+      tl.to("#ueb-bl", { keyframes: { rotation: [0, 26, 0, -26, 0] }, duration: 0.47, ease: "sine.inOut", repeat: 4 }, 0.25);
+      tl.to("#ueb-ch-bell", { keyframes: { rotation: [0, -18, 0, 18, 0] }, duration: 0.783, ease: "sine.inOut", repeat: 2 }, 0.25);
+      tl.to("#ueb-pa", { keyframes: { rotation: [0, 2, 0, -2, 0], y: [0, -6, 0, -6, 0] }, duration: 0.75, ease: "sine.inOut", repeat: 2 }, 0.35);
+      tl.to("#ueb-cr", { keyframes: { y: [0, -6, 0] }, duration: 0.46, ease: "sine.inOut", repeat: 4 }, 0.3);
       tl.fromTo("#ueb-w0", { opacity: 0, scale: 0.5 }, { opacity: 0.9, scale: 1, duration: 0.2, ease: "power2.out", immediateRender: true }, 0.2);
-      tl.to("#ueb-w0", { keyframes: { scale: [1, 1.15, 1], opacity: [0.9, 0.5, 0.9] }, duration: 0.438, ease: "sine.inOut", repeat: 3 }, 0.45);
+      tl.to("#ueb-w0", { keyframes: { scale: [1, 1.15, 1], opacity: [0.9, 0.5, 0.9] }, duration: 0.43, ease: "sine.inOut", repeat: 4 }, 0.45);
       tl.fromTo("#ueb-w1", { opacity: 0, scale: 0.5 }, { opacity: 0.9, scale: 1, duration: 0.2, ease: "power2.out", immediateRender: true }, 0.28);
-      tl.to("#ueb-w1", { keyframes: { scale: [1, 1.15, 1], opacity: [0.9, 0.5, 0.9] }, duration: 0.417, ease: "sine.inOut", repeat: 3 }, 0.53);
+      tl.to("#ueb-w1", { keyframes: { scale: [1, 1.15, 1], opacity: [0.9, 0.5, 0.9] }, duration: 0.414, ease: "sine.inOut", repeat: 4 }, 0.53);
       tl.fromTo("#ueb-w2", { opacity: 0, scale: 0.5 }, { opacity: 0.9, scale: 1, duration: 0.2, ease: "power2.out", immediateRender: true }, 0.36);
-      tl.to("#ueb-w2", { keyframes: { scale: [1, 1.15, 1], opacity: [0.9, 0.5, 0.9] }, duration: 0.398, ease: "sine.inOut", repeat: 3 }, 0.61);
+      tl.to("#ueb-w2", { keyframes: { scale: [1, 1.15, 1], opacity: [0.9, 0.5, 0.9] }, duration: 0.497, ease: "sine.inOut", repeat: 3 }, 0.61);
       gsap.set("#ueb-s0", { transformOrigin: "50% 50%" });
-      tl.to("#ueb-s0", { keyframes: { scale: [1, 0.6, 1], rotation: [0, 45, 90] }, duration: 0.633, ease: "sine.inOut", repeat: 2 }, 0.3);
+      tl.to("#ueb-s0", { keyframes: { scale: [1, 0.6, 1], rotation: [0, 45, 90] }, duration: 0.767, ease: "sine.inOut", repeat: 2 }, 0.3);
       gsap.set("#ueb-s1", { transformOrigin: "50% 50%" });
-      tl.to("#ueb-s1", { keyframes: { scale: [1, 0.6, 1], rotation: [0, 45, 90] }, duration: 0.95, ease: "sine.inOut", repeat: 1 }, 0.3);
+      tl.to("#ueb-s1", { keyframes: { scale: [1, 0.6, 1], rotation: [0, 45, 90] }, duration: 0.767, ease: "sine.inOut", repeat: 2 }, 0.3);
       // exit: the old picture is gone exactly at the cut, the next one is there in the same frame
-      tl.to("#ueb-out", { keyframes: { scale: [1, 0.95, 0.88] }, duration: 0.1, ease: "none" }, 2.2);
+      tl.to("#ueb-out", { keyframes: { scale: [1, 0.95, 0.88] }, duration: 0.1, ease: "none" }, 2.6);
       window.__timelines["ueb"] = tl;
     })();
   </script>

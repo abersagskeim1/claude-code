@@ -3,8 +3,8 @@
     <clipPath id="k-clipL"><ellipse cx="108" cy="140" rx="40" ry="46"/></clipPath>
     <clipPath id="k-clipR"><ellipse cx="192" cy="140" rx="40" ry="46"/></clipPath>
   </defs>
-  <g id="k-armR"><rect x="235" y="186" width="34" height="84" rx="17" fill="#F06A0C" stroke="#7A2E00" stroke-width="6"/><g id="k-fing"><rect x="244" y="268" width="17" height="38" rx="8.5" fill="#FF7A1A" stroke="#7A2E00" stroke-width="6"/></g><circle cx="252" cy="270" r="21" fill="#FF7A1A" stroke="#7A2E00" stroke-width="6"/></g>
-  <g id="k-armL"><rect x="31" y="186" width="34" height="84" rx="17" fill="#F06A0C" stroke="#7A2E00" stroke-width="6"/><circle cx="48" cy="270" r="21" fill="#FF7A1A" stroke="#7A2E00" stroke-width="6"/></g>
+  <g id="k-armR"><rect x="235" y="186" width="34" height="84" rx="17" fill="#F06A0C" stroke="#7A2E00" stroke-width="6"/><circle cx="252" cy="270" r="21" fill="#FF7A1A" stroke="#7A2E00" stroke-width="6"/></g>
+  <g id="k-armL"><rect id="k-armLr" x="31" y="186" width="34" height="84" rx="17" fill="#F06A0C" stroke="#7A2E00" stroke-width="6"/><g id="k-handL"><g id="k-fing"><rect x="38.5" y="262" width="19" height="58" rx="9.5" fill="none" stroke="#fff" stroke-width="16"/><rect x="38.5" y="262" width="19" height="58" rx="9.5" fill="#FFB070" stroke="#7A2E00" stroke-width="6"/><path d="M42.5 309 Q48 304 53.5 309" fill="none" stroke="#7A2E00" stroke-width="4" stroke-linecap="round"/></g><circle cx="48" cy="270" r="21" fill="#FF7A1A" stroke="#7A2E00" stroke-width="6"/></g></g>
   <ellipse id="k-footL" cx="105" cy="304" rx="36" ry="17" fill="#D95F0A" stroke="#7A2E00" stroke-width="6"/>
   <ellipse id="k-footR" cx="195" cy="304" rx="36" ry="17" fill="#D95F0A" stroke="#7A2E00" stroke-width="6"/>
   <rect x="40" y="48" width="220" height="250" rx="72" fill="#FF7A1A" stroke="#7A2E00" stroke-width="8"/>

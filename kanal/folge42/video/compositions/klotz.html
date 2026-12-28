@@ -38,8 +38,8 @@
     <clipPath id="k-clipL"><ellipse cx="108" cy="140" rx="40" ry="46"/></clipPath>
     <clipPath id="k-clipR"><ellipse cx="192" cy="140" rx="40" ry="46"/></clipPath>
   </defs>
-  <g id="k-armR"><rect x="235" y="186" width="34" height="84" rx="17" fill="#F06A0C" stroke="#7A2E00" stroke-width="6"/><g id="k-fing"><rect x="244" y="268" width="17" height="38" rx="8.5" fill="#FF7A1A" stroke="#7A2E00" stroke-width="6"/></g><circle cx="252" cy="270" r="21" fill="#FF7A1A" stroke="#7A2E00" stroke-width="6"/></g>
-  <g id="k-armL"><rect x="31" y="186" width="34" height="84" rx="17" fill="#F06A0C" stroke="#7A2E00" stroke-width="6"/><circle cx="48" cy="270" r="21" fill="#FF7A1A" stroke="#7A2E00" stroke-width="6"/></g>
+  <g id="k-armR"><rect x="235" y="186" width="34" height="84" rx="17" fill="#F06A0C" stroke="#7A2E00" stroke-width="6"/><circle cx="252" cy="270" r="21" fill="#FF7A1A" stroke="#7A2E00" stroke-width="6"/></g>
+  <g id="k-armL"><rect id="k-armLr" x="31" y="186" width="34" height="84" rx="17" fill="#F06A0C" stroke="#7A2E00" stroke-width="6"/><g id="k-handL"><g id="k-fing"><rect x="38.5" y="262" width="19" height="58" rx="9.5" fill="none" stroke="#fff" stroke-width="16"/><rect x="38.5" y="262" width="19" height="58" rx="9.5" fill="#FFB070" stroke="#7A2E00" stroke-width="6"/><path d="M42.5 309 Q48 304 53.5 309" fill="none" stroke="#7A2E00" stroke-width="4" stroke-linecap="round"/></g><circle cx="48" cy="270" r="21" fill="#FF7A1A" stroke="#7A2E00" stroke-width="6"/></g></g>
   <ellipse id="k-footL" cx="105" cy="304" rx="36" ry="17" fill="#D95F0A" stroke="#7A2E00" stroke-width="6"/>
   <ellipse id="k-footR" cx="195" cy="304" rx="36" ry="17" fill="#D95F0A" stroke="#7A2E00" stroke-width="6"/>
   <rect x="40" y="48" width="220" height="250" rx="72" fill="#FF7A1A" stroke="#7A2E00" stroke-width="8"/>
@@ -199,8 +199,8 @@
       tl.to("#k-browR", { y: -8, rotation: -4, duration: 0.22, ease: "power3.out" }, 16.38);
       tl.to("#k-mouth", { scaleX: 0.4, scaleY: 0.35, y: 0, opacity: 1, duration: 0.22, ease: "power3.out" }, 16.38);
       tl.to("#k-grin", { scale: 0.2, opacity: 0, duration: 0.22, ease: "power3.out" }, 16.38);
-      tl.to("#k-armR", { rotation: -140, duration: 0.286, ease: "power3.out" }, 16.46);
-      tl.to("#k-armL", { rotation: 30, duration: 0.286, ease: "power3.out" }, 16.46);
+      tl.to("#k-armR", { rotation: -40, duration: 0.286, ease: "power3.out" }, 16.46);
+      tl.to("#k-armL", { rotation: 135, duration: 0.286, ease: "power3.out" }, 16.46);
       // surprised @ 18.6
       tl.to("#k-sq", { keyframes: { scaleY: [1, 0.93, 1.04, 1], scaleX: [1, 1.02, 0.99, 1] }, duration: 0.3, ease: "none" }, 18.55);
       tl.to(["#k-eyeL", "#k-eyeR"], { scale: 1.08, duration: 0.22, ease: "power3.out" }, 18.63);
@@ -223,17 +223,17 @@
       tl.to("#k-grin", { scale: 0.2, opacity: 0, duration: 0.22, ease: "power3.out" }, 20.93);
       tl.to("#k-armR", { rotation: -45, duration: 0.286, ease: "power3.out" }, 21.01);
       tl.to("#k-armL", { rotation: 45, duration: 0.286, ease: "power3.out" }, 21.01);
-      // stare @ 23.2
-      tl.to("#k-sq", { keyframes: { scaleY: [1, 0.93, 1.04, 1], scaleX: [1, 1.02, 0.99, 1] }, duration: 0.3, ease: "none" }, 23.15);
-      tl.to(["#k-eyeL", "#k-eyeR"], { scale: 1.12, duration: 0.22, ease: "power3.out" }, 23.23);
-      tl.to(["#k-pupL", "#k-pupR"], { x: -16, y: -2, scale: 0.72, duration: 0.22, ease: "power3.out" }, 23.23);
-      tl.to(["#k-lidL", "#k-lidR"], { scaleY: 0, duration: 0.22, ease: "power2.out" }, 23.23);
-      tl.to("#k-browL", { y: -18, rotation: -14, duration: 0.22, ease: "power3.out" }, 23.23);
-      tl.to("#k-browR", { y: -18, rotation: 14, duration: 0.22, ease: "power3.out" }, 23.23);
-      tl.to("#k-mouth", { scaleX: 0.45, scaleY: 0.5, y: 0, opacity: 1, duration: 0.22, ease: "power3.out" }, 23.23);
-      tl.to("#k-grin", { scale: 0.2, opacity: 0, duration: 0.22, ease: "power3.out" }, 23.23);
-      tl.to("#k-armR", { rotation: -45, duration: 0.286, ease: "power3.out" }, 23.31);
-      tl.to("#k-armL", { rotation: 30, duration: 0.286, ease: "power3.out" }, 23.31);
+      // stare @ 23.6
+      tl.to("#k-sq", { keyframes: { scaleY: [1, 0.93, 1.04, 1], scaleX: [1, 1.02, 0.99, 1] }, duration: 0.3, ease: "none" }, 23.55);
+      tl.to(["#k-eyeL", "#k-eyeR"], { scale: 1.12, duration: 0.22, ease: "power3.out" }, 23.63);
+      tl.to(["#k-pupL", "#k-pupR"], { x: -16, y: -2, scale: 0.72, duration: 0.22, ease: "power3.out" }, 23.63);
+      tl.to(["#k-lidL", "#k-lidR"], { scaleY: 0, duration: 0.22, ease: "power2.out" }, 23.63);
+      tl.to("#k-browL", { y: -18, rotation: -14, duration: 0.22, ease: "power3.out" }, 23.63);
+      tl.to("#k-browR", { y: -18, rotation: 14, duration: 0.22, ease: "power3.out" }, 23.63);
+      tl.to("#k-mouth", { scaleX: 0.45, scaleY: 0.5, y: 0, opacity: 1, duration: 0.22, ease: "power3.out" }, 23.63);
+      tl.to("#k-grin", { scale: 0.2, opacity: 0, duration: 0.22, ease: "power3.out" }, 23.63);
+      tl.to("#k-armR", { rotation: -45, duration: 0.286, ease: "power3.out" }, 23.71);
+      tl.to("#k-armL", { rotation: 30, duration: 0.286, ease: "power3.out" }, 23.71);
       // curious @ 25.9
       tl.to("#k-sq", { keyframes: { scaleY: [1, 0.93, 1.04, 1], scaleX: [1, 1.02, 0.99, 1] }, duration: 0.3, ease: "none" }, 25.85);
       tl.to(["#k-eyeL", "#k-eyeR"], { scale: 1.05, duration: 0.22, ease: "power3.out" }, 25.93);
@@ -334,10 +334,19 @@
       tl.set("#k-armR", { rotation: -45 }, 37.7);
       // (12) his left hand (front arm copy) comes up beside his head; the wig appears IN the hand there, goes over his head and down onto it
       tl.set("#k-armL", { opacity: 0 }, 12); tl.set("#k-afL2", { opacity: 1 }, 12);
-      tl.fromTo(["#k-m1", "#k-m2"], { attr: { x2: -3.4, y2: 251.3 } }, { ...{ attr: { x2: -10, y2: -40 } }, duration: 0.3, ease: "power2.inOut", immediateRender: false }, 12);
-      tl.fromTo("#k-g2", { attr: { cx: -3.4, cy: 251.3 } }, { ...{ attr: { cx: -10, cy: -40 } }, duration: 0.3, ease: "power2.inOut", immediateRender: false }, 12);
-      tl.set("#k-wig", { opacity: 1, x: -34.7, y: -121.3 }, 12.3);
-      tl.fromTo("#k-wig", { scale: 0.6 }, { scale: 1, duration: 0.12, ease: "power2.out", immediateRender: false }, 12.3);
+      // the wig is IN his hand from the first frame: held at its left curl (transform origin), small while the hand is low and
+      // grows to full size on the way up; the hand swings out to his left (HW) so the wig never passes over his face
+      tl.set("#k-wig", { opacity: 1, transformOrigin: "7.1% 74.3%", x: -29, y: 131.1, scale: 0.3, rotation: -90 }, 12);
+      tl.fromTo(["#k-m1", "#k-m2"], { attr: { x2: -3.4, y2: 251.3 } }, { ...{ attr: { x2: -40, y2: 110 } }, duration: 0.15, ease: "power1.in", immediateRender: false }, 12);
+      tl.fromTo("#k-g2", { attr: { cx: -3.4, cy: 251.3 } }, { ...{ attr: { cx: -40, cy: 110 } }, duration: 0.15, ease: "power1.in", immediateRender: false }, 12);
+      tl.fromTo("#k-wig", { x: -29, y: 131.1 }, { x: -60.7, y: 8.7, duration: 0.15, ease: "power1.in", immediateRender: false }, 12);
+      tl.fromTo(["#k-m1", "#k-m2"], { attr: { x2: -40, y2: 110 } }, { ...{ attr: { x2: -10, y2: -40 } }, duration: 0.15, ease: "power1.out", immediateRender: false }, 12.15);
+      tl.fromTo("#k-g2", { attr: { cx: -40, cy: 110 } }, { ...{ attr: { cx: -10, cy: -40 } }, duration: 0.15, ease: "power1.out", immediateRender: false }, 12.15);
+      tl.fromTo("#k-wig", { x: -60.7, y: 8.7 }, { x: -34.7, y: -121.3, duration: 0.15, ease: "power1.out", immediateRender: false }, 12.15);
+      tl.to("#k-wig", { scale: 1, duration: 0.3, ease: "power1.in" }, 12);
+      // held upright (rotated -90: it points up and out, away from his face) until the hand is above his brows, then it tips over
+      tl.to("#k-wig", { rotation: 0, duration: 0.15, ease: "power1.inOut" }, 12.15);
+      tl.set("#k-wig", { transformOrigin: "50% 60%" }, 12.4);
       tl.fromTo(["#k-m1", "#k-m2"], { attr: { x2: -10, y2: -40 } }, { ...{ attr: { x2: 14, y2: -20 } }, duration: 0.22, ease: "power2.inOut", immediateRender: false }, 12.45);
       tl.fromTo("#k-g2", { attr: { cx: -10, cy: -40 } }, { ...{ attr: { cx: 14, cy: -20 } }, duration: 0.22, ease: "power2.inOut", immediateRender: false }, 12.45);
       tl.fromTo("#k-wig", { x: -34.7, y: -121.3 }, { x: -13.9, y: -104, duration: 0.22, ease: "power2.inOut", immediateRender: false }, 12.45);
@@ -348,12 +357,12 @@
       tl.fromTo(["#k-m1", "#k-m2"], { attr: { x2: 30, y2: 100 } }, { ...{ attr: { x2: 2.1, y2: 255.5 } }, duration: 0.28, ease: "power2.inOut", immediateRender: false }, 12.95);
       tl.fromTo("#k-g2", { attr: { cx: 30, cy: 100 } }, { ...{ attr: { cx: 2.1, cy: 255.5 } }, duration: 0.28, ease: "power2.inOut", immediateRender: false }, 12.95);
       tl.set("#k-afL2", { opacity: 0 }, 13.24); tl.set("#k-armL", { opacity: 1, rotation: 35 }, 13.24);
-      // (16.35) the raised index finger (on his right hand) shows while his arm is up
-      tl.set("#k-fing", { opacity: 1 }, 16.71); tl.set("#k-fing", { opacity: 0 }, 18.65);
-      // while the arm swings up and back down it bends shorter, so the hand stays inside x 1000 when it passes the side
-      tl.to("#k-armR", { keyframes: { scaleY: [1, 0.62, 0.62, 0.62, 1] }, duration: 0.4, ease: "none" }, 16.4);
-      tl.to("#k-armR", { keyframes: { scaleY: [1, 0.62, 0.62, 0.62, 1] }, duration: 0.4, ease: "none" }, 18.65);
-      tl.to("#k-armR", { keyframes: { rotation: [-140, -147, -140, -147, -140] }, duration: 0.8, ease: "none" }, 16.8);
+      // (16.35) he raises his LEFT arm (open side of the frame, away from the edge): about 20 % longer while raised
+      // (arm rect 84 -> 101 units, hand and finger move along), the index finger clearly set off (white outline), a short wag
+      tl.set("#k-fing", { opacity: 1 }, 16.6); tl.set("#k-fing", { opacity: 0 }, 18.65);
+      tl.to("#k-armLr", { attr: { height: 101 }, duration: 0.2, ease: "power2.out" }, 16.45); tl.to("#k-handL", { y: 17, duration: 0.2, ease: "power2.out" }, 16.45);
+      tl.to("#k-armLr", { attr: { height: 84 }, duration: 0.15, ease: "power2.in" }, 18.62); tl.to("#k-handL", { y: 0, duration: 0.15, ease: "power2.in" }, 18.62);
+      tl.to("#k-armL", { keyframes: { rotation: [135, 142, 135, 142, 135] }, duration: 0.8, ease: "none" }, 16.8);
       // (30.7) KATZEN: the mini rat jumps up behind his back and peeks over his right shoulder, trembling
       tl.fromTo("#k-rat", { opacity: 0, y: 150, scale: 0.7 }, { opacity: 1, y: -24, scale: 1, duration: 0.22, ease: "power2.out", immediateRender: false }, 30.7);
       tl.to("#k-rat", { y: 0, duration: 0.15, ease: "power2.in" }, 30.92);
@@ -366,7 +375,7 @@
       tl.to("#k-rat", { keyframes: { y: [0, -18, 300], x: [0, 0, -60], scale: [1, 1, 0.6] }, duration: 0.7, ease: "power1.in" }, 36.5);
       tl.set("#k-rat", { opacity: 0 }, 37.25);
       // loop (37.7): no props, frame-0 amazed pose (the face already eased there from 37.2); this frame only pins it
-      tl.set(["#k-wig", "#k-wigb", "#k-rat"], { opacity: 0, x: 0, y: 0, rotation: 0, scale: 1 }, 37.7); tl.set("#k-fing", { opacity: 0 }, 37.7);
+      tl.set(["#k-wig", "#k-wigb", "#k-rat"], { opacity: 0, x: 0, y: 0, rotation: 0, scale: 1 }, 37.7); tl.set("#k-fing", { opacity: 0 }, 37.7); tl.set("#k-armLr", { attr: { height: 84 } }, 37.7); tl.set("#k-handL", { y: 0 }, 37.7);
       tl.set("#k-afL2", { opacity: 0 }, 37.7); tl.set(["#k-armR", "#k-armL"], { opacity: 1 }, 37.7);
       tl.set(["#k-chkL", "#k-chkR"], { opacity: 0.4, scale: 1 }, 37.7);
       tl.set("#k-sweat", { opacity: 0, scale: 0, y: 0 }, 37.7);

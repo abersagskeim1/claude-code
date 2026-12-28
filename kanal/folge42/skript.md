@@ -49,15 +49,15 @@ Quellen für die Beschreibung:
 | 2,6 | Frankreich, / die Stadt **AUTUN.** | Zeilenumbruch nach „Frankreich,“ (Breite) |
 | 4,7 | Ratten fressen / die **GERSTE** weg. | – |
 | 7,0 | Also: **ANKLAGE!** | – |
-| 9,0 | Die Ratten sollen / vor **GERICHT** / **ERSCHEINEN.** | „ERSCHEINEN.“ zusätzlich gelb (eigene Zeile, sonst Waise/zu breit) |
+| 9,0 | Ratten sollen / vor **GERICHT** / selbst erscheinen. | nur ein gelbes Schlagwort; „Die“ entfällt, „selbst“ dazu (sonst Waise „erscheinen.“ bzw. 7 Wörter; „vor GERICHT erscheinen.“ in einer Zeile > 920 px) |
 | 11,7 | Sie bekommen / sogar einen / **ANWALT.** | nur Zeilenumbruch |
 | 14,0 | Aber die Ratten / kommen **NICHT.** | – |
 | 16,3 | Der Anwalt / sagt: Die / **VORLADUNG …** | nur Zeilenumbruch, VORLADUNG 132 px (Breite) |
 | 18,6 | … hat nicht **ALLE** / Ratten erreicht! | – |
-| 20,9 | Also wird sie / **ÜBERALL** verlesen. | ÜBERALL 114 px (Zeile sonst > 920 px); im Bild hält der Ausrufer die Vorladung (Pergament mit Siegel) |
-| 23,2 | Und die Ratten? / Wieder **NICHT** da! | NICHT 128 px (Breite) |
+| 20,9 | Also wird / die Vorladung / **ÜBERALL** verlesen. | „sie“ → „die Vorladung“ (eindeutig); 3 Zeilen, weil „Also wird die Vorladung“ 1110 px breit wäre; ÜBERALL 110 px (Zeile 890 px); Panel 2,7 s (Lesezeit 6 Wörter) |
+| 23,6 | Die Ratten? / Wieder **NICHT** da! | NICHT 128 px (Breite); „Und“ entfällt, damit 20,9 s die Lesezeit bekommt, ohne dass sich spätere Schnitte verschieben |
 | 25,9 | Der Anwalt: / Der Weg ist zu … | „Der Anwalt erklärt:“ → „Der Anwalt:“ (sonst 7 Wörter) |
 | 28,6 | **GEFÄHRLICH!** | 150 px, kleiner als die Pointe |
-| 30,4 | Überall lauern / **KATZEN!** | Pointe 200 px = größte Schrift |
+| 30,4 | Draußen lauern / **KATZEN!** | „Überall“ → „Draußen“ (kein Doppel mit 20,9 s); Pointe 200 px = größte Schrift |
 | 32,8 | Der Fall verläuft / im **SANDE.** | „Am Ende verläuft der Fall im SANDE.“ → „Der Fall verläuft im SANDE.“ (sonst 7 Wörter) |
 | 35,1 | Würdest **DU** die / Ratten verteidigen? | Zeiten ab 4,7 s verschoben (Lesezeit 0,35 s/Wort); Loop auf Frame 0 bei 37,7 s, Ende 38,3 s |

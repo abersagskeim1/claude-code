@@ -48,7 +48,7 @@ const PATHC = "#E6C88E", PATHD = "#B8965A", GRASS = "#5BB65A", GRASSD = "#3A8E44
 
 // ================= timing: one row per caption; cuts on whole tenths =================
 const CD = [["c01", 2.6], ["c02", 2.1], ["c03", 2.3], ["c04", 2.0], ["c05", 2.7], ["c06", 2.3], ["c07", 2.3], ["c08", 2.3], ["c09", 2.3],
-  ["c10", 2.3], ["c11", 2.7], ["c12", 2.7], ["c13", 1.8], ["c14", 2.4], ["c15", 2.3], ["c16", 2.6], ["c17", 0.6]];
+  ["c10", 2.7], ["c11", 2.3], ["c12", 2.7], ["c13", 1.8], ["c14", 2.4], ["c15", 2.3], ["c16", 2.6], ["c17", 0.6]];
 const C = {};
 { let t = 0; for (const [id, d] of CD) { C[id] = [f2(t), f2(t + d)]; t += d; } }
 export const DUR = C.c17[1];
@@ -717,16 +717,16 @@ const caps = [
   { id: "c02", words: ["Frankreich,", "/", "die", "Stadt", "*{130}AUTUN."] },
   { id: "c03", words: ["Ratten", "fressen", "/", "die", "*GERSTE", "weg."] },
   { id: "c04", words: ["Also:", "*ANKLAGE!"] },
-  { id: "c05", words: ["Die", "Ratten", "sollen", "/", "vor", "*GERICHT", "/", "*ERSCHEINEN."] },
+  { id: "c05", words: ["Ratten", "sollen", "/", "vor", "*GERICHT", "/", "selbst", "erscheinen."] },
   { id: "c06", words: ["Sie", "bekommen", "/", "sogar", "einen", "/", "*ANWALT."] },
   { id: "c07", words: ["Aber", "die", "Ratten", "/", "kommen", "*NICHT."] },
   { id: "c08", words: ["Der", "Anwalt", "/", "sagt:", "Die", "/", "*{132}VORLADUNG\u00A0…"] },
   { id: "c09", words: ["…\u00A0hat", "nicht", "*ALLE", "/", "Ratten", "erreicht!"] },
-  { id: "c10", words: ["Also", "wird", "sie", "/", "*{114}ÜBERALL", "verlesen."] },
-  { id: "c11", words: ["Und", "die", "Ratten?", "/", "Wieder", "*{128}NICHT", "da!"] },
+  { id: "c10", words: ["Also", "wird", "/", "die", "Vorladung", "/", "*{110}ÜBERALL", "verlesen."] },
+  { id: "c11", words: ["Die", "Ratten?", "/", "Wieder", "*{128}NICHT", "da!"] },
   { id: "c12", words: ["Der", "Anwalt:", "/", "Der", "Weg", "ist", "zu\u00A0…"] },
   { id: "c13", words: ["*{150}GEFÄHRLICH!"], shake: "y" },
-  { id: "c14", words: ["Überall", "lauern", "/", "!KATZEN!"], shake: "y" },
+  { id: "c14", words: ["Draußen", "lauern", "/", "!KATZEN!"], shake: "y" },
   { id: "c15", words: ["Der", "Fall", "verläuft", "/", "im", "*SANDE."] },
   { id: "c16", words: ["Würdest", "*DU", "die", "/", "Ratten", "verteidigen?"], fadeEnd: true },
   { id: "c17", words: HOOKW, loop: true },
@@ -899,7 +899,7 @@ const M = {
   peel:       { eye: 1.04, ps: 0.95, px: -16, py: 6, bL: -12, bR: -14, tL: 0, tR: 0, mx: 0.4, my: 0.35, g: 0, aR: -30, aL: 30 },
   down:       { eye: 1.08, ps: 0.85, px: -14, py: 16, bL: -16, bR: -16, tL: -6, tR: -6, mx: 0.5, my: 0.55, g: 0, aR: -40, aL: 30 },
   // raises his index finger (right arm up to the side, the finger shows)
-  point:      { eye: 1.04, ps: 0.9, px: -8, py: -6, bL: -16, bR: -8, tL: 0, tR: 4, mx: 0.4, my: 0.35, g: 0, aR: -140, aL: 30 },
+  point:      { eye: 1.04, ps: 0.9, px: -8, py: -6, bL: -16, bR: -8, tL: 0, tR: 4, mx: 0.4, my: 0.35, g: 0, aR: -40, aL: 135 },
   stare:      { eye: 1.12, ps: 0.72, px: -16, py: -2, bL: -18, bR: -18, tL: -14, tR: -14, mx: 0.45, my: 0.5, g: 0, aR: -45, aL: 30 },
 };
 const setMood = (m, t, dur) => {
@@ -950,7 +950,7 @@ const handAt = (side, a, s, off = 0) => { const [px, py] = PIV[side], [dx, dy] =
 const EXEMPT = {};
 // the wig: viewBox 280 x 140 in body units, its box origin at body (10, -4); seated, its left curl (local 20 104 = body 30 100) is where the hand holds it
 const WIGB = { l: f1(10 * U), t: f1(-4 * U), w: f1(280 * U), h: f1(140 * U) };
-const HC = [30, 100], HA = [-10, -40], HB = [14, -20];       // hand: seated curl, raised beside his head, above his head
+const HC = [30, 100], HA = [-10, -40], HB = [14, -20], HW = [-40, 110];       // hand: seated curl, raised beside his head, above his head
 const off = (H) => [f1((H[0] - HC[0]) * U), f1((H[1] - HC[1]) * U)]; // wig offset (px) when the hand is at H
 const WIGSV = (p) => SV(280, 140, `${[[20, 70], [20, 98], [20, 126], [260, 70], [260, 98], [260, 126]].map(([x, y]) => `<path d="${circ(x, y, 16)}" fill="#fff" stroke="#3A3F5A" stroke-width="5"/><path d="M${x - 8} ${y - 2} Q${x} ${y - 10} ${x + 8} ${y - 2}" fill="none" stroke="#C8CEDE" stroke-width="4" stroke-linecap="round"/>`).join("")}
   <path d="M36 78 Q30 14 140 8 Q250 14 244 78 Q212 50 140 50 Q68 50 36 78 Z" fill="#fff" stroke="#3A3F5A" stroke-width="6" stroke-linejoin="round"/>
@@ -972,16 +972,21 @@ let gag = "";
   const H0 = handAt("L", moodAt(WIG_T - 0.01).aL, 1), HE = handAt("L", moodAt(WIG_T + 1.3).aL, 1);
   gag += `      // (${WIG_T}) his left hand (front arm copy) comes up beside his head; the wig appears IN the hand there, goes over his head and down onto it
       tl.set("#k-armL", { opacity: 0 }, ${WIG_T}); tl.set("#k-afL2", { opacity: 1 }, ${WIG_T});
-${mv(H0, HA, WIG_T, 0.3)}      tl.set("#k-wig", { opacity: 1, x: ${off(HA)[0]}, y: ${off(HA)[1]} }, ${f2(WIG_T + 0.3)});
-      tl.fromTo("#k-wig", { scale: 0.6 }, { scale: 1, duration: 0.12, ease: "power2.out", immediateRender: false }, ${f2(WIG_T + 0.3)});
+      // the wig is IN his hand from the first frame: held at its left curl (transform origin), small while the hand is low and
+      // grows to full size on the way up; the hand swings out to his left (HW) so the wig never passes over his face
+      tl.set("#k-wig", { opacity: 1, transformOrigin: "${f1(20 / 280 * 100)}% ${f1(104 / 140 * 100)}%", x: ${off(H0)[0]}, y: ${off(H0)[1]}, scale: 0.3, rotation: -90 }, ${WIG_T});
+${mv(H0, HW, WIG_T, 0.15, "power1.in")}${wmv(H0, HW, WIG_T, 0.15, "power1.in")}${mv(HW, HA, f2(WIG_T + 0.15), 0.15, "power1.out")}${wmv(HW, HA, f2(WIG_T + 0.15), 0.15, "power1.out")}      tl.to("#k-wig", { scale: 1, duration: 0.3, ease: "power1.in" }, ${WIG_T});
+      // held upright (rotated -90: it points up and out, away from his face) until the hand is above his brows, then it tips over
+      tl.to("#k-wig", { rotation: 0, duration: 0.15, ease: "power1.inOut" }, ${f2(WIG_T + 0.15)});
+      tl.set("#k-wig", { transformOrigin: "50% 60%" }, ${f2(WIG_T + 0.4)});
 ${mv(HA, HB, f2(WIG_T + 0.45), 0.22)}${wmv(HA, HB, f2(WIG_T + 0.45), 0.22)}${mv(HB, HC, f2(WIG_T + 0.67), 0.22, "power2.in")}${wmv(HB, HC, f2(WIG_T + 0.67), 0.22, "power2.in")}      tl.to("#k-wig", { keyframes: { scaleY: [1, 0.9, 1.03, 1] }, duration: 0.2, ease: "none" }, ${f2(WIG_T + 0.89)});
 ${mv(HC, HE, f2(WIG_T + 0.95), 0.28)}      tl.set("#k-afL2", { opacity: 0 }, ${f2(WIG_T + 1.24)}); tl.set("#k-armL", { opacity: 1, rotation: ${moodAt(WIG_T + 1.3).aL} }, ${f2(WIG_T + 1.24)});
-      // (${FING_T}) the raised index finger (on his right hand) shows while his arm is up
-      tl.set("#k-fing", { opacity: 1 }, ${f2(FING_T + 0.36)}); tl.set("#k-fing", { opacity: 0 }, ${f2(C.c09[0] + 0.05)});
-      // while the arm swings up and back down it bends shorter, so the hand stays inside x 1000 when it passes the side
-      tl.to("#k-armR", { keyframes: { scaleY: [1, 0.62, 0.62, 0.62, 1] }, duration: 0.4, ease: "none" }, ${f2(FING_T + 0.05)});
-      tl.to("#k-armR", { keyframes: { scaleY: [1, 0.62, 0.62, 0.62, 1] }, duration: 0.4, ease: "none" }, ${f2(C.c09[0] + 0.05)});
-      tl.to("#k-armR", { keyframes: { rotation: [-140, -147, -140, -147, -140] }, duration: 0.8, ease: "none" }, ${f2(FING_T + 0.45)});
+      // (${FING_T}) he raises his LEFT arm (open side of the frame, away from the edge): about 20 % longer while raised
+      // (arm rect 84 -> 101 units, hand and finger move along), the index finger clearly set off (white outline), a short wag
+      tl.set("#k-fing", { opacity: 1 }, ${f2(FING_T + 0.25)}); tl.set("#k-fing", { opacity: 0 }, ${f2(C.c09[0] + 0.05)});
+      tl.to("#k-armLr", { attr: { height: 101 }, duration: 0.2, ease: "power2.out" }, ${f2(FING_T + 0.1)}); tl.to("#k-handL", { y: 17, duration: 0.2, ease: "power2.out" }, ${f2(FING_T + 0.1)});
+      tl.to("#k-armLr", { attr: { height: 84 }, duration: 0.15, ease: "power2.in" }, ${f2(C.c09[0] + 0.02)}); tl.to("#k-handL", { y: 0, duration: 0.15, ease: "power2.in" }, ${f2(C.c09[0] + 0.02)});
+      tl.to("#k-armL", { keyframes: { rotation: [135, 142, 135, 142, 135] }, duration: 0.8, ease: "none" }, ${f2(FING_T + 0.45)});
       // (${RAT_T}) KATZEN: the mini rat jumps up behind his back and peeks over his right shoulder, trembling
       tl.fromTo("#k-rat", { opacity: 0, y: 150, scale: 0.7 }, { opacity: 1, y: -24, scale: 1, duration: 0.22, ease: "power2.out", immediateRender: false }, ${RAT_T});
       tl.to("#k-rat", { y: 0, duration: 0.15, ease: "power2.in" }, ${f2(RAT_T + 0.22)});
@@ -1030,7 +1035,7 @@ for (const [t, m] of moods) {
   kJs += t >= LOOPK ? setMoodNow(m, LOOPK) : setMood(m, f2(t + 0.03), m === "shock" && t === SOFT_T ? 0.3 : 0.22);
 }
 kJs += gag + `      // loop (${LOOPK}): no props, frame-0 amazed pose (the face already eased there from ${SOFT_T}); this frame only pins it
-      tl.set([${PROPIDS}], { opacity: 0, x: 0, y: 0, rotation: 0, scale: 1 }, ${LOOPK}); tl.set("#k-fing", { opacity: 0 }, ${LOOPK});
+      tl.set([${PROPIDS}], { opacity: 0, x: 0, y: 0, rotation: 0, scale: 1 }, ${LOOPK}); tl.set("#k-fing", { opacity: 0 }, ${LOOPK}); tl.set("#k-armLr", { attr: { height: 84 } }, ${LOOPK}); tl.set("#k-handL", { y: 0 }, ${LOOPK});
       tl.set("#k-afL2", { opacity: 0 }, ${LOOPK}); tl.set(["#k-armR", "#k-armL"], { opacity: 1 }, ${LOOPK});
       tl.set(["#k-chkL", "#k-chkR"], { opacity: 0.4, scale: 1 }, ${LOOPK});
       tl.set("#k-sweat", { opacity: 0, scale: 0, y: 0 }, ${LOOPK});
@@ -1091,7 +1096,7 @@ const sfx = [
   [c("c03") - 0.05, "whoosh2", 0.18], [c("c03"), "pop1", 0.14], [c("c03") + 0.3, "ratsq", 0.08], ...[0, 1, 2, 3, 4, 5, 6].map((j) => [c("c03") + 0.35 + j * 0.2, "munch", 0.08]),
   [c("c04") - 0.05, "whoosh1", 0.18], [c("c04"), "unroll", 0.14], [c("c04") + 0.25, "pop2", 0.1], [c("c04") + 0.62, "seal", 0.16], [c("c04") + 0.75, "tremble", 0.07],
   [c("c05") - 0.05, "whoosh2", 0.18], [c("c05"), "pop1", 0.14], [c("c05") + 0.95, "knock", 0.11], [c("c05") + 2.05, "knock", 0.1], ...[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => [c("c05") + 0.2 + i * 0.25, i % 2 ? "tock" : "tick", 0.04]),
-  [c("c06") - 0.05, "whoosh1", 0.18], [c("c06"), "step", 0.12], [c("c06") + 0.15, "step", 0.11], [c("c06") + 0.3, "step", 0.1], [c("c06") + 0.32, "glow", 0.08], [WIG_T + 0.3, "plop", 0.11], [WIG_T + 0.89, "wigpuff", 0.12],
+  [c("c06") - 0.05, "whoosh1", 0.18], [c("c06"), "step", 0.12], [c("c06") + 0.15, "step", 0.11], [c("c06") + 0.3, "step", 0.1], [c("c06") + 0.32, "glow", 0.08], [WIG_T, "plop", 0.11], [WIG_T + 0.89, "wigpuff", 0.12],
   [c("c07") - 0.05, "whoosh2", 0.18], [c("c07"), "pop2", 0.12], ...[0, 1, 2, 3, 4, 5, 6, 7].map((i) => [c("c07") + 0.2 + i * 0.25, i % 2 ? "tock" : "tick", 0.07]), [c("c07") + 0.5, "hmm", 0.08],
   [c("c08") - 0.05, "whoosh1", 0.18], [c("c08"), "pop1", 0.14], [c("c08") + 0.2, "shine", 0.08], [FING_T + 0.1, "blip", 0.08], [c("c08") + 0.5, "sparkle", 0.06],
   [c("c09") - 0.05, "whoosh2", 0.18], [c("c09"), "unroll", 0.1], ...[0, 2, 4, 6].map((i) => [c("c09") + 0.1 + i * 0.07, "ratsq", 0.05]), [c("c09") + 0.7, "pop2", 0.09], [c("c09") + 0.8, "pop2", 0.08], [c("c09") + 0.95, "hmm", 0.08],
