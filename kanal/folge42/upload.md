@@ -7,7 +7,7 @@ Reihenfolge wie in YouTube Studio:
 
 ## Titel
 ```
-Diese RATTEN hatten einen Anwalt?! 🤯🐀 #Shorts
+Diese TIERE hatten einen Anwalt?! 🤯🐀 #Shorts
 ```
 
 ## Beschreibung
@@ -45,7 +45,7 @@ Nein, nicht speziell für Kinder.
 
 ## Tags
 ```
-Ratten, Tierprozess, Tiere vor Gericht, Autun, Frankreich, Mittelalter, Anwalt, Gericht, Katzen, Geschichte, Kurioses, kurioses Wissen, lustige Fakten, wahre Geschichte, unnützes Wissen, Wirklich passiert, Shorts deutsch
+Ratten, Tierprozess, Tiere vor Gericht, Autun, Frankreich, 16. Jahrhundert, Frühe Neuzeit, Anwalt, Gericht, Katzen, Geschichte, Kurioses, kurioses Wissen, lustige Fakten, wahre Geschichte, unnützes Wissen, Wirklich passiert, Shorts deutsch
 ```
 
 ## Sichtbarkeit
