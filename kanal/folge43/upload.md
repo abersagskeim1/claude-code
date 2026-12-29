@@ -7,7 +7,7 @@ Reihenfolge wie in YouTube Studio:
 
 ## Titel
 ```
-Ließ dieser KÖNIG Kartoffeln bewachen?! 🤯🥔 #Shorts
+Ließ ein KÖNIG Kartoffeln bewachen?! 🤯🥔 #Shorts
 ```
 
 ## Beschreibung
