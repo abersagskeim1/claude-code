@@ -1,0 +1,40 @@
+# Folge 43: Der Kartoffel-Trick des Alten Fritz (WIRKLICH PASSIERT?! #43 – Staffel 5, Mythos-Check)
+
+Länge ca. 33–38 s · 9:16 · Text im Bild (Wort-für-Wort), Klotz reagiert. Ästhetik: Preußen im 18. Jahrhundert, Ackerland mit Windmühle, Kartoffelfeld mit Blüten, Bauern-Silhouetten mit Heugabel (nur als Werkzeug), Wachposten-Silhouetten mit Dreispitz (ohne Waffe im Anschlag), Pergament „Befehl“ mit Siegel, Mondnacht mit schleichender Bauern-Silhouette und Sack, schlichte Grabplatte mit Kartoffeln und Blumen (freundlich, nichts Düsteres).
+WICHTIG: König nur als Silhouette mit Dreispitz und Krückstock, KEIN Porträt, keine Nachbildung des Gemäldes „Der König überall“. Keine Wappen, keine Preußenadler, keine Flaggen. Grabplatte ohne Kreuze/Totenköpfe, nur Stein, Kartoffeln, Blumen.
+Klotz-Gag (neu): Klotz jongliert (Hand sichtbar) mit einer Kartoffel; bei „LEGENDE“ fällt sie ihm hinter den Rücken; bei der Pointe hält er eine Kartoffel wie einen Pokal hoch; vor dem Loop rollt sie hinter ihm aus dem Bild.
+
+| Zeit | Text im Bild („/“ = Zeilenumbruch, **fett** = gelbes Schlagwort) | Bild |
+|---|---|---|
+| 0,0 | [Badge: MYTHOS-CHECK] / Ein König ließ / **KARTOFFELN** bewachen?! | Frame 1 = Thumbnail-Motiv: Kartoffel auf Samtkissen, daneben Wachposten-Silhouette, Fragezeichen; Klotz staunend |
+| 2,6 | Preußen, König / **FRIEDRICH II.** | Silhouette mit Dreispitz und Krückstock, Namensschild |
+| 4,7 | Er will: Alle sollen / **KARTOFFELN** anbauen! | Kartoffeln regnen auf Feld |
+| 6,8 | [Badge: 1756] / Er erlässt sogar / einen **BEFEHL.** | Pergament „Befehl“ mit Siegel |
+| 8,9 | Aber viele Bauern / sind **SKEPTISCH.** | Bauern-Silhouetten mit verschränkten Armen, „?“ |
+| 11,0 | Die Legende sagt: / Er hat einen **TRICK.** | Glühbirne über Königs-Silhouette |
+| 13,1 | Er lässt das Feld / **BEWACHEN.** | Wachposten am Kartoffelfeld |
+| 15,2 | Was bewacht wird, / muss **WERTVOLL** sein! | Kartoffel glänzt wie ein Edelstein |
+| 17,3 | Nachts holen sich die / Bauern **HEIMLICH** welche. | Mondnacht, Silhouette mit Sack schleicht |
+| 19,4 | Klingt **GENIAL.** Aber … | Daumen hoch, dann stockt das Bild |
+| 21,3 | Beweise dafür? / **KEINE.** | leere Akte, Lupe |
+| 23,4 | Der Befehl: **ECHT.** / Der Trick: **LEGENDE.** | zweigeteiltes Bild: Pergament mit Haken / Wachposten mit Fragezeichen; Kartoffel fällt hinter Klotz |
+| 25,6 | Und heute? | Schlossgarten-Hintergrund |
+| 27,2 | Auf seinem Grab / liegen **KARTOFFELN!** (Pointe, größte Schrift) | schlichte Grabplatte, darauf Kartoffeln und Blumen; Klotz hält Kartoffel hoch |
+| 29,6 | Mythos? / **HALB WAHR!** | Waage halb Haken, halb Fragezeichen |
+| 31,7 | Wie isst **DU** / Kartoffeln am liebsten? | Pommes, Püree, Pellkartoffel; Loop auf Frame 1 |
+
+## Faktencheck (Websuche, 29.12.2026)
+| Aussage | Status | Quelle |
+|---|---|---|
+| Friedrich II. von Preußen förderte den Kartoffelanbau | belegt | DHM, Spektrum, Planet Wissen |
+| 24.3.1756: „Kartoffelbefehl“ (Circular-Ordre) | belegt | DHM, Deutschlandmuseum, Haus der Brandenburgisch-Preußischen Geschichte |
+| Viele Bauern waren skeptisch, Anbau kam schleppend in Gang | belegt | Spektrum, DHM |
+| Legende: Felder von Soldaten bewachen lassen, damit Bauern sie für wertvoll halten und heimlich Knollen holen | belegt als Legende | Spektrum, Planet Wissen, AP (ksat.com) |
+| Keine Belege für die Wachen-Geschichte, gilt als Mythos | belegt | AP (ksat.com), DHM |
+| Bis heute legen Besucher Kartoffeln auf sein Grab (Sanssouci) | belegt | AP (ksat.com / journal-news.com) |
+| ~~Friedrich brachte die Kartoffel nach Deutschland~~ | Mythos (gab es schon vorher) → nicht behauptet | taz, HBPG |
+
+Quellen für die Beschreibung:
+- https://www.dhm.de/journal/beitrag/eine-kurze-geschichte-der-kartoffel-aus-den-hochebenen-perus-auf-die-esstische-preussens
+- https://www.ksat.com/news/world/2025/07/02/generations-of-germans-believe-frederick-the-great-brought-potatoes-to-germany-its-a-myth/
+- https://deutschlandmuseum.de/en/history/calendar/1756-03-24-potatoes-for-all
