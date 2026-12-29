@@ -38,3 +38,23 @@ Quellen für die Beschreibung:
 - https://www.dhm.de/journal/beitrag/eine-kurze-geschichte-der-kartoffel-aus-den-hochebenen-perus-auf-die-esstische-preussens
 - https://www.ksat.com/news/world/2025/07/02/generations-of-germans-believe-frederick-the-great-brought-potatoes-to-germany-its-a-myth/
 - https://deutschlandmuseum.de/en/history/calendar/1756-03-24-potatoes-for-all
+
+## Endwortlaut im Video
+Abweichungen vom Skript (Grund: max. 6 Wörter je Tafel, Zeilen ≤ 920 px ohne Waisen, eindeutige Fürwörter). „/“ = Zeilenumbruch, **fett** = gelb.
+
+| Zeit | Skript | Im Video | Grund |
+|---|---|---|---|
+| 0,0 | Ein König ließ / **KARTOFFELN** bewachen?! | [MYTHOS-CHECK] / Ein König ließ / **KARTOFFELN** / **BEWACHEN?!** | „KARTOFFELN bewachen?!“ wäre 1383 px breit; „bewachen?!“ allein wäre eine Waise, daher eigene gelbe Schlagwortzeile |
+| 4,7 | Er will: Alle sollen / **KARTOFFELN** anbauen! | Er will Felder voller / **KARTOFFELN!** | „KARTOFFELN anbauen!“ 1256 px, kein Umbruch ohne Waise möglich |
+| 9,8 | Aber viele Bauern / sind **SKEPTISCH.** | gleich, SKEPTISCH 126 px | Zeile sonst > 920 px |
+| 12,1 | Die Legende sagt: / Er hat einen **TRICK.** | Legende: Der König / hat einen **TRICK.** | 7 → 6 Wörter; „Der König“ statt „Er“ (vorher waren die Bauern Thema) |
+| 17,1 | Was bewacht wird, / muss **WERTVOLL** sein! | Was bewacht wird, / ist **WERTVOLL!** | „muss WERTVOLL sein!“ 1211 px |
+| 19,4 | Nachts holen sich die / Bauern **HEIMLICH** welche. | Bauern holen sich / **HEIMLICH** welche. (HEIMLICH 112 px) | 7 → 5 Wörter; „Nachts holen Bauern“ wäre 943 px; die Nacht zeigt das Bild (Mond) |
+| 21,7 | Klingt **GENIAL.** Aber … | Klingt / **GENIAL.** Aber … | eine Zeile wäre 1175 px; „Aber …“ kommt 0,45 s später, wenn das Bild stockt |
+| 25,7 | Der Befehl: **ECHT.** / Der Trick: **LEGENDE.** | Befehl: **ECHT.** / Trick: **LEGENDE.** | zweite Zeile wäre 1048 px; die zweite Zeile erscheint 0,85 s später mit dem „?“ |
+| 30,0 | Auf seinem Grab / liegen **KARTOFFELN!** | Auf seinem / Grab liegen / **KARTOFFELN!** (150 px, größte Schrift) | KARTOFFELN! bei 200 px wäre 1196 px; 150 px ist das Größte, was in 920 px passt |
+| 32,4 | Mythos? / **HALB WAHR!** | gleich | – |
+| 34,5 | Wie isst **DU** / Kartoffeln am liebsten? | Wie isst **DU** / Kartoffeln / am liebsten? | zweite Zeile wäre 1067 px |
+
+Zeiten im Video: 0,0 / 2,6 / 4,7 / 7,1 / 9,8 / 12,1 / 14,8 / 17,1 / 19,4 / 21,7 / 23,6 / 25,7 / 28,4 / 30,0 / 32,4 / 34,5, Loop-Bild ab 37,3 s, Länge 37,9 s.
+Beschriftungen im Bild: nur „Friedrich II.“ (Namensschild, Grabplatte) und „Befehl“; Badges „MYTHOS-CHECK“ und „1756“.
