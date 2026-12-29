@@ -47,7 +47,7 @@ const GREEN = "#3FD17A", GREEND = "#22A055", BLUE = "#5BC8FF", PINK = "#FF6FA8",
 const GRASS = "#5BB65A", GRASSD = "#3A8E44", HEDGE = "#2E8A4A", HEDGED = "#1E6A36", GRAVEL = "#E6D3A8", GRAVELD = "#C8B07E";
 
 // ================= timing: one row per caption; cuts on whole tenths =================
-const CD = [["c01", 2.6], ["c02", 2.1], ["c03", 2.4], ["c04", 2.7], ["c05", 2.3], ["c06", 2.7], ["c07", 2.3], ["c08", 2.3], ["c09", 2.3],
+const CD = [["c01", 2.7], ["c02", 2.1], ["c03", 2.4], ["c04", 2.7], ["c05", 2.3], ["c06", 2.7], ["c07", 2.3], ["c08", 2.3], ["c09", 2.3],
   ["c10", 1.9], ["c11", 2.1], ["c12", 2.7], ["c13", 1.6], ["c14", 2.4], ["c15", 2.1], ["c16", 2.8], ["c17", 0.6]];
 const C = {};
 { let t = 0; for (const [id, d] of CD) { C[id] = [f2(t), f2(t + d)]; t += d; } }

@@ -222,7 +222,7 @@ ${loopKF("#fritz-ki", "{ rotation: [0, 2, 0], y: [0, -6, 0] }", 0.3, f2(d - 0.4)
 ${popWhole("#fritz-pl", 0.3, -4, -1)}
 ${loopKF("#fritz-pl", "{ rotation: [-1, 1.5, -1] }", 0.55, f2(d - 1.05), 0.5)}
 ${twinkle(p, 2, 0.2, f2(d - 0.3))}
-${plateOut("#fritz-pl", d)}`));
+      // the name plate stays until the cut (it leaves with the picture)`));
 }
 
 // ================= REGEN: potatoes rain onto a potato field with blossoms (c03) =================
@@ -480,7 +480,7 @@ ${loopKF(`#grab-k${i}`, `{ y: [0, ${i % 2 ? -8 : -5}, 0] }`, f2(0.45 + i * 0.07)
 ${pop("#grab-fl0", 0.12, 0.6, 0.24, 0, 16)}${pop("#grab-fl1", 0.16, 0.6, 0.24, 0, 16)}
 ${loopKF("#grab-fl0, #grab-fl1", "{ rotation: [0, 4, 0, -4, 0] }", 0.4, f2(d - 0.5), 1.0)}
 ${twinkle(p, 3, 0.2, f2(d - 0.3))}
-${plateOut("#grab-pl", d)}`));
+      // the name plate stays until the cut (it leaves with the picture)`));
 }
 
 // ================= WAAGE: a balance - one pan a green check, the other a "?" - it wobbles and settles level (half true) (c15) =================

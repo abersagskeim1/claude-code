@@ -47,7 +47,7 @@ const GREEN = "#3FD17A", GREEND = "#22A055", BLUE = "#5BC8FF", PINK = "#FF6FA8",
 const GRASS = "#5BB65A", GRASSD = "#3A8E44", HEDGE = "#2E8A4A", HEDGED = "#1E6A36", GRAVEL = "#E6D3A8", GRAVELD = "#C8B07E";
 
 // ================= timing: one row per caption; cuts on whole tenths =================
-const CD = [["c01", 2.6], ["c02", 2.1], ["c03", 2.4], ["c04", 2.7], ["c05", 2.3], ["c06", 2.7], ["c07", 2.3], ["c08", 2.3], ["c09", 2.3],
+const CD = [["c01", 2.7], ["c02", 2.1], ["c03", 2.4], ["c04", 2.7], ["c05", 2.3], ["c06", 2.7], ["c07", 2.3], ["c08", 2.3], ["c09", 2.3],
   ["c10", 1.9], ["c11", 2.1], ["c12", 2.7], ["c13", 1.6], ["c14", 2.4], ["c15", 2.1], ["c16", 2.8], ["c17", 0.6]];
 const C = {};
 { let t = 0; for (const [id, d] of CD) { C[id] = [f2(t), f2(t + d)]; t += d; } }
@@ -357,7 +357,7 @@ ${loopKF("#fritz-ki", "{ rotation: [0, 2, 0], y: [0, -6, 0] }", 0.3, f2(d - 0.4)
 ${popWhole("#fritz-pl", 0.3, -4, -1)}
 ${loopKF("#fritz-pl", "{ rotation: [-1, 1.5, -1] }", 0.55, f2(d - 1.05), 0.5)}
 ${twinkle(p, 2, 0.2, f2(d - 0.3))}
-${plateOut("#fritz-pl", d)}`));
+      // the name plate stays until the cut (it leaves with the picture)`));
 }
 
 // ================= REGEN: potatoes rain onto a potato field with blossoms (c03) =================
@@ -615,7 +615,7 @@ ${loopKF(`#grab-k${i}`, `{ y: [0, ${i % 2 ? -8 : -5}, 0] }`, f2(0.45 + i * 0.07)
 ${pop("#grab-fl0", 0.12, 0.6, 0.24, 0, 16)}${pop("#grab-fl1", 0.16, 0.6, 0.24, 0, 16)}
 ${loopKF("#grab-fl0, #grab-fl1", "{ rotation: [0, 4, 0, -4, 0] }", 0.4, f2(d - 0.5), 1.0)}
 ${twinkle(p, 3, 0.2, f2(d - 0.3))}
-${plateOut("#grab-pl", d)}`));
+      // the name plate stays until the cut (it leaves with the picture)`));
 }
 
 // ================= WAAGE: a balance - one pan a green check, the other a "?" - it wobbles and settles level (half true) (c15) =================
@@ -680,7 +680,7 @@ ${twinkle(p, 2, 0.2, f2(LOOP - 0.3))}
 // "[X]" inside a word: only X is a yellow keyword (Lilita 140 px), the rest of the word stays body text ("[RADAR]-Geräte.").
 const NB = "\u00A0"; // a no-break space inside ONE word box (punctuation that belongs to the word)
 const NN = "\u202F"; // a narrow no-break space between a number and its unit (one word box)
-const HOOKW = ["#MYTHOS-CHECK", "/", "Ein", "König", "ließ", "/", "*KARTOFFELN", "/", "*BEWACHEN?!"];
+const HOOKW = ["#MYTHOS-CHECK~1756", "/", "Ein", "König", "ließ", "/", "*KARTOFFELN", "/", "*BEWACHEN?!"];
 // "at": optional start offsets (s) of the words after the caption's first-word time
 const caps = [
   { id: "c01", words: HOOKW, still: true },
@@ -693,10 +693,10 @@ const caps = [
   { id: "c08", words: ["Was", "bewacht", "wird,", "/", "ist", "*WERTVOLL!"] },
   { id: "c09", words: ["Bauern", "holen", "sich", "/", "*{112}HEIMLICH", "welche."] },
   { id: "c10", words: ["Klingt", "/", "*GENIAL.", "Aber\u00A0…"], at: [0, 0.055, 0.45] },
-  { id: "c11", words: ["Beweise", "dafür?", "/", "*KEINE."] },
+  { id: "c11", words: ["Beweise", "dafür?", "/", "*KEINE."], at: [0, 0.055, 0.455] },
   { id: "c12", words: ["Befehl:", "*ECHT.", "/", "Trick:", "*LEGENDE."], at: [0, 0.055, 0.85, 0.905] },
   { id: "c13", words: ["Und", "heute?"] },
-  { id: "c14", words: ["Auf", "seinem", "/", "Grab", "liegen", "/", "!KARTOFFELN!"], shake: "y" },
+  { id: "c14", words: ["Auf", "Friedrichs", "/", "Grab", "liegen", "/", "!KARTOFFELN!"], shake: "y" },
   { id: "c15", words: ["Mythos?", "/", "*HALB\u00A0WAHR!"] },
   { id: "c16", words: ["Wie", "isst", "*DU", "/", "Kartoffeln", "/", "am", "liebsten?"], fadeEnd: true },
   { id: "c17", words: HOOKW, loop: true },

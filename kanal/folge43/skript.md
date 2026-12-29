@@ -8,14 +8,14 @@ Klotz-Gag (neu): Klotz jongliert (Hand sichtbar) mit einer Kartoffel; bei „LEG
 |---|---|---|
 | 0,0 | [Badge: MYTHOS-CHECK] / Ein König ließ / **KARTOFFELN** bewachen?! | Frame 1 = Thumbnail-Motiv: Kartoffel auf Samtkissen, daneben Wachposten-Silhouette, Fragezeichen; Klotz staunend |
 | 2,6 | Preußen, König / **FRIEDRICH II.** | Silhouette mit Dreispitz und Krückstock, Namensschild |
-| 4,7 | Er will: Alle sollen / **KARTOFFELN** anbauen! | Kartoffeln regnen auf Feld |
+| 4,8 | Er will: Alle sollen / **KARTOFFELN** anbauen! | Kartoffeln regnen auf Feld |
 | 6,8 | [Badge: 1756] / Er erlässt sogar / einen **BEFEHL.** | Pergament „Befehl“ mit Siegel |
 | 8,9 | Aber viele Bauern / sind **SKEPTISCH.** | Bauern-Silhouetten mit verschränkten Armen, „?“ |
 | 11,0 | Die Legende sagt: / Er hat einen **TRICK.** | Glühbirne über Königs-Silhouette |
 | 13,1 | Er lässt das Feld / **BEWACHEN.** | Wachposten am Kartoffelfeld |
 | 15,2 | Was bewacht wird, / muss **WERTVOLL** sein! | Kartoffel glänzt wie ein Edelstein |
 | 17,3 | Nachts holen sich die / Bauern **HEIMLICH** welche. | Mondnacht, Silhouette mit Sack schleicht |
-| 19,4 | Klingt **GENIAL.** Aber … | Daumen hoch, dann stockt das Bild |
+| 19,5 | Klingt **GENIAL.** Aber … | Daumen hoch, dann stockt das Bild |
 | 21,3 | Beweise dafür? / **KEINE.** | leere Akte, Lupe |
 | 23,4 | Der Befehl: **ECHT.** / Der Trick: **LEGENDE.** | zweigeteiltes Bild: Pergament mit Haken / Wachposten mit Fragezeichen; Kartoffel fällt hinter Klotz |
 | 25,6 | Und heute? | Schlossgarten-Hintergrund |
@@ -44,17 +44,19 @@ Abweichungen vom Skript (Grund: max. 6 Wörter je Tafel, Zeilen ≤ 920 px ohne 
 
 | Zeit | Skript | Im Video | Grund |
 |---|---|---|---|
-| 0,0 | Ein König ließ / **KARTOFFELN** bewachen?! | [MYTHOS-CHECK] / Ein König ließ / **KARTOFFELN** / **BEWACHEN?!** | „KARTOFFELN bewachen?!“ wäre 1383 px breit; „bewachen?!“ allein wäre eine Waise, daher eigene gelbe Schlagwortzeile |
+| 0,0 | Ein König ließ / **KARTOFFELN** bewachen?! | [MYTHOS-CHECK 1756] / Ein König ließ / **KARTOFFELN** / **BEWACHEN?!** | „KARTOFFELN bewachen?!“ wäre 1383 px breit; „bewachen?!“ allein wäre eine Waise, daher eigene gelbe Schlagwortzeile |
 | 4,7 | Er will: Alle sollen / **KARTOFFELN** anbauen! | Er will Felder voller / **KARTOFFELN!** | „KARTOFFELN anbauen!“ 1256 px, kein Umbruch ohne Waise möglich |
-| 9,8 | Aber viele Bauern / sind **SKEPTISCH.** | gleich, SKEPTISCH 126 px | Zeile sonst > 920 px |
-| 12,1 | Die Legende sagt: / Er hat einen **TRICK.** | Legende: Der König / hat einen **TRICK.** | 7 → 6 Wörter; „Der König“ statt „Er“ (vorher waren die Bauern Thema) |
-| 17,1 | Was bewacht wird, / muss **WERTVOLL** sein! | Was bewacht wird, / ist **WERTVOLL!** | „muss WERTVOLL sein!“ 1211 px |
+| 9,9 | Aber viele Bauern / sind **SKEPTISCH.** | gleich, SKEPTISCH 126 px | Zeile sonst > 920 px |
+| 12,2 | Die Legende sagt: / Er hat einen **TRICK.** | Legende: Der König / hat einen **TRICK.** | 7 → 6 Wörter; „Der König“ statt „Er“ (vorher waren die Bauern Thema) |
+| 17,2 | Was bewacht wird, / muss **WERTVOLL** sein! | Was bewacht wird, / ist **WERTVOLL!** | „muss WERTVOLL sein!“ 1211 px |
 | 19,4 | Nachts holen sich die / Bauern **HEIMLICH** welche. | Bauern holen sich / **HEIMLICH** welche. (HEIMLICH 112 px) | 7 → 5 Wörter; „Nachts holen Bauern“ wäre 943 px; die Nacht zeigt das Bild (Mond) |
-| 21,7 | Klingt **GENIAL.** Aber … | Klingt / **GENIAL.** Aber … | eine Zeile wäre 1175 px; „Aber …“ kommt 0,45 s später, wenn das Bild stockt |
-| 25,7 | Der Befehl: **ECHT.** / Der Trick: **LEGENDE.** | Befehl: **ECHT.** / Trick: **LEGENDE.** | zweite Zeile wäre 1048 px; die zweite Zeile erscheint 0,85 s später mit dem „?“ |
-| 30,0 | Auf seinem Grab / liegen **KARTOFFELN!** | Auf seinem / Grab liegen / **KARTOFFELN!** (150 px, größte Schrift) | KARTOFFELN! bei 200 px wäre 1196 px; 150 px ist das Größte, was in 920 px passt |
-| 32,4 | Mythos? / **HALB WAHR!** | gleich | – |
-| 34,5 | Wie isst **DU** / Kartoffeln am liebsten? | Wie isst **DU** / Kartoffeln / am liebsten? | zweite Zeile wäre 1067 px |
+| 21,8 | Klingt **GENIAL.** Aber … | Klingt / **GENIAL.** Aber … | eine Zeile wäre 1175 px; „Aber …“ kommt 0,45 s später, wenn das Bild stockt |
+| 25,8 | Der Befehl: **ECHT.** / Der Trick: **LEGENDE.** | Befehl: **ECHT.** / Trick: **LEGENDE.** | zweite Zeile wäre 1048 px; die zweite Zeile erscheint 0,85 s später mit dem „?“ |
+| 30,1 | Auf seinem Grab / liegen **KARTOFFELN!** | Auf Friedrichs / Grab liegen / **KARTOFFELN!** (150 px, größte Schrift) | Name statt „seinem“ (eindeutig); KARTOFFELN! bei 200 px wäre 1196 px, 150 px ist das Größte, was in 920 px passt |
+| 32,5 | Mythos? / **HALB WAHR!** | gleich | – |
+| 34,6 | Wie isst **DU** / Kartoffeln am liebsten? | Wie isst **DU** / Kartoffeln / am liebsten? | zweite Zeile wäre 1067 px |
 
-Zeiten im Video: 0,0 / 2,6 / 4,7 / 7,1 / 9,8 / 12,1 / 14,8 / 17,1 / 19,4 / 21,7 / 23,6 / 25,7 / 28,4 / 30,0 / 32,4 / 34,5, Loop-Bild ab 37,3 s, Länge 37,9 s.
-Beschriftungen im Bild: nur „Friedrich II.“ (Namensschild, Grabplatte) und „Befehl“; Badges „MYTHOS-CHECK“ und „1756“.
+Außerdem: Badge im Hook „MYTHOS-CHECK 1756“ (Hook-Tafel dafür 2,7 s statt 2,6 s lang); bei 23,7 s kommt „KEINE.“ 0,4 s nach „Beweise dafür?“.
+
+Zeiten im Video: 0,0 / 2,7 / 4,8 / 7,2 / 9,9 / 12,2 / 14,9 / 17,2 / 19,5 / 21,8 / 23,7 / 25,8 / 28,5 / 30,1 / 32,5 / 34,6, Loop-Bild ab 37,4 s, Länge 38,0 s.
+Beschriftungen im Bild: nur „Friedrich II.“ (Namensschild, Grabplatte) und „Befehl“; Badges „MYTHOS-CHECK 1756“ (Hook) und „1756“ (Befehl).

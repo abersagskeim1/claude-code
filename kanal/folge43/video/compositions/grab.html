@@ -88,7 +88,7 @@
       tl.to("#grab-s1", { keyframes: { scale: [1, 0.6, 1], rotation: [0, 45, 90] }, duration: 0.7, ease: "sine.inOut", repeat: 2 }, 0.2);
       gsap.set("#grab-s2", { transformOrigin: "50% 50%" });
       tl.to("#grab-s2", { keyframes: { scale: [1, 0.6, 1], rotation: [0, 45, 90] }, duration: 1.05, ease: "sine.inOut", repeat: 1 }, 0.2);
-      tl.to("#grab-pl", { scale: 0.6, opacity: 0, duration: 0.2, ease: "power2.in" }, 1.93);
+      // the name plate stays until the cut (it leaves with the picture)
       // exit: the old picture is gone exactly at the cut, the next one is there in the same frame
       tl.to("#grab-out", { keyframes: { scale: [1, 0.95, 0.88] }, duration: 0.1, ease: "none" }, 2.3);
       window.__timelines["grab"] = tl;

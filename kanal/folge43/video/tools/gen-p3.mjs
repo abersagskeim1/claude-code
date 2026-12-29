@@ -7,7 +7,7 @@
 // "[X]" inside a word: only X is a yellow keyword (Lilita 140 px), the rest of the word stays body text ("[RADAR]-Geräte.").
 const NB = "\u00A0"; // a no-break space inside ONE word box (punctuation that belongs to the word)
 const NN = "\u202F"; // a narrow no-break space between a number and its unit (one word box)
-const HOOKW = ["#MYTHOS-CHECK", "/", "Ein", "König", "ließ", "/", "*KARTOFFELN", "/", "*BEWACHEN?!"];
+const HOOKW = ["#MYTHOS-CHECK~1756", "/", "Ein", "König", "ließ", "/", "*KARTOFFELN", "/", "*BEWACHEN?!"];
 // "at": optional start offsets (s) of the words after the caption's first-word time
 const caps = [
   { id: "c01", words: HOOKW, still: true },
@@ -20,10 +20,10 @@ const caps = [
   { id: "c08", words: ["Was", "bewacht", "wird,", "/", "ist", "*WERTVOLL!"] },
   { id: "c09", words: ["Bauern", "holen", "sich", "/", "*{112}HEIMLICH", "welche."] },
   { id: "c10", words: ["Klingt", "/", "*GENIAL.", "Aber\u00A0…"], at: [0, 0.055, 0.45] },
-  { id: "c11", words: ["Beweise", "dafür?", "/", "*KEINE."] },
+  { id: "c11", words: ["Beweise", "dafür?", "/", "*KEINE."], at: [0, 0.055, 0.455] },
   { id: "c12", words: ["Befehl:", "*ECHT.", "/", "Trick:", "*LEGENDE."], at: [0, 0.055, 0.85, 0.905] },
   { id: "c13", words: ["Und", "heute?"] },
-  { id: "c14", words: ["Auf", "seinem", "/", "Grab", "liegen", "/", "!KARTOFFELN!"], shake: "y" },
+  { id: "c14", words: ["Auf", "Friedrichs", "/", "Grab", "liegen", "/", "!KARTOFFELN!"], shake: "y" },
   { id: "c15", words: ["Mythos?", "/", "*HALB\u00A0WAHR!"] },
   { id: "c16", words: ["Wie", "isst", "*DU", "/", "Kartoffeln", "/", "am", "liebsten?"], fadeEnd: true },
   { id: "c17", words: HOOKW, loop: true },

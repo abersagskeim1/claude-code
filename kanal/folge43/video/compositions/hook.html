@@ -48,21 +48,21 @@
       gsap.set("#hook-ro", { transformOrigin: "50% 0%" });
       gsap.set(["#hook-gl", "#hook-pe", "#hook-cu", "#hook-po", "#hook-ga", "#hook-rp0", "#hook-rp1", "#hook-ro", "#hook-q0", "#hook-q1", "#hook-s0", "#hook-s1", "#hook-s2"], { rotation: 0, y: 0, scale: 1 });
 
-      tl.to("#hook-po", { keyframes: { y: [0, -14, 0], rotation: [0, -3, 0] }, duration: 1.3, ease: "sine.inOut", repeat: 1 }, 0);
-      tl.to("#hook-cu", { keyframes: { scaleY: [1, 0.96, 1] }, duration: 1.3, ease: "sine.inOut", repeat: 1 }, 0);
-      tl.to("#hook-ga-pu", { keyframes: { x: [0, -5, 0, 5, 0] }, duration: 1.3, ease: "sine.inOut", repeat: 1 }, 0);
-      tl.to("#hook-ga", { keyframes: { rotation: [0, -1.5, 0, 1.5, 0] }, duration: 1.3, ease: "sine.inOut", repeat: 1 }, 0);
-      tl.to("#hook-q0, #hook-q1", { keyframes: { rotation: [0, 8, 0, -8, 0] }, duration: 1.3, ease: "sine.inOut", repeat: 1 }, 0);
-      tl.to("#hook-ro", { keyframes: { scaleY: [1, 1.08, 1] }, duration: 1.3, ease: "sine.inOut", repeat: 1 }, 0);
-      tl.to("#hook-gl", { keyframes: { scale: [1, 1.06, 1] }, duration: 1.3, ease: "sine.inOut", repeat: 1 }, 0);
+      tl.to("#hook-po", { keyframes: { y: [0, -14, 0], rotation: [0, -3, 0] }, duration: 1.35, ease: "sine.inOut", repeat: 1 }, 0);
+      tl.to("#hook-cu", { keyframes: { scaleY: [1, 0.96, 1] }, duration: 1.35, ease: "sine.inOut", repeat: 1 }, 0);
+      tl.to("#hook-ga-pu", { keyframes: { x: [0, -5, 0, 5, 0] }, duration: 1.35, ease: "sine.inOut", repeat: 1 }, 0);
+      tl.to("#hook-ga", { keyframes: { rotation: [0, -1.5, 0, 1.5, 0] }, duration: 1.35, ease: "sine.inOut", repeat: 1 }, 0);
+      tl.to("#hook-q0, #hook-q1", { keyframes: { rotation: [0, 8, 0, -8, 0] }, duration: 1.35, ease: "sine.inOut", repeat: 1 }, 0);
+      tl.to("#hook-ro", { keyframes: { scaleY: [1, 1.08, 1] }, duration: 1.35, ease: "sine.inOut", repeat: 1 }, 0);
+      tl.to("#hook-gl", { keyframes: { scale: [1, 1.06, 1] }, duration: 1.35, ease: "sine.inOut", repeat: 1 }, 0);
       gsap.set("#hook-s0", { transformOrigin: "50% 50%" });
-      tl.to("#hook-s0", { keyframes: { scale: [1, 0.6, 1], rotation: [0, 45, 90] }, duration: 0.65, ease: "sine.inOut", repeat: 3 }, 0);
+      tl.to("#hook-s0", { keyframes: { scale: [1, 0.6, 1], rotation: [0, 45, 90] }, duration: 0.675, ease: "sine.inOut", repeat: 3 }, 0);
       gsap.set("#hook-s1", { transformOrigin: "50% 50%" });
-      tl.to("#hook-s1", { keyframes: { scale: [1, 0.6, 1], rotation: [0, 45, 90] }, duration: 0.867, ease: "sine.inOut", repeat: 2 }, 0);
+      tl.to("#hook-s1", { keyframes: { scale: [1, 0.6, 1], rotation: [0, 45, 90] }, duration: 0.9, ease: "sine.inOut", repeat: 2 }, 0);
       gsap.set("#hook-s2", { transformOrigin: "50% 50%" });
-      tl.to("#hook-s2", { keyframes: { scale: [1, 0.6, 1], rotation: [0, 45, 90] }, duration: 0.867, ease: "sine.inOut", repeat: 2 }, 0);
+      tl.to("#hook-s2", { keyframes: { scale: [1, 0.6, 1], rotation: [0, 45, 90] }, duration: 0.9, ease: "sine.inOut", repeat: 2 }, 0);
       // exit: the old picture is gone exactly at the cut, the next one is there in the same frame
-      tl.to("#hook-out", { keyframes: { scale: [1, 0.95, 0.88] }, duration: 0.1, ease: "none" }, 2.5);
+      tl.to("#hook-out", { keyframes: { scale: [1, 0.95, 0.88] }, duration: 0.1, ease: "none" }, 2.6);
       window.__timelines["hook"] = tl;
     })();
   </script>
