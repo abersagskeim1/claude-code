@@ -16,7 +16,7 @@
       <div id="mestral-mn" class="mestral-stk" style="position:absolute;left:400px;top:770px;width:250px;height:596px;transform-origin:50% 100%;"><svg viewBox="0 0 260 620" width="100%" height="100%" overflow="visible"><path d="M198 300 L230 612" fill="none" stroke="#0A0F22" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><path d="M198 300 L230 612" fill="none" stroke="#9A5E2E" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
   <g id="mestral-mn-lg1"><path d="M118 380 H126 A14 14 0 0 1 140 394 V572 A14 14 0 0 1 126 586 H118 A14 14 0 0 1 104 572 V394 A14 14 0 0 1 118 380 Z" fill="#1A2046" stroke="#0A0F22" stroke-width="6"/><path d="M108 592 A32 14 0 1 0 172 592 A32 14 0 1 0 108 592 Z" fill="#1A2046" stroke="#0A0F22" stroke-width="6"/></g>
   <g id="mestral-mn-lg0"><path d="M144 380 H154 A14 14 0 0 1 168 394 V572 A14 14 0 0 1 154 586 H144 A14 14 0 0 1 130 572 V394 A14 14 0 0 1 144 380 Z" fill="#262E5C" stroke="#0A0F22" stroke-width="6"/><path d="M135 592 A33 14 0 1 0 201 592 A33 14 0 1 0 135 592 Z" fill="#262E5C" stroke="#0A0F22" stroke-width="6"/></g>
-  <path d="M62 178 H80 A16 16 0 0 1 96 194 V290 A16 16 0 0 1 80 306 H62 A16 16 0 0 1 46 290 V194 A16 16 0 0 1 62 178 Z" fill="#1A2046" stroke="#0A0F22" stroke-width="6"/><path d="M70 196 V286" stroke="#4A5590" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+  <g id="mestral-mn-up"><path d="M62 178 H80 A16 16 0 0 1 96 194 V290 A16 16 0 0 1 80 306 H62 A16 16 0 0 1 46 290 V194 A16 16 0 0 1 62 178 Z" fill="#1A2046" stroke="#0A0F22" stroke-width="6"/><path d="M70 196 V286" stroke="#4A5590" stroke-width="5" stroke-linecap="round" opacity=".7"/>
   <path d="M84 152 Q124 136 168 152 Q188 164 188 204 L198 418 Q132 434 66 418 L76 204 Q76 164 84 152 Z" fill="#262E5C" stroke="#0A0F22" stroke-width="6" stroke-linejoin="round"/>
   <path d="M96 160 Q90 230 102 300" fill="none" stroke="#4A5590" stroke-width="6" stroke-linecap="round" opacity=".7"/>
   <path d="M124 124 H134 A8 8 0 0 1 142 132 V150 A8 8 0 0 1 134 158 H124 A8 8 0 0 1 116 150 V132 A8 8 0 0 1 124 124 Z" fill="#262E5C" stroke="#0A0F22" stroke-width="5"/><path d="M96 104 A34 34 0 1 0 164 104 A34 34 0 1 0 96 104 Z" fill="#262E5C" stroke="#0A0F22" stroke-width="6"/>
@@ -24,8 +24,7 @@
   <path d="M95 72 H165 V84 H95 Z" fill="#4A5590"/><path d="M156 74 Q170 52 186 36 Q178 60 162 78 Z" fill="#4A5590" stroke="#0A0F22" stroke-width="4" stroke-linejoin="round"/>
   <path d="M62 88 A68 12 0 1 0 198 88 A68 12 0 1 0 62 88 Z" fill="#262E5C" stroke="#0A0F22" stroke-width="6"/>
   <g id="mestral-mn-ar"><path d="M150 172 Q186 244 196 330" fill="none" stroke="#0A0F22" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/><path d="M150 172 Q186 244 196 330" fill="none" stroke="#262E5C" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="M179 332 A17 17 0 1 0 213 332 A17 17 0 1 0 179 332 Z" fill="#262E5C" stroke="#0A0F22" stroke-width="6"/>
-  </g></svg></div>
-      <div id="mestral-pl" class="plate" style="position:absolute;left:170px;top:600px;width:740px;height:112px;background:#FFD23F;"><div id="mestral-pl-t" style="position:absolute;left:0;top:14px;width:100%;font-family:'Lilita One';font-size:76px;line-height:1;color:#0A0F22;white-space:nowrap;text-align:center;letter-spacing:0.02em;word-spacing:0;line-height:78px;">George de Mestral</div></div>
+  </g></g></svg></div>
       <div id="mestral-s0" class="spk" style="left:278px;top:878px;width:44px;height:44px;"><svg viewBox="0 0 100 100" width="100%" height="100%" overflow="visible"><path d="M50 2 Q56 44 98 50 Q56 56 50 98 Q44 56 2 50 Q44 44 50 2 Z" fill="#FFD23F" stroke="#0A0F22" stroke-width="6" stroke-linejoin="round"/></svg></div>
       <div id="mestral-s1" class="spk" style="left:678px;top:858px;width:44px;height:44px;"><svg viewBox="0 0 100 100" width="100%" height="100%" overflow="visible"><path d="M50 2 Q56 44 98 50 Q56 56 50 98 Q44 56 2 50 Q44 44 50 2 Z" fill="#fff" stroke="#0A0F22" stroke-width="6" stroke-linejoin="round"/></svg></div>
     </div></div>
@@ -41,8 +40,6 @@
       tl.fromTo("#mestral-mn", { y: 30 }, { y: 0, duration: 0.26, ease: "back.out(2.2)", immediateRender: true }, 0.02);
       tl.to("#mestral-t0, #mestral-t1", { keyframes: { rotation: [0, 2, 0, -2, 0] }, duration: 0.95, ease: "sine.inOut", repeat: 1 }, 0.3);
       tl.to("#mestral-mn", { keyframes: { rotation: [0, 1.5, 0], y: [0, -5, 0] }, duration: 0.633, ease: "sine.inOut", repeat: 2 }, 0.3);
-      tl.fromTo("#mestral-pl", { scale: 0.6, opacity: 0, rotation: -4 }, { scale: 1, opacity: 1, rotation: -1, duration: 0.25, ease: "power3.out", immediateRender: true }, 0.25);
-      tl.to("#mestral-pl", { keyframes: { rotation: [-1, 1.5, -1] }, duration: 0.433, ease: "sine.inOut", repeat: 2 }, 0.5);
       gsap.set("#mestral-s0", { transformOrigin: "50% 50%" });
       tl.to("#mestral-s0", { keyframes: { scale: [1, 0.6, 1], rotation: [0, 45, 90] }, duration: 0.667, ease: "sine.inOut", repeat: 2 }, 0.2);
       gsap.set("#mestral-s1", { transformOrigin: "50% 50%" });

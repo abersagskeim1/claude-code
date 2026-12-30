@@ -84,7 +84,7 @@ const MAN = (p, o = {}) => { const arm = o.arm || "stick";
   return SV(260, 620, `${arm === "stick" ? outl("M198 300 L230 612", WOOD, 9, 8) : ""}
   <g id="${p}-lg1"><path d="${rr(104, 380, 36, 206, 14)}" fill="${SILD}" stroke="${K}" stroke-width="6"/><path d="${ell(140, 592, 32, 14)}" fill="${SILD}" stroke="${K}" stroke-width="6"/></g>
   <g id="${p}-lg0"><path d="${rr(130, 380, 38, 206, 14)}" fill="${SIL}" stroke="${K}" stroke-width="6"/><path d="${ell(168, 592, 33, 14)}" fill="${SIL}" stroke="${K}" stroke-width="6"/></g>
-  <path d="${rr(46, 178, 50, 128, 16)}" fill="${SILD}" stroke="${K}" stroke-width="6"/><path d="M70 196 V286" stroke="${SILL}" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+  <g id="${p}-up"><path d="${rr(46, 178, 50, 128, 16)}" fill="${SILD}" stroke="${K}" stroke-width="6"/><path d="M70 196 V286" stroke="${SILL}" stroke-width="5" stroke-linecap="round" opacity=".7"/>
   <path d="M84 152 Q124 136 168 152 Q188 164 188 204 L198 418 Q132 434 66 418 L76 204 Q76 164 84 152 Z" fill="${SIL}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>
   <path d="M96 160 Q90 230 102 300" fill="none" stroke="${SILL}" stroke-width="6" stroke-linecap="round" opacity=".7"/>
   <path d="${rr(116, 124, 26, 34, 8)}" fill="${SIL}" stroke="${K}" stroke-width="5"/><path d="${circ(130, 104, 34)}" fill="${SIL}" stroke="${K}" stroke-width="6"/>
@@ -92,7 +92,7 @@ const MAN = (p, o = {}) => { const arm = o.arm || "stick";
   <path d="M95 72 H165 V84 H95 Z" fill="${SILL}"/><path d="M156 74 Q170 52 186 36 Q178 60 162 78 Z" fill="${SILL}" stroke="${K}" stroke-width="4" stroke-linejoin="round"/>
   <path d="${ell(130, 88, 68, 12)}" fill="${SIL}" stroke="${K}" stroke-width="6"/>
   <g id="${p}-ar">${outl(ad[0], SIL, 30, 12)}<path d="${circ(ad[1][0], ad[1][1], 17)}" fill="${SIL}" stroke="${K}" stroke-width="6"/>
-  ${arm === "raise" && o.burr ? burrAt(`${p}-hb`, 242, 182, 30, 5) : ""}</g>`);
+  ${arm === "raise" && o.burr ? burrAt(`${p}-hb`, 242, 182, 30, 5) : ""}</g></g>`);
 };
 const manWalk = (p, t0, d, per = 0.5) => `      gsap.set("#${p}-lg0", { svgOrigin: "149 392" }); gsap.set("#${p}-lg1", { svgOrigin: "122 392" });
 ${loopKF(`#${p}-lg0`, "{ rotation: [0, -12, 0, 12, 0] }", t0, d, per)}
@@ -100,11 +100,13 @@ ${loopKF(`#${p}-lg1`, "{ rotation: [0, 12, 0, -12, 0] }", t0, d, per)}`;
 
 // ---------- trouser legs close-up (the inventor's, as dark fabric) with boots; the top fades out; burrs <p>-b<i>; viewBox 360 x 600 ----------
 const HOSEB = [[110, 250, 30], [158, 330, 26], [96, 392, 28], [252, 300, 26], [150, 196, 24], [268, 410, 24], [196, 240, 22]];
-const HOSE = (p) => SV(360, 600, `<defs><linearGradient id="${p}-fd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".3" stop-color="#fff" stop-opacity="1"/></linearGradient>
+const HOSE = (p) => SV(360, 600, `<defs><linearGradient id="${p}-fd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".1" stop-color="#fff" stop-opacity="1"/></linearGradient>
   <mask id="${p}-mk" maskUnits="userSpaceOnUse" x="-20" y="-20" width="400" height="640"><rect x="-20" y="-20" width="400" height="640" fill="url(#${p}-fd)"/></mask></defs>
   <g mask="url(#${p}-mk)"><path d="M200 0 H318 L314 470 H206 Z" fill="${TROUD}" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>
   <path d="M40 0 H196 L200 470 Q130 480 56 470 Z" fill="${TROU}" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>
-  <path d="M120 40 Q112 240 128 440 M260 40 Q252 250 262 440" fill="none" stroke="#56628A" stroke-width="6" stroke-linecap="round" opacity=".8"/></g>
+  <path d="M120 40 Q112 240 128 440 M260 40 Q252 250 262 440" fill="none" stroke="#56628A" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+  <path d="M14 0 H346 L354 156 Q318 176 282 158 Q250 180 214 160 Q180 182 146 160 Q110 180 76 158 Q40 176 6 156 Z" fill="${SIL}" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M110 30 Q104 100 112 162 M246 30 Q252 100 246 164 M180 20 V170" fill="none" stroke="${SILL}" stroke-width="6" stroke-linecap="round" opacity=".7"/></g>
   <path d="M54 452 Q128 470 202 452 V476 Q128 492 54 476 Z" fill="${TROUD}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>
   <path d="M204 452 H316 V476 H204 Z" fill="${TROUD}" stroke="${K}" stroke-width="6"/>
   <path d="M208 474 H312 L320 560 Q340 566 340 586 H206 Z" fill="${BOOTD}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>
@@ -234,16 +236,13 @@ ${hookAnim(p, d)}`, { kb: false }));
 {
   const p = "mestral";
   const [s, d] = S(p);
-  scenes.push(scene(p, "Silhouette mit Hut und Wanderstock zwischen Tannen, Namensschild George de Mestral", s, d, "",
+  scenes.push(scene(p, "Silhouette mit Hut und Wanderstock zwischen Tannen", s, d, "",
     `${box("mestral-t0", "mestral-stk", 120, 1010, 160, 360, FIRT(), "50% 100%")}${box("mestral-t1", "mestral-stk", 770, 980, 176, 396, FIRT(), "50% 100%")}
 ${box("mestral-mn", "mestral-stk", 400, 770, 250, 596, MAN("mestral-mn"), "50% 100%")}
-${plate("mestral-pl", 170, 600, 740, 112, "George de Mestral", 76, `background:${YEL};`)}
 ${SPARKS(p, [[300, 900], [700, 880]], 44)}`,
     `${pop("#mestral-t0", 0, 0.85, 0.24, 0, 24)}${pop("#mestral-t1", 0.03, 0.85, 0.24, 0, 24)}${pop("#mestral-mn", 0.02, 0.8, 0.26, 0, 30)}
 ${loopKF("#mestral-t0, #mestral-t1", "{ rotation: [0, 2, 0, -2, 0] }", 0.3, f2(d - 0.4), 1.0)}
 ${loopKF("#mestral-mn", "{ rotation: [0, 1.5, 0], y: [0, -5, 0] }", 0.3, f2(d - 0.4), 0.7)}
-${popWhole("#mestral-pl", 0.25, -4, -1)}
-${loopKF("#mestral-pl", "{ rotation: [-1, 1.5, -1] }", 0.5, f2(d - 1.0), 0.5)}
 ${twinkle(p, 2, 0.2, f2(d - 0.3))}
       // the name plate stays until the cut (it leaves with the picture)`));
 }
@@ -331,7 +330,7 @@ ${twinkle(p, 2, 0.2, f2(d - 0.3))}`));
   const [s, d] = S(p);
   scenes.push(scene(p, "Silhouette am Mikroskop, Zoom-Kreis oeffnet sich auf die Klette", s, d, "",
     `${box("mikro-cn", "", 280, 760, 700, 600, SV(700, 600, `<path d="M171 399 L440 14 L566 346 Z" fill="#fff" opacity=".22"/>`))}
-${box("mikro-mn", "mikro-stk", 100, 870, 200, 477, MAN("mikro-mn"), "50% 100%")}
+${box("mikro-mn", "mikro-stk", 150, 870, 200, 477, MAN("mikro-mn", { arm: "work" }), "50% 100%")}
 ${box("mikro-mi", "mikro-stk", 300, 940, 260, 374, MICRO("mikro-mi"), "50% 100%")}
 ${box("mikro-zo", "mikro-stk", 570, 740, 400, 400, ZOOM("mikro-zo", "burr"), "50% 50%")}
 ${SPARKS(p, [[600, 1220], [930, 1240]], 40)}`,
@@ -341,7 +340,9 @@ ${pop("#mikro-mn", 0, 0.85, 0.24, 0, 24)}${pop("#mikro-mi", 0.02, 0.85, 0.24, 0,
       tl.fromTo("#mikro-cn", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: true }, 0.1);
       tl.to("#mikro-zo-c", { rotation: 30, scale: 1.12, duration: ${f2(d - 0.5)}, ease: "none" }, 0.4);
 ${loopKF("#mikro-mi-sb", "{ scale: [1, 1.15, 1] }", 0.3, f2(d - 0.4), 0.5)}
-${loopKF("#mikro-mn", "{ rotation: [0, 2, 0] }", 0.3, f2(d - 0.4), 0.8)}
+      gsap.set("#mikro-mn-up", { svgOrigin: "130 410" });
+      tl.fromTo("#mikro-mn-up", { rotation: 8 }, { rotation: 22, duration: 0.45, ease: "power2.inOut", immediateRender: true }, 0.1);
+${loopKF("#mikro-mn-up", "{ rotation: [22, 24, 22] }", 0.6, f2(d - 0.7), 0.8)}
 ${twinkle(p, 2, 0.2, f2(d - 0.3))}`));
 }
 
@@ -355,7 +356,7 @@ ${box("haken-zo", "haken-stk", 240, 710, 600, 600, ZOOM("haken-zo", "hooks"), "5
 ${SPARKS(p, [[200, 760], [880, 760], [190, 1260]], 44)}`,
     `${zoomHookOrg("haken-zo")}      gsap.set("#haken-gl", { transformOrigin: "50% 50%" }); gsap.set("#haken-gr", { svgOrigin: "300 300" });
 ${pop("#haken-zo", 0, 0.9, 0.22, 0, 0)}
-${ZH.map((_, i) => `      tl.fromTo("#haken-zo-h${i}", { scaleY: 0.25 }, { scaleY: 1, duration: 0.22, ease: "back.out(2.2)", immediateRender: true }, ${f2(0.32 + i * 0.05)});`).join("\n")}
+${ZH.map((_, i) => `      tl.fromTo("#haken-zo-h${i}", { scaleY: 0.6 }, { scaleY: 1, duration: 0.22, ease: "back.out(2.2)", immediateRender: true }, ${f2(0.12 + i * 0.05)});`).join("\n")}
 ${ZH.map((_, i) => loopKF(`#haken-zo-h${i}`, `{ rotation: [0, ${i % 2 ? 4 : -4}, 0] }`, f2(0.6 + i * 0.05), f2(d - 0.7 - i * 0.05), 0.5)).join("\n")}
       tl.fromTo("#haken-gl", { opacity: 0.4, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power2.out", immediateRender: true }, 0.3);
       tl.to("#haken-gr", { rotation: 30, duration: ${f2(d - 0.1)}, ease: "none" }, 0);

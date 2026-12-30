@@ -161,11 +161,11 @@ let gag = "";
   const pmv = (sel, A, B, t0, dd, ease = "power2.inOut", extra = "") => `      tl.fromTo("${sel}", { x: ${A[0]}, y: ${A[1]} }, { x: ${B[0]}, y: ${B[1]}, ${extra}duration: ${dd}, ease: "${ease}", immediateRender: false }, ${t0});
 `;
   // ---- the burr
-  const START = [305, -150], G = [282, 112], G2 = [296, 40], APX = [170, -70], FALL = [150, 400];
+  const START = [305, -150], G = [282, 112], G2 = [296, 40], GB = [232, 14], FALL = [160, 300];
   const bOf = (H) => [H[0] + BH[0] - G[0], H[1] + BH[1] - G[1]]; // burr centre while it is in his hand at H
   const HR0 = handAt("R", moodAt(PLUCK_T - 0.01).aR), HR1 = handAt("R", moodAt(PLUCK_T + 1.6).aR);
-  EXEMPT["k-bur"] = [[f2(BURR_T - 0.35), f2(PLUCK_T + 1.4)]];
-  EXEMPT["k-burb"] = [[f2(PLUCK_T + 1.15), f2(PLUCK_T + 1.9)]];
+  EXEMPT["k-bur"] = [[f2(BURR_T - 0.35), f2(PLUCK_T + 1.0)]];
+  EXEMPT["k-burb"] = [[f2(PLUCK_T + 0.9), f2(PLUCK_T + 1.4)]];
   gag += `      // (${BURR_T}) KLETTEN!: a burr flies in from above-right (never over his eyes) and sticks to the side of his head
       tl.set("#k-bur", { opacity: 1, x: ${offB(START)[0]}, y: ${offB(START)[1]}, scale: 0.6, rotation: 0 }, ${f2(BURR_T - 0.3)});
 ${pmv("#k-bur", offB(START), [0, 0], f2(BURR_T - 0.3), 0.3, "power2.in", "scale: 1, rotation: 540, ")}      tl.set("#k-bur", { rotation: 0 }, ${BURR_T});
@@ -174,11 +174,12 @@ ${pmv("#k-bur", offB(START), [0, 0], f2(BURR_T - 0.3), 0.3, "power2.in", "scale:
       // (${PLUCK_T}) his right hand (front arm copy) reaches up beside his face to the burr, grabs it and pulls it off
       tl.set("#k-armR", { opacity: 0 }, ${PLUCK_T}); tl.set("#k-afR2", { opacity: 1 }, ${PLUCK_T});
 ${straight("R", HR0, HR0, PLUCK_T, 0.01, "none")}${straight("R", HR0, G, f2(PLUCK_T + 0.01), 0.3, "power2.out")}      tl.to("#k-bur", { keyframes: { scale: [1, 0.9, 1] }, duration: 0.12, ease: "none" }, ${f2(PLUCK_T + 0.3)});
-${straight("R", G, G2, f2(PLUCK_T + 0.38), 0.25, "back.out(1.6)")}${pmv("#k-bur", [0, 0], offB(bOf(G2)), f2(PLUCK_T + 0.38), 0.25, "back.out(1.6)")}      tl.to("#k-bur", { keyframes: { rotation: [0, 15, 0, -15, 0] }, duration: 0.5, ease: "none" }, ${f2(PLUCK_T + 0.65)});
-      // (${f2(PLUCK_T + 1.15)}) he flicks it up over his head; it falls BEHIND his back (back copy in the clip box that ends at his feet line)
-${straight("R", G2, [262, 24], f2(PLUCK_T + 1.15), 0.12, "power2.out")}${pmv("#k-bur", offB(bOf(G2)), offB(APX), f2(PLUCK_T + 1.15), 0.22, "power2.out", "rotation: 200, ")}      tl.set("#k-bur", { opacity: 0 }, ${f2(PLUCK_T + 1.37)}); tl.set("#k-burb", { opacity: 1, x: ${offB(APX)[0]}, y: ${offB(APX)[1]}, rotation: 200 }, ${f2(PLUCK_T + 1.37)});
-${pmv("#k-burb", offB(APX), offB(FALL), f2(PLUCK_T + 1.37), 0.42, "power2.in", "rotation: 420, ")}      tl.set("#k-burb", { opacity: 0 }, ${f2(PLUCK_T + 1.8)});
-${straight("R", [262, 24], HR1, f2(PLUCK_T + 1.27), 0.3)}      tl.set("#k-afR2", { opacity: 0 }, ${f2(PLUCK_T + 1.58)}); tl.set("#k-armR", { opacity: 1, rotation: ${moodAt(PLUCK_T + 1.6).aR} }, ${f2(PLUCK_T + 1.58)});
+${straight("R", G, G2, f2(PLUCK_T + 0.38), 0.25, "back.out(1.6)")}${pmv("#k-bur", [0, 0], offB(bOf(G2)), f2(PLUCK_T + 0.38), 0.25, "back.out(1.6)")}      tl.to("#k-bur", { keyframes: { rotation: [0, 15, 0, -15, 0] }, duration: 0.3, ease: "none" }, ${f2(PLUCK_T + 0.65)});
+      // (${f2(PLUCK_T + 0.8)}) his hand carries it (still holding it) to the top of his head; at ${f2(PLUCK_T + 0.95)} he lets go and it drops
+      // straight down BEHIND his body (back copy in the clip box, which ends inside the body above his feet), gone by ${f2(PLUCK_T + 1.3)}
+${straight("R", G2, GB, f2(PLUCK_T + 0.8), 0.15, "power2.inOut")}${pmv("#k-bur", offB(bOf(G2)), offB(bOf(GB)), f2(PLUCK_T + 0.8), 0.15, "power2.inOut")}      tl.set("#k-bur", { opacity: 0 }, ${f2(PLUCK_T + 0.95)}); tl.set("#k-burb", { opacity: 1, x: ${offB(bOf(GB))[0]}, y: ${offB(bOf(GB))[1]}, rotation: 0 }, ${f2(PLUCK_T + 0.95)});
+${pmv("#k-burb", offB(bOf(GB)), offB(FALL), f2(PLUCK_T + 0.95), 0.32, "power2.in", "rotation: 160, ")}      tl.set("#k-burb", { opacity: 0 }, ${f2(PLUCK_T + 1.3)});
+${straight("R", GB, HR1, f2(PLUCK_T + 1.0), 0.3)}      tl.set("#k-afR2", { opacity: 0 }, ${f2(PLUCK_T + 1.3)}); tl.set("#k-armR", { opacity: 1, rotation: ${moodAt(PLUCK_T + 1.6).aR} }, ${f2(PLUCK_T + 1.3)});
 `;
   // ---- the strips
   const HL0 = handAt("L", moodAt(CLAP_T - 0.01).aL), HR2 = handAt("R", moodAt(CLAP_T - 0.01).aR);
@@ -265,7 +266,7 @@ const STRIP = (kind) => SV(40, 84, `<path d="${rr(3, 3, 34, 78, 10)}" fill="${ki
 const pdiv = (id, c, w, h, svg, dl = 0, dt = 0) => `<div id="${id}" class="k-prop" style="left:${f1((c[0] - w / 2) * U - dl)}px;top:${f1((c[1] - h / 2) * U - dt)}px;width:${f1(w * U)}px;height:${f1(h * U)}px;">${svg}</div>`;
 // the back copies sit BEHIND his body in a clip box whose bottom is his feet line (body y 324) and whose right edge is inside his right foot
 // (body x 228): when they fall behind him they never show below or in front of his feet and never come out on his right side
-const CLIPB = { l: -200, t: -400, w: f1(200 + 228 * U), h: f1(400 + 324 * U) };
+const CLIPB = { l: -200, t: -400, w: f1(200 + 250 * U), h: f1(400 + 226 * U) }; // right/bottom edges inside the body (x 250, y 226): nothing shows between or in front of his feet
 const backProps = `      <div id="k-mclip" style="position:absolute;left:${CLIPB.l}px;top:${CLIPB.t}px;width:${CLIPB.w}px;height:${CLIPB.h}px;overflow:hidden;">
         ${pdiv("k-burb", BH, BW, BW, BURR(77), CLIPB.l, CLIPB.t)}
         ${pdiv("k-shb", stripHome("L"), SW, SHH, STRIP("hook"), CLIPB.l, CLIPB.t)}${pdiv("k-slb", stripHome("R"), SW, SHH, STRIP("loop"), CLIPB.l, CLIPB.t)}
@@ -311,7 +312,7 @@ const sfx = [
   [c("c03") - 0.05, "whoosh2", 0.18], [c("c03"), "pop1", 0.12], ...[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((i) => [c("c03") + 0.1 + i * 0.25, i % 2 ? "patter" : "step", i % 2 ? 0.07 : 0.06]), [c("c03") + 0.6, "woof", 0.1], [c("c03") + 1.5, "chirp", 0.05],
   [c("c04") - 0.05, "whoosh1", 0.18], [c("c04"), "rustle", 0.1], ...Array.from({ length: 9 }, (_, i) => [c("c04") + 0.12 + i * 0.12, "tack", 0.06 + (i % 2) * 0.02]),
   [BURR_T - 0.3, "whoosh2", 0.12], [BURR_T, "tack", 0.16], [BURR_T + 0.02, "boing", 0.1], [c("c04") + 1.3, "pant", 0.07],
-  [c("c05") - 0.05, "whoosh2", 0.18], [c("c05"), "pop2", 0.12], ...Array.from({ length: 7 }, (_, i) => [c("c05") + 0.1 + i * 0.1, "tack", 0.06]), [PLUCK_T + 0.38, "ratsch", 0.09], [PLUCK_T + 1.15, "flick", 0.1], [PLUCK_T + 1.75, "plop", 0.06],
+  [c("c05") - 0.05, "whoosh2", 0.18], [c("c05"), "pop2", 0.12], ...Array.from({ length: 7 }, (_, i) => [c("c05") + 0.1 + i * 0.1, "tack", 0.06]), [PLUCK_T + 0.38, "ratsch", 0.09], [PLUCK_T + 0.95, "flick", 0.08], [PLUCK_T + 1.25, "plop", 0.06],
   [c("c06") - 0.05, "whoosh1", 0.18], [c("c06"), "pop1", 0.12], [c("c06") + 0.3, "hmm", 0.09], [c("c06") + 0.5, "blip", 0.07], [c("c06") + 1.4, "hmm", 0.06],
   [c("c07") - 0.05, "whoosh2", 0.18], [c("c07"), "click", 0.1], [c("c07") + 0.1, "zoom", 0.1], [c("c07") + 0.6, "ratchet", 0.07],
   [c("c08") - 0.05, "whoosh1", 0.16], [c("c08"), "zoom", 0.1], [c("c08") + 0.32, "grow", 0.08], [c("c08") + 0.35, "sparkle", 0.07], [c("c08") + 0.6, "twinkle", 0.06],

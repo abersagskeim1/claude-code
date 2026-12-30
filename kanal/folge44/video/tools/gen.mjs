@@ -47,7 +47,7 @@ const GREEN = "#3FD17A", GREEND = "#22A055", BLUE = "#5BC8FF", PINK = "#FF6FA8",
 const SHOE = "#F4F6FA", SHOED = "#C8CEDC", SOLE = "#E8574A", SOLED = "#B0362C";
 
 // ================= timing: one row per caption; cuts on whole tenths =================
-const CD = [["c01", 2.7], ["c02", 2.3], ["c03", 2.7], ["c04", 2.3], ["c05", 1.9], ["c06", 2.7], ["c07", 2.0], ["c08", 2.0], ["c09", 2.7],
+const CD = [["c01", 2.7], ["c02", 2.3], ["c03", 2.7], ["c04", 2.3], ["c05", 2.3], ["c06", 2.7], ["c07", 2.0], ["c08", 2.0], ["c09", 2.7],
   ["c10", 2.7], ["c11", 1.8], ["c12", 2.7], ["c13", 1.7], ["c14", 2.8], ["c15", 2.0], ["c16", 2.6], ["c17", 0.6]];
 const C = {};
 { let t = 0; for (const [id, d] of CD) { C[id] = [f2(t), f2(t + d)]; t += d; } }
@@ -219,7 +219,7 @@ const MAN = (p, o = {}) => { const arm = o.arm || "stick";
   return SV(260, 620, `${arm === "stick" ? outl("M198 300 L230 612", WOOD, 9, 8) : ""}
   <g id="${p}-lg1"><path d="${rr(104, 380, 36, 206, 14)}" fill="${SILD}" stroke="${K}" stroke-width="6"/><path d="${ell(140, 592, 32, 14)}" fill="${SILD}" stroke="${K}" stroke-width="6"/></g>
   <g id="${p}-lg0"><path d="${rr(130, 380, 38, 206, 14)}" fill="${SIL}" stroke="${K}" stroke-width="6"/><path d="${ell(168, 592, 33, 14)}" fill="${SIL}" stroke="${K}" stroke-width="6"/></g>
-  <path d="${rr(46, 178, 50, 128, 16)}" fill="${SILD}" stroke="${K}" stroke-width="6"/><path d="M70 196 V286" stroke="${SILL}" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+  <g id="${p}-up"><path d="${rr(46, 178, 50, 128, 16)}" fill="${SILD}" stroke="${K}" stroke-width="6"/><path d="M70 196 V286" stroke="${SILL}" stroke-width="5" stroke-linecap="round" opacity=".7"/>
   <path d="M84 152 Q124 136 168 152 Q188 164 188 204 L198 418 Q132 434 66 418 L76 204 Q76 164 84 152 Z" fill="${SIL}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>
   <path d="M96 160 Q90 230 102 300" fill="none" stroke="${SILL}" stroke-width="6" stroke-linecap="round" opacity=".7"/>
   <path d="${rr(116, 124, 26, 34, 8)}" fill="${SIL}" stroke="${K}" stroke-width="5"/><path d="${circ(130, 104, 34)}" fill="${SIL}" stroke="${K}" stroke-width="6"/>
@@ -227,7 +227,7 @@ const MAN = (p, o = {}) => { const arm = o.arm || "stick";
   <path d="M95 72 H165 V84 H95 Z" fill="${SILL}"/><path d="M156 74 Q170 52 186 36 Q178 60 162 78 Z" fill="${SILL}" stroke="${K}" stroke-width="4" stroke-linejoin="round"/>
   <path d="${ell(130, 88, 68, 12)}" fill="${SIL}" stroke="${K}" stroke-width="6"/>
   <g id="${p}-ar">${outl(ad[0], SIL, 30, 12)}<path d="${circ(ad[1][0], ad[1][1], 17)}" fill="${SIL}" stroke="${K}" stroke-width="6"/>
-  ${arm === "raise" && o.burr ? burrAt(`${p}-hb`, 242, 182, 30, 5) : ""}</g>`);
+  ${arm === "raise" && o.burr ? burrAt(`${p}-hb`, 242, 182, 30, 5) : ""}</g></g>`);
 };
 const manWalk = (p, t0, d, per = 0.5) => `      gsap.set("#${p}-lg0", { svgOrigin: "149 392" }); gsap.set("#${p}-lg1", { svgOrigin: "122 392" });
 ${loopKF(`#${p}-lg0`, "{ rotation: [0, -12, 0, 12, 0] }", t0, d, per)}
@@ -235,11 +235,13 @@ ${loopKF(`#${p}-lg1`, "{ rotation: [0, 12, 0, -12, 0] }", t0, d, per)}`;
 
 // ---------- trouser legs close-up (the inventor's, as dark fabric) with boots; the top fades out; burrs <p>-b<i>; viewBox 360 x 600 ----------
 const HOSEB = [[110, 250, 30], [158, 330, 26], [96, 392, 28], [252, 300, 26], [150, 196, 24], [268, 410, 24], [196, 240, 22]];
-const HOSE = (p) => SV(360, 600, `<defs><linearGradient id="${p}-fd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".3" stop-color="#fff" stop-opacity="1"/></linearGradient>
+const HOSE = (p) => SV(360, 600, `<defs><linearGradient id="${p}-fd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".1" stop-color="#fff" stop-opacity="1"/></linearGradient>
   <mask id="${p}-mk" maskUnits="userSpaceOnUse" x="-20" y="-20" width="400" height="640"><rect x="-20" y="-20" width="400" height="640" fill="url(#${p}-fd)"/></mask></defs>
   <g mask="url(#${p}-mk)"><path d="M200 0 H318 L314 470 H206 Z" fill="${TROUD}" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>
   <path d="M40 0 H196 L200 470 Q130 480 56 470 Z" fill="${TROU}" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>
-  <path d="M120 40 Q112 240 128 440 M260 40 Q252 250 262 440" fill="none" stroke="#56628A" stroke-width="6" stroke-linecap="round" opacity=".8"/></g>
+  <path d="M120 40 Q112 240 128 440 M260 40 Q252 250 262 440" fill="none" stroke="#56628A" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+  <path d="M14 0 H346 L354 156 Q318 176 282 158 Q250 180 214 160 Q180 182 146 160 Q110 180 76 158 Q40 176 6 156 Z" fill="${SIL}" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M110 30 Q104 100 112 162 M246 30 Q252 100 246 164 M180 20 V170" fill="none" stroke="${SILL}" stroke-width="6" stroke-linecap="round" opacity=".7"/></g>
   <path d="M54 452 Q128 470 202 452 V476 Q128 492 54 476 Z" fill="${TROUD}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>
   <path d="M204 452 H316 V476 H204 Z" fill="${TROUD}" stroke="${K}" stroke-width="6"/>
   <path d="M208 474 H312 L320 560 Q340 566 340 586 H206 Z" fill="${BOOTD}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>
@@ -369,16 +371,13 @@ ${hookAnim(p, d)}`, { kb: false }));
 {
   const p = "mestral";
   const [s, d] = S(p);
-  scenes.push(scene(p, "Silhouette mit Hut und Wanderstock zwischen Tannen, Namensschild George de Mestral", s, d, "",
+  scenes.push(scene(p, "Silhouette mit Hut und Wanderstock zwischen Tannen", s, d, "",
     `${box("mestral-t0", "mestral-stk", 120, 1010, 160, 360, FIRT(), "50% 100%")}${box("mestral-t1", "mestral-stk", 770, 980, 176, 396, FIRT(), "50% 100%")}
 ${box("mestral-mn", "mestral-stk", 400, 770, 250, 596, MAN("mestral-mn"), "50% 100%")}
-${plate("mestral-pl", 170, 600, 740, 112, "George de Mestral", 76, `background:${YEL};`)}
 ${SPARKS(p, [[300, 900], [700, 880]], 44)}`,
     `${pop("#mestral-t0", 0, 0.85, 0.24, 0, 24)}${pop("#mestral-t1", 0.03, 0.85, 0.24, 0, 24)}${pop("#mestral-mn", 0.02, 0.8, 0.26, 0, 30)}
 ${loopKF("#mestral-t0, #mestral-t1", "{ rotation: [0, 2, 0, -2, 0] }", 0.3, f2(d - 0.4), 1.0)}
 ${loopKF("#mestral-mn", "{ rotation: [0, 1.5, 0], y: [0, -5, 0] }", 0.3, f2(d - 0.4), 0.7)}
-${popWhole("#mestral-pl", 0.25, -4, -1)}
-${loopKF("#mestral-pl", "{ rotation: [-1, 1.5, -1] }", 0.5, f2(d - 1.0), 0.5)}
 ${twinkle(p, 2, 0.2, f2(d - 0.3))}
       // the name plate stays until the cut (it leaves with the picture)`));
 }
@@ -466,7 +465,7 @@ ${twinkle(p, 2, 0.2, f2(d - 0.3))}`));
   const [s, d] = S(p);
   scenes.push(scene(p, "Silhouette am Mikroskop, Zoom-Kreis oeffnet sich auf die Klette", s, d, "",
     `${box("mikro-cn", "", 280, 760, 700, 600, SV(700, 600, `<path d="M171 399 L440 14 L566 346 Z" fill="#fff" opacity=".22"/>`))}
-${box("mikro-mn", "mikro-stk", 100, 870, 200, 477, MAN("mikro-mn"), "50% 100%")}
+${box("mikro-mn", "mikro-stk", 150, 870, 200, 477, MAN("mikro-mn", { arm: "work" }), "50% 100%")}
 ${box("mikro-mi", "mikro-stk", 300, 940, 260, 374, MICRO("mikro-mi"), "50% 100%")}
 ${box("mikro-zo", "mikro-stk", 570, 740, 400, 400, ZOOM("mikro-zo", "burr"), "50% 50%")}
 ${SPARKS(p, [[600, 1220], [930, 1240]], 40)}`,
@@ -476,7 +475,9 @@ ${pop("#mikro-mn", 0, 0.85, 0.24, 0, 24)}${pop("#mikro-mi", 0.02, 0.85, 0.24, 0,
       tl.fromTo("#mikro-cn", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: true }, 0.1);
       tl.to("#mikro-zo-c", { rotation: 30, scale: 1.12, duration: ${f2(d - 0.5)}, ease: "none" }, 0.4);
 ${loopKF("#mikro-mi-sb", "{ scale: [1, 1.15, 1] }", 0.3, f2(d - 0.4), 0.5)}
-${loopKF("#mikro-mn", "{ rotation: [0, 2, 0] }", 0.3, f2(d - 0.4), 0.8)}
+      gsap.set("#mikro-mn-up", { svgOrigin: "130 410" });
+      tl.fromTo("#mikro-mn-up", { rotation: 8 }, { rotation: 22, duration: 0.45, ease: "power2.inOut", immediateRender: true }, 0.1);
+${loopKF("#mikro-mn-up", "{ rotation: [22, 24, 22] }", 0.6, f2(d - 0.7), 0.8)}
 ${twinkle(p, 2, 0.2, f2(d - 0.3))}`));
 }
 
@@ -490,7 +491,7 @@ ${box("haken-zo", "haken-stk", 240, 710, 600, 600, ZOOM("haken-zo", "hooks"), "5
 ${SPARKS(p, [[200, 760], [880, 760], [190, 1260]], 44)}`,
     `${zoomHookOrg("haken-zo")}      gsap.set("#haken-gl", { transformOrigin: "50% 50%" }); gsap.set("#haken-gr", { svgOrigin: "300 300" });
 ${pop("#haken-zo", 0, 0.9, 0.22, 0, 0)}
-${ZH.map((_, i) => `      tl.fromTo("#haken-zo-h${i}", { scaleY: 0.25 }, { scaleY: 1, duration: 0.22, ease: "back.out(2.2)", immediateRender: true }, ${f2(0.32 + i * 0.05)});`).join("\n")}
+${ZH.map((_, i) => `      tl.fromTo("#haken-zo-h${i}", { scaleY: 0.6 }, { scaleY: 1, duration: 0.22, ease: "back.out(2.2)", immediateRender: true }, ${f2(0.12 + i * 0.05)});`).join("\n")}
 ${ZH.map((_, i) => loopKF(`#haken-zo-h${i}`, `{ rotation: [0, ${i % 2 ? 4 : -4}, 0] }`, f2(0.6 + i * 0.05), f2(d - 0.7 - i * 0.05), 0.5)).join("\n")}
       tl.fromTo("#haken-gl", { opacity: 0.4, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power2.out", immediateRender: true }, 0.3);
       tl.to("#haken-gr", { rotation: 30, duration: ${f2(d - 0.1)}, ease: "none" }, 0);
@@ -695,10 +696,10 @@ const HOOKW = ["#1941", "/", "Ein", "*HUND", "/", "brachte", "uns", "den", "/", 
 // "at": optional start offsets (s) of the words after the caption's first-word time
 const caps = [
   { id: "c01", words: HOOKW, still: true },
-  { id: "c02", words: ["Schweiz.", "Ingenieur", "/", "*{92}GEORGE~DE~MESTRAL."] },
+  { id: "c02", words: ["{84}Schweizer", "{84}Ingenieur", "/", "*{92}GEORGE~DE~MESTRAL."] },
   { id: "c03", words: ["Er", "geht", "mit", "/", "seinem", "Hund", "/", "*WANDERN."] },
   { id: "c04", words: ["Danach:", "Das", "Fell", "/", "voller", "*KLETTEN!"] },
-  { id: "c05", words: ["Und", "seine", "Hose", "/", "*AUCH!"] },
+  { id: "c05", words: ["Und", "an", "der", "Hose", "/", "*AUCH!"] },
   { id: "c06", words: ["Er", "fragt:", "/", "*WARUM", "halten", "/", "die", "so?"] },
   { id: "c07", words: ["Er", "schaut", "unters", "/", "*{128}MIKROSKOP\u00A0…"] },
   { id: "c08", words: ["…\u00A0winzige", "/", "*HAKEN!"], at: [0, 0.4] },
@@ -707,7 +708,7 @@ const caps = [
   { id: "c11", words: ["Er", "tüftelt", "/", "*JAHRELANG."] },
   { id: "c12", words: ["Am", "besten", "/", "klappt", "es", "mit", "/", "*NYLON."] },
   { id: "c13", words: ["Dann:", "*PATENT!"] },
-  { id: "c14", words: ["Und", "darum", "heißt", "er", "/", "!KLETT-", "/", "verschluss!"], shake: "y" },
+  { id: "c14", words: ["Darum", "heißt", "das", "/", "!KLETT-", "/", "verschluss!"], shake: "y" },
   { id: "c15", words: ["Alles", "dank", "eines", "/", "*HUNDES!"] },
   { id: "c16", words: ["Was", "klebt", "nach", "/", "Spaziergängen", "/", "an", "*DIR?"], fadeEnd: true },
   { id: "c17", words: HOOKW, loop: true },
@@ -966,11 +967,11 @@ let gag = "";
   const pmv = (sel, A, B, t0, dd, ease = "power2.inOut", extra = "") => `      tl.fromTo("${sel}", { x: ${A[0]}, y: ${A[1]} }, { x: ${B[0]}, y: ${B[1]}, ${extra}duration: ${dd}, ease: "${ease}", immediateRender: false }, ${t0});
 `;
   // ---- the burr
-  const START = [305, -150], G = [282, 112], G2 = [296, 40], APX = [170, -70], FALL = [150, 400];
+  const START = [305, -150], G = [282, 112], G2 = [296, 40], GB = [232, 14], FALL = [160, 300];
   const bOf = (H) => [H[0] + BH[0] - G[0], H[1] + BH[1] - G[1]]; // burr centre while it is in his hand at H
   const HR0 = handAt("R", moodAt(PLUCK_T - 0.01).aR), HR1 = handAt("R", moodAt(PLUCK_T + 1.6).aR);
-  EXEMPT["k-bur"] = [[f2(BURR_T - 0.35), f2(PLUCK_T + 1.4)]];
-  EXEMPT["k-burb"] = [[f2(PLUCK_T + 1.15), f2(PLUCK_T + 1.9)]];
+  EXEMPT["k-bur"] = [[f2(BURR_T - 0.35), f2(PLUCK_T + 1.0)]];
+  EXEMPT["k-burb"] = [[f2(PLUCK_T + 0.9), f2(PLUCK_T + 1.4)]];
   gag += `      // (${BURR_T}) KLETTEN!: a burr flies in from above-right (never over his eyes) and sticks to the side of his head
       tl.set("#k-bur", { opacity: 1, x: ${offB(START)[0]}, y: ${offB(START)[1]}, scale: 0.6, rotation: 0 }, ${f2(BURR_T - 0.3)});
 ${pmv("#k-bur", offB(START), [0, 0], f2(BURR_T - 0.3), 0.3, "power2.in", "scale: 1, rotation: 540, ")}      tl.set("#k-bur", { rotation: 0 }, ${BURR_T});
@@ -979,11 +980,12 @@ ${pmv("#k-bur", offB(START), [0, 0], f2(BURR_T - 0.3), 0.3, "power2.in", "scale:
       // (${PLUCK_T}) his right hand (front arm copy) reaches up beside his face to the burr, grabs it and pulls it off
       tl.set("#k-armR", { opacity: 0 }, ${PLUCK_T}); tl.set("#k-afR2", { opacity: 1 }, ${PLUCK_T});
 ${straight("R", HR0, HR0, PLUCK_T, 0.01, "none")}${straight("R", HR0, G, f2(PLUCK_T + 0.01), 0.3, "power2.out")}      tl.to("#k-bur", { keyframes: { scale: [1, 0.9, 1] }, duration: 0.12, ease: "none" }, ${f2(PLUCK_T + 0.3)});
-${straight("R", G, G2, f2(PLUCK_T + 0.38), 0.25, "back.out(1.6)")}${pmv("#k-bur", [0, 0], offB(bOf(G2)), f2(PLUCK_T + 0.38), 0.25, "back.out(1.6)")}      tl.to("#k-bur", { keyframes: { rotation: [0, 15, 0, -15, 0] }, duration: 0.5, ease: "none" }, ${f2(PLUCK_T + 0.65)});
-      // (${f2(PLUCK_T + 1.15)}) he flicks it up over his head; it falls BEHIND his back (back copy in the clip box that ends at his feet line)
-${straight("R", G2, [262, 24], f2(PLUCK_T + 1.15), 0.12, "power2.out")}${pmv("#k-bur", offB(bOf(G2)), offB(APX), f2(PLUCK_T + 1.15), 0.22, "power2.out", "rotation: 200, ")}      tl.set("#k-bur", { opacity: 0 }, ${f2(PLUCK_T + 1.37)}); tl.set("#k-burb", { opacity: 1, x: ${offB(APX)[0]}, y: ${offB(APX)[1]}, rotation: 200 }, ${f2(PLUCK_T + 1.37)});
-${pmv("#k-burb", offB(APX), offB(FALL), f2(PLUCK_T + 1.37), 0.42, "power2.in", "rotation: 420, ")}      tl.set("#k-burb", { opacity: 0 }, ${f2(PLUCK_T + 1.8)});
-${straight("R", [262, 24], HR1, f2(PLUCK_T + 1.27), 0.3)}      tl.set("#k-afR2", { opacity: 0 }, ${f2(PLUCK_T + 1.58)}); tl.set("#k-armR", { opacity: 1, rotation: ${moodAt(PLUCK_T + 1.6).aR} }, ${f2(PLUCK_T + 1.58)});
+${straight("R", G, G2, f2(PLUCK_T + 0.38), 0.25, "back.out(1.6)")}${pmv("#k-bur", [0, 0], offB(bOf(G2)), f2(PLUCK_T + 0.38), 0.25, "back.out(1.6)")}      tl.to("#k-bur", { keyframes: { rotation: [0, 15, 0, -15, 0] }, duration: 0.3, ease: "none" }, ${f2(PLUCK_T + 0.65)});
+      // (${f2(PLUCK_T + 0.8)}) his hand carries it (still holding it) to the top of his head; at ${f2(PLUCK_T + 0.95)} he lets go and it drops
+      // straight down BEHIND his body (back copy in the clip box, which ends inside the body above his feet), gone by ${f2(PLUCK_T + 1.3)}
+${straight("R", G2, GB, f2(PLUCK_T + 0.8), 0.15, "power2.inOut")}${pmv("#k-bur", offB(bOf(G2)), offB(bOf(GB)), f2(PLUCK_T + 0.8), 0.15, "power2.inOut")}      tl.set("#k-bur", { opacity: 0 }, ${f2(PLUCK_T + 0.95)}); tl.set("#k-burb", { opacity: 1, x: ${offB(bOf(GB))[0]}, y: ${offB(bOf(GB))[1]}, rotation: 0 }, ${f2(PLUCK_T + 0.95)});
+${pmv("#k-burb", offB(bOf(GB)), offB(FALL), f2(PLUCK_T + 0.95), 0.32, "power2.in", "rotation: 160, ")}      tl.set("#k-burb", { opacity: 0 }, ${f2(PLUCK_T + 1.3)});
+${straight("R", GB, HR1, f2(PLUCK_T + 1.0), 0.3)}      tl.set("#k-afR2", { opacity: 0 }, ${f2(PLUCK_T + 1.3)}); tl.set("#k-armR", { opacity: 1, rotation: ${moodAt(PLUCK_T + 1.6).aR} }, ${f2(PLUCK_T + 1.3)});
 `;
   // ---- the strips
   const HL0 = handAt("L", moodAt(CLAP_T - 0.01).aL), HR2 = handAt("R", moodAt(CLAP_T - 0.01).aR);
@@ -1070,7 +1072,7 @@ const STRIP = (kind) => SV(40, 84, `<path d="${rr(3, 3, 34, 78, 10)}" fill="${ki
 const pdiv = (id, c, w, h, svg, dl = 0, dt = 0) => `<div id="${id}" class="k-prop" style="left:${f1((c[0] - w / 2) * U - dl)}px;top:${f1((c[1] - h / 2) * U - dt)}px;width:${f1(w * U)}px;height:${f1(h * U)}px;">${svg}</div>`;
 // the back copies sit BEHIND his body in a clip box whose bottom is his feet line (body y 324) and whose right edge is inside his right foot
 // (body x 228): when they fall behind him they never show below or in front of his feet and never come out on his right side
-const CLIPB = { l: -200, t: -400, w: f1(200 + 228 * U), h: f1(400 + 324 * U) };
+const CLIPB = { l: -200, t: -400, w: f1(200 + 250 * U), h: f1(400 + 226 * U) }; // right/bottom edges inside the body (x 250, y 226): nothing shows between or in front of his feet
 const backProps = `      <div id="k-mclip" style="position:absolute;left:${CLIPB.l}px;top:${CLIPB.t}px;width:${CLIPB.w}px;height:${CLIPB.h}px;overflow:hidden;">
         ${pdiv("k-burb", BH, BW, BW, BURR(77), CLIPB.l, CLIPB.t)}
         ${pdiv("k-shb", stripHome("L"), SW, SHH, STRIP("hook"), CLIPB.l, CLIPB.t)}${pdiv("k-slb", stripHome("R"), SW, SHH, STRIP("loop"), CLIPB.l, CLIPB.t)}
@@ -1116,7 +1118,7 @@ const sfx = [
   [c("c03") - 0.05, "whoosh2", 0.18], [c("c03"), "pop1", 0.12], ...[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((i) => [c("c03") + 0.1 + i * 0.25, i % 2 ? "patter" : "step", i % 2 ? 0.07 : 0.06]), [c("c03") + 0.6, "woof", 0.1], [c("c03") + 1.5, "chirp", 0.05],
   [c("c04") - 0.05, "whoosh1", 0.18], [c("c04"), "rustle", 0.1], ...Array.from({ length: 9 }, (_, i) => [c("c04") + 0.12 + i * 0.12, "tack", 0.06 + (i % 2) * 0.02]),
   [BURR_T - 0.3, "whoosh2", 0.12], [BURR_T, "tack", 0.16], [BURR_T + 0.02, "boing", 0.1], [c("c04") + 1.3, "pant", 0.07],
-  [c("c05") - 0.05, "whoosh2", 0.18], [c("c05"), "pop2", 0.12], ...Array.from({ length: 7 }, (_, i) => [c("c05") + 0.1 + i * 0.1, "tack", 0.06]), [PLUCK_T + 0.38, "ratsch", 0.09], [PLUCK_T + 1.15, "flick", 0.1], [PLUCK_T + 1.75, "plop", 0.06],
+  [c("c05") - 0.05, "whoosh2", 0.18], [c("c05"), "pop2", 0.12], ...Array.from({ length: 7 }, (_, i) => [c("c05") + 0.1 + i * 0.1, "tack", 0.06]), [PLUCK_T + 0.38, "ratsch", 0.09], [PLUCK_T + 0.95, "flick", 0.08], [PLUCK_T + 1.25, "plop", 0.06],
   [c("c06") - 0.05, "whoosh1", 0.18], [c("c06"), "pop1", 0.12], [c("c06") + 0.3, "hmm", 0.09], [c("c06") + 0.5, "blip", 0.07], [c("c06") + 1.4, "hmm", 0.06],
   [c("c07") - 0.05, "whoosh2", 0.18], [c("c07"), "click", 0.1], [c("c07") + 0.1, "zoom", 0.1], [c("c07") + 0.6, "ratchet", 0.07],
   [c("c08") - 0.05, "whoosh1", 0.16], [c("c08"), "zoom", 0.1], [c("c08") + 0.32, "grow", 0.08], [c("c08") + 0.35, "sparkle", 0.07], [c("c08") + 0.6, "twinkle", 0.06],

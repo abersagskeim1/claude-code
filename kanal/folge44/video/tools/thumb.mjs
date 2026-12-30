@@ -1,7 +1,7 @@
 // Upload thumbnail (Folge 44): the frame-0 motif (the shaggy dog full of burrs, a shoe with a hook-and-loop strap beside it, "?";
-// Klotz amazed bottom right), rendered from the real composition at t = 0, captions hidden, "STRUPPIGES / GENIE?!" (yellow, thick outline;
-// 2 yellow words) in two lines, one size fitted so each line is <= 860 px wide. It does not repeat the title ("Dieser HUND brachte uns den
-// Klettverschluss?!"; neither HUND nor KLETT) and does not reveal the punchline (the name). No negative letter spacing.
+// Klotz amazed bottom right), rendered from the real composition at t = 0, captions hidden, "WAS HÄNGT / DA?!" (yellow, thick outline;
+// 3 yellow words) in two lines, one size fitted so each line is <= 860 px wide. It does not repeat the title ("Dieser HUND brachte uns den
+// Klettverschluss?!"; neither HUND nor KLETT) and does not reveal the punchline (the name, the fastener). No negative letter spacing.
 // Usage: PUPPETEER_CORE=<path> node tools/thumb.mjs <preview_url> <out_png>
 import { createRequire } from "module";
 const require = createRequire(import.meta.url);
@@ -22,7 +22,7 @@ await p.evaluate(() => {
     .thumb-gap { display: inline-block; width: 40px; }`;
   document.head.appendChild(st);
   const d = document.createElement("div"); d.id = "thumb-txt";
-  d.innerHTML = '<span id="thumb-a" class="thumb-l">STRUPPIGES</span><br/><span id="thumb-b" class="thumb-l">GENIE?!</span>';
+  d.innerHTML = '<span id="thumb-a" class="thumb-l">WAS HÄNGT</span><br/><span id="thumb-b" class="thumb-l">DA?!</span>';
   document.querySelector("#root").appendChild(d);
 });
 await p.evaluate(() => document.fonts.ready);

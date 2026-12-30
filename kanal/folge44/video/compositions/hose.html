@@ -28,11 +28,13 @@
   <path d="M20 50 A30 30 0 1 0 80 50 A30 30 0 1 0 20 50 Z" fill="#9C8A36" stroke="#0A0F22" stroke-width="6"/><path d="M37 57 A19 19 0 1 0 75 57 A19 19 0 1 0 37 57 Z" fill="#6A5A20" opacity=".45"/>
   <path d="M54.8 64.1 Q58.8 57.1 62.8 64.1 M31.2 63.9 Q35.2 56.9 39.2 63.9 M54.3 45.1 Q58.3 38.1 62.3 45.1 M44 62.6 Q48 55.6 52 62.6 M34.4 41.4 Q38.4 34.4 42.4 41.4 M55.8 50.9 Q59.8 43.9 63.8 50.9 M35.7 68.8 Q39.7 61.8 43.7 68.8" fill="none" stroke="#4A3E14" stroke-width="3.5" stroke-linecap="round"/><path d="M32 38 Q38 26 52 24" fill="none" stroke="#E0C870" stroke-width="6" stroke-linecap="round" opacity=".9"/>
   <path d="M38 24 L36 6 L44 18 L48 2 L52 18 L58 4 L60 20 L66 8 L64 26 Q50 20 38 24 Z" fill="#B06AC8" stroke="#0A0F22" stroke-width="4" stroke-linejoin="round"/></g></g></svg></div>
-      <div id="hose-le" class="hose-stk" style="position:absolute;left:250px;top:780px;width:360px;height:600px;transform-origin:50% 100%;"><svg viewBox="0 0 360 600" width="100%" height="100%" overflow="visible"><defs><linearGradient id="hose-le-fd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".3" stop-color="#fff" stop-opacity="1"/></linearGradient>
+      <div id="hose-le" class="hose-stk" style="position:absolute;left:250px;top:780px;width:360px;height:600px;transform-origin:50% 100%;"><svg viewBox="0 0 360 600" width="100%" height="100%" overflow="visible"><defs><linearGradient id="hose-le-fd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".1" stop-color="#fff" stop-opacity="1"/></linearGradient>
   <mask id="hose-le-mk" maskUnits="userSpaceOnUse" x="-20" y="-20" width="400" height="640"><rect x="-20" y="-20" width="400" height="640" fill="url(#hose-le-fd)"/></mask></defs>
   <g mask="url(#hose-le-mk)"><path d="M200 0 H318 L314 470 H206 Z" fill="#2A3352" stroke="#0A0F22" stroke-width="7" stroke-linejoin="round"/>
   <path d="M40 0 H196 L200 470 Q130 480 56 470 Z" fill="#3E4A6E" stroke="#0A0F22" stroke-width="7" stroke-linejoin="round"/>
-  <path d="M120 40 Q112 240 128 440 M260 40 Q252 250 262 440" fill="none" stroke="#56628A" stroke-width="6" stroke-linecap="round" opacity=".8"/></g>
+  <path d="M120 40 Q112 240 128 440 M260 40 Q252 250 262 440" fill="none" stroke="#56628A" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+  <path d="M14 0 H346 L354 156 Q318 176 282 158 Q250 180 214 160 Q180 182 146 160 Q110 180 76 158 Q40 176 6 156 Z" fill="#262E5C" stroke="#0A0F22" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M110 30 Q104 100 112 162 M246 30 Q252 100 246 164 M180 20 V170" fill="none" stroke="#4A5590" stroke-width="6" stroke-linecap="round" opacity=".7"/></g>
   <path d="M54 452 Q128 470 202 452 V476 Q128 492 54 476 Z" fill="#2A3352" stroke="#0A0F22" stroke-width="6" stroke-linejoin="round"/>
   <path d="M204 452 H316 V476 H204 Z" fill="#2A3352" stroke="#0A0F22" stroke-width="6"/>
   <path d="M208 474 H312 L320 560 Q340 566 340 586 H206 Z" fill="#54301A" stroke="#0A0F22" stroke-width="6" stroke-linejoin="round"/>
@@ -68,7 +70,7 @@
     (function () {
       const tl = gsap.timeline({ paused: true });
       // visible from the cut frame on (no delayed fade-in), so no cut shows an empty picture
-      tl.fromTo("#hose-kb", { scale: 1 }, { scale: 1.03, duration: 1.9, ease: "none" }, 0);
+      tl.fromTo("#hose-kb", { scale: 1 }, { scale: 1.03, duration: 2.3, ease: "none" }, 0);
       gsap.set("#hose-le-b0", { svgOrigin: "110 250" });
       gsap.set("#hose-le-b1", { svgOrigin: "158 330" });
       gsap.set("#hose-le-b2", { svgOrigin: "96 392" });
@@ -92,25 +94,25 @@
       tl.fromTo("#hose-le-b4", { scale: 0, rotation: 90 }, { scale: 1, rotation: 0, duration: 0.18, ease: "back.out(2.4)", immediateRender: true }, 0.5);
       tl.fromTo("#hose-le-b5", { scale: 0, rotation: 90 }, { scale: 1, rotation: 0, duration: 0.18, ease: "back.out(2.4)", immediateRender: true }, 0.6);
       tl.fromTo("#hose-le-b6", { scale: 0, rotation: 90 }, { scale: 1, rotation: 0, duration: 0.18, ease: "back.out(2.4)", immediateRender: true }, 0.7);
-      tl.to("#hose-le-b0", { keyframes: { rotation: [0, -8, 0] }, duration: 0.5, ease: "sine.inOut", repeat: 2 }, 0.3);
-      tl.to("#hose-le-b1", { keyframes: { rotation: [0, 8, 0] }, duration: 0.467, ease: "sine.inOut", repeat: 2 }, 0.4);
-      tl.to("#hose-le-b2", { keyframes: { rotation: [0, -8, 0] }, duration: 0.433, ease: "sine.inOut", repeat: 2 }, 0.5);
-      tl.to("#hose-le-b3", { keyframes: { rotation: [0, 8, 0] }, duration: 0.6, ease: "sine.inOut", repeat: 1 }, 0.6);
-      tl.to("#hose-le-b4", { keyframes: { rotation: [0, -8, 0] }, duration: 0.55, ease: "sine.inOut", repeat: 1 }, 0.7);
-      tl.to("#hose-le-b5", { keyframes: { rotation: [0, 8, 0] }, duration: 0.5, ease: "sine.inOut", repeat: 1 }, 0.8);
-      tl.to("#hose-le-b6", { keyframes: { rotation: [0, -8, 0] }, duration: 0.45, ease: "sine.inOut", repeat: 1 }, 0.9);
-      tl.to("#hose-le", { keyframes: { rotation: [0, 1.2, 0, -1.2, 0] }, duration: 0.775, ease: "sine.inOut", repeat: 1 }, 0.25);
-      tl.to("#hose-u0-b0", { keyframes: { rotation: [0, -8, 0] }, duration: 0.517, ease: "sine.inOut", repeat: 2 }, 0.25);
-      tl.to("#hose-u0-b1", { keyframes: { rotation: [0, 8, 0] }, duration: 0.775, ease: "sine.inOut", repeat: 1 }, 0.25);
-      tl.to("#hose-u0-b2", { keyframes: { rotation: [0, -8, 0] }, duration: 0.775, ease: "sine.inOut", repeat: 1 }, 0.25);
-      tl.to("#hose-u0-b3", { keyframes: { rotation: [0, 8, 0] }, duration: 0.775, ease: "sine.inOut", repeat: 1 }, 0.25);
-      tl.to("#hose-u0-b4", { keyframes: { rotation: [0, -8, 0] }, duration: 0.775, ease: "sine.inOut", repeat: 1 }, 0.25);
+      tl.to("#hose-le-b0", { keyframes: { rotation: [0, -8, 0] }, duration: 0.475, ease: "sine.inOut", repeat: 3 }, 0.3);
+      tl.to("#hose-le-b1", { keyframes: { rotation: [0, 8, 0] }, duration: 0.45, ease: "sine.inOut", repeat: 3 }, 0.4);
+      tl.to("#hose-le-b2", { keyframes: { rotation: [0, -8, 0] }, duration: 0.567, ease: "sine.inOut", repeat: 2 }, 0.5);
+      tl.to("#hose-le-b3", { keyframes: { rotation: [0, 8, 0] }, duration: 0.533, ease: "sine.inOut", repeat: 2 }, 0.6);
+      tl.to("#hose-le-b4", { keyframes: { rotation: [0, -8, 0] }, duration: 0.5, ease: "sine.inOut", repeat: 2 }, 0.7);
+      tl.to("#hose-le-b5", { keyframes: { rotation: [0, 8, 0] }, duration: 0.467, ease: "sine.inOut", repeat: 2 }, 0.8);
+      tl.to("#hose-le-b6", { keyframes: { rotation: [0, -8, 0] }, duration: 0.433, ease: "sine.inOut", repeat: 2 }, 0.9);
+      tl.to("#hose-le", { keyframes: { rotation: [0, 1.2, 0, -1.2, 0] }, duration: 0.975, ease: "sine.inOut", repeat: 1 }, 0.25);
+      tl.to("#hose-u0-b0", { keyframes: { rotation: [0, -8, 0] }, duration: 0.65, ease: "sine.inOut", repeat: 2 }, 0.25);
+      tl.to("#hose-u0-b1", { keyframes: { rotation: [0, 8, 0] }, duration: 0.65, ease: "sine.inOut", repeat: 2 }, 0.25);
+      tl.to("#hose-u0-b2", { keyframes: { rotation: [0, -8, 0] }, duration: 0.975, ease: "sine.inOut", repeat: 1 }, 0.25);
+      tl.to("#hose-u0-b3", { keyframes: { rotation: [0, 8, 0] }, duration: 0.975, ease: "sine.inOut", repeat: 1 }, 0.25);
+      tl.to("#hose-u0-b4", { keyframes: { rotation: [0, -8, 0] }, duration: 0.975, ease: "sine.inOut", repeat: 1 }, 0.25);
       gsap.set("#hose-s0", { transformOrigin: "50% 50%" });
-      tl.to("#hose-s0", { keyframes: { scale: [1, 0.6, 1], rotation: [0, 45, 90] }, duration: 0.8, ease: "sine.inOut", repeat: 1 }, 0.2);
+      tl.to("#hose-s0", { keyframes: { scale: [1, 0.6, 1], rotation: [0, 45, 90] }, duration: 0.667, ease: "sine.inOut", repeat: 2 }, 0.2);
       gsap.set("#hose-s1", { transformOrigin: "50% 50%" });
-      tl.to("#hose-s1", { keyframes: { scale: [1, 0.6, 1], rotation: [0, 45, 90] }, duration: 0.8, ease: "sine.inOut", repeat: 1 }, 0.2);
+      tl.to("#hose-s1", { keyframes: { scale: [1, 0.6, 1], rotation: [0, 45, 90] }, duration: 1, ease: "sine.inOut", repeat: 1 }, 0.2);
       // exit: the old picture is gone exactly at the cut, the next one is there in the same frame
-      tl.to("#hose-out", { keyframes: { scale: [1, 0.95, 0.88] }, duration: 0.1, ease: "none" }, 1.8);
+      tl.to("#hose-out", { keyframes: { scale: [1, 0.95, 0.88] }, duration: 0.1, ease: "none" }, 2.2);
       window.__timelines["hose"] = tl;
     })();
   </script>
