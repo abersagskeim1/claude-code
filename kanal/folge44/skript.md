@@ -40,3 +40,25 @@ Quellen für die Beschreibung:
 - https://www.wipo.int/en/web/ip-advantage/w/stories/the-velcro-ip-story
 - https://lemelson.mit.edu/resources/george-de-mestral
 - https://www.history.com/articles/velcro-invention
+
+## Endwortlaut im Video
+Abweichungen vom Skript (Grund: max. 6 Wörter je Tafel, Zeilen ≤ 920 px ohne Waisen, eindeutige Fürwörter). „/“ = Zeilenumbruch, **fett** = gelb.
+
+| Zeit | Skript | Im Video | Grund |
+|---|---|---|---|
+| 0,0 | [1941] / Ein **HUND** brachte uns / den Klettverschluss?! | [1941] / Ein **HUND** / brachte uns den / **KLETTVERSCHLUSS?!** (92 px) | „Ein HUND brachte uns“ wäre 1135 px, „Klettverschluss?!“ allein wäre eine Waise; daher eigene gelbe Schlagwortzeile (2 gelbe Wörter) |
+| 2,7 | Schweiz. Ingenieur / **GEORGE DE MESTRAL.** | gleich, Name 92 px | Zeile bei 140 px > 920 px |
+| 5,0 | Er geht mit seinem / Hund **WANDERN.** | Er geht mit / seinem Hund / **WANDERN.** | „Hund WANDERN.“ passt nicht in die erste Umbruchzeile, sonst stünde „Hund“ allein |
+| 11,9 | Er fragt sich: / **WARUM** halten die so? | Er fragt: / **WARUM** halten / die so? | 7 → 6 Wörter; „WARUM halten die so?“ wäre > 920 px |
+| 14,6 | Er schaut unters / **MIKROSKOP …** | gleich, MIKROSKOP 128 px | Zeile bei 140 px 961 px |
+| 16,6 | … winzige **HAKEN!** | … winzige / **HAKEN!** (HAKEN! 0,4 s später) | eine Zeile wäre > 920 px; Pause wie im Skript |
+| 18,6 | Die haken sich in / **SCHLAUFEN** ein. | gleich, SCHLAUFEN 130 px | Zeile bei 140 px 924 px |
+| 21,3 | Seine Idee: Das / kann man **NACHBAUEN!** | Seine Idee: / Das kann man / **NACHBAUEN!** | „kann man NACHBAUEN!“ > 920 px |
+| 25,8 | Am besten klappt es / mit **NYLON.** | Am besten / klappt es mit / **NYLON.** | „Am besten klappt es“ ≈ 950 px |
+| 30,2 | Und darum heißt er / **KLETT-**verschluss! | Und darum heißt er / **KLETT-** (286 px, größte Schrift) / verschluss! | „KLETT-“ eigene Zeile, so groß wie in 920 px passt |
+| 35,0 | Was klebt nach dem / Spaziergang an **DIR?** | Was klebt nach / Spaziergängen / an **DIR?** | 7 → 6 Wörter |
+
+Unverändert: „Danach: Das Fell / voller KLETTEN!“, „Und seine Hose / AUCH!“, „Er tüftelt / JAHRELANG.“, „Dann: PATENT!“, „Alles dank eines / HUNDES!“.
+
+Zeiten im Video: 0,0 / 2,7 / 5,0 / 7,7 / 10,0 / 11,9 / 14,6 / 16,6 / 18,6 / 21,3 / 24,0 / 25,8 / 28,5 / 30,2 / 33,0 / 35,0, Loop-Bild ab 37,6 s, Länge 38,2 s.
+Beschriftungen im Bild: nur „George de Mestral“ (Namensschild), „Nylon“ (Etikett der Rolle) und „Patent“ (Urkunde); rotes Badge „1941“ im Hook.
