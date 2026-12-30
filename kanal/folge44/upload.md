@@ -12,7 +12,7 @@ Dieser HUND brachte uns den Klettverschluss?! 🤯🐕 #Shorts
 
 ## Beschreibung
 ```
-Schweiz, 1941: Ein Ingenieur geht mit seinem Hund wandern – und danach hängen überall Kletten im Fell. 🐕 Ein Blick unters Mikroskop verändert alles … und erklärt sogar den Namen! 😅
+Schweiz, 1941: Ein Ingenieur geht mit seinem Hund wandern – und danach hängen überall Kletten im Fell. 🐕 Ein Blick unters Mikroskop verändert alles … und die Klette erklärt sogar den Namen! 😅
 Was klebt nach Spaziergängen an dir? Schreib's in die Kommentare!
 
 WIRKLICH PASSIERT?! #44 – Staffel 5. Absurde Geschichten, die wirklich passiert sind.
@@ -20,7 +20,7 @@ WIRKLICH PASSIERT?! #44 – Staffel 5. Absurde Geschichten, die wirklich passier
 Quellen:
 https://www.wipo.int/en/web/ip-advantage/w/stories/the-velcro-ip-story
 https://lemelson.mit.edu/resources/george-de-mestral
-https://www.history.com/articles/velcro-invention
+https://de.wikipedia.org/wiki/Klettverschluss
 
 #Shorts #WirklichPassiert
 ```
