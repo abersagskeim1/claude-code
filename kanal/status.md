@@ -46,8 +46,9 @@
 | 42 | Tiere vor Gericht – die Ratten von Autun (Staffel 5) | fertig (38,3 s), Prüfung bestanden, Upload manuell durch Nutzer | 2026-12-28 |
 | 43 | Der Kartoffel-Trick des Alten Fritz (Staffel 5, Mythos-Check) | fertig (38,0 s), Prüfung bestanden, Upload manuell durch Nutzer | 2026-12-29 |
 | 44 | Ein Hund und der Klettverschluss (Staffel 5) | fertig (38,6 s), Prüfung bestanden, Upload manuell durch Nutzer | 2026-12-30 |
+| 45 | Der Zahnarzt und die Zuckerwatte (Staffel 5) | fertig (37,9 s), Prüfung bestanden, Upload manuell durch Nutzer | 2026-12-31 |
 
-Nächste Folge: **45** (Staffel 5, siehe serienplan.md)
+Nächste Folge: **46** (Staffel 5, siehe serienplan.md)
 
 Offene KANN-Punkte Folge 2 (nicht behoben): 3 Frames nur Hintergrund+Klotz bei 38,07–38,13 s; Zeilenumbrüche „echt.“ / „Land.“ allein in der Zeile.
 
