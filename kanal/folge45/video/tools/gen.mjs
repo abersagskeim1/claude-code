@@ -46,7 +46,7 @@ const CAKE = "#FFE6B8", CAKED = "#E0B878", CHERRY = "#E8283C";
 
 // ================= timing: one row per caption; cuts on whole tenths =================
 const CD = [["c01", 2.7], ["c02", 2.3], ["c03", 2.7], ["c04", 2.3], ["c05", 1.9], ["c06", 1.9], ["c07", 2.1], ["c08", 1.8], ["c09", 2.3],
-  ["c10", 2.3], ["c11", 2.3], ["c12", 2.7], ["c13", 2.3], ["c14", 1.6], ["c15", 2.3], ["c16", 2.7], ["c17", 0.6]];
+  ["c10", 2.3], ["c11", 2.3], ["c12", 2.7], ["c13", 2.3], ["c14", 2.7], ["c15", 2.3], ["c16", 2.7], ["c17", 0.6]];
 const C = {};
 { let t = 0; for (const [id, d] of CD) { C[id] = [f2(t), f2(t + d)]; t += d; } }
 export const DUR = C.c17[1];
@@ -357,21 +357,42 @@ const CROWD = (p) => { const R = mulberry32(904); return SV(880, 150, Array.from
   return `<g id="${p}-m${i}">${wave ? `${outl(`M${f1(x + 26)} ${f1(y + 50)} Q${f1(x + 44)} ${f1(y + 10)} ${f1(x + 40)} ${f1(y - 30)}`, col, 18, 8)}` : ""}<path d="M${f1(x - 44)} 160 Q${f1(x - 44)} ${f1(y + 40)} ${f1(x)} ${f1(y + 36)} Q${f1(x + 44)} ${f1(y + 40)} ${f1(x + 44)} 160 Z" fill="${col}" stroke="${K}" stroke-width="5"/>
   <path d="${circ(x, y, 26)}" fill="${col}" stroke="${K}" stroke-width="5"/>${HATS[(i * 3) % 4](f1(x), f1(y))}</g>`; }).join("")); };
 
+// ---------- a tousled, stringy floss dome (no round balls): a jagged wisp outline over the rim (base line y = by, x from xa to xb,
+// height h), filled pink, with fine pale strands inside and a few loose curls sticking out; deterministic (seed) ----------
+const floss = (xa, xb, by, h, seed, ow = 12) => {
+  const R = mulberry32(seed), n = 22, cx = (xa + xb) / 2, rx = (xb - xa) / 2;
+  const pt = (a, k) => [cx - Math.cos(a) * rx * k, by - Math.sin(a) * h * k];
+  let d = `M${f1(xa)} ${f1(by)}`;
+  for (let i = 1; i <= n; i++) { const a0 = Math.PI * (i - 0.5) / n, a1 = Math.PI * i / n;
+    const [tx, ty] = pt(a0, 1.1 + R() * 0.16), [ex, ey] = i === n ? [xb, by] : pt(a1, 0.9 + R() * 0.08);
+    d += ` Q${f1(tx)} ${f1(ty)} ${f1(ex)} ${f1(ey)}`; }
+  d += " Z";
+  const strands = Array.from({ length: 16 }, () => { const a = 0.25 + R() * (Math.PI - 0.5), k = 0.25 + R() * 0.55, [x, y] = pt(a, k), L = rx * (0.18 + R() * 0.22), dir = R() > 0.5 ? 1 : -1;
+    return `M${f1(x - L)} ${f1(y + 6)} Q${f1(x)} ${f1(y - 16 * dir)} ${f1(x + L)} ${f1(y + 4)}`; });
+  const curls = Array.from({ length: 6 }, (_, i) => { const a = 0.35 + i * (Math.PI - 0.7) / 5, [x, y] = pt(a, 1.02), [x2, y2] = pt(a + 0.08, 1.24), [x3, y3] = pt(a - 0.05, 1.32);
+    return `M${f1(x)} ${f1(y)} Q${f1(x2)} ${f1(y2)} ${f1(x3)} ${f1(y3)}`; });
+  return `${curls.map((c) => `<path d="${c}" fill="none" stroke="${PINKD}" stroke-width="${ow * 0.7}" stroke-linecap="round"/>`).join("")}
+  <path d="${d}" fill="${K}" stroke="${K}" stroke-width="${ow}" stroke-linejoin="round"/>
+  ${curls.map((c) => `<path d="${c}" fill="none" stroke="${PINK}" stroke-width="${ow * 0.35}" stroke-linecap="round"/>`).join("")}
+  <path d="${d}" fill="${PINK}"/>
+  <path d="M${f1(xa + rx * 0.2)} ${f1(by)} Q${f1(cx)} ${f1(by - h * 0.55)} ${f1(xb - rx * 0.1)} ${f1(by)} Z" fill="${PINKS}" opacity=".45"/>
+  ${strands.map((c, i) => `<path d="${c}" fill="none" stroke="${i % 3 ? PINKL : PINKD}" stroke-width="${f1(ow * (i % 3 ? 0.32 : 0.26))}" stroke-linecap="round" opacity="${i % 3 ? 0.95 : 0.6}"/>`).join("")}`;
+};
 // ---------- a cardboard box with pink and white stripes, a white rim and cotton candy on top; viewBox 400 x 420.
 // o.emblem: a star badge on the front (without a label); the "Fairy Floss" label is a plate on top of it in the scene ----------
-const BOXF = (p, o = {}) => SV(400, 420, `<defs><clipPath id="${p}-bc"><path d="M24 150 L376 150 L348 410 L52 410 Z"/></clipPath></defs>
-  <g id="${p}-cl">${fluff(p, [[110, 120, 62], [200, 86, 78], [292, 120, 62], [156, 150, 50], [250, 150, 50], [60, 150, 40], [340, 150, 40]], { ow: 13 })}</g>
-  <path d="M24 150 L376 150 L348 410 L52 410 Z" fill="#fff" stroke="${K}" stroke-width="14" stroke-linejoin="round"/>
-  <g clip-path="url(#${p}-bc)">${Array.from({ length: 6 }, (_, i) => `<path d="M${40 + i * 64} 140 H${72 + i * 64} L${70 + i * 60} 420 H${38 + i * 60} Z" fill="${PINKS}"/>`).join("")}<path d="M24 380 H376 V420 H24 Z" fill="${IROND}" opacity=".18"/></g>
-  <path d="M24 150 L376 150 L348 410 L52 410 Z" fill="none" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>
-  <path d="${rr(12, 136, 376, 34, 12)}" fill="#fff" stroke="${K}" stroke-width="7"/>${Array.from({ length: 9 }, (_, i) => `<path d="${circ(40 + i * 40, 153, 6)}" fill="${PINKD}"/>`).join("")}
-  ${o.emblem ? `<path d="${circ(200, 280, 62)}" fill="${YEL}" stroke="${K}" stroke-width="7"/><path d="${starPath(200, 284, 40)}" fill="#fff" stroke="${K}" stroke-width="5" stroke-linejoin="round"/>` : ""}`);
-// ---------- a small box for the towers; viewBox 120 x 110 ----------
-const MINIBOX = (p) => SV(120, 110, `<defs><clipPath id="${p}-mc"><path d="M10 34 L110 34 L102 106 L18 106 Z"/></clipPath></defs>
-  ${fluff(p, [[42, 26, 18], [62, 18, 22], [84, 26, 18]], { ow: 8 })}
-  <path d="M10 34 L110 34 L102 106 L18 106 Z" fill="#fff" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>
-  <g clip-path="url(#${p}-mc)">${[0, 1, 2, 3].map((i) => `<path d="M${16 + i * 26} 30 H${28 + i * 26} L${28 + i * 24} 110 H${16 + i * 24} Z" fill="${PINKS}"/>`).join("")}</g>
-  <path d="M10 34 L110 34 L102 106 L18 106 Z" fill="none" stroke="${K}" stroke-width="5" stroke-linejoin="round"/><path d="${rr(6, 28, 108, 14, 5)}" fill="#fff" stroke="${K}" stroke-width="4"/>`);
+const BOXF = (p, o = {}) => SV(400, 420, `
+  <path d="M40 172 L4 118 L176 108 L200 172 Z" fill="#F3C9DD" stroke="${K}" stroke-width="7" stroke-linejoin="round"/><path d="M360 172 L396 118 L224 108 L200 172 Z" fill="#F3C9DD" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>
+  <g id="${p}-cl">${floss(34, 366, 176, 120, 4501, 9)}</g>
+  <path d="${rr(40, 166, 320, 244, 10)}" fill="#FFF1E2" stroke="${K}" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M46 196 H354" stroke="${PINKD}" stroke-width="10"/><path d="M46 380 H354" stroke="${PINKD}" stroke-width="10"/>
+  ${Array.from({ length: 7 }, (_, i) => `<path d="${starPath(76 + i * 41, 222, 9)}" fill="${PINK}"/><path d="${starPath(76 + i * 41, 356, 9)}" fill="${PINK}"/>`).join("")}
+  <path d="M56 186 V396" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".8"/><path d="M40 300 H360 V410 H40 Z" fill="${IROND}" opacity=".08"/>
+  ${o.emblem ? `<path d="${circ(200, 290, 54)}" fill="${YEL}" stroke="${K}" stroke-width="7"/><path d="${starPath(200, 294, 34)}" fill="#fff" stroke="${K}" stroke-width="5" stroke-linejoin="round"/>` : ""}`);
+// ---------- a small box for the towers (the same carton, flaps open, floss on top); viewBox 120 x 110 ----------
+const MINIBOX = (p) => SV(120, 110, `<path d="M14 42 L2 26 L52 24 L60 42 Z" fill="#F3C9DD" stroke="${K}" stroke-width="3.5" stroke-linejoin="round"/><path d="M106 42 L118 26 L68 24 L60 42 Z" fill="#F3C9DD" stroke="${K}" stroke-width="3.5" stroke-linejoin="round"/>
+  ${floss(14, 106, 44, 26, 4502, 4)}
+  <path d="${rr(14, 40, 92, 66, 4)}" fill="#FFF1E2" stroke="${K}" stroke-width="5" stroke-linejoin="round"/><path d="M17 50 H103 M17 96 H103" stroke="${PINKD}" stroke-width="4"/>
+  ${[0, 1, 2].map((i) => `<path d="${starPath(36 + i * 24, 73, 6)}" fill="${PINK}"/>`).join("")}`);
 // ---------- coins (no real coin design: a ring and a star); viewBox 120 x 120. A stack of coins; viewBox 200 x 200 ----------
 const COIN = () => SV(120, 120, `<path d="${circ(60, 60, 54)}" fill="${GOLDB}" stroke="${K}" stroke-width="7"/><path d="${circ(60, 60, 40)}" fill="none" stroke="${GOLDD}" stroke-width="5"/>
   <path d="${starPath(60, 62, 22)}" fill="${GOLDL}" stroke="${GOLDD}" stroke-width="4" stroke-linejoin="round"/><path d="M28 40 Q36 26 50 20" fill="none" stroke="${GOLDL}" stroke-width="6" stroke-linecap="round"/>`);
@@ -606,9 +627,9 @@ ${box("fairy-bx", "fairy-stk", 260, 728, 560, 588, BOXF("fairy-bx"), "50% 100%")
 ${plate("fairy-pl", 296, 1080, 488, 142, "Fairy Floss", 78, `background:#fff;`, K)}
 ${[[170, 820], [900, 800], [170, 1190], [910, 1170]].map(([x, y], i) => box(`fairy-st${i}`, "fairy-stk", x - 34, y - 34, 68, 68, STAR(i % 2 ? "#fff" : YEL))).join("\n")}
 ${SPARKS(p, [[560, 760], [240, 1000], [860, 1000]], 40)}`,
-    `      gsap.set("#fairy-gl", { transformOrigin: "50% 50%" }); gsap.set("#fairy-bx-cl", { svgOrigin: "200 160" });
+    `      gsap.set("#fairy-gl", { transformOrigin: "50% 50%" }); gsap.set("#fairy-bx-cl", { svgOrigin: "200 176" });
 ${pop("#fairy-bx", 0, 0.85, 0.24, 0, 24)}
-${popWhole("#fairy-pl", 0.1, -4, 0)}
+${pop("#fairy-pl", 0, 0.85, 0.24, -4, 0)}
 ${[0, 1, 2, 3].map((i) => `      tl.fromTo("#fairy-st${i}", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2)", immediateRender: true }, ${f2(0.15 + i * 0.1)});
 ${loopKF(`#fairy-st${i}`, "{ rotation: [0, 25, 0, -25, 0], y: [0, -12, 0, -12, 0] }", f2(0.4 + i * 0.1), f2(d - 0.5 - i * 0.1), 0.8)}`).join("\n")}
 ${loopKF("#fairy-bx-cl", "{ scale: [1, 1.05, 1] }", 0.3, f2(d - 0.4), 0.6)}
@@ -791,7 +812,7 @@ const caps = [
   { id: "c11", words: ["Eine", "Schachtel", "/", "kostet", "*25~CENT."] },
   { id: "c12", words: ["Das", "ist", "die", "Hälfte", "/", "vom", "*EINTRITT!"] },
   { id: "c13", words: ["Trotzdem", "/", "verkaufen", "sie", "/", "über", "*68.000!"] },
-  { id: "c14", words: ["Erfunden", "/", "von", "einem\u00A0…"] },
+  { id: "c14", words: ["{72}Und", "{72}das", "{72}alles", "{72}dank", "/", "{72}ausgerechnet", "{72}einem\u00A0…"] },
   { id: "c15", words: ["!ZAHNARZT!"], shake: "y" },
   { id: "c16", words: ["Was", "naschst", "*DU", "/", "am", "liebsten?"], fadeEnd: true },
   { id: "c17", words: HOOKW, loop: true },
@@ -1020,7 +1041,7 @@ const U = 260 / 300; // body svg units -> px inside his 260 x 286 box
 const PIV = { R: [252, 190], L: [48, 190] };
 const CC_T = C.c07[0];                // "ZUCKERFÄDEN!": the left arm goes up/out, the cotton candy appears in the hand
 const BR_T = C.c15[0];                // punchline: the right arm goes out, a tiny toothbrush appears in the hand
-const DROP_T = f2(C.c16[0] + 1.3);    // before the loop: both fly up behind his head and fall behind his body
+const DROP_T = f2(C.c16[0] + 1.3);    // before the loop: both hop up beside him and fall behind his body
 const SOFT_T = f2(LOOPK - 0.5);       // his face eases into the frame-0 amazed look
 const AL = 40, AR = -30;              // locked arm angles while holding
 const ARMLOCK = { L: [[CC_T, f2(DROP_T + 0.3)]], R: [[BR_T, f2(DROP_T + 0.3)]] };
@@ -1034,7 +1055,7 @@ const handAt = (side, a) => { const [px, py] = PIV[side], [dx, dy] = dirOf(a); r
 const HL = handAt("L", AL), HR = handAt("R", AR);
 // prop boxes in body units: [left, top, width, height]
 const CCB = [-86, 24, 132, 256], TBB = [262, 96, 60, 190];
-const EXEMPT = { "k-cc": [[f2(CC_T + 0.2), DROP_T]], "k-ccb": [[DROP_T, f2(DROP_T + 0.8)]], "k-tb": [[f2(BR_T + 0.2), DROP_T]], "k-tbb": [[DROP_T, f2(DROP_T + 0.8)]] };
+const EXEMPT = { "k-cc": [[f2(CC_T + 0.2), DROP_T]], "k-ccb": [[DROP_T, f2(DROP_T + 0.9)]], "k-tb": [[f2(BR_T + 0.2), DROP_T]], "k-tbb": [[DROP_T, f2(DROP_T + 0.9)]] };
 const CCL = [HL[0] - CCB[0], HL[1] - CCB[1]], TBL = [HR[0] - TBB[0], HR[1] - TBB[1]]; // the hand in prop-local units
 const STICKTOP = [CCL[0] - 9, 118];
 const CCSVG = (id) => `<svg viewBox="0 0 ${CCB[2]} ${CCB[3]}" width="100%" height="100%" overflow="visible">${outl(`M${CCL[0]} ${CCL[1] + 14} L${STICKTOP[0]} ${STICKTOP[1]}`, "#F4F0E6", 9, 6)}
@@ -1044,9 +1065,9 @@ const TBSVG = () => `<svg viewBox="0 0 ${TBB[2]} ${TBB[3]}" width="100%" height=
   <path d="M${TBL[0] - 24} 22 H${TBL[0] - 8} M${TBL[0] - 24} 31 H${TBL[0] - 8} M${TBL[0] - 24} 40 H${TBL[0] - 8}" stroke="${BLUE}" stroke-width="3"/><path d="M${TBL[0] - 2} 70 V${TBL[1] - 30}" stroke="#9AE0FF" stroke-width="4" stroke-linecap="round"/></svg>`;
 const HANDSVG = (b, h) => `<svg viewBox="0 0 ${b[2]} ${b[3]}" width="100%" height="100%" overflow="visible"><circle cx="${h[0]}" cy="${h[1]}" r="21" fill="#FF7A1A" stroke="#7A2E00" stroke-width="6"/></svg>`;
 const pbox = (id, b, svg, cls = "k-prop", dl = 0, dt = 0) => `<div id="${id}" class="${cls}" style="left:${f1(b[0] * U - dl)}px;top:${f1(b[1] * U - dt)}px;width:${f1(b[2] * U)}px;height:${f1(b[3] * U)}px;">${svg}</div>`;
-// flight paths of the prop centres (offsets in body units -> px): up behind his head, then straight down behind his body
+// flight paths of the prop centres (offsets in body units -> px): a short hop up beside him, then down along his sides behind his body (cut at its bottom edge)
 const px2 = ([x, y]) => [f1(x * U), f1(y * U)];
-const CCP = [[0, 0], [170, -130], [170, 400]], TBP = [[0, 0], [-132, -200], [-132, 340]];
+const CCP = [[0, 0], [34, -80], [62, 420]], TBP = [[0, 0], [-24, -100], [-44, 380]];
 let gag = `      // (${CC_T}) ZUCKERFÄDEN!: the left arm goes up/out to ${AL} deg; at ${f2(CC_T + 0.2)} the cotton candy is in the hand (hand copy on the stick)
       tl.to("#k-armL", { rotation: ${AL}, duration: 0.2, ease: "power2.out" }, ${CC_T});
       tl.set(["#k-cc", "#k-cch"], { opacity: 1 }, ${f2(CC_T + 0.2)});
@@ -1059,12 +1080,12 @@ let gag = `      // (${CC_T}) ZUCKERFÄDEN!: the left arm goes up/out to ${AL} d
       tl.set(["#k-tb", "#k-tbh"], { opacity: 1 }, ${f2(BR_T + 0.2)});
       tl.fromTo("#k-tb", { scale: 0.4 }, { scale: 1, duration: 0.2, ease: "back.out(2)", immediateRender: false }, ${f2(BR_T + 0.2)});
       tl.to("#k-tb", { keyframes: { rotation: [0, -8, 0, 8, 0] }, duration: 0.5, ease: "none", repeat: 1 }, ${f2(BR_T + 0.5)});
-      // (${DROP_T}) he flings both away: the back copies (behind his body, in the clip box) fly up behind his head and drop behind his body
+      // (${DROP_T}) he flings both away: the back copies (behind his body, in the clip box) hop up beside him and drop behind his body
       tl.set(["#k-cc", "#k-cch", "#k-tb", "#k-tbh"], { opacity: 0 }, ${DROP_T});
       tl.set("#k-ccb", { opacity: 1, x: 0, y: 0, rotation: 0 }, ${DROP_T}); tl.set("#k-tbb", { opacity: 1, x: 0, y: 0, rotation: 0 }, ${DROP_T});
-      tl.to("#k-ccb", { keyframes: { x: [${CCP.map((q) => px2(q)[0]).join(", ")}], y: [${CCP.map((q) => px2(q)[1]).join(", ")}] }, rotation: 15, duration: 0.6, ease: "none" }, ${DROP_T});
-      tl.to("#k-tbb", { keyframes: { x: [${TBP.map((q) => px2(q)[0]).join(", ")}], y: [${TBP.map((q) => px2(q)[1]).join(", ")}] }, rotation: -30, duration: 0.6, ease: "none" }, ${DROP_T});
-      tl.set(["#k-ccb", "#k-tbb"], { opacity: 0 }, ${f2(DROP_T + 0.62)});
+${[["k-ccb", CCP, -12], ["k-tbb", TBP, 10]].map(([id, P, r]) => `      tl.to("#${id}", { x: ${px2(P[1])[0]}, y: ${px2(P[1])[1]}, rotation: ${r / 2}, duration: 0.24, ease: "power2.out" }, ${DROP_T});
+      tl.to("#${id}", { x: ${px2(P[2])[0]}, y: ${px2(P[2])[1]}, rotation: ${r}, duration: 0.56, ease: "power2.in" }, ${f2(DROP_T + 0.24)});`).join("\n")}
+      tl.set(["#k-ccb", "#k-tbb"], { opacity: 0 }, ${f2(DROP_T + 0.82)});
       tl.to("#k-armL", { rotation: 75, duration: 0.15, ease: "power2.out" }, ${DROP_T}); tl.to("#k-armR", { rotation: -50, duration: 0.15, ease: "power2.out" }, ${DROP_T});
 `;
 export const KLOTZ_INFO = { CC_T, BR_T, DROP_T, SOFT_T, LOOPK, PLATE_TIMES: [], EXEMPT };
@@ -1170,7 +1191,7 @@ const sfx = [
   [c("c14") - 0.05, "whoosh1", 0.14], [c("c14") + 0.1, "hmm", 0.08], [c("c14") + 0.75, "whoosh2", 0.08], [c("c14") + 1.05, "shine", 0.1],
   [c("c15") - 0.05, "whoosh2", 0.2], [c("c15") + 0.02, "impact", 0.14], [c("c15") + 0.1, "tada", 0.1], [BR_T + 0.2, "boing", 0.1], [c("c15") + 0.55, "twinkle", 0.1], [BR_T + 0.6, "brushy", 0.08], [c("c15") + 1.3, "giggle", 0.06],
   [c("c16") - 0.05, "whoosh1", 0.18], [c("c16"), "pop2", 0.14], [c("c16") + 0.15, "pop1", 0.08], [c("c16") + 0.4, "blip", 0.08], [c("c16") + 0.9, "hmm", 0.06],
-  [DROP_T, "whoosh2", 0.12], [DROP_T + 0.4, "fall", 0.07], [DROP_T + 0.65, "plop", 0.06],
+  [DROP_T, "whoosh2", 0.12], [DROP_T + 0.3, "fall", 0.07], [DROP_T + 0.72, "plop", 0.06],
   [LOOPK - 0.15, "whoosh2", 0.2], [LOOPK, "pop1", 0.18], [LOOPK + 0.12, "fluff", 0.1],
 ].map(([t, n, v]) => [f2(t), n, v]).filter(([t, , v]) => v > 0 && t < DUR - 0.05);
 const wavDur = (n) => { const st = fs.statSync(path.join(OUT, "assets", "sfx", n + ".wav")); return f2((st.size - 44) / (44100 * 4)); };

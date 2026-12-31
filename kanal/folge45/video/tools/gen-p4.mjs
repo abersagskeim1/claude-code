@@ -65,7 +65,7 @@ const U = 260 / 300; // body svg units -> px inside his 260 x 286 box
 const PIV = { R: [252, 190], L: [48, 190] };
 const CC_T = C.c07[0];                // "ZUCKERFÄDEN!": the left arm goes up/out, the cotton candy appears in the hand
 const BR_T = C.c15[0];                // punchline: the right arm goes out, a tiny toothbrush appears in the hand
-const DROP_T = f2(C.c16[0] + 1.3);    // before the loop: both fly up behind his head and fall behind his body
+const DROP_T = f2(C.c16[0] + 1.3);    // before the loop: both hop up beside him and fall behind his body
 const SOFT_T = f2(LOOPK - 0.5);       // his face eases into the frame-0 amazed look
 const AL = 40, AR = -30;              // locked arm angles while holding
 const ARMLOCK = { L: [[CC_T, f2(DROP_T + 0.3)]], R: [[BR_T, f2(DROP_T + 0.3)]] };
@@ -79,7 +79,7 @@ const handAt = (side, a) => { const [px, py] = PIV[side], [dx, dy] = dirOf(a); r
 const HL = handAt("L", AL), HR = handAt("R", AR);
 // prop boxes in body units: [left, top, width, height]
 const CCB = [-86, 24, 132, 256], TBB = [262, 96, 60, 190];
-const EXEMPT = { "k-cc": [[f2(CC_T + 0.2), DROP_T]], "k-ccb": [[DROP_T, f2(DROP_T + 0.8)]], "k-tb": [[f2(BR_T + 0.2), DROP_T]], "k-tbb": [[DROP_T, f2(DROP_T + 0.8)]] };
+const EXEMPT = { "k-cc": [[f2(CC_T + 0.2), DROP_T]], "k-ccb": [[DROP_T, f2(DROP_T + 0.9)]], "k-tb": [[f2(BR_T + 0.2), DROP_T]], "k-tbb": [[DROP_T, f2(DROP_T + 0.9)]] };
 const CCL = [HL[0] - CCB[0], HL[1] - CCB[1]], TBL = [HR[0] - TBB[0], HR[1] - TBB[1]]; // the hand in prop-local units
 const STICKTOP = [CCL[0] - 9, 118];
 const CCSVG = (id) => `<svg viewBox="0 0 ${CCB[2]} ${CCB[3]}" width="100%" height="100%" overflow="visible">${outl(`M${CCL[0]} ${CCL[1] + 14} L${STICKTOP[0]} ${STICKTOP[1]}`, "#F4F0E6", 9, 6)}
@@ -89,9 +89,9 @@ const TBSVG = () => `<svg viewBox="0 0 ${TBB[2]} ${TBB[3]}" width="100%" height=
   <path d="M${TBL[0] - 24} 22 H${TBL[0] - 8} M${TBL[0] - 24} 31 H${TBL[0] - 8} M${TBL[0] - 24} 40 H${TBL[0] - 8}" stroke="${BLUE}" stroke-width="3"/><path d="M${TBL[0] - 2} 70 V${TBL[1] - 30}" stroke="#9AE0FF" stroke-width="4" stroke-linecap="round"/></svg>`;
 const HANDSVG = (b, h) => `<svg viewBox="0 0 ${b[2]} ${b[3]}" width="100%" height="100%" overflow="visible"><circle cx="${h[0]}" cy="${h[1]}" r="21" fill="#FF7A1A" stroke="#7A2E00" stroke-width="6"/></svg>`;
 const pbox = (id, b, svg, cls = "k-prop", dl = 0, dt = 0) => `<div id="${id}" class="${cls}" style="left:${f1(b[0] * U - dl)}px;top:${f1(b[1] * U - dt)}px;width:${f1(b[2] * U)}px;height:${f1(b[3] * U)}px;">${svg}</div>`;
-// flight paths of the prop centres (offsets in body units -> px): up behind his head, then straight down behind his body
+// flight paths of the prop centres (offsets in body units -> px): a short hop up beside him, then down along his sides behind his body (cut at its bottom edge)
 const px2 = ([x, y]) => [f1(x * U), f1(y * U)];
-const CCP = [[0, 0], [170, -130], [170, 400]], TBP = [[0, 0], [-132, -200], [-132, 340]];
+const CCP = [[0, 0], [34, -80], [62, 420]], TBP = [[0, 0], [-24, -100], [-44, 380]];
 let gag = `      // (${CC_T}) ZUCKERFÄDEN!: the left arm goes up/out to ${AL} deg; at ${f2(CC_T + 0.2)} the cotton candy is in the hand (hand copy on the stick)
       tl.to("#k-armL", { rotation: ${AL}, duration: 0.2, ease: "power2.out" }, ${CC_T});
       tl.set(["#k-cc", "#k-cch"], { opacity: 1 }, ${f2(CC_T + 0.2)});
@@ -104,12 +104,12 @@ let gag = `      // (${CC_T}) ZUCKERFÄDEN!: the left arm goes up/out to ${AL} d
       tl.set(["#k-tb", "#k-tbh"], { opacity: 1 }, ${f2(BR_T + 0.2)});
       tl.fromTo("#k-tb", { scale: 0.4 }, { scale: 1, duration: 0.2, ease: "back.out(2)", immediateRender: false }, ${f2(BR_T + 0.2)});
       tl.to("#k-tb", { keyframes: { rotation: [0, -8, 0, 8, 0] }, duration: 0.5, ease: "none", repeat: 1 }, ${f2(BR_T + 0.5)});
-      // (${DROP_T}) he flings both away: the back copies (behind his body, in the clip box) fly up behind his head and drop behind his body
+      // (${DROP_T}) he flings both away: the back copies (behind his body, in the clip box) hop up beside him and drop behind his body
       tl.set(["#k-cc", "#k-cch", "#k-tb", "#k-tbh"], { opacity: 0 }, ${DROP_T});
       tl.set("#k-ccb", { opacity: 1, x: 0, y: 0, rotation: 0 }, ${DROP_T}); tl.set("#k-tbb", { opacity: 1, x: 0, y: 0, rotation: 0 }, ${DROP_T});
-      tl.to("#k-ccb", { keyframes: { x: [${CCP.map((q) => px2(q)[0]).join(", ")}], y: [${CCP.map((q) => px2(q)[1]).join(", ")}] }, rotation: 15, duration: 0.6, ease: "none" }, ${DROP_T});
-      tl.to("#k-tbb", { keyframes: { x: [${TBP.map((q) => px2(q)[0]).join(", ")}], y: [${TBP.map((q) => px2(q)[1]).join(", ")}] }, rotation: -30, duration: 0.6, ease: "none" }, ${DROP_T});
-      tl.set(["#k-ccb", "#k-tbb"], { opacity: 0 }, ${f2(DROP_T + 0.62)});
+${[["k-ccb", CCP, -12], ["k-tbb", TBP, 10]].map(([id, P, r]) => `      tl.to("#${id}", { x: ${px2(P[1])[0]}, y: ${px2(P[1])[1]}, rotation: ${r / 2}, duration: 0.24, ease: "power2.out" }, ${DROP_T});
+      tl.to("#${id}", { x: ${px2(P[2])[0]}, y: ${px2(P[2])[1]}, rotation: ${r}, duration: 0.56, ease: "power2.in" }, ${f2(DROP_T + 0.24)});`).join("\n")}
+      tl.set(["#k-ccb", "#k-tbb"], { opacity: 0 }, ${f2(DROP_T + 0.82)});
       tl.to("#k-armL", { rotation: 75, duration: 0.15, ease: "power2.out" }, ${DROP_T}); tl.to("#k-armR", { rotation: -50, duration: 0.15, ease: "power2.out" }, ${DROP_T});
 `;
 export const KLOTZ_INFO = { CC_T, BR_T, DROP_T, SOFT_T, LOOPK, PLATE_TIMES: [], EXEMPT };
@@ -215,7 +215,7 @@ const sfx = [
   [c("c14") - 0.05, "whoosh1", 0.14], [c("c14") + 0.1, "hmm", 0.08], [c("c14") + 0.75, "whoosh2", 0.08], [c("c14") + 1.05, "shine", 0.1],
   [c("c15") - 0.05, "whoosh2", 0.2], [c("c15") + 0.02, "impact", 0.14], [c("c15") + 0.1, "tada", 0.1], [BR_T + 0.2, "boing", 0.1], [c("c15") + 0.55, "twinkle", 0.1], [BR_T + 0.6, "brushy", 0.08], [c("c15") + 1.3, "giggle", 0.06],
   [c("c16") - 0.05, "whoosh1", 0.18], [c("c16"), "pop2", 0.14], [c("c16") + 0.15, "pop1", 0.08], [c("c16") + 0.4, "blip", 0.08], [c("c16") + 0.9, "hmm", 0.06],
-  [DROP_T, "whoosh2", 0.12], [DROP_T + 0.4, "fall", 0.07], [DROP_T + 0.65, "plop", 0.06],
+  [DROP_T, "whoosh2", 0.12], [DROP_T + 0.3, "fall", 0.07], [DROP_T + 0.72, "plop", 0.06],
   [LOOPK - 0.15, "whoosh2", 0.2], [LOOPK, "pop1", 0.18], [LOOPK + 0.12, "fluff", 0.1],
 ].map(([t, n, v]) => [f2(t), n, v]).filter(([t, , v]) => v > 0 && t < DUR - 0.05);
 const wavDur = (n) => { const st = fs.statSync(path.join(OUT, "assets", "sfx", n + ".wav")); return f2((st.size - 44) / (44100 * 4)); };

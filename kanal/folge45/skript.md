@@ -53,11 +53,11 @@ Abweichungen vom Skript (Gründe: höchstens 6 Wörter je Tafel, Zeilen ≤ 920 
 | 18,9 → 20,0 | Name: **„FAIRY FLOSS“** / – Feen-Faden! | Name: / **„FAIRY FLOSS“** (126 px) / – Feen-Faden! | Zeilenbreite |
 | 21,0 → 22,3 | Eine Schachtel kostet / **25 CENT.** | Eine Schachtel / kostet **25 CENT.** | „Eine Schachtel kostet“ > 920 px |
 | 25,1 → 27,3 | Trotzdem verkaufen sie / über **68.000!** | Trotzdem / verkaufen sie / über **68.000!** | „Trotzdem verkaufen“ allein schon 930 px |
-| 27,3 → 29,6 | Erfunden von einem … | Erfunden / von einem … | Zeilenbreite |
-| 28,9 → 31,2 | **ZAHNARZT!** | **ZAHNARZT!** (176 px, größte Schrift im Video) | bei 200 px wäre die Zeile > 920 px |
+| 27,3 → 29,6 | Erfunden von einem … | Und das alles dank / ausgerechnet einem … (72 px) | Nachbesserung nach der Prüfung (6 Wörter); bei der Grundgröße 88 px wäre „ausgerechnet einem …“ breiter als die Zeile, daher die ganze Tafel 72 px |
+| 28,9 → 32,3 | **ZAHNARZT!** | **ZAHNARZT!** (176 px, größte Schrift im Video) | bei 200 px wäre die Zeile > 920 px |
 
 Unverändert: „Zucker rein, / ERHITZEN …“, „… und schnell / SCHLEUDERN!“, „Dann: PATENT!“, „[1904] / Weltausstellung in / ST. LOUIS.“, „Das ist die Hälfte / vom EINTRITT!“, „Was naschst DU / am liebsten?“.
 
-Zeiten im Video: 0,0 / 2,7 / 5,0 / 7,7 / 10,0 / 11,9 / 13,8 / 15,9 / 17,7 / 20,0 / 22,3 / 24,6 / 27,3 / 29,6 / 31,2 / 33,5. Das Loop-Bild beginnt bei 36,2 s, die Länge ist 36,8 s (jede Tafel hat ihre Mindest-Lesezeit von 0,35 s je Wort).
+Zeiten im Video: 0,0 / 2,7 / 5,0 / 7,7 / 10,0 / 11,9 / 13,8 / 15,9 / 17,7 / 20,0 / 22,3 / 24,6 / 27,3 / 29,6 / 32,3 / 34,6. Das Loop-Bild beginnt bei 37,3 s, die Länge ist 37,9 s (jede Tafel hat ihre Mindest-Lesezeit von 0,35 s je Wort; die längere Tafel bei 29,6 s braucht 2,7 s).
 
 Beschriftungen im Bild: nur „Patent“ (Urkunde), „Fairy Floss“ (Schachtel), „25 Cent“ (Preisschild) und der Zähler bis „68.000“, dazu die roten Badges „1897“ und „1904“. Name und Ort stehen nur im Untertitel.

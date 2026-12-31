@@ -212,21 +212,42 @@ const CROWD = (p) => { const R = mulberry32(904); return SV(880, 150, Array.from
   return `<g id="${p}-m${i}">${wave ? `${outl(`M${f1(x + 26)} ${f1(y + 50)} Q${f1(x + 44)} ${f1(y + 10)} ${f1(x + 40)} ${f1(y - 30)}`, col, 18, 8)}` : ""}<path d="M${f1(x - 44)} 160 Q${f1(x - 44)} ${f1(y + 40)} ${f1(x)} ${f1(y + 36)} Q${f1(x + 44)} ${f1(y + 40)} ${f1(x + 44)} 160 Z" fill="${col}" stroke="${K}" stroke-width="5"/>
   <path d="${circ(x, y, 26)}" fill="${col}" stroke="${K}" stroke-width="5"/>${HATS[(i * 3) % 4](f1(x), f1(y))}</g>`; }).join("")); };
 
+// ---------- a tousled, stringy floss dome (no round balls): a jagged wisp outline over the rim (base line y = by, x from xa to xb,
+// height h), filled pink, with fine pale strands inside and a few loose curls sticking out; deterministic (seed) ----------
+const floss = (xa, xb, by, h, seed, ow = 12) => {
+  const R = mulberry32(seed), n = 22, cx = (xa + xb) / 2, rx = (xb - xa) / 2;
+  const pt = (a, k) => [cx - Math.cos(a) * rx * k, by - Math.sin(a) * h * k];
+  let d = `M${f1(xa)} ${f1(by)}`;
+  for (let i = 1; i <= n; i++) { const a0 = Math.PI * (i - 0.5) / n, a1 = Math.PI * i / n;
+    const [tx, ty] = pt(a0, 1.1 + R() * 0.16), [ex, ey] = i === n ? [xb, by] : pt(a1, 0.9 + R() * 0.08);
+    d += ` Q${f1(tx)} ${f1(ty)} ${f1(ex)} ${f1(ey)}`; }
+  d += " Z";
+  const strands = Array.from({ length: 16 }, () => { const a = 0.25 + R() * (Math.PI - 0.5), k = 0.25 + R() * 0.55, [x, y] = pt(a, k), L = rx * (0.18 + R() * 0.22), dir = R() > 0.5 ? 1 : -1;
+    return `M${f1(x - L)} ${f1(y + 6)} Q${f1(x)} ${f1(y - 16 * dir)} ${f1(x + L)} ${f1(y + 4)}`; });
+  const curls = Array.from({ length: 6 }, (_, i) => { const a = 0.35 + i * (Math.PI - 0.7) / 5, [x, y] = pt(a, 1.02), [x2, y2] = pt(a + 0.08, 1.24), [x3, y3] = pt(a - 0.05, 1.32);
+    return `M${f1(x)} ${f1(y)} Q${f1(x2)} ${f1(y2)} ${f1(x3)} ${f1(y3)}`; });
+  return `${curls.map((c) => `<path d="${c}" fill="none" stroke="${PINKD}" stroke-width="${ow * 0.7}" stroke-linecap="round"/>`).join("")}
+  <path d="${d}" fill="${K}" stroke="${K}" stroke-width="${ow}" stroke-linejoin="round"/>
+  ${curls.map((c) => `<path d="${c}" fill="none" stroke="${PINK}" stroke-width="${ow * 0.35}" stroke-linecap="round"/>`).join("")}
+  <path d="${d}" fill="${PINK}"/>
+  <path d="M${f1(xa + rx * 0.2)} ${f1(by)} Q${f1(cx)} ${f1(by - h * 0.55)} ${f1(xb - rx * 0.1)} ${f1(by)} Z" fill="${PINKS}" opacity=".45"/>
+  ${strands.map((c, i) => `<path d="${c}" fill="none" stroke="${i % 3 ? PINKL : PINKD}" stroke-width="${f1(ow * (i % 3 ? 0.32 : 0.26))}" stroke-linecap="round" opacity="${i % 3 ? 0.95 : 0.6}"/>`).join("")}`;
+};
 // ---------- a cardboard box with pink and white stripes, a white rim and cotton candy on top; viewBox 400 x 420.
 // o.emblem: a star badge on the front (without a label); the "Fairy Floss" label is a plate on top of it in the scene ----------
-const BOXF = (p, o = {}) => SV(400, 420, `<defs><clipPath id="${p}-bc"><path d="M24 150 L376 150 L348 410 L52 410 Z"/></clipPath></defs>
-  <g id="${p}-cl">${fluff(p, [[110, 120, 62], [200, 86, 78], [292, 120, 62], [156, 150, 50], [250, 150, 50], [60, 150, 40], [340, 150, 40]], { ow: 13 })}</g>
-  <path d="M24 150 L376 150 L348 410 L52 410 Z" fill="#fff" stroke="${K}" stroke-width="14" stroke-linejoin="round"/>
-  <g clip-path="url(#${p}-bc)">${Array.from({ length: 6 }, (_, i) => `<path d="M${40 + i * 64} 140 H${72 + i * 64} L${70 + i * 60} 420 H${38 + i * 60} Z" fill="${PINKS}"/>`).join("")}<path d="M24 380 H376 V420 H24 Z" fill="${IROND}" opacity=".18"/></g>
-  <path d="M24 150 L376 150 L348 410 L52 410 Z" fill="none" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>
-  <path d="${rr(12, 136, 376, 34, 12)}" fill="#fff" stroke="${K}" stroke-width="7"/>${Array.from({ length: 9 }, (_, i) => `<path d="${circ(40 + i * 40, 153, 6)}" fill="${PINKD}"/>`).join("")}
-  ${o.emblem ? `<path d="${circ(200, 280, 62)}" fill="${YEL}" stroke="${K}" stroke-width="7"/><path d="${starPath(200, 284, 40)}" fill="#fff" stroke="${K}" stroke-width="5" stroke-linejoin="round"/>` : ""}`);
-// ---------- a small box for the towers; viewBox 120 x 110 ----------
-const MINIBOX = (p) => SV(120, 110, `<defs><clipPath id="${p}-mc"><path d="M10 34 L110 34 L102 106 L18 106 Z"/></clipPath></defs>
-  ${fluff(p, [[42, 26, 18], [62, 18, 22], [84, 26, 18]], { ow: 8 })}
-  <path d="M10 34 L110 34 L102 106 L18 106 Z" fill="#fff" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>
-  <g clip-path="url(#${p}-mc)">${[0, 1, 2, 3].map((i) => `<path d="M${16 + i * 26} 30 H${28 + i * 26} L${28 + i * 24} 110 H${16 + i * 24} Z" fill="${PINKS}"/>`).join("")}</g>
-  <path d="M10 34 L110 34 L102 106 L18 106 Z" fill="none" stroke="${K}" stroke-width="5" stroke-linejoin="round"/><path d="${rr(6, 28, 108, 14, 5)}" fill="#fff" stroke="${K}" stroke-width="4"/>`);
+const BOXF = (p, o = {}) => SV(400, 420, `
+  <path d="M40 172 L4 118 L176 108 L200 172 Z" fill="#F3C9DD" stroke="${K}" stroke-width="7" stroke-linejoin="round"/><path d="M360 172 L396 118 L224 108 L200 172 Z" fill="#F3C9DD" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>
+  <g id="${p}-cl">${floss(34, 366, 176, 120, 4501, 9)}</g>
+  <path d="${rr(40, 166, 320, 244, 10)}" fill="#FFF1E2" stroke="${K}" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M46 196 H354" stroke="${PINKD}" stroke-width="10"/><path d="M46 380 H354" stroke="${PINKD}" stroke-width="10"/>
+  ${Array.from({ length: 7 }, (_, i) => `<path d="${starPath(76 + i * 41, 222, 9)}" fill="${PINK}"/><path d="${starPath(76 + i * 41, 356, 9)}" fill="${PINK}"/>`).join("")}
+  <path d="M56 186 V396" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".8"/><path d="M40 300 H360 V410 H40 Z" fill="${IROND}" opacity=".08"/>
+  ${o.emblem ? `<path d="${circ(200, 290, 54)}" fill="${YEL}" stroke="${K}" stroke-width="7"/><path d="${starPath(200, 294, 34)}" fill="#fff" stroke="${K}" stroke-width="5" stroke-linejoin="round"/>` : ""}`);
+// ---------- a small box for the towers (the same carton, flaps open, floss on top); viewBox 120 x 110 ----------
+const MINIBOX = (p) => SV(120, 110, `<path d="M14 42 L2 26 L52 24 L60 42 Z" fill="#F3C9DD" stroke="${K}" stroke-width="3.5" stroke-linejoin="round"/><path d="M106 42 L118 26 L68 24 L60 42 Z" fill="#F3C9DD" stroke="${K}" stroke-width="3.5" stroke-linejoin="round"/>
+  ${floss(14, 106, 44, 26, 4502, 4)}
+  <path d="${rr(14, 40, 92, 66, 4)}" fill="#FFF1E2" stroke="${K}" stroke-width="5" stroke-linejoin="round"/><path d="M17 50 H103 M17 96 H103" stroke="${PINKD}" stroke-width="4"/>
+  ${[0, 1, 2].map((i) => `<path d="${starPath(36 + i * 24, 73, 6)}" fill="${PINK}"/>`).join("")}`);
 // ---------- coins (no real coin design: a ring and a star); viewBox 120 x 120. A stack of coins; viewBox 200 x 200 ----------
 const COIN = () => SV(120, 120, `<path d="${circ(60, 60, 54)}" fill="${GOLDB}" stroke="${K}" stroke-width="7"/><path d="${circ(60, 60, 40)}" fill="none" stroke="${GOLDD}" stroke-width="5"/>
   <path d="${starPath(60, 62, 22)}" fill="${GOLDL}" stroke="${GOLDD}" stroke-width="4" stroke-linejoin="round"/><path d="M28 40 Q36 26 50 20" fill="none" stroke="${GOLDL}" stroke-width="6" stroke-linecap="round"/>`);
@@ -461,9 +482,9 @@ ${box("fairy-bx", "fairy-stk", 260, 728, 560, 588, BOXF("fairy-bx"), "50% 100%")
 ${plate("fairy-pl", 296, 1080, 488, 142, "Fairy Floss", 78, `background:#fff;`, K)}
 ${[[170, 820], [900, 800], [170, 1190], [910, 1170]].map(([x, y], i) => box(`fairy-st${i}`, "fairy-stk", x - 34, y - 34, 68, 68, STAR(i % 2 ? "#fff" : YEL))).join("\n")}
 ${SPARKS(p, [[560, 760], [240, 1000], [860, 1000]], 40)}`,
-    `      gsap.set("#fairy-gl", { transformOrigin: "50% 50%" }); gsap.set("#fairy-bx-cl", { svgOrigin: "200 160" });
+    `      gsap.set("#fairy-gl", { transformOrigin: "50% 50%" }); gsap.set("#fairy-bx-cl", { svgOrigin: "200 176" });
 ${pop("#fairy-bx", 0, 0.85, 0.24, 0, 24)}
-${popWhole("#fairy-pl", 0.1, -4, 0)}
+${pop("#fairy-pl", 0, 0.85, 0.24, -4, 0)}
 ${[0, 1, 2, 3].map((i) => `      tl.fromTo("#fairy-st${i}", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2)", immediateRender: true }, ${f2(0.15 + i * 0.1)});
 ${loopKF(`#fairy-st${i}`, "{ rotation: [0, 25, 0, -25, 0], y: [0, -12, 0, -12, 0] }", f2(0.4 + i * 0.1), f2(d - 0.5 - i * 0.1), 0.8)}`).join("\n")}
 ${loopKF("#fairy-bx-cl", "{ scale: [1, 1.05, 1] }", 0.3, f2(d - 0.4), 0.6)}

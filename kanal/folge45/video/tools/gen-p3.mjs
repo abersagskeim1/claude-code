@@ -23,7 +23,7 @@ const caps = [
   { id: "c11", words: ["Eine", "Schachtel", "/", "kostet", "*25~CENT."] },
   { id: "c12", words: ["Das", "ist", "die", "Hälfte", "/", "vom", "*EINTRITT!"] },
   { id: "c13", words: ["Trotzdem", "/", "verkaufen", "sie", "/", "über", "*68.000!"] },
-  { id: "c14", words: ["Erfunden", "/", "von", "einem\u00A0…"] },
+  { id: "c14", words: ["{72}Und", "{72}das", "{72}alles", "{72}dank", "/", "{72}ausgerechnet", "{72}einem\u00A0…"] },
   { id: "c15", words: ["!ZAHNARZT!"], shake: "y" },
   { id: "c16", words: ["Was", "naschst", "*DU", "/", "am", "liebsten?"], fadeEnd: true },
   { id: "c17", words: HOOKW, loop: true },

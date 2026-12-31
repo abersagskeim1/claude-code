@@ -46,7 +46,7 @@
     (function () {
       const tl = gsap.timeline({ paused: true });
       // visible from the cut frame on (no delayed fade-in), so no cut shows an empty picture
-      tl.fromTo("#erfunden-kb", { scale: 1 }, { scale: 1.03, duration: 1.6, ease: "none" }, 0);
+      tl.fromTo("#erfunden-kb", { scale: 1 }, { scale: 1.03, duration: 2.7, ease: "none" }, 0);
       gsap.set("#erfunden-dn-fr", { opacity: 0 }); gsap.set("#erfunden-fl", { opacity: 0, scale: 0.2 });
       tl.fromTo("#erfunden-ch", { scale: 0.9, rotation: 0 }, { scale: 1, rotation: 0, duration: 0.22, ease: "power3.out", immediateRender: true }, 0);
       tl.fromTo("#erfunden-ch", { y: 14 }, { y: 0, duration: 0.22, ease: "back.out(2.2)", immediateRender: true }, 0);      tl.fromTo("#erfunden-dn", { scale: 0.9, rotation: 0 }, { scale: 1, rotation: 0, duration: 0.22, ease: "power3.out", immediateRender: true }, 0.02);
@@ -57,10 +57,10 @@
       tl.set("#erfunden-dn-bk", { opacity: 0 }, 0.89); tl.set("#erfunden-dn-fr", { opacity: 1 }, 0.89);
       tl.to("#erfunden-dn", { scaleX: 1, duration: 0.16, ease: "back.out(2)" }, 0.89);
       tl.fromTo("#erfunden-fl", { opacity: 0, scale: 0.2, rotation: 0 }, { keyframes: { opacity: [0, 1, 1, 0.8], scale: [0.2, 1.2, 0.9, 1] }, rotation: 90, duration: 0.4, ease: "none", immediateRender: false }, 1.05);
-      tl.to("#erfunden-fl", { keyframes: { scale: [1, 0.8, 1], rotation: [90, 135, 180] }, duration: 0.05, ease: "sine.inOut", repeat: 0 }, 1.45);
-      tl.to("#erfunden-ch", { keyframes: { rotation: [0, -1, 0] }, duration: 0.6, ease: "sine.inOut", repeat: 1 }, 0.3);
+      tl.to("#erfunden-fl", { keyframes: { scale: [1, 0.8, 1], rotation: [90, 135, 180] }, duration: 0.192, ease: "sine.inOut", repeat: 5 }, 1.45);
+      tl.to("#erfunden-ch", { keyframes: { rotation: [0, -1, 0] }, duration: 0.575, ease: "sine.inOut", repeat: 3 }, 0.3);
       // exit: the old picture is gone exactly at the cut, the next one is there in the same frame
-      tl.to("#erfunden-out", { keyframes: { scale: [1, 0.95, 0.88] }, duration: 0.1, ease: "none" }, 1.5);
+      tl.to("#erfunden-out", { keyframes: { scale: [1, 0.95, 0.88] }, duration: 0.1, ease: "none" }, 2.6);
       window.__timelines["erfunden"] = tl;
     })();
   </script>

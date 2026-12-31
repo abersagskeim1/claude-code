@@ -95,14 +95,14 @@
       gsap.set("#k-wrap", { x: 0, y: 0, rotation: 0, scale: 1 }); gsap.set("#k-sq", { scaleX: 1, scaleY: 1, rotation: 0, x: 0, y: 0 }); gsap.set("#k-body", { scale: 1 });
       gsap.set(["#k-cc", "#k-cch", "#k-ccb", "#k-tb", "#k-tbh", "#k-tbb"], { opacity: 0, x: 0, y: 0, rotation: 0, scale: 1 }); gsap.set("#k-cc-c", { scale: 0.3 });
       // idle bob: an even number of half-cycles over the whole film, so the last frame runs straight into frame 0 (y 0)
-      tl.fromTo("#k-bob", { y: 0 }, { y: -8, duration: 0.594, ease: "sine.inOut", yoyo: true, repeat: 61 }, 0);
+      tl.fromTo("#k-bob", { y: 0 }, { y: -8, duration: 0.611, ease: "sine.inOut", yoyo: true, repeat: 61 }, 0);
       // hook: amazed jump, a sweat drop
       tl.to("#k-sq", { keyframes: { y: [0, -22, 0, -10, 0] }, duration: 0.6, ease: "none" }, 0.3);
       tl.to("#k-sweat", { opacity: 1, scale: 1, duration: 0.2, ease: "power3.out" }, 0.2);
       tl.to("#k-sweat", { keyframes: { y: [0, 30], opacity: [1, 0] }, duration: 0.6, ease: "power1.in" }, 1.2);
       tl.set("#k-sweat", { y: 0, scale: 0 }, 1.85);
       // caught with the toothbrush: a little jump
-      tl.to("#k-sq", { keyframes: { y: [0, -18, 0, -6, 0] }, duration: 0.5, ease: "none" }, 31.4);
+      tl.to("#k-sq", { keyframes: { y: [0, -18, 0, -6, 0] }, duration: 0.5, ease: "none" }, 32.5);
       // look @ 2.7
       tl.to("#k-sq", { keyframes: { scaleY: [1, 0.93, 1.04, 1], scaleX: [1, 1.02, 0.99, 1] }, duration: 0.3, ease: "none" }, 2.65);
       tl.to(["#k-eyeL", "#k-eyeR"], { scale: 1.06, duration: 0.22, ease: "power3.out" }, 2.73);
@@ -238,88 +238,90 @@
       tl.to("#k-mouth", { scaleX: 0.5, scaleY: 0.35, y: 0, opacity: 1, duration: 0.22, ease: "power3.out" }, 29.63);
       tl.to("#k-grin", { scale: 0.2, opacity: 0, duration: 0.22, ease: "power3.out" }, 29.63);
       tl.to("#k-armR", { rotation: -40, duration: 0.286, ease: "power3.out" }, 29.71);
-      // caught @ 31.2
-      tl.to(["#k-eyeL", "#k-eyeR"], { scale: 1.14, duration: 0.22, ease: "power3.out" }, 31.23);
-      tl.to(["#k-pupL", "#k-pupR"], { x: 12, y: -2, scale: 0.66, duration: 0.22, ease: "power3.out" }, 31.23);
-      tl.to(["#k-lidL", "#k-lidR"], { scaleY: 0, duration: 0.22, ease: "power2.out" }, 31.23);
-      tl.to("#k-browL", { y: -22, rotation: 8, duration: 0.22, ease: "power3.out" }, 31.23);
-      tl.to("#k-browR", { y: -22, rotation: -8, duration: 0.22, ease: "power3.out" }, 31.23);
-      tl.to("#k-mouth", { scaleX: 0.32, scaleY: 0.28, y: 0, opacity: 1, duration: 0.22, ease: "power3.out" }, 31.23);
-      tl.to("#k-grin", { scale: 0.2, opacity: 0, duration: 0.22, ease: "power3.out" }, 31.23);
-      // curious @ 33.5
-      tl.to("#k-sq", { keyframes: { scaleY: [1, 0.93, 1.04, 1], scaleX: [1, 1.02, 0.99, 1] }, duration: 0.3, ease: "none" }, 33.45);
-      tl.to(["#k-eyeL", "#k-eyeR"], { scale: 1.05, duration: 0.22, ease: "power3.out" }, 33.53);
-      tl.to(["#k-pupL", "#k-pupR"], { x: -14, y: -10, scale: 1.1, duration: 0.22, ease: "power3.out" }, 33.53);
-      tl.to(["#k-lidL", "#k-lidR"], { scaleY: 0, duration: 0.22, ease: "power2.out" }, 33.53);
-      tl.to("#k-browL", { y: -18, rotation: 0, duration: 0.22, ease: "power3.out" }, 33.53);
-      tl.to("#k-browR", { y: -4, rotation: 0, duration: 0.22, ease: "power3.out" }, 33.53);
-      tl.to("#k-mouth", { scaleX: 0.5, scaleY: 0.35, y: 0, opacity: 1, duration: 0.22, ease: "power3.out" }, 33.53);
-      tl.to("#k-grin", { scale: 0.2, opacity: 0, duration: 0.22, ease: "power3.out" }, 33.53);
-      // down @ 34.8
-      tl.to("#k-sq", { keyframes: { scaleY: [1, 0.93, 1.04, 1], scaleX: [1, 1.02, 0.99, 1] }, duration: 0.3, ease: "none" }, 34.75);
-      tl.to(["#k-eyeL", "#k-eyeR"], { scale: 1.08, duration: 0.22, ease: "power3.out" }, 34.83);
-      tl.to(["#k-pupL", "#k-pupR"], { x: -14, y: 16, scale: 0.85, duration: 0.22, ease: "power3.out" }, 34.83);
-      tl.to(["#k-lidL", "#k-lidR"], { scaleY: 0, duration: 0.22, ease: "power2.out" }, 34.83);
-      tl.to("#k-browL", { y: -16, rotation: -6, duration: 0.22, ease: "power3.out" }, 34.83);
-      tl.to("#k-browR", { y: -16, rotation: 6, duration: 0.22, ease: "power3.out" }, 34.83);
-      tl.to("#k-mouth", { scaleX: 0.5, scaleY: 0.55, y: 0, opacity: 1, duration: 0.22, ease: "power3.out" }, 34.83);
-      tl.to("#k-grin", { scale: 0.2, opacity: 0, duration: 0.22, ease: "power3.out" }, 34.83);
-      // surprised @ 35.3
-      tl.to("#k-sq", { keyframes: { scaleY: [1, 0.93, 1.04, 1], scaleX: [1, 1.02, 0.99, 1] }, duration: 0.3, ease: "none" }, 35.25);
-      tl.to(["#k-eyeL", "#k-eyeR"], { scale: 1.08, duration: 0.22, ease: "power3.out" }, 35.33);
-      tl.to(["#k-pupL", "#k-pupR"], { x: 0, y: 6, scale: 0.8, duration: 0.22, ease: "power3.out" }, 35.33);
-      tl.to(["#k-lidL", "#k-lidR"], { scaleY: 0, duration: 0.22, ease: "power2.out" }, 35.33);
-      tl.to("#k-browL", { y: -16, rotation: 0, duration: 0.22, ease: "power3.out" }, 35.33);
-      tl.to("#k-browR", { y: -16, rotation: 0, duration: 0.22, ease: "power3.out" }, 35.33);
-      tl.to("#k-mouth", { scaleX: 0.55, scaleY: 0.6, y: 0, opacity: 1, duration: 0.22, ease: "power3.out" }, 35.33);
-      tl.to("#k-grin", { scale: 0.2, opacity: 0, duration: 0.22, ease: "power3.out" }, 35.33);
-      tl.to("#k-armR", { rotation: -40, duration: 0.286, ease: "power3.out" }, 35.41);
-      tl.to("#k-armL", { rotation: 30, duration: 0.286, ease: "power3.out" }, 35.41);
-      // shock @ 35.7
-      tl.to("#k-sq", { keyframes: { scaleY: [1, 0.93, 1.04, 1], scaleX: [1, 1.02, 0.99, 1] }, duration: 0.3, ease: "none" }, 35.65);
-      tl.to(["#k-eyeL", "#k-eyeR"], { scale: 1.12, duration: 0.3, ease: "power3.out" }, 35.73);
-      tl.to(["#k-pupL", "#k-pupR"], { x: 0, y: 0, scale: 0.6, duration: 0.3, ease: "power3.out" }, 35.73);
-      tl.to(["#k-lidL", "#k-lidR"], { scaleY: 0, duration: 0.3, ease: "power2.out" }, 35.73);
-      tl.to("#k-browL", { y: -18, rotation: -6, duration: 0.3, ease: "power3.out" }, 35.73);
-      tl.to("#k-browR", { y: -18, rotation: 6, duration: 0.3, ease: "power3.out" }, 35.73);
-      tl.to("#k-mouth", { scaleX: 1, scaleY: 1.1, y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 35.73);
-      tl.to("#k-grin", { scale: 0.2, opacity: 0, duration: 0.3, ease: "power3.out" }, 35.73);
-      tl.to("#k-armR", { rotation: -45, duration: 0.39, ease: "power3.out" }, 35.81);
-      tl.to("#k-armL", { rotation: 45, duration: 0.39, ease: "power3.out" }, 35.81);
-      // shock @ 36.2
-      tl.set(["#k-eyeL", "#k-eyeR"], { scale: 1.12 }, 36.2);
-      tl.set(["#k-pupL", "#k-pupR"], { x: 0, y: 0, scale: 0.6 }, 36.2);
-      tl.set(["#k-lidL", "#k-lidR"], { scaleY: 0 }, 36.2);
-      tl.set("#k-browL", { y: -18, rotation: -6 }, 36.2);
-      tl.set("#k-browR", { y: -18, rotation: 6 }, 36.2);
-      tl.set("#k-mouth", { scaleX: 1, scaleY: 1.1, y: 0, opacity: 1 }, 36.2);
-      tl.set("#k-grin", { scale: 0.2, opacity: 0 }, 36.2);
-      tl.set("#k-armL", { rotation: 45 }, 36.2);
-      tl.set("#k-armR", { rotation: -45 }, 36.2);
+      // caught @ 32.3
+      tl.to(["#k-eyeL", "#k-eyeR"], { scale: 1.14, duration: 0.22, ease: "power3.out" }, 32.33);
+      tl.to(["#k-pupL", "#k-pupR"], { x: 12, y: -2, scale: 0.66, duration: 0.22, ease: "power3.out" }, 32.33);
+      tl.to(["#k-lidL", "#k-lidR"], { scaleY: 0, duration: 0.22, ease: "power2.out" }, 32.33);
+      tl.to("#k-browL", { y: -22, rotation: 8, duration: 0.22, ease: "power3.out" }, 32.33);
+      tl.to("#k-browR", { y: -22, rotation: -8, duration: 0.22, ease: "power3.out" }, 32.33);
+      tl.to("#k-mouth", { scaleX: 0.32, scaleY: 0.28, y: 0, opacity: 1, duration: 0.22, ease: "power3.out" }, 32.33);
+      tl.to("#k-grin", { scale: 0.2, opacity: 0, duration: 0.22, ease: "power3.out" }, 32.33);
+      // curious @ 34.6
+      tl.to("#k-sq", { keyframes: { scaleY: [1, 0.93, 1.04, 1], scaleX: [1, 1.02, 0.99, 1] }, duration: 0.3, ease: "none" }, 34.55);
+      tl.to(["#k-eyeL", "#k-eyeR"], { scale: 1.05, duration: 0.22, ease: "power3.out" }, 34.63);
+      tl.to(["#k-pupL", "#k-pupR"], { x: -14, y: -10, scale: 1.1, duration: 0.22, ease: "power3.out" }, 34.63);
+      tl.to(["#k-lidL", "#k-lidR"], { scaleY: 0, duration: 0.22, ease: "power2.out" }, 34.63);
+      tl.to("#k-browL", { y: -18, rotation: 0, duration: 0.22, ease: "power3.out" }, 34.63);
+      tl.to("#k-browR", { y: -4, rotation: 0, duration: 0.22, ease: "power3.out" }, 34.63);
+      tl.to("#k-mouth", { scaleX: 0.5, scaleY: 0.35, y: 0, opacity: 1, duration: 0.22, ease: "power3.out" }, 34.63);
+      tl.to("#k-grin", { scale: 0.2, opacity: 0, duration: 0.22, ease: "power3.out" }, 34.63);
+      // down @ 35.9
+      tl.to("#k-sq", { keyframes: { scaleY: [1, 0.93, 1.04, 1], scaleX: [1, 1.02, 0.99, 1] }, duration: 0.3, ease: "none" }, 35.85);
+      tl.to(["#k-eyeL", "#k-eyeR"], { scale: 1.08, duration: 0.22, ease: "power3.out" }, 35.93);
+      tl.to(["#k-pupL", "#k-pupR"], { x: -14, y: 16, scale: 0.85, duration: 0.22, ease: "power3.out" }, 35.93);
+      tl.to(["#k-lidL", "#k-lidR"], { scaleY: 0, duration: 0.22, ease: "power2.out" }, 35.93);
+      tl.to("#k-browL", { y: -16, rotation: -6, duration: 0.22, ease: "power3.out" }, 35.93);
+      tl.to("#k-browR", { y: -16, rotation: 6, duration: 0.22, ease: "power3.out" }, 35.93);
+      tl.to("#k-mouth", { scaleX: 0.5, scaleY: 0.55, y: 0, opacity: 1, duration: 0.22, ease: "power3.out" }, 35.93);
+      tl.to("#k-grin", { scale: 0.2, opacity: 0, duration: 0.22, ease: "power3.out" }, 35.93);
+      // surprised @ 36.4
+      tl.to("#k-sq", { keyframes: { scaleY: [1, 0.93, 1.04, 1], scaleX: [1, 1.02, 0.99, 1] }, duration: 0.3, ease: "none" }, 36.35);
+      tl.to(["#k-eyeL", "#k-eyeR"], { scale: 1.08, duration: 0.22, ease: "power3.out" }, 36.43);
+      tl.to(["#k-pupL", "#k-pupR"], { x: 0, y: 6, scale: 0.8, duration: 0.22, ease: "power3.out" }, 36.43);
+      tl.to(["#k-lidL", "#k-lidR"], { scaleY: 0, duration: 0.22, ease: "power2.out" }, 36.43);
+      tl.to("#k-browL", { y: -16, rotation: 0, duration: 0.22, ease: "power3.out" }, 36.43);
+      tl.to("#k-browR", { y: -16, rotation: 0, duration: 0.22, ease: "power3.out" }, 36.43);
+      tl.to("#k-mouth", { scaleX: 0.55, scaleY: 0.6, y: 0, opacity: 1, duration: 0.22, ease: "power3.out" }, 36.43);
+      tl.to("#k-grin", { scale: 0.2, opacity: 0, duration: 0.22, ease: "power3.out" }, 36.43);
+      tl.to("#k-armR", { rotation: -40, duration: 0.286, ease: "power3.out" }, 36.51);
+      tl.to("#k-armL", { rotation: 30, duration: 0.286, ease: "power3.out" }, 36.51);
+      // shock @ 36.8
+      tl.to("#k-sq", { keyframes: { scaleY: [1, 0.93, 1.04, 1], scaleX: [1, 1.02, 0.99, 1] }, duration: 0.3, ease: "none" }, 36.75);
+      tl.to(["#k-eyeL", "#k-eyeR"], { scale: 1.12, duration: 0.3, ease: "power3.out" }, 36.83);
+      tl.to(["#k-pupL", "#k-pupR"], { x: 0, y: 0, scale: 0.6, duration: 0.3, ease: "power3.out" }, 36.83);
+      tl.to(["#k-lidL", "#k-lidR"], { scaleY: 0, duration: 0.3, ease: "power2.out" }, 36.83);
+      tl.to("#k-browL", { y: -18, rotation: -6, duration: 0.3, ease: "power3.out" }, 36.83);
+      tl.to("#k-browR", { y: -18, rotation: 6, duration: 0.3, ease: "power3.out" }, 36.83);
+      tl.to("#k-mouth", { scaleX: 1, scaleY: 1.1, y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 36.83);
+      tl.to("#k-grin", { scale: 0.2, opacity: 0, duration: 0.3, ease: "power3.out" }, 36.83);
+      tl.to("#k-armR", { rotation: -45, duration: 0.39, ease: "power3.out" }, 36.91);
+      tl.to("#k-armL", { rotation: 45, duration: 0.39, ease: "power3.out" }, 36.91);
+      // shock @ 37.3
+      tl.set(["#k-eyeL", "#k-eyeR"], { scale: 1.12 }, 37.3);
+      tl.set(["#k-pupL", "#k-pupR"], { x: 0, y: 0, scale: 0.6 }, 37.3);
+      tl.set(["#k-lidL", "#k-lidR"], { scaleY: 0 }, 37.3);
+      tl.set("#k-browL", { y: -18, rotation: -6 }, 37.3);
+      tl.set("#k-browR", { y: -18, rotation: 6 }, 37.3);
+      tl.set("#k-mouth", { scaleX: 1, scaleY: 1.1, y: 0, opacity: 1 }, 37.3);
+      tl.set("#k-grin", { scale: 0.2, opacity: 0 }, 37.3);
+      tl.set("#k-armL", { rotation: 45 }, 37.3);
+      tl.set("#k-armR", { rotation: -45 }, 37.3);
       // (13.8) ZUCKERFÄDEN!: the left arm goes up/out to 40 deg; at 14 the cotton candy is in the hand (hand copy on the stick)
       tl.to("#k-armL", { rotation: 40, duration: 0.2, ease: "power2.out" }, 13.8);
       tl.set(["#k-cc", "#k-cch"], { opacity: 1 }, 14);
       tl.fromTo("#k-cc-c", { scale: 0.3 }, { scale: 0.55, duration: 0.2, ease: "back.out(2)", immediateRender: false }, 14);
       // it grows with the machine's cloud
       tl.to("#k-cc-c", { scale: 1, duration: 1.1, ease: "power2.out" }, 14.2);
-      tl.to("#k-cc", { keyframes: { rotation: [0, -4, 0, 4, 0] }, duration: 1.2, ease: "none", repeat: 15 }, 15.3);
-      // (31.2) punchline: the right arm goes out to -30 deg; at 31.4 the toothbrush is in the hand
-      tl.to("#k-armR", { rotation: -30, duration: 0.2, ease: "power2.out" }, 31.2);
-      tl.set(["#k-tb", "#k-tbh"], { opacity: 1 }, 31.4);
-      tl.fromTo("#k-tb", { scale: 0.4 }, { scale: 1, duration: 0.2, ease: "back.out(2)", immediateRender: false }, 31.4);
-      tl.to("#k-tb", { keyframes: { rotation: [0, -8, 0, 8, 0] }, duration: 0.5, ease: "none", repeat: 1 }, 31.7);
-      // (34.8) he flings both away: the back copies (behind his body, in the clip box) fly up behind his head and drop behind his body
-      tl.set(["#k-cc", "#k-cch", "#k-tb", "#k-tbh"], { opacity: 0 }, 34.8);
-      tl.set("#k-ccb", { opacity: 1, x: 0, y: 0, rotation: 0 }, 34.8); tl.set("#k-tbb", { opacity: 1, x: 0, y: 0, rotation: 0 }, 34.8);
-      tl.to("#k-ccb", { keyframes: { x: [0, 147.3, 147.3], y: [0, -112.7, 346.7] }, rotation: 15, duration: 0.6, ease: "none" }, 34.8);
-      tl.to("#k-tbb", { keyframes: { x: [0, -114.4, -114.4], y: [0, -173.3, 294.7] }, rotation: -30, duration: 0.6, ease: "none" }, 34.8);
-      tl.set(["#k-ccb", "#k-tbb"], { opacity: 0 }, 35.42);
-      tl.to("#k-armL", { rotation: 75, duration: 0.15, ease: "power2.out" }, 34.8); tl.to("#k-armR", { rotation: -50, duration: 0.15, ease: "power2.out" }, 34.8);
-      // loop (36.2): no props, frame-0 amazed pose (the face already eased there from 35.7); this frame only pins it
-      tl.set(["#k-cc", "#k-cch", "#k-ccb", "#k-tb", "#k-tbh", "#k-tbb"], { opacity: 0, x: 0, y: 0, rotation: 0, scale: 1 }, 36.2); tl.set("#k-fing", { opacity: 0 }, 36.2);
-      tl.set(["#k-chkL", "#k-chkR"], { opacity: 0.4, scale: 1 }, 36.2);
-      tl.set("#k-sweat", { opacity: 0, scale: 0, y: 0 }, 36.2);
-      tl.set("#k-sq", { scaleX: 1, scaleY: 1, x: 0, y: 0, rotation: 0 }, 36.2); tl.set("#k-body", { scale: 1, scaleX: 1, scaleY: 1, x: 0, y: 0 }, 36.2);
+      tl.to("#k-cc", { keyframes: { rotation: [0, -4, 0, 4, 0] }, duration: 1.2, ease: "none", repeat: 16 }, 15.3);
+      // (32.3) punchline: the right arm goes out to -30 deg; at 32.5 the toothbrush is in the hand
+      tl.to("#k-armR", { rotation: -30, duration: 0.2, ease: "power2.out" }, 32.3);
+      tl.set(["#k-tb", "#k-tbh"], { opacity: 1 }, 32.5);
+      tl.fromTo("#k-tb", { scale: 0.4 }, { scale: 1, duration: 0.2, ease: "back.out(2)", immediateRender: false }, 32.5);
+      tl.to("#k-tb", { keyframes: { rotation: [0, -8, 0, 8, 0] }, duration: 0.5, ease: "none", repeat: 1 }, 32.8);
+      // (35.9) he flings both away: the back copies (behind his body, in the clip box) hop up beside him and drop behind his body
+      tl.set(["#k-cc", "#k-cch", "#k-tb", "#k-tbh"], { opacity: 0 }, 35.9);
+      tl.set("#k-ccb", { opacity: 1, x: 0, y: 0, rotation: 0 }, 35.9); tl.set("#k-tbb", { opacity: 1, x: 0, y: 0, rotation: 0 }, 35.9);
+      tl.to("#k-ccb", { x: 29.5, y: -69.3, rotation: -6, duration: 0.24, ease: "power2.out" }, 35.9);
+      tl.to("#k-ccb", { x: 53.7, y: 364, rotation: -12, duration: 0.56, ease: "power2.in" }, 36.14);
+      tl.to("#k-tbb", { x: -20.8, y: -86.7, rotation: 5, duration: 0.24, ease: "power2.out" }, 35.9);
+      tl.to("#k-tbb", { x: -38.1, y: 329.3, rotation: 10, duration: 0.56, ease: "power2.in" }, 36.14);
+      tl.set(["#k-ccb", "#k-tbb"], { opacity: 0 }, 36.72);
+      tl.to("#k-armL", { rotation: 75, duration: 0.15, ease: "power2.out" }, 35.9); tl.to("#k-armR", { rotation: -50, duration: 0.15, ease: "power2.out" }, 35.9);
+      // loop (37.3): no props, frame-0 amazed pose (the face already eased there from 36.8); this frame only pins it
+      tl.set(["#k-cc", "#k-cch", "#k-ccb", "#k-tb", "#k-tbh", "#k-tbb"], { opacity: 0, x: 0, y: 0, rotation: 0, scale: 1 }, 37.3); tl.set("#k-fing", { opacity: 0 }, 37.3);
+      tl.set(["#k-chkL", "#k-chkR"], { opacity: 0.4, scale: 1 }, 37.3);
+      tl.set("#k-sweat", { opacity: 0, scale: 0, y: 0 }, 37.3);
+      tl.set("#k-sq", { scaleX: 1, scaleY: 1, x: 0, y: 0, rotation: 0 }, 37.3); tl.set("#k-body", { scale: 1, scaleX: 1, scaleY: 1, x: 0, y: 0 }, 37.3);
       window.__timelines["klotz"] = tl;
     })();
   </script>
