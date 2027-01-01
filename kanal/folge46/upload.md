@@ -45,7 +45,7 @@ Nein, nicht speziell für Kinder.
 
 ## Tags
 ```
-Einstein, Kühlschrank, Einstein-Kühlschrank, Leó Szilárd, Patent, Erfindung, Physik, 1930, Berlin, Wissenschaft, Kurioses, kurioses Wissen, lustige Fakten, wahre Geschichte, unnützes Wissen, Wirklich passiert, Shorts deutsch
+Einstein, Kühlschrank, Einstein-Kühlschrank, Leó Szilárd, Patent, Erfindung, Physik, 1930, Wissenschaft, Kurioses, kurioses Wissen, lustige Fakten, wahre Geschichte, unnützes Wissen, Wirklich passiert, Shorts deutsch
 ```
 
 ## Sichtbarkeit
