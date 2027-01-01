@@ -57,12 +57,13 @@ const setMoodNow = (m, t) => {
 `;
 };
 const LOOPK = C.c17[0];
-// ---------- Klotz gag (Folge 46): on "Ja, DER Einstein!" his LEFT hand reaches up (the arm stretches like rubber), a small wild professor wig
-// appears in the hand ABOVE his head, the hand lowers it onto his head (it only ever moves down onto its place, never over his eyes) and
-// lets go; the wig sits on top of his head, above the forehead, the brows and eyes stay free. From "Einstein denkt" his RIGHT hand holds a
-// piece of chalk (arm locked, a copy of the hand on top grips it). At "NIE!" the chalk jumps out of his hand, beside his head, and falls
-// down BEHIND his back (clip box ending inside his body, above his feet). Before the loop the wig is blown up off his head and falls
-// behind him out of the picture.
+// ---------- Klotz gag (Folge 46): on "Ja, DER Einstein!" his LEFT hand holds a small wild professor wig, full size from the first frame,
+// gripped at its left edge and held upright beside his head (left of his eyes); the arm reaches up (it stretches like rubber) and swings it
+// over his head, the hand lowers it onto his head from above (never over his eyes) and lets go; the wig sits on top of his head, above the
+// forehead, the brows and eyes stay free. From "Einstein denkt" his RIGHT hand holds a full-length piece of chalk, lifted with the arm
+// (arm locked, a copy of the hand on top grips it). At "NIE!" the chalk jumps out of his hand, beside his head, and falls down BEHIND his
+// back (clip box ending inside his body, above his feet). Before the loop a gust pushes the wig off his head and it sails away up and to
+// the right, getting smaller and fading out (no copy behind him, so no tufts ever show beside his arms).
 const U = 260 / 300; // body svg units -> px inside his 260 x 286 box
 const PIV = { R: [252, 190], L: [48, 190] };
 const WIG_T = C.c02[0];               // "Ja, DER Einstein!": the wig is put on
@@ -75,6 +76,7 @@ const AR = -30;                       // locked right arm angle while holding th
 const AP = 165, LP = 145, LH = 185, LA = 80; // wig: arm angle, arm length when the wig sits, arm length when it is held high, normal length
 const A0 = M.shock.aL;                // the left arm angle before (frame-0 pose)
 const WIG_END = f2(WIG_T + 1.2);
+const W0 = -90 - A0 + AP;              // start turn of the carried wig: it stands upright (net -90 deg) beside his head
 const ARMLOCK = { L: [[WIG_T, WIG_END]], R: [[CH_T, f2(DROP_T + 0.3)]] };
 const moods = [
   [C.c02[0], "impressed"], [C.c03[0], "curious"], [C.c04[0], "worried"], [C.c05[0], "stare"], [C.c06[0], "nerd"], [C.c07[0], "impressed"],
@@ -89,7 +91,6 @@ const G = handAt("L", AP, LP);         // where the hand grips the wig's left tu
 const WIGC = [[150, 10, 40], [105, 20, 32], [195, 20, 32], [64, 30, 22], [236, 30, 22], [124, -8, 26], [176, -8, 26], [150, -14, 24], [28, 50, 22], [272, 50, 22], [40, 76, 13], [260, 76, 13]];
 const WIG = (id) => `${puffs(id, WIGC, "#F2F2F6", "#C4C8D8", "#FFFFFF", 10)}${["M90 20 Q110 0 134 6", "M166 6 Q190 0 212 20", "M20 46 Q30 34 44 40", "M256 40 Q270 34 282 46", "M136 40 Q150 30 164 40"].map((d) => `<path d="${d}" fill="none" stroke="#A8AEC4" stroke-width="5" stroke-linecap="round"/>`).join("")}`;
 const WIGO = [150, 20];                // rotation origin of the wig (body units)
-// the back copy of the wig (k-wgb) has no white prop outline: it is the same wig as on his head (part of Klotz, like the front wig layer)
 // prop boxes in body units: [left, top, width, height]
 const CHB = [262, 150, 60, 130];
 const CHL = [HR[0] - CHB[0], HR[1] - CHB[1]]; // the hand in prop-local units
@@ -98,17 +99,23 @@ const CHSVG = () => `<svg viewBox="0 0 ${CHB[2]} ${CHB[3]}" width="100%" height=
 const HANDSVG = (b, h) => `<svg viewBox="0 0 ${b[2]} ${b[3]}" width="100%" height="100%" overflow="visible"><circle cx="${h[0]}" cy="${h[1]}" r="21" fill="#FF7A1A" stroke="#7A2E00" stroke-width="6"/></svg>`;
 const pbox = (id, b, svg, cls = "k-prop", dl = 0, dt = 0) => `<div id="${id}" class="${cls}" style="left:${f1(b[0] * U - dl)}px;top:${f1(b[1] * U - dt)}px;width:${f1(b[2] * U)}px;height:${f1(b[3] * U)}px;">${svg}</div>`;
 const u = (v) => f1(v * U);
-const WB = { x: 4, y: -14, r: 6 };    // the wig lifted off his head by the wind (body units), before it drops behind him
-const EXEMPT = { "k-ch": [[f2(CH_T + 0.2), f2(DROP_T + 0.2)]], "k-chb": [[f2(DROP_T + 0.2), f2(DROP_T + 0.9)]] };
+const WB = { x: 46, y: -23, r: 10, s: 0.8 };   // the first gust: the wig is pushed off to the right and up (body units), away from his eyes
+const WE = { x: 104, y: -520, r: 35, s: 0.4 }; // where it blows to: up and to the right, far away (small), fading out; first right, then up,
+                                               // so it keeps the gap to the open fridge door left of him and never passes x 1000
+const A_CH0 = M.stare.aR;              // the right arm angle just before "Einstein denkt" (mood of c05)
+const SHO = `${f1(((PIV.R[0] - CHB[0]) / CHB[2]) * 100)}% ${f1(((PIV.R[1] - CHB[1]) / CHB[3]) * 100)}%`; // his right shoulder in the chalk box
+const CHO = `${f1((CHL[0] / CHB[2]) * 100)}% ${f1((CHL[1] / CHB[3]) * 100)}%`;                           // the hand in the chalk box
+const EXEMPT = { "k-ch": [[CH_T, f2(DROP_T + 0.2)]], "k-chb": [[f2(DROP_T + 0.2), f2(DROP_T + 0.9)]] };
 const ease = `ease: "power2.inOut"`;
 const armTo = (t, d, a, L, e = ease) => `      tl.to(["#k-armL", "#k-carry"], { rotation: ${a}, duration: ${d}, ${e} }, ${t});
       tl.to("#k-armLr", { scaleY: ${f2(L / LA)}, duration: ${d}, ${e} }, ${t}); tl.to("#k-handL", { y: ${L - LA}, duration: ${d}, ${e} }, ${t}); tl.to("#k-carl", { y: ${L - LP}, duration: ${d}, ${e} }, ${t});`;
-let gag = `      // (${WIG_T}) "Ja, DER Einstein!": the left arm reaches up and stretches (the front hand copy shows the hand over his body edge)
+let gag = `      // (${WIG_T}) "Ja, DER Einstein!": from the first frame the full-size wig is in his left hand, gripped at its left edge and held up
+      // upright beside his head (left of his eyes); the arm reaches up and stretches and swings it over his head (it turns about the grip
+      // point in step with the arm, so it never passes his eyes; the front hand copy shows the hand over his body edge)
       tl.set("#k-carry", { opacity: 1 }, ${WIG_T});
+      tl.set("#k-wigin", { opacity: 1, rotation: ${W0} }, ${WIG_T});
 ${armTo(WIG_T, 0.25, AP, LH, `ease: "power2.out"`)}
-      // the wig is in the hand, high above his head
-      tl.set("#k-wigin", { opacity: 1 }, ${f2(WIG_T + 0.25)});
-      tl.fromTo("#k-wigin", { scale: 0.6 }, { scale: 1, duration: 0.18, ease: "back.out(2)", immediateRender: false }, ${f2(WIG_T + 0.25)});
+      tl.to("#k-wigin", { rotation: 0, duration: 0.25, ease: "power2.out" }, ${WIG_T});
       // the hand lowers it straight down onto his head
 ${armTo(f2(WIG_T + 0.5), 0.3, AP, LP)}
       tl.set("#k-wigin", { opacity: 0 }, ${f2(WIG_T + 0.8)}); tl.set("#k-wighd", { opacity: 1 }, ${f2(WIG_T + 0.8)});
@@ -117,9 +124,11 @@ ${armTo(f2(WIG_T + 0.5), 0.3, AP, LP)}
 ${armTo(f2(WIG_T + 0.9), 0.25, M.impressed.aL, LA)}
       tl.set("#k-carry", { opacity: 0 }, ${f2(WIG_T + 1.15)});
       // (${CH_T}) "Einstein denkt": the right arm goes out to ${AR} deg; at ${f2(CH_T + 0.2)} the chalk is in the hand
+      // the full-length chalk is in the hand from the first frame: chalk and hand copy turn about his shoulder exactly like the arm
       tl.to("#k-armR", { rotation: ${AR}, duration: 0.2, ease: "power2.out" }, ${CH_T});
-      tl.set(["#k-ch", "#k-chh"], { opacity: 1 }, ${f2(CH_T + 0.2)});
-      tl.fromTo("#k-ch", { scale: 0.4 }, { scale: 1, duration: 0.2, ease: "back.out(2)", immediateRender: false }, ${f2(CH_T + 0.2)});
+      tl.set(["#k-ch", "#k-chh"], { opacity: 1, transformOrigin: "${SHO}", rotation: ${f2(A_CH0 - AR)} }, ${CH_T});
+      tl.to(["#k-ch", "#k-chh"], { rotation: 0, duration: 0.2, ease: "power2.out" }, ${CH_T});
+      tl.set("#k-ch", { transformOrigin: "${CHO}" }, ${f2(CH_T + 0.2)});
       // he scribbles in the air while the plan is drawn and at the patent
 ${[C.c08[0], C.c11[0]].map((t) => `      tl.to("#k-ch", { keyframes: { rotation: [0, -10, 6, -8, 4, 0] }, duration: 0.8, ease: "none" }, ${f2(t + 0.2)});`).join("\n")}
       // (${DROP_T}) "NIE!": the chalk jumps out of his hand (up beside his head), the hand flinches; then it falls behind his back
@@ -131,23 +140,20 @@ ${[C.c08[0], C.c11[0]].map((t) => `      tl.to("#k-ch", { keyframes: { rotation:
       tl.to("#k-chb", { x: ${u(-70)}, y: ${u(330)}, rotation: -80, duration: 0.55, ease: "power2.in" }, ${f2(DROP_T + 0.2)});
       tl.set("#k-chb", { opacity: 0 }, ${f2(DROP_T + 0.8)});
       tl.to("#k-armR", { rotation: ${M.shock.aR}, duration: 0.2, ease: "power2.inOut" }, ${f2(DROP_T + 0.32)});
-      // (${BLOW_T}) the wind lifts the wig off his head (up, away from his face) ...
-      tl.to("#k-wighd", { x: ${WB.x}, y: ${WB.y}, rotation: ${WB.r}, duration: 0.25, ease: "power2.out" }, ${BLOW_T});
-      // ... and it falls down behind him (the back copy, clipped inside his body above the feet)
-      tl.set("#k-wighd", { opacity: 0 }, ${f2(BLOW_T + 0.25)});
-      tl.set("#k-wgb", { opacity: 1, x: ${u(WB.x)}, y: ${u(WB.y)}, rotation: ${WB.r} }, ${f2(BLOW_T + 0.25)});
-      tl.to("#k-wgb", { keyframes: { x: [${u(WB.x)}, ${u(30)}, ${u(10)}], rotation: [${WB.r}, 24, -10] }, duration: 0.65, ease: "none" }, ${f2(BLOW_T + 0.25)});
-      tl.to("#k-wgb", { y: ${u(400)}, duration: 0.65, ease: "power2.in" }, ${f2(BLOW_T + 0.25)});
-      tl.set("#k-wgb", { opacity: 0 }, ${f2(BLOW_T + 0.95)});
+      // (${BLOW_T}) a gust pushes the wig off his head to the right and up (it shrinks a little: it is blown away from us) ...
+      tl.to("#k-wighd", { x: ${WB.x}, y: ${WB.y}, rotation: ${WB.r}, scale: ${WB.s}, duration: 0.2, ease: "power2.out" }, ${BLOW_T});
+      // ... then it sails away up and to the right out of sight: it gets smaller and fades out (exit by scale and opacity only)
+      tl.to("#k-wighd", { x: ${WE.x}, rotation: ${WE.r}, scale: ${WE.s}, duration: 0.7, ease: "power3.out" }, ${f2(BLOW_T + 0.2)});
+      tl.to("#k-wighd", { y: ${WE.y}, duration: 0.7, ease: "power1.in" }, ${f2(BLOW_T + 0.2)});
+      tl.to("#k-wighd", { opacity: 0, duration: 0.3, ease: "power1.in" }, ${f2(BLOW_T + 0.6)});
 `;
 export const KLOTZ_INFO = { WIG_T, CH_T, DROP_T, BLOW_T, SOFT_T, LOOPK, PLATE_TIMES: [], EXEMPT };
 const p0 = M.shock;
-const PROPIDS = `"#k-ch", "#k-chh", "#k-chb", "#k-wgb"`;
+const PROPIDS = `"#k-ch", "#k-chh", "#k-chb"`;
 let kJs = `      gsap.set("#k-armL", { svgOrigin: "48 190" }); gsap.set("#k-armR", { svgOrigin: "252 190" }); gsap.set("#k-fing", { opacity: 0 });
       gsap.set("#k-carry", { svgOrigin: "48 190", rotation: ${A0}, opacity: 0 }); gsap.set("#k-carl", { y: ${LA - LP} }); gsap.set("#k-armLr", { svgOrigin: "48 190", scaleY: 1 }); gsap.set("#k-handL", { y: 0 });
-      gsap.set("#k-wigin", { svgOrigin: "${G[0]} ${G[1]}", opacity: 0, scale: 1 }); gsap.set("#k-wighd", { svgOrigin: "${WIGO[0]} ${WIGO[1]}", opacity: 0, x: 0, y: 0, rotation: 0 });
-      gsap.set("#k-wgb", { transformOrigin: "${f1((WIGO[0] / 300) * 100)}% ${f1(((WIGO[1] + 40) / 135) * 100)}%" });
-      gsap.set(["#k-ch", "#k-chb"], { transformOrigin: "${f1((CHL[0] / CHB[2]) * 100)}% ${f1((CHL[1] / CHB[3]) * 100)}%" });
+      gsap.set("#k-wigin", { svgOrigin: "${G[0]} ${G[1]}", opacity: 0, scale: 1 }); gsap.set("#k-wighd", { svgOrigin: "${WIGO[0]} ${WIGO[1]}", opacity: 0, x: 0, y: 0, rotation: 0, scale: 1 });
+      gsap.set(["#k-ch", "#k-chb"], { transformOrigin: "${CHO}" }); gsap.set("#k-chh", { transformOrigin: "${SHO}" });
       gsap.set(["#k-eyeL"], { svgOrigin: "108 140" }); gsap.set(["#k-eyeR"], { svgOrigin: "192 140" });
       gsap.set("#k-pupL", { svgOrigin: "108 142" }); gsap.set("#k-pupR", { svgOrigin: "192 142" });
       gsap.set("#k-lidL", { svgOrigin: "108 90" }); gsap.set("#k-lidR", { svgOrigin: "192 90" });
@@ -191,7 +197,7 @@ const klotzSvg = fs.readFileSync(new URL("./klotz-body.svg", import.meta.url), "
 // him they never show below or in front of his feet
 const CLIPB = { l: -200, t: -400, w: f1(200 + 340 * U), h: f1(400 + 226 * U) };
 const backProps = `      <div id="k-mclip" style="position:absolute;left:${CLIPB.l}px;top:${CLIPB.t}px;width:${CLIPB.w}px;height:${CLIPB.h}px;overflow:hidden;">
-        ${pbox("k-chb", CHB, CHSVG(), "k-prop", CLIPB.l, CLIPB.t)}<div id="k-wgb" style="position:absolute;left:${-CLIPB.l}px;top:${f1(-CLIPB.t - 40 * U)}px;width:260px;height:${f1(135 * U)}px;"><svg viewBox="0 -40 300 135" width="100%" height="100%" overflow="visible">${WIG("k-wgbw")}</svg></div>
+        ${pbox("k-chb", CHB, CHSVG(), "k-prop", CLIPB.l, CLIPB.t)}
       </div>`;
 // the wig layer in front of his body (same box and units as the body svg): the wig on his head, and the carried wig with the front copy of
 // the left hand. k-carry turns exactly like the left arm (same pivot, same tweens); k-carl moves along the arm like the stretched hand;
@@ -253,7 +259,7 @@ const sfx = [
   [c("c14") - 0.05, "whoosh1", 0.2], [c("c14") + 0.2, "slide", 0.1], [c("c14") + 0.32, "impact", 0.2], [c("c14") + 0.32, "clank", 0.14], [c("c14") + 0.35, "poof", 0.1], [DROP_T, "toss", 0.1], [DROP_T + 0.5, "fall", 0.07], [c("c14") + 1.0, "boing", 0.06], [c("c14") + 1.4, "giggle", 0.05],
   [c("c15") - 0.05, "whoosh2", 0.18], [c("c15"), "pop2", 0.12], [c("c15") + 0.3, "windchime", 0.05], [c("c15") + 0.45, "ding", 0.12], [c("c15") + 0.5, "sparkle", 0.08], [c("c15") + 1.3, "twinkle", 0.06],
   [c("c16") - 0.05, "whoosh1", 0.18], [c("c16"), "latch", 0.1], [c("c16") + 0.1, "hum", 0.06], ...[0, 1, 2].map((i) => [c("c16") + 0.15 + i * 0.14, i % 2 ? "pop2" : "pop1", 0.06]),
-  [BLOW_T, "wind", 0.12], [BLOW_T + 0.05, "wigpuff", 0.1], [BLOW_T + 0.3, "fall", 0.06],
+  [BLOW_T, "wind", 0.12], [BLOW_T + 0.05, "wigpuff", 0.1], [BLOW_T + 0.3, "whoosh2", 0.06],
   [LOOPK - 0.15, "whoosh2", 0.2], [LOOPK, "pop1", 0.18], [LOOPK + 0.12, "glow", 0.08],
 ].map(([t, n, v]) => [f2(t), n, v]).filter(([t, , v]) => v > 0 && t < DUR - 0.05);
 const wavDur = (n) => { const st = fs.statSync(path.join(OUT, "assets", "sfx", n + ".wav")); return f2((st.size - 44) / (44100 * 4)); };

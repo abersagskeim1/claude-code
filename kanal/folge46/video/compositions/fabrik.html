@@ -25,15 +25,15 @@
     (function () {
       const tl = gsap.timeline({ paused: true });
       // visible from the cut frame on (no delayed fade-in), so no cut shows an empty picture
-      tl.fromTo("#fabrik-kb", { scale: 1 }, { scale: 1.03, duration: 2, ease: "none" }, 0);
+      tl.fromTo("#fabrik-kb", { scale: 1 }, { scale: 1.03, duration: 2.3, ease: "none" }, 0);
       gsap.set("#fabrik-fa-dl", { svgOrigin: "262 500" }); gsap.set("#fabrik-fa-dr", { svgOrigin: "538 500" });
       tl.fromTo("#fabrik-fa", { scale: 0.92, rotation: 0 }, { scale: 1, rotation: 0, duration: 0.24, ease: "power3.out", immediateRender: true }, 0);
       tl.fromTo("#fabrik-fa", { y: 16 }, { y: 0, duration: 0.24, ease: "back.out(2.2)", immediateRender: true }, 0);
-      tl.to("#fabrik-fa-dl", { scaleX: 0.3, duration: 1.6, ease: "power1.inOut" }, 0.2);
-      tl.to("#fabrik-fa-dr", { scaleX: 0.3, duration: 1.6, ease: "power1.inOut" }, 0.2);
-      tl.fromTo("#fabrik-fa-in", { opacity: 0.7 }, { opacity: 1, duration: 1.6, ease: "none", immediateRender: true }, 0.2);
+      tl.to("#fabrik-fa-dl", { scaleX: 0.3, duration: 1.9, ease: "power1.inOut" }, 0.2);
+      tl.to("#fabrik-fa-dr", { scaleX: 0.3, duration: 1.9, ease: "power1.inOut" }, 0.2);
+      tl.fromTo("#fabrik-fa-in", { opacity: 0.7 }, { opacity: 1, duration: 1.9, ease: "none", immediateRender: true }, 0.2);
       // exit: the old picture is gone exactly at the cut, the next one is there in the same frame
-      tl.to("#fabrik-out", { keyframes: { scale: [1, 0.95, 0.88] }, duration: 0.1, ease: "none" }, 1.9);
+      tl.to("#fabrik-out", { keyframes: { scale: [1, 0.95, 0.88] }, duration: 0.1, ease: "none" }, 2.2);
       window.__timelines["fabrik"] = tl;
     })();
   </script>

@@ -50,13 +50,13 @@ Quellen für die Beschreibung:
 | 8,7 | Damals nutzten viele / **GIFTIGES** Gas! | erste Zeile 80 px |
 | 11,0 | Einstein denkt: Das / geht **SICHERER!** | erste Zeile 84 px, SICHERER 132 px |
 | 13,3 | Mit seinem / Ex-Studenten / **LEÓ SZILÁRD** … | drei Zeilen, Name 120 px |
-| 15,6 | … baut er einen / **NEUEN** / **KÜHLSCHRANK.** | „Kühlschrank“ zusätzlich gelb (sonst Waise), 120 px |
+| 15,6 | … entwirft er einen / **NEUEN** / **KÜHLSCHRANK.** | „baut“ → „entwirft“ (Nachbesserung); „Kühlschrank“ zusätzlich gelb (sonst Waise), 120 px |
 | 18,0 | Ganz ohne / **MOTOR!** | – |
 | 19,8 | Keine Teile, die / sich **BEWEGEN.** | – |
 | 22,1 | Dann: **PATENT!** | – |
 | 23,9 | Eine große Firma / **KAUFT** die Idee! | – |
-| 26,6 | Und baut den / **KÜHLSCHRANK** … | „Kühlschrank“ gelb (1 Schlagwort pro Tafel, keine Waise), 110 px |
-| 28,6 | **NIE!** | 280 px, größte Schrift |
-| 30,6 | Bald kam ein / **SICHERERES** / **KÜHLGAS.** | „Kühlgas“ zusätzlich gelb (sonst Waise) |
-| 33,0 | Was ist in / **DEINEM** / **KÜHLSCHRANK?** | „Kühlschrank“ zusätzlich gelb (sonst Waise), 120 px |
-| 35,7 | Loop: Hook-Bild wie Frame 0 | – |
+| 26,6 | Doch die **FIRMA** / baut ihn … | Nachbesserung: statt „Und baut den / Kühlschrank …“; nur FIRMA gelb; Tafel 2,3 s |
+| 28,9 | **NIE!** | 280 px, größte Schrift |
+| 30,9 | Bald kam ein / **SICHERERES** / **KÜHLGAS.** | „Kühlgas“ zusätzlich gelb (sonst Waise) |
+| 33,3 | Was ist in / **DEINEM** / **KÜHLSCHRANK?** | „Kühlschrank“ zusätzlich gelb (sonst Waise), 120 px |
+| 36,0 | Loop: Hook-Bild wie Frame 0 | – |

@@ -19,8 +19,8 @@
 // [EAT_T, LOOPK) while he eats it; the can [WATER_T, WATER_END) while he holds it. Only in those windows a prop may come closer than
 // GAP to Klotz. Props are always obstacles for every scene graphic and always keep the gap to the captions; the pot never needs an exemption.
 // Folge 33: k-cb (the cube in his hand) and k-md (the medal) have EXEMPT windows; hits are confirmed by a second, cold seek.
-// Folge 46: EXEMPT windows for the chalk (k-ch while held, k-chb while it falls behind his back) and the back copy of the wig (k-wgb, blown
-// off behind him). The wig on his head and the carried wig with the front hand copy are part of Klotz (svg #k-front inside his body box).
+// Folge 46: EXEMPT windows for the chalk (k-ch while held, k-chb while it falls behind his back). The wig (on his head, carried, and blown
+// away before the loop) and the front hand copy are part of Klotz (svg #k-front inside his body box).
 // Usage: node tools/overlap.mjs <preview_url> <gap_px> [t0 t1]
 import { createRequire } from "module";
 const require = createRequire(import.meta.url);
