@@ -6,7 +6,7 @@ Klotz-Gag (neu): Klotz trägt eine kleine Professoren-Wuschelperücke (Hand setz
 
 | Zeit | Text im Bild („/“ = Zeilenumbruch, **fett** = gelbes Schlagwort) | Bild |
 |---|---|---|
-| 0,0 | [Badge: 1930] / **EINSTEIN** erfand / einen Kühlschrank?! | Frame 1 = Thumbnail-Motiv: Kühlschrank mit Tafel-Formel „E=mc²“ auf der Tür, Wuschelhaar-Silhouette daneben, Fragezeichen; Klotz staunend |
+| 0,0 | [Badge: 1930] / **EINSTEIN** hatte ein / Kühlschrank-Patent?! | Frame 1 = Thumbnail-Motiv: Kühlschrank mit Tafel-Formel „E=mc²“ auf der Tür, Wuschelhaar-Silhouette daneben, Fragezeichen; Klotz staunend |
 | 2,6 | Ja, **DER** Einstein! | Silhouette mit Wuschelhaar vor Formeltafel |
 | 4,4 | Er liest in der / **ZEITUNG** … | Zeitung mit Schlagzeile „Gefährliches Leck!“ |
 | 6,5 | … ein Kühlschrank war / **UNDICHT.** | alter Kühlschrank, grüne Comic-Gaswolke, Warndreieck |
