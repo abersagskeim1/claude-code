@@ -13,7 +13,7 @@ Die erste AMPEL war für Kutschen?! 🤯🚦 #Shorts
 ## Beschreibung
 ```
 London, 1868: Vor dem Parlament herrscht Chaos aus Kutschen, Reitern und Fußgängern. 🐴 Ein Eisenbahn-Ingenieur stellt die erste Ampel der Welt auf – mit Signalarmen und Gaslicht, bedient von einem Polizisten. Und das Verrückteste kommt zum Schluss … 😅
-Wie lange wartest du an der Ampel? Schreib's in die Kommentare!
+Wie lange wartest du an Ampeln? Schreib's in die Kommentare!
 
 WIRKLICH PASSIERT?! #47 – Staffel 5. Absurde Geschichten, die wirklich passiert sind.
 
