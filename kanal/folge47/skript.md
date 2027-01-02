@@ -40,3 +40,17 @@ Quellen für die Beschreibung:
 - https://www.smithsonianmag.com/smart-news/chaotic-traffic-from-horse-drawn-carriages-inspired-the-worlds-first-traffic-lights-180985558
 - https://en.wikipedia.org/wiki/J._P._Knight
 - https://londonist.com/london/history/here-s-what-the-world-s-first-traffic-lights-in-westminster-looked-like
+
+## Endwortlaut im Video
+Abweichungen vom Skript-Wortlaut oben (Rest wörtlich; „/“ = Zeilenumbruch, **fett** = gelb):
+
+| Zeit | Skript | Im Video | Grund |
+|---|---|---|---|
+| 8,7 | Ein Eisenbahn-Ingenieur / hat eine **IDEE.** | Ein Eisenbahn- / Ingenieur hat eine / **IDEE.** | „Eisenbahn-Ingenieur“ wäre als eine Zeile 1118 px breit (> 920 px); Trennung am Bindestrich, Wortlaut gleich |
+| 16,4 | Arme raus: **STOPP!** | Arme raus: / **STOPP!** | nur Zeilenumbruch |
+| 28,7 | Und das Verrückte? | Und das / **VERRÜCKTE?** | 1–2 gelbe Schlagworte je Tafel |
+| 30,4 | Das erste **AUTO** kam / erst **18 JAHRE** später! | Das erste **AUTO?** / Kam erst … | 8 Wörter > 6: Pointe auf zwei Tafeln verteilt |
+| 32,7 | (Fortsetzung) | **18 JAHRE** / **SPÄTER!** | „18 JAHRE“ ist die größte Schrift im Video (214 px); „SPÄTER!“ gelb als eigene Schlagwortzeile (keine Waise) |
+| 35,2 | Wie lange wartest **DU** / an der Ampel? | Wie lange wartest / **DU** an Ampeln? | 7 Wörter > 6 |
+
+Zeiten im Video: 0,0 Hook · 2,6 · 4,7 · 6,7 · 8,7 · 11,4 · 13,7 · 16,4 · 18,3 · 20,2 · 22,1 · 24,0 · 26,4 · 28,7 · 30,4 · 32,7 (Pointe) · 35,2 · 38,2 Loop · Ende 38,8 s.
